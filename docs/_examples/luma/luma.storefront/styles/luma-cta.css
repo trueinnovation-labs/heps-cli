@@ -1,0 +1,2 @@
+[data-prism-part~="icon"] { display: inline-block; margin-left: .5rem; transition: transform .2s; }
+:scope:hover [data-prism-part~="icon"], :scope:focus-visible [data-prism-part~="icon"] { transform: translateX(4px); }

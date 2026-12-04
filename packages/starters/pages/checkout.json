@@ -1,0 +1,45 @@
+{
+  "surface": "checkout",
+  "label": "Checkout",
+  "note": "Checkout: every capability here is protected (Commerce/provider) and required (requiredOn: checkout). Arrange and style them; never implement checkout logic.",
+  "layout": {
+    "children": [
+      {
+        "id": "steps"
+      },
+      {
+        "id": "summary"
+      }
+    ]
+  },
+  "composition": {
+    "steps": [
+      {
+        "id": "contact",
+        "capability": "checkout.contact"
+      },
+      {
+        "id": "delivery",
+        "capability": "checkout.delivery"
+      },
+      {
+        "id": "payment",
+        "capability": "checkout.payment"
+      },
+      {
+        "id": "errors",
+        "capability": "checkout.errors"
+      },
+      {
+        "id": "placeOrder",
+        "capability": "checkout.placeOrder"
+      }
+    ],
+    "summary": [
+      {
+        "id": "summary",
+        "capability": "checkout.summary"
+      }
+    ]
+  }
+}

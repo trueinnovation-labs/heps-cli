@@ -1,0 +1,57 @@
+// HEPS Prism developer documentation — Docusaurus site. Local build only (no deployment).
+import { themes as prismThemes } from "prism-react-renderer";
+
+/** @type {import('@docusaurus/types').Config} */
+export default {
+  title: "HEPS Prism",
+  tagline: "",
+  favicon: "img/favicon.svg",
+  url: "http://localhost:3000",
+  baseUrl: "/",
+  onBrokenLinks: "throw",
+  onBrokenAnchors: "throw",
+  markdown: { mermaid: true, hooks: { onBrokenMarkdownLinks: "throw" } },
+  i18n: { defaultLocale: "en", locales: ["en"] },
+  themes: [
+    "@docusaurus/theme-mermaid",
+    ["@easyops-cn/docusaurus-search-local", {
+      hashed: true,
+      indexBlog: false,
+      indexPages: false,
+      docsRouteBasePath: "/",
+      docsDir: "../docs",
+      highlightSearchTermsOnTargetPage: true,
+      searchResultLimits: 10,
+    }],
+  ],
+  presets: [
+    ["classic", {
+      docs: { path: "../docs", routeBasePath: "/", sidebarPath: "./sidebars.js", exclude: ["**/_*/**", "**/_*"] },
+      blog: false,
+      theme: { customCss: "./src/css/custom.css" },
+    }],
+  ],
+  themeConfig: {
+    colorMode: { defaultMode: "light", respectPrefersColorScheme: true },
+    announcementBar: {
+      id: "prototype",
+      content: "Prototype documentation (HEPS Prism 0.9.x). The contract decides; where the prototype differs, a <b>Prototype</b> note says so.",
+      isCloseable: false,
+    },
+    navbar: {
+      logo: { alt: "HEPS Prism", src: "img/heps-prism-light.svg", srcDark: "img/heps-prism-dark.svg", height: 32 },
+      items: [
+        { type: "docSidebar", sidebarId: "getStarted", label: "Get started", position: "left" },
+        { type: "docSidebar", sidebarId: "architecture", label: "Architecture", position: "left" },
+        { type: "docSidebar", sidebarId: "design", label: "Design", position: "left" },
+        { type: "docSidebar", sidebarId: "develop", label: "Develop", position: "left" },
+        { type: "docSidebar", sidebarId: "components", label: "Components", position: "left" },
+        { type: "docSidebar", sidebarId: "reference", label: "Reference", position: "left" },
+      ],
+    },
+    footer: { style: "light", copyright: "HEPS Prism · prototype documentation · local build" },
+    prism: { theme: prismThemes.github, darkTheme: prismThemes.dracula, additionalLanguages: ["bash", "yaml", "json"] },
+    mermaid: { theme: { light: "neutral", dark: "dark" } },
+    docs: { sidebar: { hideable: true } },
+  },
+};

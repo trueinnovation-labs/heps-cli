@@ -1,0 +1,131 @@
+shell:
+  announcement:
+    - { id: announcement, component: luma-announcement, inputs: { text: "Free shipping from 50 € · 30-day returns" } }
+  header:
+    - { id: header, component: shell.header }
+  footer:
+    - { id: footer, component: shell.footer }
+
+landing-summer:
+  main:
+    - { id: hero, component: exp.home.hero, styleVariant: dark, inputs: { eyebrow: "Summer", title: "Made for movement", actions: [ { label: "Discover", href: =context.routes.category, emphasis: primary } ] } }
+    - { id: story, component: story-teaser, styleVariant: emphasized, inputs: { title: "Trail stories", text: "Three routes, one jacket.", linkLabel: "Read the story" } }
+    - id: products
+      capability: listing.items
+      inputs: { session: =context.selectedProducts, card: { component: com.plp.product-card, preset: compact }, columns: { default: 4, tablet: 2, mobile: 1 } }
+
+women-jackets:
+  hero:
+    - { id: hero, component: exp.home.hero, styleVariant: dark, inputs: { eyebrow: "Women · Jackets", title: "Layer up for the season", description: "Light shells, warm parkas and everything in between.", actions: [ { label: "Shop new arrivals", href: =context.routes.category, emphasis: primary } ] } }
+  filters:
+    - { id: filters, capability: listing.controls, styleVariant: bar }
+  listing:
+    - id: listing
+      capability: listing.items
+      inputs:
+        session: =context.listing
+        card: { component: com.plp.product-card, preset: feature }
+        columns: { default: 3, tablet: 2, mobile: 1 }
+        insertions:
+          - { id: lookbook, afterProduct: 6, instance: { component: story-teaser, styleVariant: tile-2x2, inputs: { title: "Lookbook: city layers", text: "Five ways to layer a shell.", linkLabel: "Open the lookbook" } } }
+          - { id: campaign-band, afterProduct: 8, whenShort: hide, instance: { component: luma-promo, styleVariant: band, inputs: { title: "Rain-ready", text: "Waterproof shells from 79 €" } } }
+
+men-jackets:
+  intro:
+    - { id: intro, component: luma-category-intro, inputs: { title: "Men's Jackets", text: "Technical shells and insulated jackets. Filter by fit, insulation and waterproof rating." } }
+  filters:
+    - { id: filters, capability: listing.controls, styleVariant: sidebar }
+  listing:
+    - id: listing
+      capability: listing.items
+      inputs:
+        session: =context.listing
+        card: { component: com.plp.product-card, preset: compact }
+        columns: { default: 4, tablet: 3, mobile: 2 }
+        insertions:
+          - { id: fit-guide, afterProduct: 8, whenShort: end, instance: { component: luma-promo, inputs: { title: "Find your fit", text: "Size guide for technical shells" } } }
+
+pdp:
+  gallery:
+    - { id: gallery, capability: product.gallery }
+  info:
+    - { id: info, component: luma-product-info }
+  buybox:
+    - { id: buybox, capability: product.purchase, styleVariant: compact }
+  details:
+    - { id: specs, component: luma-specs }
+    - id: styled
+      component: story-teaser
+      inputs: { title: "Styled by our team", text: "How our stylists wear it.", linkLabel: "See the look" }
+      anatomy:
+        slots:
+          extra: { component: acme.reviews:rating, inputs: { mode: summary } }
+  reviews:
+    - { id: reviews, component: acme.reviews:rating, inputs: { mode: full } }
+  recommendations:
+    - id: recommendations
+      capability: listing.items
+      inputs:
+        session: =context.relatedProducts
+        card: { component: com.plp.product-card, preset: compact }
+        columns: { default: 4, tablet: 3, mobile: 2 }
+        insertions:
+          - { id: care-tip, afterProduct: 2, instance: { component: luma-promo, inputs: { title: "Care tip", text: "Reproof your shell once a year." } } }
+
+home:
+  hero:
+    - id: hero
+      component: exp.home.hero
+      styleVariant: dark
+      inputs:
+        eyebrow: "Luma"
+        title: "Your commerce experience starts here"
+        description: "Discover curated collections, seasonal essentials and personalized recommendations."
+        actions:
+          - { label: "Shop women", href: =context.routes.category, emphasis: primary }
+          - { label: "Explore gear", href: =context.routes.category, emphasis: secondary }
+        imageUrl: hero-running
+    - id: hero-secondary
+      component: exp.home.hero
+      styleVariant: light
+      inputs:
+        eyebrow: "New season"
+        title: "Gear up for the trail"
+        description: "Bags, bottles and fitness equipment for every route."
+        actions:
+          - { label: "Shop gear", href: =context.routes.category, emphasis: primary }
+          - { label: "New arrivals", href: =context.routes.category, emphasis: secondary }
+        imageUrl: hero-running
+      anatomy:
+        slots:
+          action-primary: { component: luma-cta }
+  teasers:
+    - id: teaser-autumn
+      component: story-teaser
+      styleVariant: emphasized
+      inputs:
+        image: story-autumn
+        imageAlt: "Autumn fashion in the Luma magazine"
+        title: "Autumn trends"
+        text: "The colors and layers of the season – sample text (illustrative)."
+        link: "/magazine/autumn-trends"
+        linkLabel: "Read the article"
+        product: "WS12"
+    - id: teaser-sustainability
+      component: story-teaser
+      inputs:
+        image: story-sustainability
+        imageAlt: "Sustainable materials in the Luma magazine"
+        title: "Sustainability"
+        text: "How our materials last longer – sample text (illustrative)."
+        link: "/magazine/sustainability"
+        linkLabel: "Read the article"
+category-women:
+  listing:
+    - id: listing
+      capability: listing.items
+      inputs:
+        session: =context.listing
+        card:
+          component: luma-product-card
+        columns: { default: 4, tablet: 3, mobile: 2 }

@@ -1,0 +1,29 @@
+---
+title: Create a theme
+sidebar_position: 9
+---
+
+import variants from '!!raw-loader!../_examples/level-2/theme-style-variants.yaml';
+
+# Create a theme
+
+1. **`theme.yaml`** — list the global stylesheets, the released tokens and the breakpoints:
+
+   ```yaml
+   styles: [styles/theme.css]
+   settings:
+     --my-shop-color-accent: { type: color, label: Accent color }
+   breakpoints:
+     tablet: 1024
+     mobile: 700
+   ```
+
+2. **`styles/theme.css`** — tokens on `:scope`, shared looks, HUB components through their parts
+   ([CSS styling guide](/design/css-styling-guide)).
+3. **Variants of HUB components** — one file per component:
+
+<CodeBlock language="yaml" title="theme.yaml — add">{variants}</CodeBlock>
+
+4. **Share a theme between packages:** put it in its own package (like `luma.design`) and `require` it.
+
+[Themes](/design/themes) · [Design tokens](/design/design-tokens)

@@ -1,0 +1,98 @@
+---
+title: Create a component
+sidebar_label: Create a component (custom)
+sidebar_position: 4
+---
+
+import storyYaml from '!!raw-loader!../../packages/starters/templates/components/story-teaser/component.yaml';
+import nlYaml from '!!raw-loader!../_examples/level-2/newsletter-teaser.component.yaml';
+import nlCss from '!!raw-loader!../_examples/level-2/newsletter-teaser.css';
+import assetsYaml from '!!raw-loader!../../packages/starters/templates/components/story-teaser/assets.yaml';
+
+# Create a component
+
+Your own (custom) components follow **the same model as the HUB's core components**: inputs, settings, a view, parts,
+variants. You bring HTML and CSS; the view is your HTML as a small YAML tree.
+
+## From a component template
+
+```bash
+npx heps create component hero-banner              # searchable list of component templates
+npx heps create component hero-banner --from hero  # direct
+```
+
+It adds the component to `components.yaml`, its CSS to `styles/hero-banner.css` and an optional dialog. Templates are
+listed in the [Component Explorer](/components).
+
+:::info Prototype
+`heps create component` follows in a later prototype step. Until then copy `story-teaser`: rename the key in
+`components.yaml`, its `styles:` path and the CSS file, its entry in `dialogs.yaml`, and the instance ids where you
+place it.
+:::
+
+## Anatomy of a component file
+
+<CodeBlock language="yaml" title="components.yaml — story-teaser (from the starter)">{storyYaml}</CodeBlock>
+
+| Key | Meaning |
+|---|---|
+| `styles` | the component's stylesheet, by direct path |
+| `styleVariants` | looks editors may choose; their CSS is in this stylesheet |
+| `inputs` | typed content; `examples` are preview values only, never saved |
+| `settings` | options that change behaviour, with `default` and `label` |
+| `view` | the HTML structure |
+
+## From HTML to the view
+
+| HTML | View (YAML) |
+|---|---|
+| tag `<article>` | `element: article` |
+| attribute `class="card"` | `attrs: { class: card }` |
+| static text | `text: The tailored coat` |
+| dynamic text / attribute | `text: =input.title`, `href: =input.link` |
+| optional element | `if: =input.product.comparePrice != null` → `then:` |
+| repeated element | `each: =input.items`, `as`, `key`, `body` |
+| styling hook for others | `data-prism-part: price` |
+| buy button | a protected capability placed inside the view — you place it, the HUB runs it. Inside your own card: `capability: product.quickAdd` (decided; its parts and inputs are not published yet, see [Quick add](/components/capabilities/product.quickAdd)); on the product page: `product.purchase` |
+| image | `src: =asset(input.image)` |
+
+**Repeating elements:** `each` loops over a list; inside the loop the current entry is available under the name you give with `as` (default `item`), and `key` identifies each entry:
+
+```yaml
+- each: =input.links
+  as: item
+  key: =item.href
+  body:
+    - element: a
+      attrs: { href: =item.href, data-prism-part: link }
+      children: [ { text: =item.label } ]
+```
+
+**Expressions** — values starting with `=`. There are exactly eight constructs: path, `formatMoney`, `t`, `asset`,
+`==`/`!=` against a literal, `and`, `not`, presence test ([full list](/reference/expressions-and-context)).
+
+| Write | It is false for | Use it for |
+|---|---|---|
+| `=x` (presence test) | `false`, `0`, `""`, `null`, missing, `[]` | toggles, optional text or images |
+| `=x != null` | only `null` and missing | values where `0` or `""` is meaningful: prices, stock, counters |
+
+## A complete example: the newsletter teaser (Level 2)
+
+<CodeBlock language="yaml" title="components.yaml — add">{nlYaml}</CodeBlock>
+<CodeBlock language="css" title="styles/newsletter-teaser.css">{nlCss}</CodeBlock>
+
+Then place it in a composition (`- { id: newsletter, component: newsletter-teaser }`), group its fields in
+[`dialogs.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
+
+## Images
+
+Components refer to assets by id; `assets.yaml` maps the id to a file:
+
+<CodeBlock language="yaml" title="assets.yaml (from the starter)">{assetsYaml}</CodeBlock>
+
+## Rules
+
+- Never put a part inside an unpublished wrapper — make the wrapper a part.
+- Published parts, variants, settings and input constraints are your **public interface**; removing or tightening them
+  later is a breaking change ([Versioning](/reference/versioning)).
+- Need a buy button? Place the protected capability; never rebuild Commerce.

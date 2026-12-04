@@ -1,0 +1,30 @@
+---
+title: Component anatomy and parts
+sidebar_position: 5
+---
+
+# Component anatomy and parts
+
+Every component has a **root** and **parts**. Parts are its public styling interface.
+
+```mermaid
+flowchart TD
+ accTitle: Diagram — Component anatomy and parts
+ R["component root (styleable)"] --> P1["part: title (styleable)"]
+ R --> P2["part: body (styleable)"]
+ P2 --> I["inner a / p / li (private → use tokens)"]
+ R --> X["private wrapper (not reachable)"]
+```
+
+- **Your own components:** you may style everything — root, parts and private markup.
+- **HUB and foreign components:** only the root and the **published parts** (`data-prism-part`). Elements inside a part
+  stay private; change their look through the component's **published tokens**.
+- Styles on a component's root reach its parts (layout, colour). Hero buttons are an `actions` list; to replace one,
+  fill the slot by **role** (`action-primary`, `action-secondary`), never by position.
+- Tags, classes and wrappers of a foreign component are not part of its contract — they may change in any update.
+- **When you build a component:** never put a part inside an unpublished wrapper (`E_PART_PRIVATE_WRAPPER`*); make the
+  wrapper a part.
+
+Every component's parts are listed in the [Component Explorer](/components), with copyable selectors.
+
+\* prototype code.

@@ -1,0 +1,3 @@
+[data-prism-region="page"] { row-gap: calc(var(--luma-space) * 1.5); }
+[data-prism-instance="story"] { grid-column: wide; }
+[data-prism-instance="story"] [data-prism-part~="image"] { aspect-ratio: 21 / 9; min-height: 0; }

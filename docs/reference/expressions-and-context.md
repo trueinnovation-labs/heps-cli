@@ -1,0 +1,57 @@
+---
+title: Expressions and public context
+sidebar_position: 4
+---
+
+# Expressions and public context
+
+## Expressions
+
+Values starting with `=` are expressions. Exactly eight constructs:
+
+| Construct | Example |
+|---|---|
+| path | `=input.title`, `=settings.showLink`, `=item.name`, `=context.routes.category` |
+| `formatMoney` | `=formatMoney(input.product.price)` |
+| `t` | `=t("Read more")` |
+| `asset` | `=asset(input.image)` |
+| `==` / `!=` against a literal | `=input.variant == "dark"`, `=context.product.comparePrice != null` |
+| `and` | `=input.image and settings.showImage` |
+| `not` | `=not settings.compact` |
+| presence test | `if: =input.image` |
+
+Not available: `length`, `concat`, `or`, `<`, `>`, `<=`, `>=`, comparing two paths, a `state` root. Instead use a
+field the data already provides (e.g. `comparePrice` instead of comparing two prices), adjacent `text` nodes,
+`if/else` or the presence test. `item` is the current entry inside an `each` loop ([example](/develop/create-component#from-html-to-the-view)). A path outside the context type gives
+`E_BINDING_TYPE`.
+
+### Two condition forms — do not mix them up
+
+| Write | True when | False for | Use it for |
+|---|---|---|---|
+| `=x` (presence test, the bare path) | the value is present and meaningful | `false`, `0`, `""`, `null`, a missing value, `[]` | toggles (`if: =settings.showColors`), optional text or images (`if: =input.image`) |
+| `=x != null` | the value is anything but null | only `null` and a missing value | values where `0` or `""` is meaningful: prices, stock, counters, ratings (`if: =input.product.comparePrice != null`) |
+
+`not <path>` is the inverse of the presence test. **Rule:** where `0`, `false` or `""` is a real value, use `!= null`,
+never the bare path. Missing optional data needs such a guard (or a default); missing required data fails with a
+diagnostic.
+
+## Public context per surface
+
+| Surface | Context type | Fields |
+|---|---|---|
+| `home` | `HomeContext` | `routes` (`home`, `category`, `product`: URL), `selectedProducts` (list of `Product`) |
+| `category` | `CategoryContext` | `routes`, `category` (`title`, `description`), `listing` (opaque session) |
+| `product-detail` | `ProductContext` | `routes`, `product`, `productSession` (opaque), `relatedProducts` |
+| `checkout` | `CheckoutContext` | `routes`, `checkout` (opaque session) |
+| `cart`, `search`, `experience-landing` | not defined yet | — |
+
+`Product`: `id`, `title`, `url`, `media` (at least one: `asset`, `alt`), `price` (`amount`, `currency`),
+`comparePrice?`, `colors`, `description`.
+
+There is **no audience field** and **no category id** — audiences and categories are assigned in the HUB.
+
+:::info Prototype
+The prototype checker does not yet check expression paths against the context type; the production validator reports
+them with `E_BINDING_TYPE`. Use only the fields above.
+:::

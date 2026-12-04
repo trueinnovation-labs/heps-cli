@@ -1,0 +1,43 @@
+---
+title: Responsive design
+sidebar_position: 8
+---
+
+import theme from '!!raw-loader!../../packages/starters/starters/full-storefront/files/theme.yaml';
+import pad from '!!raw-loader!../_examples/level-3/purchase-bar-scroll-padding.css';
+import barCss from '!!raw-loader!../_examples/level-3/purchase-bar.css';
+
+# Responsive design
+
+- **Media queries** in your stylesheets, as usual. Mobile first or desktop first — your choice.
+- **Breakpoint names** live in `theme.yaml` and are used by `columns` inputs. Each value is a **maximum width**:
+  `tablet: 1024` means "up to 1024 px", `mobile: 700` "up to 700 px"; `default` applies above all of them. The names
+  and widths are your project's choice — the contract only requires that responsive values use names your theme
+  defines. Two names with the same width are rejected (`E_BREAKPOINT_DUPLICATED`). Shared geometry — such as the
+  products per row of a listing — always uses the theme's breakpoints. In your own `@media` rules, match them (e.g.
+  `max-width: 700px`):
+
+<CodeBlock language="yaml" title="theme.yaml">{theme.replaceAll('__PACKAGE__', 'my-shop')}</CodeBlock>
+
+- **Products per row** are an input of the listing, per breakpoint name:
+  `columns: { default: 4, tablet: 3, mobile: 2 }`. The host passes the current count as `--prism-cols` to CSS.
+- **Gallery on phones:** thumbnails and horizontal swiping are CSS on the gallery parts `main`, `thumbs`, `video`,
+  `zoom`, scoped to the gallery:
+  `[data-prism-component="product.gallery"] [data-prism-part~="thumbs"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }`.
+- **Purchase bar on phones:** the one `product.purchase` instance in the last grid row with
+  `position: sticky; bottom: 0` and the HUB variant `styleVariant: compact`:
+
+<CodeBlock language="css" title="styles/product-detail.css (template)">{barCss}</CodeBlock>
+
+  plus scroll padding in the theme:
+
+<CodeBlock language="css" title="styles/theme.css — add">{pad}</CodeBlock>
+
+<Illustration src="/img/illustrations/luma-pdp-mobile.png" alt="Product page on a phone" caption="390 px phone" width="300px" />
+
+Test at 320–430 px width, at 200 % zoom and with long translated labels.
+
+:::info Prototype
+The prototype checker still knows the gallery part only as `image` and reports the scoped `thumbs` rule; the canonical
+parts are `main`, `thumbs`, `video`, `zoom`. The documentation's own check maps them for the prototype checker.
+:::

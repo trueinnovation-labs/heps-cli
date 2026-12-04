@@ -1,0 +1,69 @@
+---
+title: Compositions and components
+sidebar_position: 6
+---
+
+# Compositions and components
+
+## Compositions — what goes where
+
+A **composition** lists, per region, the instances placed there — in reading order.
+
+```yaml
+landing-summer:
+  main:
+    - { id: hero, component: exp.home.hero, styleVariant: dark, inputs: { eyebrow: "Summer", title: "Made for movement" } }
+    - id: products
+      capability: listing.items
+      inputs: { session: =context.selectedProducts, card: { component: com.plp.product-card, preset: compact }, columns: { default: 4, tablet: 2, mobile: 1 } }
+    - { id: story, component: story-teaser, styleVariant: emphasized, inputs: { title: "Trail stories" } }
+```
+
+- `component:` places a component (core or own); `capability:` places a Commerce function (some capabilities are additionally protected).
+- `inputs` carry content; `styleVariant` picks a look; `preset` a predefined configuration.
+- **Instance ids are stable.** Saved editor values are keyed by composition and instance — never rename an id just to
+  reorder.
+
+Reordering is a list move:
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — Compositions — what goes where
+ subgraph Before
+  H1[Hero] --> S1[Story] --> P1[Products]
+ end
+ subgraph After
+  H2[Hero] --> P2[Products] --> S2[Story]
+ end
+```
+
+## Components — view, inputs, public interface
+
+One model for core components (from the HUB) and your own components:
+
+| Part of a component | Meaning |
+|---|---|
+| **inputs** | content, typed (`String`, `URL`, `Asset`, lists …), with preview `examples` |
+| **settings** | presentation options (e.g. `showLink`) |
+| **view** | its HTML structure (own components) — a small YAML tree |
+| **parts** | published elements (`data-prism-part`) — the styling interface |
+| **slots** | places where another component can be put, filled by reference and by role |
+| **style variants** | named looks chosen per placement |
+
+The **public interface** — parts, variants, published tokens, settings and input constraints — is derived at build
+time. Removing or tightening any of it is a breaking change ([Versioning](/reference/versioning)).
+
+```mermaid
+flowchart TD
+ accTitle: Diagram — Components — view, inputs, public interface
+ T[Template: landing-summer] --> R[Region: main]
+ R --> H["Instance hero · exp.home.hero · style dark"]
+ H --> A[part: title]
+ H --> B[part: media]
+ H --> C["part: action action-primary"]
+ R --> S["Instance story · story-teaser"]
+ R --> L["Instance products · listing.items"]
+```
+
+An explanatory anatomy, not a guaranteed DOM tree.
+[Create a component](/develop/create-component) · [Extend core components](/develop/extend-core-components)

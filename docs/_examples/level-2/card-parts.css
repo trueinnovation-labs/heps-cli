@@ -1,0 +1,4 @@
+/* style a core component only through its public parts */
+[data-prism-component="com.plp.product-card"] [data-prism-part~="price"] { font-weight: 700; }
+/* price above title on the core card: reorder its public parts */
+[data-prism-component="com.plp.product-card"] [data-prism-part~="prices"] { order: -1; }

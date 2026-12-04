@@ -1,0 +1,8 @@
+:scope { --acme-reviews-star: #e3a008; display: grid; gap: .25rem; padding: 1rem; border: 1px solid #d8dee4; border-radius: 8px; }
+.title { margin: 0; font: 700 1.1rem/1.3 system-ui, sans-serif; color: #1f2328; }
+.stars { margin: 0; font-size: 1.25rem; color: var(--acme-reviews-star); }
+.count { margin: 0; color: #57606a; font-size: .9rem; }
+.list { margin: .5rem 0 0; padding-inline-start: 1.1rem; display: grid; gap: .35rem; }
+p { line-height: 1.4; }
+@keyframes acme-reviews-pop { from { transform: scale(.98); } to { transform: none; } }
+.stars { animation: acme-reviews-pop .3s ease-out; }

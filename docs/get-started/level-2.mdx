@@ -1,0 +1,146 @@
+---
+title: "Level 2 — Your own design"
+sidebar_label: "Level 2 · Your own design"
+sidebar_position: 5
+---
+
+import variants from '!!raw-loader!../_examples/level-2/theme-style-variants.yaml';
+import heroVariantCss from '!!raw-loader!../_examples/level-2/exp-home-hero.css';
+import secondHero from '!!raw-loader!../_examples/level-2/home-second-hero.yaml';
+import cardCss from '!!raw-loader!../_examples/level-2/card-parts.css';
+import compYaml from '!!raw-loader!../_examples/level-2/newsletter-teaser.component.yaml';
+import compCss from '!!raw-loader!../_examples/level-2/newsletter-teaser.css';
+import placeNl from '!!raw-loader!../_examples/level-2/home-newsletter.yaml';
+import dialog from '!!raw-loader!../_examples/level-2/newsletter-dialog.yaml';
+import policies from '!!raw-loader!../_examples/level-2/policies.yaml';
+
+# Level 2 — Your own design
+
+**Intermediate · 1–2 hours.** You continue `my-shop` from [Level 1](/get-started/level-1).
+
+:::tip What you can run today
+Creating the project works now. The file changes of this level are **checked** (the downloadable result passes the
+prototype checker), but `npm run dev` (preview) and `npm run check` inside your project follow with the integrated
+prototype — until then compare your files with the download, and use the illustrations to see the intended result.
+:::
+
+## What you will build
+
+- a second hero on the same page with a completely different look, without changing the page structure;
+- a restyled product card that keeps all its Commerce functions;
+- your own component, the newsletter teaser, with an editor dialog;
+- the release of fields to merchants.
+
+<Illustration src="/img/illustrations/luma-women-jackets-desktop.png" alt="A category page with a dark hero variant above a filter bar and product grid" caption="A dark hero variant and restyled listing in the Luma reference project" />
+
+## What you will learn
+
+Style variants (the same component, different looks) · product card parts · building your own component · editor
+dialogs · policies (what merchants may change).
+
+## Prerequisites
+
+**Starting state:** the result of Level 1 — [download `my-shop-level-1.zip`](pathname:///downloads/my-shop-level-1.zip).
+
+## Step by step
+
+### 1. Declare a style variant for the hero
+
+A **style variant** is a named look that can be chosen per placement. The hero belongs to the HUB, so your theme
+declares the variant and writes its CSS in its own variant file:
+
+<CodeBlock language="yaml" title="theme.yaml — add">{variants}</CodeBlock>
+<CodeBlock language="css" title="styles/variants/exp-home-hero.css">{heroVariantCss}</CodeBlock>
+
+**Explanation:** in a variant file `:scope` is the **hero's root**, not the whole shop as in `theme.css` — the build
+scopes the file to `exp.home.hero` and it reaches only the hero's public parts. What `:scope` means in each kind of
+stylesheet: [`:scope` by file](/design/css-styling-guide#scope-by-file).
+
+### 2. A second hero, different look, same region
+
+Add a second hero below the first one in `home → main` and choose the variant on the placement:
+
+<CodeBlock language="yaml" title="compositions.yaml — home.main, add">{secondHero}</CodeBlock>
+
+The first hero keeps the default look; `hero-winter` is dark. No copy of the component, no change to the layout.
+
+### 3. Restyle the product card — Commerce stays
+
+The product card on the category page is a HUB component with public parts (`image`, `title`, `prices`, `price`,
+`comparePrice`, `swatch`, `action`). Style them in the theme:
+
+<CodeBlock language="css" title="styles/theme.css — add">{cardCss}</CodeBlock>
+
+The price, the add-to-cart action and the stock logic stay with the HUB. `order: -1` changes only the visual order —
+check that it still reads well with a screen reader.
+
+### 4. Build your own component
+
+An own component is a YAML view (your HTML as a small tree), typed inputs, and its own stylesheet:
+
+<CodeBlock language="yaml" title="components.yaml — add">{compYaml}</CodeBlock>
+<CodeBlock language="css" title="styles/newsletter-teaser.css">{compCss}</CodeBlock>
+
+Place it on the home page with its variant:
+
+<CodeBlock language="yaml" title="compositions.yaml — home.main, add">{placeNl}</CodeBlock>
+
+**Explanation:** `examples` are preview values only. `data-prism-part` publishes the parts others may style. Your own
+component may declare its own variants (`inverted`) — its CSS lives in its own stylesheet.
+[More: Create a component](/develop/create-component).
+
+### 5. Group the fields for editors
+
+<CodeBlock language="yaml" title="dialogs.yaml — add">{dialog}</CodeBlock>
+
+### 6. Release what merchants may change
+
+Only released fields are editable in Studio. The starter's `policies.yaml` releases the story teaser on four pages; its
+`home.main` block reads:
+
+```yaml
+home.main:
+  fields:
+    story: [image, imageAlt, title, text, link, linkLabel, showLink, styleVariant]
+```
+
+Replace that block with:
+
+<CodeBlock language="yaml" title="policies.yaml — home.main">{policies}</CodeBlock>
+
+The first hero's look stays locked (`styleVariant` not released); merchants may switch `hero-winter` and the newsletter
+between their variants. [More: Policies](/develop/policies).
+
+## Expected result
+
+Home: hero (your brand) · second hero (dark) · story teaser · newsletter teaser (inverted). Category: product cards
+with bold prices above the title. In Studio: the newsletter fields in three groups.
+
+## Verify
+
+```bash
+npm run check
+```
+
+:::info Prototype
+`npm run check` inside your project follows with the integrated prototype; the result below is checked (0 errors).
+Studio, the dialog view and the release of fields are HUB functions and cannot be seen offline.
+:::
+
+## Common mistakes
+
+| Mistake | What happens | Fix |
+|---|---|---|
+| the variant rule written into `theme.css` | `E_CSS_VARIANT_LOCATION` | put it in `styles/variants/exp-home-hero.css` |
+| `styleVariant: dark` without declaring `dark` | `E_REF_UNRESOLVED` | declare it in `theme.yaml` first |
+| a part placed inside an unpublished wrapper in your own view | `E_PART_PRIVATE_WRAPPER` | make the wrapper a part |
+| a field listed in `policies.yaml` that the component does not have | reported at install | use the field names of `components.yaml` |
+| renaming instance ids while reordering | saved editor values are lost | keep ids, move the items |
+
+## Complete example
+
+The project after this level: [download `my-shop-level-2.zip`](pathname:///downloads/my-shop-level-2.zip) (checked, 0 errors).
+
+## Next step
+
+[Level 3 — Your complete storefront](/get-started/level-3).

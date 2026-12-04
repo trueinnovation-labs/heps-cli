@@ -1,0 +1,70 @@
+---
+title: Create a template
+sidebar_position: 6
+---
+
+import tpl from '!!raw-loader!../_examples/level-3/templates.fragment.yaml';
+import exTpl from '!!raw-loader!../../packages/starters/templates/examples/template.yaml';
+
+# Create a template
+
+A template is the blueprint of one page type: **surface + layout + composition + stylesheets**.
+
+## Steps
+
+1. **Copy the example** from your project's `examples/template.yaml` into `templates.yaml`:
+
+<CodeBlock language="yaml" title="examples/template.yaml (from the starter)">{exTpl}</CodeBlock>
+
+2. **Name it** and set the **surface** (the page type): `home`, `category`, `product-detail`, `cart`, `checkout`,
+   `search` or `experience-landing`.
+3. **Point to a layout and a composition** — create them if they do not exist yet
+   ([Create a layout](/develop/create-layout), [Create a composition](/develop/create-composition)).
+4. **List its stylesheets** by direct path.
+
+<CodeBlock language="yaml" title="templates.yaml — the summer landing page (Level 3)">{tpl}</CodeBlock>
+
+5. Run `npm run check` — it reports a missing layout, composition or file with its position.
+
+## Options
+
+| Key | Required | Meaning |
+|---|---|---|
+| `surface` | yes | the page type |
+| `layout` | yes | a layout id, or `package:id` from another package |
+| `composition` | yes | a composition id |
+| `styles` | no | template stylesheets, direct paths |
+| `shell` | no | a different frame, e.g. a checkout without the full navigation (`secureShell`, defined in `shells.yaml` — see below); default: `defaultShell` of the package |
+| `context` | no | needed only on a surface that offers several context types; none of today's surfaces does, so you can leave it out |
+| `eligibility` | no | a declaration over the public context, e.g. `=context.product.comparePrice != null` |
+
+- **Several templates for one surface** (normal and VIP product page): each gets its own name; the HUB decides which
+  one a visitor sees ([Audience and category experiences](/develop/audiences-and-categories)).
+- Each page has four explicit definitions. More to write than one file — but every question has exactly one place and
+  layouts and stylesheets are reusable.
+
+**A reduced frame for one page:**
+
+```yaml
+# shells.yaml
+secureShell: { layout: shell, composition: secure-shell }   # same layout, its own composition (no navigation)
+# templates.yaml
+checkout:
+  surface: checkout
+  shell: secureShell
+  layout: checkout
+  composition: checkout
+```
+
+**Result:** a new page type that merchants can assign in Experience Setup.
+
+## Common mistakes
+
+| Mistake | Result |
+|---|---|
+| no `composition:` | `E_TEMPLATE_COMPOSITION`* |
+| a stylesheet path with a typo, wrong case or `../` | `E_REF_UNRESOLVED` |
+| an unknown surface | `E_SURFACE_UNSUPPORTED` |
+| `eligibility` with a field outside the context type | `E_BINDING_TYPE` |
+
+\* prototype code.

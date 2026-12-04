@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="system-ui, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Prism CSS isolation</title>
+  <desc id="d">Left: cascade layer order core, component, theme, template (later wins). Right: a template rule reaches the own component and the published parts of a foreign component, but stops at the foreign component's private markup and at the descendants of its parts.</desc>
+  <!-- editable source: plain SVG, no external assets -->
+  <text x="20" y="28" font-weight="700">Cascade layers (generated)</text>
+  <g>
+    <rect x="20" y="40" width="200" height="40" rx="6" fill="#eef2f7" stroke="#8a99ad"/><text x="32" y="65">prism.core (HUB defaults)</text>
+    <rect x="20" y="88" width="200" height="40" rx="6" fill="#eef7ee" stroke="#86a886"/><text x="32" y="113">prism.component</text>
+    <rect x="20" y="136" width="200" height="40" rx="6" fill="#fff8e6" stroke="#c4a54e"/><text x="32" y="161">prism.theme (+ variants)</text>
+    <rect x="20" y="184" width="200" height="40" rx="6" fill="#fdecef" stroke="#c47a88"/><text x="32" y="209">prism.template</text>
+    <text x="20" y="248" fill="#555">later layer wins · no !important</text>
+  </g>
+  <text x="270" y="28" font-weight="700">What a template rule can reach</text>
+  <rect x="270" y="40" width="350" height="230" rx="8" fill="#fff" stroke="#c47a88" stroke-dasharray="4 3"/>
+  <text x="282" y="60" fill="#c47a88">@scope ([data-prism-template]) to (foreign non-parts)</text>
+  <rect x="285" y="72" width="140" height="60" rx="6" fill="#eef7ee" stroke="#86a886"/><text x="295" y="95">own component</text><text x="295" y="115" fill="#2e7d32">✓ all markup</text>
+  <rect x="440" y="72" width="165" height="185" rx="6" fill="#f4f4f4" stroke="#999"/><text x="450" y="94">foreign component</text>
+  <rect x="452" y="102" width="140" height="44" rx="4" fill="#e8f1fb" stroke="#5b8fc7"/><text x="460" y="121">part: title</text><text x="460" y="138" fill="#2e7d32">✓ styleable</text>
+  <rect x="452" y="154" width="140" height="44" rx="4" fill="#e8f1fb" stroke="#5b8fc7"/><text x="460" y="173">part: body</text><text x="460" y="190" fill="#b23">✗ inner a/p → tokens</text>
+  <rect x="452" y="206" width="140" height="40" rx="4" fill="#eee" stroke="#bbb"/><text x="460" y="230" fill="#b23">✗ private markup</text>
+  <text x="285" y="160" fill="#555">tokens and inherited</text><text x="285" y="176" fill="#555">properties cross the</text><text x="285" y="192" fill="#555">boundary; selectors do not</text>
+</svg>

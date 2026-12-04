@@ -1,0 +1,31 @@
+{
+  "id": "experience",
+  "order": 2,
+  "label": "Experience Starter",
+  "description": "Campaigns, landing pages and promotions for an existing storefront.",
+  "templates": [
+    {
+      "id": "empty-experience",
+      "label": "Empty Experience",
+      "description": "Experience without predefined design or content.",
+      "pages": {
+        "offered": [
+          "experience-landing",
+          "home",
+          "category",
+          "product-detail",
+          "cart",
+          "checkout",
+          "search"
+        ],
+        "defaults": [
+          "experience-landing"
+        ],
+        "ask": true,
+        "message": "Select the pages to include in your starter project."
+      },
+      "shell": false,
+      "examples": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/* phones: the purchase box becomes a bar at the bottom — buybox is the last region, so it is the last grid row */
+@media (max-width: 700px) and (min-height: 30em) {
+  [data-prism-region="buybox"] { position: sticky; bottom: 0; z-index: 15; background: #fff; box-shadow: 0 -1px 0 rgb(0 0 0 / .12); }
+  /* focus elsewhere on the page: the bar rests at the end, so it never hides the focused element */
+  [data-prism-region="product-detail"]:has(:focus-visible):not(:has([data-prism-region="buybox"] :focus-visible)) [data-prism-region="buybox"] { position: static; box-shadow: none; }
+}

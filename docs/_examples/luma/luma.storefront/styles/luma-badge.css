@@ -1,0 +1,2 @@
+:scope { justify-self: start; padding: 2px 8px; border-radius: 999px; font-size: .75rem; color: var(--luma-color-on-dark); background: var(--luma-color-accent); }
+:scope[data-sale="true"] { background: #cf222e; }

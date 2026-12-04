@@ -1,0 +1,33 @@
+landing-summer:
+  surface: experience-landing
+  layout: luma.layouts:page
+  composition: landing-summer
+  styles: [styles/landing.css]
+women-jackets:
+  surface: category
+  layout: luma.layouts:editorial-listing
+  composition: women-jackets
+  styles: [styles/women-jackets.css]
+men-jackets:
+  surface: category
+  layout: luma.layouts:sidebar-listing
+  composition: men-jackets
+  styles: [styles/men-jackets.css]
+pdp:
+  surface: product-detail
+  layout: luma.layouts:pdp
+  composition: pdp
+  styles: [styles/pdp-base.css]
+pdp-vip:
+  surface: product-detail
+  layout: luma.layouts:pdp
+  composition: pdp
+  styles: [styles/pdp-base.css, styles/pdp-vip.css]
+home:
+  surface: home
+  layout: luma.layouts:luma-home
+  composition: home
+category:
+  surface: category
+  layout: luma.layouts:luma-category-listing
+  composition: category-women

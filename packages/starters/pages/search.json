@@ -1,0 +1,20 @@
+{
+  "surface": "search",
+  "label": "Search",
+  "note": "Surface \"search\": its context type is not defined in the contract yet. Until then this page holds layout and your own content only.",
+  "layout": {
+    "children": [
+      {
+        "id": "main"
+      }
+    ]
+  },
+  "composition": {
+    "main": [
+      {
+        "id": "story",
+        "component": "story-teaser"
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+---
+title: How HEPS Prism works
+sidebar_position: 1
+---
+
+# How HEPS Prism works
+
+## Who owns what
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — Who owns what
+ subgraph Owners
+  CMS[CMS: editorial content]
+  COM[Commerce: products, prices, cart, checkout]
+  DAM[DAM: assets]
+  CDP[CDP: customer traits]
+ end
+ HUB[HUB: experiences, placement, rendering, protected functions]
+ PKG[Your packages: components, templates, layouts, CSS]
+ CMS -->|content reference| HUB
+ COM -->|typed product data| HUB
+ DAM -->|asset ids| HUB
+ CDP -->|audiences| HUB
+ PKG -->|declarative files, no scripts| HUB
+```
+
+- **The HUB owns** experiences, page assembly, rendering, validation and the **protected Commerce functions** (add to
+  cart, checkout). It does not own content, products or assets.
+- **Your packages are declarative:** YAML files, native HTML structure (as a YAML view) and native CSS. They contain
+  **no executable code**.
+- **One truth per fact:** the same package serves the storefront, Studio, the preview and AI agents.
+
+## How a page is composed
+
+```mermaid
+flowchart TD
+ accTitle: Diagram — How a page is composed
+ P[Package: identity and dependencies] --> T[Template: surface + references]
+ T --> L[Layout: structural regions]
+ T --> C[Composition: component placements]
+ T --> S[Template CSS: direct file paths]
+ C --> K[Component: inputs, parts, slots, variants]
+ K --> D[Dialogs and field definitions]
+ C --> O[Policies: permitted edits]
+ K --> V[Component or theme variant CSS]
+ E[HUB experience decision] -->|selects| T
+```
+
+A logical map, not a runtime order. **Layout** owns structure, **composition** owns placement, **CSS** owns the look.
+The HUB's experience decision picks which template a visitor sees — there is no second resolver in your package.
+
+| Construct | What you need to understand | Page |
+|---|---|---|
+| Package | how definitions are bundled, versioned and reused | [Package architecture](/architecture/packages) |
+| Surface | the page type a definition is for | [Surfaces and templates](/architecture/surfaces-and-templates) |
+| Template | how layout, composition and styles are tied together | [Surfaces and templates](/architecture/surfaces-and-templates) |
+| Layout | how regions are defined | [Layouts and regions](/architecture/layouts-and-regions) |
+| Composition | which components go into which regions | [Compositions and components](/architecture/compositions-and-components) |
+| Component | view, inputs and the public interface | [Compositions and components](/architecture/compositions-and-components) |
+| Theme and styles | shared design and the individual look | [Themes and styles](/architecture/themes-and-styles) |
+| Experience decision | how the HUB picks the right experience | [Experience selection](/architecture/experience-selection) |
+| Protected Commerce | what stays with the HUB and Commerce | [Protected commerce](/architecture/protected-commerce) |
+
+## Permanent principles and version-specific forms
+
+Future versions may change the right column, never the left one.
+
+| Permanent principle | Version-specific form |
+|---|---|
+| one binding package contract and format | the concrete YAML syntax |
+| no executable package scripts; one model for core and own components | the YAML view model (1.x) |
+| one responsible installer in the HUB | the installer's technical form |
+| one catalog that lists everything you can use | catalog format and presentation |
+| the same files always give the same result, and anything ambiguous or invalid is rejected instead of guessed | bundle and lock formats, build mechanisms |
+
+## The rules at a glance
+
+| Rule | In short | Details |
+|---|---|---|
+| direct stylesheet paths | `styles: [styles/landing.css]` — exact case, inside the package, one role per file | [Themes and styles](/architecture/themes-and-styles) |
+| public parts only | foreign components are styled only through published parts; descendants of a part stay private | [Component anatomy](/design/component-anatomy) |
+| variant CSS with its declarer | own component → its stylesheet; core/foreign component → a theme variant file | [Style variants](/design/style-variants) |
+| derived public interface | parts, variants, tokens, settings and input constraints are derived at build; removing or tightening them is breaking | [Versioning](/reference/versioning) |
+| one field notation | a fixed set of JSON Schema keywords; one URL policy | [YAML reference](/reference/yaml) |
+| restricted rich text | `p strong em a ul ol li br`, only `href`; rejected, never silently cleaned | [Editor dialogs](/develop/editor-dialogs) |
+| tokens on `:scope` | read with `var(--x, fallback)`; `--hub-*`/`--prism-*` are read-only | [Design tokens](/design/design-tokens) |
+| instance CSS | `[data-prism-instance]` only in the owning template stylesheet | [CSS styling guide](/design/css-styling-guide) |
+| preview values | inputs carry `examples`; they are never saved as content | [Create a component](/develop/create-component) |
+| no state binding | interaction uses native HTML first (`details`, `popover`, `<video>`, scroll-snap) and three trusted HUB blocks (`ui.dialog`, `ui.tabs`, `ui.scroller`); style state with native HTML/ARIA (`[open]`, `:checked`, `[aria-expanded]`) | [CSS styling guide](/design/css-styling-guide#interaction-state) |
+
+HEPS Prism is the successor of the earlier HEPS format; there is no compatibility layer and no migration engine.

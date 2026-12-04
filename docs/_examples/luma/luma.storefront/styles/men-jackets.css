@@ -1,0 +1,23 @@
+:scope { --luma-color-accent: #111; --luma-sidebar: 260px; }
+[data-prism-region="sidebar-listing"] {
+  grid-template-columns: [full-start] minmax(var(--luma-gutter), 1fr) [content-start side-start] var(--luma-sidebar) [side-end] 2rem [list-start] minmax(0, calc(var(--luma-content) - var(--luma-sidebar) - 2rem)) [list-end content-end] minmax(var(--luma-gutter), 1fr) [full-end];
+  grid-template-rows: auto 1fr; row-gap: 1.5rem; padding-block-start: 1.5rem;
+}
+[data-prism-region="intro"]   { grid-column: content; grid-row: 1; display: block; }
+[data-prism-region="filters"] { grid-column: side; grid-row: 2; display: block; }
+[data-prism-region="listing"] { grid-column: list; grid-row: 2; display: block; }
+@media (max-width: 1024px) { :scope { --luma-sidebar: 200px; } }
+@media (max-width: 700px) {
+  [data-prism-region="sidebar-listing"] { grid-template-columns: [full-start] var(--luma-gutter) [content-start side-start list-start] minmax(0, 1fr) [content-end side-end list-end] var(--luma-gutter) [full-end]; grid-template-rows: auto auto 1fr; }
+  [data-prism-region="listing"] { grid-row: 3; }
+}
+[data-prism-component="luma.storefront:luma-category-intro"] h1 { margin: 0; font: 800 2rem/1.1 var(--luma-font-body); text-transform: uppercase; }
+[data-prism-component="luma.storefront:luma-category-intro"] p { margin: .25rem 0 0; color: #57606a; max-width: var(--luma-text); }
+[data-prism-component="listing.items"] [data-prism-part~="grid"] { gap: 0; border-top: 1px solid var(--luma-color-line); border-left: 1px solid var(--luma-color-line); }
+[data-prism-component="listing.items"] [data-prism-part~="item"],
+[data-prism-insertion] { padding: .75rem; border-right: 1px solid var(--luma-color-line); border-bottom: 1px solid var(--luma-color-line); }
+[data-prism-component="com.plp.product-card"] [data-prism-part~="image"] { aspect-ratio: 1; border-radius: 0; }
+[data-prism-component="com.plp.product-card"] [data-prism-part~="title"] { font: 600 .95rem/1.3 var(--luma-font-body); }
+[data-prism-component="com.plp.product-card"] [data-prism-part~="action"] { background: #111; color: #fff; border: 0; border-radius: 2px; font-size: .85rem; }
+[data-prism-insertion="fit-guide"] { grid-column: span min(2, var(--prism-cols)); }
+[data-prism-insertion="fit-guide"] .luma-promo { height: 100%; border-radius: 0; background: #eaf2ff; display: grid; align-content: center; }

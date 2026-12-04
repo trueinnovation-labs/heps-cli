@@ -1,0 +1,8 @@
+/* Level 2 · component stylesheet of your own component; :scope is its root */
+:scope { display: grid; gap: .5rem; padding: var(--my-shop-space, 1.5rem); background: var(--my-shop-color-surface, #fff7ed); text-align: center; }
+[data-prism-part~="title"] { margin: 0; }
+[data-prism-part~="text"] { margin: 0; color: var(--my-shop-color-ink, #1c1917); }
+[data-prism-part~="action"] { justify-self: center; padding: .6rem 1.2rem; background: var(--my-shop-color-accent, #c2410c); color: #fff; text-decoration: none; }
+[data-prism-part~="action"]:focus-visible { outline: 3px solid var(--my-shop-color-ink, #1c1917); outline-offset: 2px; }
+:scope[data-prism-style~="inverted"] { background: var(--my-shop-color-ink, #1c1917); }
+:scope[data-prism-style~="inverted"] [data-prism-part~="title"], :scope[data-prism-style~="inverted"] [data-prism-part~="text"] { color: #fff; }

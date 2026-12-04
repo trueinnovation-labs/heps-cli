@@ -1,0 +1,36 @@
+:scope[data-prism-style~="dark"]                       { background: var(--luma-color-night); }
+:scope[data-prism-style~="dark"] [data-prism-part~="media"]             { position: absolute; inset: 1.5rem; width: calc(100% - 3rem); height: calc(100% - 3rem); border-radius: 12px; object-fit: cover; object-position: center 30%; opacity: .45; }
+:scope[data-prism-style~="dark"] [data-prism-part~="overlay"]           { position: absolute; inset: 1.5rem; border-radius: 12px; background: linear-gradient(to right, var(--luma-color-night) 0%, color-mix(in srgb, var(--luma-color-night) 40%, transparent) 55%, transparent 100%); }
+:scope[data-prism-style~="dark"] [data-prism-part~="content"]           { position: absolute; inset: 0 auto 0 4rem; margin-block: auto; height: fit-content; max-width: 32rem; text-align: left; }
+:scope[data-prism-style~="dark"] [data-prism-part~="eyebrow"],
+:scope[data-prism-style~="dark"] [data-prism-part~="title"],
+:scope[data-prism-style~="dark"] [data-prism-part~="description"]       { color: var(--luma-color-on-dark); }
+:scope[data-prism-style~="dark"] [data-prism-part~="title"]             { font-family: var(--luma-font-heading); font-size: 3rem; }
+:scope[data-prism-style~="dark"] [data-prism-part~="actions"]           { gap: 1rem; }
+:scope[data-prism-style~="dark"] [data-prism-part~="action-primary"]    { background: #f5a623; color: var(--luma-color-night); border-radius: 999px; }
+:scope[data-prism-style~="dark"] [data-prism-part~="action-secondary"]  { background: transparent; color: var(--luma-color-on-dark); border: 2px solid var(--luma-color-on-dark); border-radius: 999px; }
+:scope[data-prism-style~="light"]                       { background: #f4f6f8; }
+:scope[data-prism-style~="light"] [data-prism-part~="media"]             { position: absolute; inset: 0 0 0 50%; width: 50%; height: 100%; object-fit: cover; opacity: 1; }
+:scope[data-prism-style~="light"] [data-prism-part~="overlay"]           { display: none; }
+:scope[data-prism-style~="light"] [data-prism-part~="content"]           { position: absolute; inset: 0 50% 0 0; margin-block: auto; height: fit-content; padding-inline: 3rem; text-align: left; }
+:scope[data-prism-style~="light"] [data-prism-part~="eyebrow"],
+:scope[data-prism-style~="light"] [data-prism-part~="title"],
+:scope[data-prism-style~="light"] [data-prism-part~="description"]       { color: var(--luma-color-ink); }
+:scope[data-prism-style~="light"] [data-prism-part~="action-primary"]    { background: var(--luma-color-accent); color: var(--luma-color-on-dark); border-radius: 4px; }
+:scope[data-prism-style~="light"] [data-prism-part~="action-secondary"]  { background: none; color: var(--luma-color-ink); text-decoration: underline; }
+
+@media (max-width: 1024px) {
+  :scope[data-prism-style~="dark"] [data-prism-part~="overlay"]           { background: color-mix(in srgb, var(--luma-color-night) 55%, transparent); }
+  :scope[data-prism-style~="dark"] [data-prism-part~="content"]           { inset: 0; margin: auto; max-width: 36rem; text-align: center; }
+  :scope[data-prism-style~="dark"] [data-prism-part~="actions"]           { justify-content: center; }
+}
+@media (max-width: 700px) {
+  :scope[data-prism-style~="dark"] [data-prism-part~="media"]             { position: relative; inset: auto; width: 100%; height: 200px; border-radius: 0; opacity: 1; }
+  :scope[data-prism-style~="dark"] [data-prism-part~="overlay"]           { inset: 0 0 auto 0; height: 200px; border-radius: 0; background: linear-gradient(to top, var(--luma-color-night) 0%, transparent 60%); }
+  :scope[data-prism-style~="dark"] [data-prism-part~="content"]           { position: static; max-width: none; padding: 1.5rem; }
+  :scope[data-prism-style~="dark"] [data-prism-part~="title"]             { font-size: 2rem; }
+  :scope[data-prism-style~="dark"] [data-prism-part~="actions"]           { flex-direction: column; }
+  :scope[data-prism-style~="dark"] [data-prism-part~="action"]            { width: 100%; text-align: center; }
+  :scope[data-prism-style~="light"] [data-prism-part~="media"]             { position: relative; inset: auto; width: 100%; height: 200px; }
+  :scope[data-prism-style~="light"] [data-prism-part~="content"]           { position: static; padding: 1.5rem; }
+}

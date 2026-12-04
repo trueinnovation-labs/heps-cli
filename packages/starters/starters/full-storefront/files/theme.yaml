@@ -1,0 +1,8 @@
+# The theme: which stylesheets are global and which design values editors may change in Studio.
+# Empty Storefront: neutral values only — replace them with your design.
+styles: [styles/theme.css]
+settings:
+  --__PACKAGE__-color-accent: { type: color, label: Accent color }
+breakpoints:
+  tablet: 1024
+  mobile: 700

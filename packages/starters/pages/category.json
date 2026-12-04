@@ -1,0 +1,39 @@
+{
+  "surface": "category",
+  "label": "Category",
+  "note": "Category: listing.controls, listing.items and listing.pagination are required on this surface (requiredOn: category).",
+  "layout": {
+    "children": [
+      {
+        "id": "controls"
+      },
+      {
+        "id": "listing"
+      }
+    ]
+  },
+  "composition": {
+    "controls": [
+      {
+        "id": "controls",
+        "capability": "listing.controls"
+      }
+    ],
+    "listing": [
+      {
+        "id": "listing",
+        "capability": "listing.items",
+        "inputs": {
+          "session": "=context.listing",
+          "card": {
+            "component": "com.plp.product-card"
+          }
+        }
+      },
+      {
+        "id": "pagination",
+        "capability": "listing.pagination"
+      }
+    ]
+  }
+}

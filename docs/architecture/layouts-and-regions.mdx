@@ -1,0 +1,33 @@
+---
+title: Layouts and regions
+sidebar_position: 5
+---
+
+import lumaLayouts from '!!raw-loader!../_examples/luma/luma.layouts/layouts.yaml';
+
+# Layouts and regions
+
+A **layout** is a tree of named regions — nothing else. It has no widths, no columns and no breakpoints: geometry is
+CSS ([Layouts and grids](/design/layouts-and-grids)).
+
+<CodeBlock language="yaml" title="luma.layouts/layouts.yaml">{lumaLayouts}</CodeBlock>
+
+- Each region becomes an element with `data-prism-region="<id>"` — that is your CSS hook.
+- The root region's id is the layout key (e.g. `pdp`), so `[data-prism-region="pdp"]` is the page grid.
+- **Siblings:** regions that change position between breakpoints must be siblings in the tree, so CSS grid can place
+  them. Visual order may differ from DOM order only where the reading order stays meaningful.
+- **Optional regions** (`optional: true`) disappear without a gap when empty — space them with margins, not `row-gap`.
+- Layouts are reusable: `luma.layouts` serves templates in other packages.
+
+```mermaid
+flowchart TD
+ accTitle: Diagram — Layouts and regions
+ L["layout pdp"] --> G[gallery]
+ L --> I[info]
+ L --> B[buybox]
+ L --> D[details]
+ L --> R["reviews (optional)"]
+ L --> X["recommendations (optional)"]
+```
+
+[Create a layout](/develop/create-layout)

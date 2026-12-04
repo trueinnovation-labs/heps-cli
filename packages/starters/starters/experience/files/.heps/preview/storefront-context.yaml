@@ -1,0 +1,8 @@
+# MOCK — the storefront this experience is shown in, for the OFFLINE PREVIEW only.
+# This is preview context, NOT a package dependency: the experience inherits header, footer and navigation from the
+# storefront of the HUB environment it is installed into. Nothing here is built into your package.
+storefront: mock-storefront
+shell:
+  regions: [header, main, footer]
+  header: { component: shell.header }
+  footer: { component: shell.footer }

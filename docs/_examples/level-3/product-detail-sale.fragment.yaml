@@ -1,0 +1,6 @@
+product-detail-sale:                     # only valid for products that have a compare price
+  surface: product-detail
+  layout: product-detail
+  composition: product-detail
+  styles: [styles/product-detail.css, styles/product-detail-sale.css]
+  eligibility: =context.product.comparePrice != null

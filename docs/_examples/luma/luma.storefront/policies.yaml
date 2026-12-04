@@ -1,0 +1,20 @@
+home.hero:
+  fields:
+    hero: [eyebrow, title, description, actions, mediaType, imageUrl, imageAlt, video.asset, video.poster, styleVariant]
+    hero-secondary: { all: true, except: [eyebrow] }
+category-women.listing:
+  fields:
+    listing: [card, card.preset, card.settings.showColors, columns]
+home.teasers:
+  fields:
+    teaser-autumn: [image, imageAlt, title, text, link, linkLabel, product, styleVariant]
+    teaser-sustainability: [image, imageAlt, title, text, link, linkLabel]
+landing-summer.main:
+  allowed: [story-teaser, luma-promo]
+  add: true
+  remove: true
+  reorder: true
+  min: 2
+  max: 6
+pdp.recommendations:
+  visibility: true

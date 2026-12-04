@@ -1,0 +1,58 @@
+---
+title: Style variants
+sidebar_position: 6
+---
+
+import variants from '!!raw-loader!../_examples/level-2/theme-style-variants.yaml';
+import heroVariantCss from '!!raw-loader!../_examples/level-2/exp-home-hero.css';
+import secondHero from '!!raw-loader!../_examples/level-2/home-second-hero.yaml';
+import storyCss from '!!raw-loader!../../packages/starters/templates/components/story-teaser/story-teaser.css';
+
+# Style variants
+
+A **style variant** is a named look of a component that can be chosen per placement — by you in the composition, or by
+merchants in Studio if you release it. Goal: two instances of the same component in one region look different, without
+changing the page structure.
+
+## 1. Declare the variant where it belongs
+
+**HUB or foreign component** → in `theme.yaml`, with its own variant file that styles only the published parts:
+
+<CodeBlock language="yaml" title="theme.yaml — add">{variants}</CodeBlock>
+<CodeBlock language="css" title="styles/variants/exp-home-hero.css">{heroVariantCss}</CodeBlock>
+
+**Your own component** → in its `styleVariants`, CSS in its own stylesheet:
+
+<CodeBlock language="css" title="styles/story-teaser.css (as created for my-shop)">{storyCss.replaceAll('__PACKAGE__', 'my-shop')}</CodeBlock>
+
+## 2. Choose it on the placement
+
+<CodeBlock language="yaml" title="compositions.yaml">{secondHero}</CodeBlock>
+
+## 3. Optionally release it to merchants
+
+List `styleVariant` among the released fields in `policies.yaml` — merchants then choose the look in Studio. If two
+installed packages declare a variant with the same name for the same component, the HUB shows the collision before
+activation.
+
+## 4. Check contrast and focus for every variant
+
+Text contrast and a visible focus ring, in every variant ([Accessibility](/design/accessibility)).
+
+## Variant, setting, input or anatomy?
+
+| You want… | Use |
+|---|---|
+| a different **look** | a style variant |
+| a different **behaviour** (show/hide a link) | a setting |
+| different **content** | an input |
+| a different **structure** | a slot or your own component |
+
+- Whoever declares a variant writes its CSS. Two packages declaring the same variant name for one component fail.
+- Theme or template CSS must not contain a component's variant selectors (`E_CSS_VARIANT_LOCATION`*).
+- Prefer tokens inside variants; share a look between components through shared custom properties.
+- `product.purchase` `compact` is a **HUB** variant — place it with `styleVariant: compact`, never redeclare it.
+
+<Illustration src="/img/illustrations/luma-landing-desktop.png" alt="A dark hero variant" caption="The dark hero variant in the Luma reference" />
+
+\* prototype code.

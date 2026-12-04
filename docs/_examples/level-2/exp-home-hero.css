@@ -1,0 +1,2 @@
+:scope[data-prism-style~="dark"] [data-prism-part~="title"] { color: #fff; }
+:scope[data-prism-style~="dark"] [data-prism-part~="content"] { background: var(--my-shop-color-ink, #222); }

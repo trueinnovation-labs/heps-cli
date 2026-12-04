@@ -1,0 +1,8 @@
+my-landing:
+  main:
+    - id: story
+      component: story-teaser
+      styleVariant: emphasized
+      inputs: { title: "Summer edit", text: "Pieces for long days." }   # content for this instance
+  aside:
+    - { id: more, component: story-teaser, styleVariant: compact }

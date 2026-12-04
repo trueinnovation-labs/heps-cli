@@ -1,0 +1,115 @@
+luma-cta:
+  styles: styles/luma-cta.css
+  inputs:
+    label: String
+    href: URL
+  view:
+    element: a
+    attrs: { href: =input.href, class: luma-cta }
+    children:
+      - text: =input.label
+      - element: span
+        attrs: { data-prism-part: icon, aria-hidden: "true" }
+        children: [ { text: "→" } ]
+
+luma-badge:
+  styles: styles/luma-badge.css
+  inputs:
+    product: Product
+  view:
+    element: span
+    attrs: { class: luma-badge, data-sale: =input.product.comparePrice != null }
+    children:
+      - if: =input.product.comparePrice != null
+        then: [ { text: "Sale" } ]
+        else: [ { text: "New" } ]
+
+luma-product-card:
+  styles: styles/luma-product-card.css
+  inputs:
+    product: Product
+  view:
+    element: article
+    attrs: { class: luma-card }
+    children:
+      - element: img
+        attrs:
+          src: =asset(input.product.media[0].asset)
+          alt: =input.product.media[0].alt
+          data-prism-part: image
+      - element: div
+        attrs: { class: luma-card__body, data-prism-part: body }
+        children:
+          - element: p
+            attrs: { data-prism-part: price }
+            children: [ { text: =formatMoney(input.product.price) } ]
+          - if: =input.product.comparePrice != null
+            then:
+              - element: del
+                attrs: { data-prism-part: comparePrice }
+                children: [ { text: =formatMoney(input.product.comparePrice) } ]
+          - element: a
+            attrs: { href: =input.product.url, data-prism-part: title }
+            children: [ { text: =input.product.title } ]
+          - capability: product.quickAdd
+            inputs: { productId: =input.product.id }
+
+story-teaser:
+  styles: styles/story-teaser.css
+  styleVariants:
+    - { id: emphasized, label: Emphasized }
+    - { id: tile-2x2,   label: "Large tile (2 × 2)" }
+  slots:
+    extra: { accepts: [acme.reviews:rating] }
+  inputs:
+    image: Asset
+    imageAlt: String
+    title: String
+    text: String
+    link: URL
+    linkLabel: { type: String, maxLength: 30, label: Link label }
+    product: ProductRef?
+  view:
+    element: article
+    attrs: { class: story-teaser }
+    children:
+      - element: img
+        attrs: { src: =asset(input.image), alt: =input.imageAlt, data-prism-part: image }
+      - element: div
+        attrs: { data-prism-part: body }
+        children:
+          - element: h3
+            attrs: { data-prism-part: title }
+            children: [ { text: =input.title } ]
+          - element: p
+            attrs: { data-prism-part: text }
+            children: [ { text: =input.text } ]
+          - element: a
+            attrs: { href: =input.link, data-prism-part: link }
+            children: [ { text: =input.linkLabel } ]
+          - if: =input.product != null
+            then:
+              - component: com.plp.product-card
+                preset: compact
+                settings: { quickAdd: true }
+                inputs: { product: =input.product }
+          - slot: extra
+
+luma-announcement:
+  inputs: { text: String }
+  view: { element: div, attrs: { role: note }, children: [ { element: p, attrs: { data-prism-part: text }, children: [ { text: =input.text } ] } ] }
+luma-promo:
+  styles: styles/luma-promo.css
+  styleVariants: [ { id: band, label: "Full-width band" } ]
+  inputs: { title: String, text: String }
+  view: { element: aside, attrs: { class: luma-promo }, children: [ { element: h3, attrs: { data-prism-part: title }, children: [ { text: =input.title } ] }, { element: p, attrs: { data-prism-part: text }, children: [ { text: =input.text } ] } ] }
+luma-category-intro:
+  inputs: { title: String, text: String }
+  view: { element: div, children: [ { element: h1, attrs: { data-prism-part: title }, children: [ { text: =input.title } ] }, { element: p, attrs: { data-prism-part: text }, children: [ { text: =input.text } ] } ] }
+luma-product-info:
+  inputs: { product: Product }
+  view: { element: div, children: [ { element: h1, attrs: { data-prism-part: title }, children: [ { text: =input.product.title } ] } ] }
+luma-specs:
+  styles: styles/luma-specs.css
+  inputs: { product: Product }
+  view: { element: section, children: [ { element: table, attrs: { data-prism-part: table } } ] }

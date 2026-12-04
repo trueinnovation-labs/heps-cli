@@ -1,0 +1,11 @@
+{
+  "name": "@heps/starters",
+  "version": "0.9.0",
+  "description": "PROTOTYPE — starter templates and component development templates for heps create. Maintained in GitHub, delivered via npm. Data only, no code that runs in a project.",
+  "type": "module",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "starters/", "pages/", "templates/"],
+  "engines": { "node": ">=22" },
+  "hepsContract": { "produces": "prism/1.2" },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,10 @@
+/* Level 1 · your brand: new values for the design tokens of your package */
+:scope {
+  --my-shop-color-ink: #1c1917;
+  --my-shop-color-accent: #c2410c;
+  --my-shop-color-surface: #fff7ed;
+  --my-shop-font-heading: "Georgia", "Times New Roman", serif;
+  --my-shop-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--my-shop-font-body);
+}
+:scope h1, :scope h2, :scope h3 { font-family: var(--my-shop-font-heading); }

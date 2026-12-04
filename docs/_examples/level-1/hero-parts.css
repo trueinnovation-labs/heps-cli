@@ -1,0 +1,4 @@
+/* Level 1 · style the HUB hero through its public parts (theme stylesheet) */
+[data-prism-component="exp.home.hero"] [data-prism-part~="eyebrow"] { letter-spacing: .12em; text-transform: uppercase; }
+[data-prism-component="exp.home.hero"] [data-prism-part~="title"] { font-family: var(--my-shop-font-heading, serif); font-size: clamp(2rem, 5vw, 3.5rem); }
+[data-prism-component="exp.home.hero"] [data-prism-part~="action-primary"] { background: var(--my-shop-color-accent, #c2410c); color: #fff; }

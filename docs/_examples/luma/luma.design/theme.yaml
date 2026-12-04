@@ -1,0 +1,18 @@
+styles: [styles/theme.css, styles/sticky-appshell.css]
+settings:
+  --luma-color-ink:    { type: color, label: Text color }
+  --luma-color-accent: { type: color, label: Accent color }
+breakpoints:
+  tablet: 1024
+  mobile: 700
+styleVariants:
+  exp.home.hero:
+    styles: styles/variants/exp-home-hero.css
+    variants:
+      - { id: dark,  label: "Dark, framed image" }
+      - { id: light, label: "Light, split layout" }
+  listing.controls:
+    styles: styles/variants/listing-controls.css
+    variants:
+      - { id: bar,     label: "Horizontal bar" }
+      - { id: sidebar, label: "Sidebar" }

@@ -1,0 +1,4 @@
+my-two-columns:
+  children:
+    - { id: main }
+    - { id: aside, optional: true }

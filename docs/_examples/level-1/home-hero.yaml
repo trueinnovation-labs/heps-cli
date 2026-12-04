@@ -1,0 +1,8 @@
+- id: hero
+  component: exp.home.hero
+  inputs:
+    eyebrow: "Summer"
+    title: "Made for movement"
+    actions:
+      - { label: "Shop women", href: =context.routes.category, emphasis: primary }
+      - { label: "Explore gear", href: =context.routes.category, emphasis: secondary }

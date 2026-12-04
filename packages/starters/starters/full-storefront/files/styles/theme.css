@@ -1,0 +1,10 @@
+/* Global theme stylesheet — neutral starting values, no predefined design.
+   Design values are CSS custom properties in your package namespace (--__PACKAGE__-…), set on :scope. */
+:scope {
+  --__PACKAGE__-color-ink: #222222;
+  --__PACKAGE__-color-accent: #1f6feb;
+  --__PACKAGE__-color-surface: #f3f5f7;
+  --__PACKAGE__-space: 1.5rem;
+  font-family: system-ui, sans-serif;
+  color: var(--__PACKAGE__-color-ink);
+}

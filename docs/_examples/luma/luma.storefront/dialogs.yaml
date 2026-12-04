@@ -1,0 +1,12 @@
+story-teaser:
+  groups:
+    - label: Content
+      fields: [image, imageAlt, title, text]
+    - label: Link
+      fields:
+        - linkLabel: { help: "Short call to action, e.g. Read the article" }
+        - link
+    - label: Featured product
+      fields: [product]
+    - label: Design
+      fields: [styleVariant]

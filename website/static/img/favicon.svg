@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HEPS Prism">
+  <title>HEPS Prism</title>
+  <style>
+    .beam { stroke: #435a79; } .edge { stroke: #435a79; } .glass { fill: #a9d8ff; }
+    @media (prefers-color-scheme: dark) { .beam { stroke: #ffffff; } .edge { stroke: #f1f8ff; } .glass { fill: #7298dc; } }
+  </style>
+  <path fill="#f51b42" d="M14 34 L64 14 L64 21 Z"/>
+  <path fill="#ff8a00" d="M14 34 L64 21 L64 28 Z"/>
+  <path fill="#ffd500" d="M14 34 L64 28 L64 35 Z"/>
+  <path fill="#16d653" d="M14 34 L64 35 L64 42 Z"/>
+  <path fill="#00c7e9" d="M14 34 L64 42 L64 49 Z"/>
+  <path fill="#2459ff" d="M14 34 L64 49 L64 56 Z"/>
+  <path fill="#a32cff" d="M14 34 L64 56 L64 63 Z"/>
+  <path class="glass" d="M24 5 L4 59 L44 59 Z" opacity=".45"/>
+  <path class="beam" d="M0 34 H14" stroke-width="6"/>
+  <path class="edge" d="M24 5 L4 59 L44 59 Z" fill="none" stroke-width="5.5" stroke-linejoin="round"/>
+</svg>

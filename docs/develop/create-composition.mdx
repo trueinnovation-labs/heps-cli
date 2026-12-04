@@ -1,0 +1,44 @@
+---
+title: Create a composition
+sidebar_position: 8
+---
+
+import comp from '!!raw-loader!../_examples/level-3/compositions.fragment.yaml';
+import lumaComp from '!!raw-loader!../_examples/luma/luma.storefront/compositions.yaml';
+
+# Create a composition
+
+A composition says **what** goes into each region of a layout, in reading order.
+
+<CodeBlock language="yaml" title="compositions.yaml — add">{comp}</CodeBlock>
+
+| Key per instance | Meaning |
+|---|---|
+| `id` | the instance id — **stable**: saved editor values are keyed by composition + instance |
+| `component` | a core component (`exp.home.hero`) or your own (`story-teaser`); from another package `acme.reviews:rating` |
+| `capability` | a Commerce function (`listing.items`, `product.purchase`, …); some are additionally protected |
+| `inputs` | content; expressions start with `=` |
+| `styleVariant` | the chosen look |
+| `preset` | a predefined configuration (e.g. the product card's `compact`) |
+
+- **Reorder** = move list items. Never rename ids just to reorder.
+- **Capabilities that a surface requires** (e.g. `listing.items` on `category`, `product.purchase` on
+  `product-detail`) must be placed; you arrange and style them.
+- **Insertions** (a teaser between products) are part of the listing's inputs; size them with CSS on
+  `[data-prism-insertion]`.
+- Instances that merchants add in Studio belong to the package that owns the composition.
+
+The complete compositions of the Luma reference — landing, two categories (with insertions) and the product page. Luma
+has its **own** `story-teaser` (in `luma.storefront/components.yaml`), which declares more inputs than the starter's
+template — for example `product: ProductRef?` and a slot `extra`:
+
+<CodeBlock language="yaml" title="luma.storefront/compositions.yaml">{lumaComp}</CodeBlock>
+
+## Common mistakes
+
+| Mistake | Result |
+|---|---|
+| renaming an instance id to reorder | saved editor values are lost for that instance |
+| a required capability missing on its surface | error |
+| a `styleVariant` nobody declared | `E_REF_UNRESOLVED` |
+| an unknown component or capability name | `E_REF_UNRESOLVED` |
