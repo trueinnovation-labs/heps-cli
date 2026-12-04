@@ -37,7 +37,11 @@ if (!pre) finish();
 
 // 2 · site build (generates the component reference; broken links and anchors fail the build)
 const b = run("npm", ["run", "docs:build"], { cwd: root });
-step("site build + link check", b.status === 0, b.status === 0 ? "docusaurus build, onBrokenLinks/onBrokenAnchors = throw" : "see .verify/verify.log");
+// raw root links in JSX/HTML (href="/…", src="/…") bypass the base path of the public site (GitHub Pages: /heps-cli/)
+const rawRoot = [];
+const scanSrc = (d) => { if (!existsSync(d)) return; for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (!/components|_generated|_examples/.test(f)) scanSrc(p); } else if (/\.(mdx|jsx)$/.test(p)) readFileSync(p, "utf8").split("\n").forEach((l, i) => { if (/\b(?:href|src)="\/(?!\/)/.test(l) && !l.includes("<Illustration")) rawRoot.push(`${relative(root, p)}:${i + 1}`); }); } };
+scanSrc(join(root, "docs")); scanSrc(join(root, "website/src"));
+step("site build + link check", b.status === 0 && rawRoot.length === 0, b.status !== 0 ? "see .verify/verify.log" : rawRoot.length ? `raw root links (use Link/useBaseUrl): ${rawRoot.slice(0, 5).join(", ")}` : "docusaurus build, onBrokenLinks/onBrokenAnchors = throw, no raw root links");
 
 // 3 · documentation examples: the three learning levels are applied cumulatively to a fresh Full Storefront project
 //     and checked after each level; then the negative example; then the Luma reference project.
@@ -125,7 +129,7 @@ if (checker) {
   if (url) privateTerms.add(url.split("/").pop().replace(/\.git$/, ""));
 }
 const patterns = [
-  ...(privateTerms.size ? [["private repository or term", new RegExp([...privateTerms].map(esc).join("|"), "i")]] : []),
+  ...(privateTerms.size ? [["private repository or term", new RegExp(`(?<![A-Za-z0-9])(?:${[...privateTerms].map(esc).join("|")})(?![A-Za-z0-9])`, "i")]] : []),
   ["internal path", /\/Users\/[A-Za-z]|\/private\/tmp|docs\/heps-2\.0|Komponentenentwicklung/],
   ["internal decision id", /\b(?:IMP|SA|PD|AC|SB|FD|RI|NL|INIT|DX|LX|CC|SF)\d*-[A-Z]?\d+\b|\bQG[1-4]\b|\bprototype 0\d\b|\bstation S\d\b|\(S\d\)/],
   ["ticket reference", /(?:^|[\s(\[])#[45]\d{2}\b/],
@@ -150,6 +154,7 @@ for (const pkg of ["packages/cli", "packages/starters"]) {
 const findings = [];
 for (const f of files) {
   if (!existsSync(f) || f.endsWith("package-lock.json") || f.includes("/.verify/") || f.endsWith("scripts/verify.mjs")) continue;
+  if (/\.(png|jpe?g|gif|webp|ico|woff2?|ttf|zip|tgz)$/i.test(f)) continue;   // binary files: no text to scan
   const text = readFileSync(f, "utf8");
   for (const [name, re] of patterns) {
     if (name === "ticket reference" && f.endsWith(".css")) continue;

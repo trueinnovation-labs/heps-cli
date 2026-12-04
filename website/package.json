@@ -6,7 +6,8 @@
     "start": "npm run generate && docusaurus start --port 3000",
     "build": "npm run generate && docusaurus build",
     "serve": "docusaurus serve --port 3000 --no-open",
-    "clear": "docusaurus clear"
+    "clear": "docusaurus clear",
+    "deploy": "npm run generate && docusaurus deploy"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",

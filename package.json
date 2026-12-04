@@ -3,15 +3,22 @@
   "private": true,
   "description": "HEPS Prism — developer kit (prototype 0.9.x) and developer documentation",
   "type": "module",
-  "workspaces": ["packages/*", "website"],
-  "engines": { "node": ">=22" },
+  "workspaces": [
+    "packages/*",
+    "website"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "prototype:link": "node scripts/prototype-link.mjs",
     "docs:dev": "npm run build -w website && npm run serve -w website",
     "docs:watch": "npm run start -w website",
     "docs:build": "npm run build -w website",
     "verify": "node scripts/verify.mjs",
-    "heps": "node packages/cli/bin/heps.js"
+    "heps": "node packages/cli/bin/heps.js",
+    "docs:build:pages": "HEPS_SITE_URL=https://trueinnovation-labs.github.io HEPS_BASE_URL=/heps-cli/ npm run build -w website",
+    "docs:deploy": "HEPS_SITE_URL=https://trueinnovation-labs.github.io HEPS_BASE_URL=/heps-cli/ USE_SSH=true npm run deploy -w website"
   },
   "dependencies": {
     "@heps/core": "file:.prototype/heps-core-0.9.0.tgz"
