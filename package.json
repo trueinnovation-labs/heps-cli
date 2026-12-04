@@ -32,5 +32,6 @@
     "sockjs": {
       "uuid": "^11.1.1"
     }
-  }
+  },
+  "license": "UNLICENSED"
 }

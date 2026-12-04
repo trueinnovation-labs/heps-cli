@@ -52,4 +52,8 @@ The earlier HEPS v2 tool is preserved in the tag `main-pre-prism`.
 
 ## License
 
-MIT — see `LICENSE`.
+Proprietary — © 2026 trueinnovation GmbH & Co. KG, all rights reserved. Developers and agencies may use the tools and
+adapt the starters, templates and examples for their own and their customers' projects, including commercially; see
+`LICENSE` and the documentation page [License and permitted use](https://trueinnovation-labs.github.io/heps-cli/reference/license).
+Versions published before this license were provided under the MIT License; those rights remain unaffected.
+Third-party components keep their own licenses.
