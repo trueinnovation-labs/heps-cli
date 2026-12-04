@@ -1,0 +1,10 @@
+:scope { display: grid; gap: 8px; position: relative; }
+[data-prism-part~="image"] { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; min-height: 12rem; }
+[data-prism-part~="title"] { font-family: var(--luma-font-heading); text-transform: uppercase; letter-spacing: .06em; }
+h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+:scope[data-prism-style="emphasized"] [data-prism-part~="body"] { position: absolute; inset: auto 1rem 1rem 1rem; padding: 1rem; border-radius: 8px; background: rgb(255 255 255 / .9); }
+:scope[data-prism-style="tile-2x2"] { height: 100%; grid-template-rows: 1fr auto; }
+:scope[data-prism-style="tile-2x2"] [data-prism-part~="image"] { height: 100%; aspect-ratio: auto; border-radius: 0; }
+[data-prism-part~="product"] > [data-prism-component],
+[data-prism-part~="extra"] > [data-prism-component] { margin-top: .75rem; }
+@media (max-width: 700px) { :scope[data-prism-style="emphasized"] [data-prism-part~="body"] { position: static; background: none; padding: 0; } }

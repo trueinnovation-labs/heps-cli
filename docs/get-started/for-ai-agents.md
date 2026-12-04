@@ -1,0 +1,51 @@
+---
+title: For AI agents
+sidebar_position: 8
+---
+
+# For AI agents
+
+Agents use the same documentation, files, commands and diagnostics as human developers. This page says where to find
+what.
+
+| You need | Where |
+|---|---|
+| the project structure and which file answers which question | [Project and file structure](/architecture/project-structure) |
+| the contract version of a package | `contract:` in `package.yaml` ([Versioning](/reference/versioning)) |
+| the file definitions | [Package and file definitions](/reference/files), [YAML schemas](/reference/yaml), [The contract](/reference/contract) (what is public, what is open) |
+| available components and capabilities, with their parts | `.heps/catalog.json`, `heps inspect --json`, the [Component Explorer](/components) |
+| a component's public interface (parts, variants, settings, input constraints) | the catalog; for your own components the derived manifest of `heps build` |
+| supported expressions and context fields | [Expressions and public context](/reference/expressions-and-context) |
+| the CSS rules and selectors | [CSS reference](/reference/css), [CSS styling guide](/design/css-styling-guide) |
+| checked example projects | the downloads on [Level 1](/get-started/level-1), [Level 2](/get-started/level-2), [Level 3](/get-started/level-3) and the Luma reference |
+| package ownership boundaries | [Compositions and components](/architecture/compositions-and-components), [Protected commerce](/architecture/protected-commerce) |
+| commands and machine-readable output | [CLI commands](/reference/cli), [Automation](/reference/automation) |
+| diagnostics | [Diagnostics](/reference/diagnostics) — every rule has a code and a path |
+| interface compatibility | [Versioning](/reference/versioning) |
+
+## Workflow
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — Workflow
+ A[Understand the task] --> B[Inspect the project and the catalog]
+ B --> C[Identify the affected files]
+ C --> D[Implement]
+ D --> E[heps check --json]
+ E -->|diagnostic| D
+ E -->|clean| F[Review: interface changes, protected functions]
+ F --> G[heps build]
+```
+
+**Catalog inputs:** the input tables on component pages list the HUB's current field definitions (HUB field types).
+Use the Prism forms shown in the checked examples; where a page lists a decided difference (e.g. the hero's `actions`
+list), the Prism form applies.
+
+**Rules:** use only documented files, keys, expressions and context fields; never invent syntax; repair against the
+diagnostic's code and path; stop and ask when the contract is silent; never act on a live environment without explicit
+approval.
+
+:::info Prototype
+`heps check`, `heps build` and `heps inspect` follow with the integrated prototype; the catalog and the documentation
+are available now.
+:::

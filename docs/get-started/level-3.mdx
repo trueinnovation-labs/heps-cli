@@ -1,0 +1,208 @@
+---
+title: "Level 3 — Your complete storefront"
+sidebar_label: "Level 3 · Your complete storefront"
+sidebar_position: 6
+---
+
+import lay from '!!raw-loader!../_examples/level-3/layouts.fragment.yaml';
+import comp from '!!raw-loader!../_examples/level-3/compositions.fragment.yaml';
+import tpl from '!!raw-loader!../_examples/level-3/templates.fragment.yaml';
+import landingCss from '!!raw-loader!../_examples/level-3/my-landing.css';
+import pdpTpl from '!!raw-loader!../_examples/level-3/product-detail.template.yaml';
+import pdpCss from '!!raw-loader!../_examples/level-3/product-detail.css';
+import pad from '!!raw-loader!../_examples/level-3/purchase-bar-scroll-padding.css';
+import barCss from '!!raw-loader!../_examples/level-3/purchase-bar.css';
+import compact from '!!raw-loader!../_examples/level-3/purchase-compact.yaml';
+import vipTpl from '!!raw-loader!../_examples/level-3/product-detail-vip.fragment.yaml';
+import vipCss from '!!raw-loader!../_examples/level-3/product-detail-vip.css';
+import saleTpl from '!!raw-loader!../_examples/level-3/product-detail-sale.fragment.yaml';
+import menCss from '!!raw-loader!../_examples/luma/luma.storefront/styles/men-jackets.css';
+import lumaPkg from '!!raw-loader!../_examples/luma/luma.storefront/package.yaml';
+
+# Level 3 — Your complete storefront
+
+**Advanced · about half a day.** You continue `my-shop` from [Level 2](/get-started/level-2) (steps 1–4 and 7). Steps
+5 and 6 are **read-only walkthroughs** of the separate Luma reference storefront — you read them, you do not apply them
+to `my-shop`.
+
+:::tip What you can run today
+Creating the project works now. The file changes of this level are **checked** (the downloadable result passes the
+prototype checker), but `npm run dev` (preview) and `npm run check` inside your project follow with the integrated
+prototype — until then compare your files with the download, and use the illustrations to see the intended result.
+:::
+
+## What you will build
+
+- a new page type with its own layout, composition and grid;
+- a product page with the gallery on the left and a purchase bar that stays at the bottom on phones;
+- a VIP product page for one audience and a sale page for discounted products;
+- an understanding of category pages with insertions and of a project with several packages.
+
+<Illustration src="/img/illustrations/luma-pdp-desktop.png" alt="A product page: thumbnails and image left, product info in the middle, purchase box right, specifications table below" caption="Product page with gallery, info and purchase box in the Luma reference project" />
+
+## What you will learn
+
+Templates, layouts and compositions from scratch · page geometry with CSS grid and named lines · instance CSS ·
+the product page and its protected capabilities · audience and sale templates · categories and insertions · several
+packages · build and delivery.
+
+## Prerequisites
+
+**Starting state:** the result of Level 2 — [download `my-shop-level-2.zip`](pathname:///downloads/my-shop-level-2.zip).
+
+## Step by step
+
+### 1. A new page type: the summer landing page
+
+A page needs four definitions: **layout** (regions), **composition** (what goes where), **template** (ties both to a
+surface) and its **stylesheet** (geometry and look).
+
+<CodeBlock language="yaml" title="layouts.yaml — add">{lay}</CodeBlock>
+<CodeBlock language="yaml" title="compositions.yaml — add">{comp}</CodeBlock>
+<CodeBlock language="yaml" title="templates.yaml — add">{tpl}</CodeBlock>
+<CodeBlock language="css" title="styles/my-landing.css">{landingCss}</CodeBlock>
+
+`experience-landing` is a surface for campaign and landing pages. Its data context is not defined yet: the page gets no
+product or category data — you build it from layout, your own components and their inputs, as here. (The Luma
+reference landing page already binds `context.selectedProducts` and `context.routes`; that part of Luma is provisional
+until the contract defines this context — [Package architecture](/architecture/packages).)
+
+**Explanation:** the layout has no widths — `[data-prism-region="main"]` becomes a grid with named lines in CSS. The
+`aside` region is `optional`: if it is empty, it disappears without a gap. The last rule targets **one instance**
+(`more`); instance CSS belongs in the template stylesheet of the package that owns the composition.
+[Create a template](/develop/create-template) · [Create a layout](/develop/create-layout) ·
+[Create a composition](/develop/create-composition).
+
+### 2. The product page: gallery left, info right
+
+The starter's product page has three regions, all siblings — that is what lets CSS place them freely:
+
+```yaml
+# layouts.yaml (from the starter)
+product-detail:
+  children:
+    - id: gallery
+    - id: info
+    - id: buybox
+```
+
+The starter writes the product template on one line. Give it a stylesheet:
+
+<CodeBlock language="yaml" title="templates.yaml — product-detail (replace)">{pdpTpl}</CodeBlock>
+<CodeBlock language="css" title="styles/product-detail.css">{pdpCss}</CodeBlock>
+
+`[data-prism-region="product-detail"]` is the **root region** of the layout: it carries the layout's key as its id
+and contains the three regions, so it is the element you turn into the grid.
+
+`product.gallery`, `product.details`, `product.variants` and `product.purchase` are **capabilities**: the HUB and
+Commerce run them; you arrange and style them.
+
+### 3. The purchase bar on phones
+
+Choose the HUB core variant `compact` on the one `product.purchase` instance — never redeclare it:
+
+<CodeBlock language="yaml" title="compositions.yaml — product-detail.buybox (replace the purchase item)">{compact}</CodeBlock>
+
+On phones the buybox is the last region, so it is the last grid row; make it stick to the bottom and let it rest when
+focus is elsewhere:
+
+<CodeBlock language="css" title="styles/product-detail.css — add">{barCss}</CodeBlock>
+
+Add scroll padding in the theme so focus is never hidden behind the bar:
+
+<CodeBlock language="css" title="styles/theme.css — add">{pad}</CodeBlock>
+
+<Illustration src="/img/illustrations/luma-pdp-mobile.png" alt="The product page on a phone with the purchase bar at the bottom" caption="Purchase bar on a 390 px phone" width="300px" />
+
+Check with long translated labels, 200 % zoom and the keyboard: price, compare price, size, action and delivery must
+stay visible. [Accessibility](/design/accessibility).
+
+:::info Prototype
+The files of this step pass the check; seeing the bar move needs the runtime preview, which follows in a later
+prototype step. The Luma reference rendering above shows the result.
+:::
+
+### 4. A VIP page and a sale page
+
+<CodeBlock language="yaml" title="templates.yaml — add">{vipTpl}</CodeBlock>
+<CodeBlock language="css" title="styles/product-detail-vip.css">{vipCss}</CodeBlock>
+<CodeBlock language="yaml" title="templates.yaml — add">{saleTpl}</CodeBlock>
+
+Your package **offers** the templates. The merchant assigns `product-detail-vip` to the VIP audience in Experience
+Setup; the HUB picks it for VIP visitors. `eligibility` only declares where a template may be used.
+
+:::info Prototype
+The assignment in Experience Setup and the selection per visitor happen in the HUB; they cannot be tried offline.
+:::
+[Audience and category experiences](/develop/audiences-and-categories).
+
+<Illustration src="/img/illustrations/luma-pdp-vip-desktop.png" alt="The same product page in a dark VIP look" caption="Same layout and composition, extra VIP stylesheet" />
+
+### 5. Read-only walkthrough: category pages and insertions (Luma reference)
+
+The category page lists products through `listing.items`. Products per row come from its `columns` input; a teaser
+**between** products is an insertion, sized with CSS on `[data-prism-insertion]`. The Luma men's category:
+
+<CodeBlock language="css" title="luma.storefront/styles/men-jackets.css">{menCss}</CodeBlock>
+
+<Illustration src="/img/illustrations/luma-men-jackets-desktop.png" alt="A category page with a sidebar filter and a product grid with a fit-guide teaser spanning two columns" caption="Category with sidebar filters and an insertion spanning two columns" />
+
+### 6. Read-only walkthrough: several packages (Luma reference)
+
+The Luma reference splits the storefront into four packages — design, layouts, pages and a foreign vendor's reviews:
+
+<CodeBlock language="yaml" title="luma.storefront/package.yaml">{lumaPkg}</CodeBlock>
+
+[Package architecture](/architecture/packages) · [Working with multiple packages](/develop/multiple-packages).
+
+### 7. Build and deliver
+
+```bash
+npm run build      # runs check first, writes dist/<id>-<version>.zip
+```
+
+Upload the ZIP in the HUB Marketplace. [Check, build and deliver](/develop/check-build-deliver).
+
+:::info Prototype
+`npm run build` and the Marketplace installation follow in a later prototype step (installation is shown as a
+labelled simulation).
+:::
+
+## Expected result
+
+`my-shop` has a summer landing page, a product page with gallery left and purchase box right, and VIP and sale
+templates that merchants can assign.
+
+## Verify
+
+```bash
+npm run check
+```
+
+:::info Prototype
+`npm run check` inside your project follows with the integrated prototype; the result and the Luma reference project
+below are checked (0 errors).
+:::
+
+## Common mistakes
+
+| Mistake | What happens | Fix |
+|---|---|---|
+| a template without `composition:` | `E_TEMPLATE_COMPOSITION` | name the composition |
+| widths or columns in `layouts.yaml` | unknown field | put geometry in the stylesheet |
+| regions that should swap places are nested | CSS grid cannot place them | make them siblings |
+| `[data-prism-instance="more"]` in `theme.css` | `E_CSS_SCOPE` | instance CSS belongs in the template stylesheet |
+| a second `product.purchase` instance for the bar | duplicated purchase box | style the one instance; use `styleVariant: compact` |
+| `eligibility` with a field outside the context | `E_BINDING_TYPE` | only [context fields](/reference/expressions-and-context) |
+
+## Complete example
+
+- The project after this level: [download `my-shop-level-3.zip`](pathname:///downloads/my-shop-level-3.zip) (checked, 0 errors).
+- The Luma reference storefront: [download `luma-reference.zip`](pathname:///downloads/luma-reference.zip) (checked, 0 errors).
+  Luma already uses the decided part names `listing.controls` and the gallery parts `main`/`thumbs`; the prototype
+  checker still knows the earlier names, so Luma is checked with a name mapping for exactly these names.
+
+## Next step
+
+Continue with the [Design](/design/foundations) and [Develop](/develop/workflow) sections, or look up components in the
+[Component Explorer](/components).

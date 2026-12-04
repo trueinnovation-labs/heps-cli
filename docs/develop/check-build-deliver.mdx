@@ -1,0 +1,71 @@
+---
+title: Check, build and deliver
+sidebar_position: 14
+---
+
+# Check, build and deliver
+
+## Check
+
+```bash
+npm run check          # all errors, each with code, file and position
+npm run dev            # preview; errors also appear in the page; the last valid preview stays
+```
+
+Every diagnostic has the same shape — **code, path, expected, actual, repair hint**:
+
+```text
+error E_REF_UNRESOLVED  templates.yaml:my-landing.styles[0]  styles/Landing.css not found — paths are case-sensitive
+```
+
+All codes: [Diagnostics](/reference/diagnostics).
+
+## Build
+
+```bash
+npm run build          # runs check first; writes dist/<id>-<version>.zip
+```
+
+The ZIP contains your files, a manifest and your **public interface** (parts, variants, tokens, settings, input
+constraints).
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — Build
+ A[edit component] --> B[build: derive interface into manifest]
+ B --> C{compare with previous build / installed version}
+ C -->|compatible| D[install / update]
+ C -->|breaking, same major| E[diagnostic: restore or bump major]
+ E --> A
+```
+
+| Change | Version |
+|---|---|
+| internal markup only, parts unchanged | patch |
+| add a part, variant, token, setting or optional input | minor |
+| remove or rename a part/variant/token/setting, tighten an enum, format or length, make an input required | **major** |
+
+```text
+error E_INTERFACE_BREAKING  components.yaml:teaser  public part 'title' removed since 1.1.0 — restore it or release a new major version
+```
+
+## Deliver
+
+Upload the ZIP in the HUB Marketplace. Installing never makes anything live — editors decide that in Studio.
+
+:::note Offline preview — what it proves and what not
+The offline preview renders your package with sample values and labelled stand-ins for Commerce data and core
+components. It proves structure, CSS and content flow — not real prices, stock, carts or the behaviour on a real
+storefront.
+:::
+
+:::info Prototype
+`check`, `dev` and `build` inside a project and the Marketplace installation follow in a later prototype step
+(installation is a labelled simulation). The CLI delivery commands (`heps auth`, `heps package …`) and the connected
+preview (`heps dev --target`) come later.
+
+The examples of this documentation are checked today with a prototype checker. It checks CSS roles, isolation and
+stylesheet references; it still knows some earlier names (`listing.controls` and the gallery parts `main`/`thumbs` are
+checked through a name mapping), and it does **not** check `eligibility` conditions against the context type — a field
+that does not exist is not reported. Use only the fields listed in [Expressions and context](/reference/expressions-and-context).
+:::

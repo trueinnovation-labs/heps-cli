@@ -1,0 +1,206 @@
+---
+title: CSS styling guide
+sidebar_position: 4
+---
+
+import landingCss from '!!raw-loader!../_examples/luma/luma.storefront/styles/landing.css';
+import menCss from '!!raw-loader!../_examples/luma/luma.storefront/styles/men-jackets.css';
+
+# CSS styling guide
+
+HEPS Prism uses **native CSS**. No preprocessor, no framework, no prefixes. You write ordinary rules; the build adds the
+boundaries. This guide explains every construct you use, with a concrete case.
+
+## Where does my CSS belong?
+
+| I want to style… | File | Role | Referenced in (how-to) |
+|---|---|---|---|
+| the whole shop: tokens, fonts, shared looks, HUB components everywhere | `styles/theme.css` | theme | [`theme.yaml` → `styles`](/design/themes) |
+| one page type: its grid, its sections, one instance | `styles/<page>.css` | template | [`templates.yaml` → `styles`](/develop/create-template) |
+| my own component | `styles/<component>.css` | component | [`components.yaml` → `styles`](/develop/create-component) |
+| an alternative look of a HUB component (a variant) | `styles/variants/<component>.css` | component scope of that component, parts only | [`theme.yaml` → `styleVariants`](/design/style-variants#1-declare-the-variant-where-it-belongs) |
+| an alternative look of my own component | its own stylesheet | component | [`components.yaml` → `styleVariants`](/design/style-variants#1-declare-the-variant-where-it-belongs) |
+
+```mermaid
+flowchart TD
+ accTitle: Diagram — Where does my CSS belong?
+ Q{What do you style?}
+ Q -->|the whole shop| T[theme.css]
+ Q -->|one page type| P[template stylesheet]
+ Q -->|one instance on a page| P
+ Q -->|my own component| C[its component stylesheet]
+ Q -->|a look of a HUB component| V[theme variant file]
+ Q -->|a look of my own component| C
+```
+
+- One file has one role. Reference it by **direct path**, exact case, inside the package: `styles: [styles/landing.css]`.
+  A wrong path gives `E_REF_UNRESOLVED`.
+- Own-component CSS lives in **that component's stylesheet in the package that owns it** — never in the theme, also not
+  between your own packages.
+
+## `:scope` by file
+
+`:scope` is native CSS: inside a scope it means "the root of this scope". The build gives every stylesheet a scope by its
+role, so `:scope` means something different per file:
+
+| Stylesheet | `:scope` is | Typical use |
+|---|---|---|
+| theme (`styles/theme.css`) | the document root of the storefront | tokens and global defaults: `:scope { --my-shop-accent: #c2410c; font-family: … }` |
+| template (`styles/<page>.css`) | the root of the pages that use this template | page tokens and page-wide rules: `:scope { --luma-color-accent: #111; }` |
+| own component (`styles/<component>.css`) | the component's root element | the component's own layout: `:scope { display: grid; }` |
+| variant file of a core component (`styles/variants/<id>.css`) | that component's root element | the variant: `:scope[data-prism-style~="dark"] { … }` |
+
+Never write `:root`, `html` or `body` — inside a scope they do not match your intention; use `:scope`.
+
+## The selectors you use
+
+The HUB marks its HTML with `data-prism-*` attributes. They are your hooks:
+
+| Attribute | Selects | Example | Use it in |
+|---|---|---|---|
+| `data-prism-component` | a component type | `[data-prism-component="exp.home.hero"]` | theme, template |
+| `data-prism-part` | a published part | `[data-prism-part~="title"]` | everywhere |
+| `data-prism-style` | the chosen style variant | `:scope[data-prism-style~="dark"]` | the variant's own stylesheet |
+| `data-prism-region` | a layout region | `[data-prism-region="main"]` | theme, template |
+| `data-prism-instance` | one placement | `[data-prism-instance="story"]` | the template stylesheet of the package owning the composition |
+| `data-prism-insertion` | a teaser between products | `[data-prism-insertion="fit-guide"]` | template |
+
+- `~=` matches **one** word of a space-separated list: a part can be `action action-primary`, and
+  `[data-prism-part~="action"]` matches it. `=` matches the whole value.
+- A **component** selector targets every instance of a type; an **instance** selector targets one placement.
+- `prism-c-…`, `prism-t-…`, `prism-s-…` classes appear in the HTML; they are added by the HUB for browser
+  compatibility and are **not** hooks.
+- Find the source of any element in the browser DevTools: the attributes name the component, part, variant, region and
+  instance exactly as in your files.
+
+## Rules your CSS must follow
+
+`npm run check` reports every broken rule as a **diagnostic**: a code, the file and position, and a repair hint, e.g.
+
+```text
+error E_CSS_SCOPE  styles/my-landing.css:3  `:root` never matches inside the generated scope — use :scope
+```
+
+**`E_CSS_SCOPE` means: this CSS breaks a scope rule.** Either it tries to reach something outside its allowed reach (the
+document root, private markup of a foreign component), or it uses a construct that would break the boundary the build
+generates around each stylesheet (`!important`, `@import`, a hand-written `@layer`/`@scope`, an un-namespaced name, a
+reserved class). The prototype checker reports a more specific code for each rule (in brackets below). All codes:
+[Diagnostics](/reference/diagnostics).
+
+
+| Rule | Instead of | Write | Diagnostic |
+|---|---|---|---|
+| R1 `:scope`, not the document root | `:root { --my-shop-gap: 1rem; }` | `:scope { --my-shop-gap: 1rem; }` | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_SCOPE_ROOT`*) |
+| R2 namespace what you define | `--accent`, `@keyframes fade`, `@font-face { font-family: Brand }`, `@property --x` | `--my-shop-accent`, `@keyframes my-shop-fade`, `font-family: my-shop-brand`, `@property --my-shop-x` | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_NAMESPACE`*) |
+| R3 no `!important` | `color: red !important;` | a more specific selector or a token | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_IMPORTANT`*) |
+| R4 no `@import`, `@charset`, `@namespace` | `@import "base.css";` | list the file in `styles:` | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_AT_RULE`*) |
+| no `@layer` / `@scope` | writing the boundary yourself | nothing — the build adds it | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_WRAP`*) |
+| no reserved classes | `.prism-c-hero { … }` | `[data-prism-component="exp.home.hero"]` | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_RESERVED`*) |
+| no foreign private markup | `[data-prism-component="com.plp.product-card"] .price-wrapper` | `[data-prism-component="com.plp.product-card"] [data-prism-part~="price"]` | [`E_CSS_SCOPE`](/reference/diagnostics) |
+| variant selectors only in the variant's file | `[data-prism-component="exp.home.hero"][data-prism-style~="dark"]` in theme.css | the rule in `styles/variants/exp-home-hero.css` | [`E_CSS_VARIANT_LOCATION`](/reference/diagnostics)* |
+
+\* prototype code — the final list comes with the production validator.
+
+## Cascade: layers, scope, inheritance
+
+The build wraps each file by its role — you never write this yourself:
+
+| Your file | Generated wrap (simplified) | Reaches |
+|---|---|---|
+| theme | `@layer prism.theme { @scope (html) to (<foreign non-parts>) { … } }` | everything except private markup of other packages' components |
+| template | `@layer prism.template { @scope ([data-prism-template=…]) to (<foreign non-parts>) { … } }` | the pages of the templates that reference it |
+| own component | `@layer prism.component { @scope ([data-prism-component=X]) to (nested components) { … } }` | the component including its private markup |
+| variant file of a core/foreign component | `@layer prism.theme { @scope ([data-prism-component=X]) to (nested components, non-parts) { … } }` | published parts of X only |
+
+
+- **Layer order:** core < component < theme < template. A template rule beats a theme rule regardless of
+  specificity; **inside** one layer normal specificity applies.
+- **Scope:** a rule never reaches the private markup of a component from another package. It does reach that
+  component's **published parts**.
+- **Inheritance:** colour, font and custom properties are inherited across component boundaries — intended for
+  theming. Scoping is a styling boundary, not a security sandbox.
+
+**What the layer order means in practice:**
+
+```css
+/* styles/theme.css (layer theme) */
+[data-prism-component="exp.home.hero"] [data-prism-part~="title"] { color: navy; }
+/* styles/my-landing.css (layer template) — a less specific selector */
+[data-prism-part~="title"] { color: crimson; }
+```
+
+On pages of the `my-landing` template the hero title is **crimson**: the template layer wins although its selector is
+less specific. On all other pages it stays navy.
+
+<Illustration src="/img/illustrations/css-isolation.svg" source="diagram" alt="Layers and the structural boundary" caption="What a template rule can reach" />
+
+## Concrete cases
+
+### Style a HUB component through its parts
+
+```css
+/* styles/theme.css */
+[data-prism-component="com.plp.product-card"] [data-prism-part~="price"] { font-weight: 700; }
+```
+
+Before: the price uses the card's default weight. After: bold on every card in the shop. Elements **inside** a part
+stay private — for those, set the component's published tokens.
+
+### Your own package: inner markup is allowed
+
+The structural boundary stops rules only at **foreign** components — those of other packages and of the HUB. Inside your
+own package, a template stylesheet may also reach the inner markup of the package's own components. The Luma men's
+category does that: `luma-category-intro` and `luma-promo` are own components of `luma.storefront`, and
+`men-jackets.css` is a template stylesheet of the same package, so `… h1` and `.luma-promo` are allowed there. Prefer
+the component's own stylesheet for its general look; use the template stylesheet only for page-specific adjustments.
+
+A generic selector in the theme such as `:scope h1` reaches the `h1` elements of the page and of components in the same package,
+and the published parts of HUB components — never the private markup of a foreign component.
+
+### A foreign vendor's component
+
+```css
+/* works: a published part of acme.reviews:rating */
+[data-prism-component="acme.reviews:rating"] [data-prism-part~="title"] { color: var(--luma-color-accent); }
+/* rejected: private markup of a foreign component */
+[data-prism-component="acme.reviews:rating"] .list { display: none; }
+```
+
+### Two identical components, two looks
+
+Declare a style variant and choose it on the placement — no copy, no structure change
+([Style variants](/design/style-variants)). Or, for a single page, style one **instance** in that page's template
+stylesheet:
+
+<CodeBlock language="css" title="luma.storefront/styles/landing.css (template)">{landingCss}</CodeBlock>
+
+### Page geometry and insertions
+
+<CodeBlock language="css" title="luma.storefront/styles/men-jackets.css (template)">{menCss}</CodeBlock>
+
+`grid-column: span min(2, var(--prism-cols))` sizes an insertion to two columns, but never more than the grid has —
+`--prism-cols` is set by the host from the listing's `columns` input.
+
+## Interaction state
+
+There is no `state` binding. Style state with native HTML and ARIA:
+
+```css
+:scope[open] [data-prism-part~="summary"] { font-weight: 700; }
+[data-prism-part~="tab"][aria-selected="true"] { border-bottom: 2px solid var(--my-shop-color-accent, #c2410c); }
+```
+
+Also `:checked`, `[aria-expanded="true"]`, or a building block's published `data-state`.
+
+## Common mistakes
+
+| Mistake | Result | Fix |
+|---|---|---|
+| `styles/Landing.css` (wrong case) | `E_REF_UNRESOLVED` | paths are case-sensitive |
+| `../other/x.css` | `E_REF_UNRESOLVED` | only files inside the package |
+| `:root { --x: 1 }` | `E_CSS_SCOPE` | `:scope` |
+| un-namespaced `--accent` | `E_CSS_SCOPE` | `--my-shop-accent` |
+| hiding the price or the add-to-cart action | error | style it, never hide it |
+| CSS that hides or blocks media controls | error | media controls belong to the HUB |
+
+**Browser support:** the CSS model targets Baseline 2026 browsers.

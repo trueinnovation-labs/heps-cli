@@ -1,0 +1,11 @@
+:scope { --luma-content: 1200px; background: #fbf9f6; }
+[data-prism-component="exp.home.hero"] { min-height: 34rem; }
+[data-prism-component="listing.controls"] { background: #fbf9f6; }
+[data-prism-component="listing.items"] [data-prism-part~="grid"] { gap: 3rem 2rem; }
+[data-prism-component="com.plp.product-card"] [data-prism-part~="image"] { aspect-ratio: 3 / 4; border-radius: 0; }
+[data-prism-component="com.plp.product-card"] [data-prism-part~="title"] { font-size: 1.25rem; }
+[data-prism-component="com.plp.product-card"] [data-prism-part~="price"] { font-size: 1rem; color: var(--luma-color-ink); }
+[data-prism-component="com.plp.product-card"] [data-prism-part~="action"] { width: auto; justify-self: start; border: 0; border-bottom: 1px solid; border-radius: 0; padding: .2rem 0; }
+[data-prism-insertion] { grid-column: span 1; }
+[data-prism-insertion="campaign-band"] { grid-column: 1 / -1; }
+[data-prism-insertion="lookbook"] { grid-column: span min(2, var(--prism-cols)); grid-row: span 2; }

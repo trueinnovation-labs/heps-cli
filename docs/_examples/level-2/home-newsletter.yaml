@@ -1,0 +1,1 @@
+- { id: newsletter, component: newsletter-teaser, styleVariant: inverted }

@@ -1,0 +1,6 @@
+home.main:
+  fields:
+    story: [image, imageAlt, title, text, link, linkLabel, showLink, styleVariant]
+    hero: [eyebrow, title]
+    hero-winter: [eyebrow, title, styleVariant]
+    newsletter: [title, text, link, linkLabel, styleVariant]

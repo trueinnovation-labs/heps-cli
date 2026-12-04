@@ -1,0 +1,25 @@
+{
+  "name": "@heps/cli",
+  "version": "0.9.0",
+  "description": "PROTOTYPE \u2014 the heps command line for HEPS Prism. Not the production @heps/cli.",
+  "type": "module",
+  "bin": {
+    "heps": "./bin/heps.js"
+  },
+  "files": [
+    "bin/",
+    "lib/"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@heps/core": "^0.9.0",
+    "@heps/starters": "^0.9.0",
+    "@clack/prompts": "^0.9.1"
+  },
+  "bundleDependencies": [
+    "@clack/prompts"
+  ],
+  "license": "UNLICENSED"
+}

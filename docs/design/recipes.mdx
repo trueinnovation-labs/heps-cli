@@ -1,0 +1,21 @@
+---
+title: Design recipes
+sidebar_position: 10
+---
+
+# Design recipes
+
+| Task | Where | Solution |
+|---|---|---|
+| change the brand colour | `styles/theme.css` | `:scope { --my-shop-color-accent: #c2410c; }` |
+| let merchants change it | `theme.yaml` | `settings: { --my-shop-color-accent: { type: color, label: Accent color } }` |
+| a heading font everywhere | `styles/theme.css` | `:scope h1, :scope h2 { font-family: var(--my-shop-font-heading, serif); }` |
+| make the price bigger, only the price | `styles/theme.css` | `[data-prism-component="com.plp.product-card"] [data-prism-part~="price"] { font-size: 1.35rem; }` |
+| price above the title on the card | `styles/theme.css` | `[data-prism-component="com.plp.product-card"] [data-prism-part~="prices"] { order: -1; }` (flex/grid card; check reading order) |
+| two heroes, two looks | `theme.yaml` + variant file + `styleVariant` | [Style variants](/design/style-variants) |
+| one teaser wider on one page | template stylesheet | `[data-prism-instance="story"] { grid-column: wide; }` |
+| gallery left, info right | template stylesheet | [Layouts and grids](/design/layouts-and-grids) |
+| purchase bar fixed at the bottom on phones | composition + template CSS + theme | `styleVariant: compact` on the purchase, sticky last row, scroll padding — [Level 3](/get-started/level-3#3-the-purchase-bar-on-phones) |
+| hide an optional region | composition | remove its placements; an optional region disappears without a gap |
+| a teaser spanning two product columns | template stylesheet | `[data-prism-insertion="fit-guide"] { grid-column: span min(2, var(--prism-cols)); }` |
+| change the link colour inside a HUB rich-text part | `styles/theme.css` | set the component's published token — inner markup is private (component tokens are not listed in the prototype catalog yet) |

@@ -1,0 +1,19 @@
+:scope { --luma-color-accent: #c9a646; background: #0f0f10; color: #f2f2f2; }
+[data-prism-region="top"] { background: #0f0f10; }
+[data-prism-component="shell.header"] { border-color: #2a2a2d; }
+[data-prism-component="shell.footer"] { background: #18181a; color: #bbb; }
+[data-prism-region="buybox"] { background: #0f0f10; }
+[data-prism-component="product.purchase"] { background: #18181a; border-color: #2a2a2d; }
+[data-prism-component="product.purchase"] [data-prism-part~="price"] { color: var(--luma-color-accent); }
+[data-prism-component="product.purchase"] [data-prism-part~="action"] { background: none; color: var(--luma-color-accent); border: 1px solid var(--luma-color-accent); text-transform: uppercase; letter-spacing: .08em; }
+[data-prism-component="luma.storefront:luma-specs"] th { background: #18181a; color: #f2f2f2; }
+[data-prism-component="acme.reviews:rating"] { background: #18181a; border-color: #2a2a2d; }
+[data-prism-component="acme.reviews:rating"] [data-prism-part~="title"] { color: #f2f2f2; }
+[data-prism-component="com.plp.product-card"] [data-prism-part~="action"] { color: inherit; border-color: #444; }
+.luma-promo { background: #18181a; color: #f2f2f2; }
+
+[data-prism-component="product.purchase"] [data-prism-part~="delivery"] { color: #7fd1c7; }
+[data-prism-component="product.purchase"] [data-prism-part~="comparePrice"],
+[data-prism-component="com.plp.product-card"] [data-prism-part~="comparePrice"] { color: #b8b8b8; }
+[data-prism-component="acme.reviews:rating"] [data-prism-part~="count"] { color: #b8b8b8; }
+[data-prism-component="shell.header"] [data-prism-part~="cart-count"] { color: #0f0f10; }

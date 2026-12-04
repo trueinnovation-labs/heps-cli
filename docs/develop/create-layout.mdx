@@ -1,0 +1,46 @@
+---
+title: Create a layout
+sidebar_position: 7
+---
+
+import lay from '!!raw-loader!../_examples/level-3/layouts.fragment.yaml';
+import exLay from '!!raw-loader!../../packages/starters/templates/examples/layout.yaml';
+import css from '!!raw-loader!../_examples/level-3/my-landing.css';
+
+# Create a layout
+
+A layout is a tree of named **regions** — nothing spatial. Geometry is CSS.
+
+## Steps
+
+1. Copy `examples/layout.yaml` into `layouts.yaml` and rename it:
+
+<CodeBlock language="yaml" title="examples/layout.yaml (from the starter)">{exLay}</CodeBlock>
+
+2. **Name the regions** after what they hold. Mark regions that may stay empty with `optional: true`:
+
+<CodeBlock language="yaml" title="layouts.yaml — add">{lay}</CodeBlock>
+
+3. **Give it geometry** in the stylesheet of the templates that use it:
+
+<CodeBlock language="css" title="styles/my-landing.css">{css}</CodeBlock>
+
+## Rules
+
+- No widths, no columns, no `mode` in the layout — CSS decides.
+- Regions that move between breakpoints must be **siblings**.
+- The root region's id is the layout key; `[data-prism-region="my-two-columns"]` is the whole page grid.
+- A layout can live in its own package and serve many templates (`layout: luma.layouts:pdp`).
+
+**Result:** regions you can fill in a composition and arrange with CSS.
+
+## Common mistakes
+
+| Mistake | Result |
+|---|---|
+| the root `id` differs from the layout key | `E_LAYOUT_ID`* |
+| widths or columns in `layouts.yaml` | unknown field — put them in CSS |
+| a shell `main` that names a region the layout does not have | `E_SHELL_MAIN`* |
+| regions that should swap places are not siblings | CSS grid cannot place them — restructure the tree |
+
+\* prototype code.

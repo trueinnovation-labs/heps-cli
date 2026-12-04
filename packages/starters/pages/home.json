@@ -1,0 +1,19 @@
+{
+  "surface": "home",
+  "label": "Home",
+  "layout": {
+    "children": [
+      {
+        "id": "main"
+      }
+    ]
+  },
+  "composition": {
+    "main": [
+      {
+        "id": "story",
+        "component": "story-teaser"
+      }
+    ]
+  }
+}

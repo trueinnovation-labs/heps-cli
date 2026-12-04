@@ -1,0 +1,22 @@
+newsletter-teaser:
+  styles: styles/newsletter-teaser.css
+  styleVariants:
+    - { id: inverted, label: Inverted }
+  inputs:
+    title: { type: String, maxLength: 60, label: Title, examples: ["Stay in the loop"] }
+    text: { type: String, maxLength: 160, label: Text, examples: ["New drops and trail stories, once a month."] }
+    link: { type: URL, label: Link, examples: ["/newsletter"] }
+    linkLabel: { type: String, maxLength: 30, label: Link label, examples: ["Sign up"] }
+  view:
+    element: section
+    attrs: { class: newsletter-teaser }
+    children:
+      - element: h2
+        attrs: { data-prism-part: title }
+        children: [ { text: =input.title } ]
+      - element: p
+        attrs: { data-prism-part: text }
+        children: [ { text: =input.text } ]
+      - element: a
+        attrs: { href: =input.link, data-prism-part: action }
+        children: [ { text: =input.linkLabel } ]

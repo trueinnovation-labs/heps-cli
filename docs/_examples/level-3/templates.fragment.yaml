@@ -1,0 +1,5 @@
+my-landing:
+  surface: experience-landing
+  layout: my-two-columns
+  composition: my-landing
+  styles: [styles/my-landing.css]

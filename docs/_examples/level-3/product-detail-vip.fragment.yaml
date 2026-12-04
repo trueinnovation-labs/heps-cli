@@ -1,0 +1,5 @@
+product-detail-vip:
+  surface: product-detail
+  layout: product-detail
+  composition: product-detail
+  styles: [styles/product-detail.css, styles/product-detail-vip.css]

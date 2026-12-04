@@ -1,0 +1,5 @@
+# Copy into templates.yaml and rename. Surfaces: home, category, product-detail, cart, checkout, search, experience-landing
+my-landing:
+  surface: experience-landing
+  layout: my-two-columns
+  composition: my-landing

@@ -1,0 +1,92 @@
+---
+title: Package architecture
+sidebar_position: 2
+---
+
+import lumaPkg from '!!raw-loader!../_examples/luma/luma.storefront/package.yaml';
+import designPkg from '!!raw-loader!../_examples/luma/luma.design/package.yaml';
+
+# Package architecture
+
+## One package format
+
+A **package** is a folder with a `package.yaml` and any combination of content: components, a theme, templates,
+layouts, compositions, dialogs, policies, assets. There are **no package types** — a single component, a complete
+storefront and a campaign are the same format with different content.
+
+```yaml
+id: my-shop            # identity — also your CSS namespace (--my-shop-…)
+version: 0.1.0         # your package version (semver)
+contract: prism/1.2    # the contract version your files follow — independent of your version
+defaultShell: shell    # the page frame used when a template names none
+requires: []           # other packages this one needs
+```
+
+## The Luma reference: four packages
+
+<Illustration src="/img/illustrations/luma-landing-desktop.png" alt="The Luma landing page" caption="The Luma reference storefront" />
+
+| Package | Role | Contains |
+|---|---|---|
+| `luma.design` | theme | `theme.yaml`, tokens, content grid, shell look, variants of core components |
+| `luma.layouts` | region trees | `layouts.yaml` only — reusable layouts |
+| `luma.storefront` | pages | templates, compositions, own components, dialogs, policies, page stylesheets |
+| `acme.reviews` | foreign vendor | a reviews component with its own CSS |
+
+```text
+luma/
+  luma.storefront/   package.yaml  templates.yaml  compositions.yaml  components.yaml
+                     dialogs.yaml  policies.yaml  shells.yaml  assets.yaml  styles/*.css
+  luma.design/       package.yaml  theme.yaml  styles/theme.css  styles/sticky-appshell.css  styles/variants/*.css
+  luma.layouts/      package.yaml  layouts.yaml
+  acme.reviews/      package.yaml  components.yaml  styles/rating.css
+```
+
+<CodeBlock language="yaml" title="luma.storefront/package.yaml">{lumaPkg}</CodeBlock>
+<CodeBlock language="yaml" title="luma.design/package.yaml">{designPkg}</CodeBlock>
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — The Luma reference — four packages
+ S[luma.storefront] -->|requires| D[luma.design]
+ S -->|requires| L[luma.layouts]
+ S -->|requires| R[acme.reviews]
+ S -->|templates use| L
+ S -->|placements use| R
+ D -.->|theme styles every page| S
+```
+
+- References across packages use the package id: `layout: luma.layouts:pdp`, `component: acme.reviews:rating`.
+  A package id is an identity, not a folder path.
+- One package is enough to start; several packages show reuse, they are not required.
+- `store-profile.luma` in `requires` names a store profile of the HUB environment the reference was built for. It is
+  not part of the download and not needed to read the example.
+- The Luma landing page (`landing-summer`, surface `experience-landing`) binds `context.selectedProducts` and
+  `context.routes`. The contract has not defined the data context of `experience-landing` yet; this part of the
+  reference is provisional until it is.
+
+## Dependencies, lock and bundle
+
+- Your own packages sit side by side in `packages/<id>/`; packages of other vendors as files
+  (`<id>-<version>.zip`) in `vendor/`.
+- A `requires` entry resolves to your own package first, otherwise to a file in `vendor/`.
+- `heps.lock` records id, exact version, content hash and source path — the same lock gives the same result on every
+  machine.
+- `heps build` writes one bundle with your package and the packages it needs. The HUB never downloads anything.
+
+## The tools are packages too
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — The tools are packages too
+ CORE["@heps/core — Prism core and contract data (owned by the HUB)"]
+ CLI["@heps/cli — the heps command"] --> CORE
+ ST["@heps/starters — starters and component templates"]
+ CLI --> ST
+ PROJ["your project"] -->|devDependency + lockfile| CLI
+ PROJ --- CAT[(".heps/catalog.json")]
+```
+
+- The HUB installer and the CLI use the **same** `@heps/core` — one validator, no copy.
+- Each tool package is versioned on its own; updating one never changes your files.
+- `.heps/catalog.json` is the pinned catalog of one HUB environment: the core components and capabilities you can use.

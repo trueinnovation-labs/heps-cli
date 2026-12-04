@@ -1,0 +1,47 @@
+---
+title: Audience and category experiences
+sidebar_position: 12
+---
+
+import vipTpl from '!!raw-loader!../_examples/level-3/product-detail-vip.fragment.yaml';
+import vipCss from '!!raw-loader!../_examples/level-3/product-detail-vip.css';
+import saleTpl from '!!raw-loader!../_examples/level-3/product-detail-sale.fragment.yaml';
+
+# Audience and category experiences
+
+Your package provides pages; the shop decides who sees which one ([Experience selection](/architecture/experience-selection)).
+
+## A VIP product page
+
+Same layout and composition as the normal product page, plus one extra stylesheet:
+
+<CodeBlock language="yaml" title="templates.yaml — add">{vipTpl}</CodeBlock>
+<CodeBlock language="css" title="styles/product-detail-vip.css">{vipCss}</CodeBlock>
+
+- The template does not mention "VIP". The merchant assigns `product-detail-vip` to the VIP audience in Experience
+  Setup, and the HUB shows it to VIP visitors.
+- Layout and composition are shared, so the editors' content is shared too; only the look changes.
+- There is **no audience field** in the page context. Never write audience conditions in your package.
+
+<Illustration src="/img/illustrations/luma-pdp-vip-desktop.png" alt="Dark VIP product page" caption="A VIP look of the product page" />
+
+## `eligibility` — a declaration, not a selection
+
+An optional condition over the page's public context — only fields of the surface's context type. It states where the
+template may be used; an assignment that breaks it is reported and the HUB uses its documented fallback.
+
+<CodeBlock language="yaml" title="templates.yaml — add">{saleTpl}</CodeBlock>
+
+Known fields: `product.comparePrice` (product page), `category.title` and `category.description` (category page) —
+[all context fields](/reference/expressions-and-context).
+
+## Category pages
+
+- One package format; there is no special "category package". A package provides `category` templates like any other.
+- There is no category id in the context: you choose categories by **assignment** in Experience Setup.
+- A package whose pages are **all** category pages is never switched on for the whole storefront at once; the merchant
+  assigns it in Experience Setup for the audiences that should see it.
+
+:::info Prototype
+The files on this page are decided and checked in the documentation examples; the assignment in Experience Setup happens in the HUB and is not part of the offline prototype.
+:::

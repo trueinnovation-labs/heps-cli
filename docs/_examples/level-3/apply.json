@@ -1,0 +1,69 @@
+[
+  {
+    "op": "append",
+    "file": "layouts.yaml",
+    "from": "layouts.fragment.yaml"
+  },
+  {
+    "op": "append",
+    "file": "compositions.yaml",
+    "from": "compositions.fragment.yaml"
+  },
+  {
+    "op": "append",
+    "file": "templates.yaml",
+    "from": "templates.fragment.yaml"
+  },
+  {
+    "op": "put",
+    "file": "styles/my-landing.css",
+    "from": "my-landing.css"
+  },
+  {
+    "op": "replaceLine",
+    "file": "templates.yaml",
+    "match": "product-detail: { surface: product-detail, layout: product-detail, composition: product-detail }",
+    "from": "product-detail.template.yaml"
+  },
+  {
+    "op": "put",
+    "file": "styles/product-detail.css",
+    "from": "product-detail.css"
+  },
+  {
+    "op": "append",
+    "file": "styles/product-detail.css",
+    "from": "purchase-bar.css"
+  },
+  {
+    "op": "replaceText",
+    "file": "compositions.yaml",
+    "match": "    - id: purchase\n      capability: product.purchase\n",
+    "from": "purchase-compact.yaml"
+  },
+  {
+    "op": "append",
+    "file": "styles/theme.css",
+    "from": "purchase-bar-scroll-padding.css"
+  },
+  {
+    "op": "append",
+    "file": "templates.yaml",
+    "from": "product-detail-vip.fragment.yaml"
+  },
+  {
+    "op": "put",
+    "file": "styles/product-detail-vip.css",
+    "from": "product-detail-vip.css"
+  },
+  {
+    "op": "append",
+    "file": "templates.yaml",
+    "from": "product-detail-sale.fragment.yaml"
+  },
+  {
+    "op": "put",
+    "file": "styles/product-detail-sale.css",
+    "from": "product-detail-sale.css"
+  }
+]

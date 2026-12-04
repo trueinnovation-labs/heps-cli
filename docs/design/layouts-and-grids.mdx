@@ -1,0 +1,50 @@
+---
+title: Layouts and grids
+sidebar_position: 7
+---
+
+import landing from '!!raw-loader!../_examples/level-3/my-landing.css';
+import pdp from '!!raw-loader!../_examples/level-3/product-detail.css';
+
+# Layouts and grids
+
+A layout only names the **regions** of a page. Everything spatial — columns, widths, gaps, order, sticky — is CSS on
+`[data-prism-region]` in the template (or theme) stylesheet.
+
+## A content grid with named lines
+
+<CodeBlock language="css" title="styles/my-landing.css (template)">{landing}</CodeBlock>
+
+- **Named grid lines** (`full`, `wide`, `content`) let each component choose its width with `grid-column: wide;`.
+  The names are yours (the Luma reference uses the same three) — they are not mandatory widths.
+- `grid-column` works on grid items: make sure the parent region is the grid.
+
+## Gallery left, product info right
+
+The product layout has the regions `gallery`, `info` and `buybox` as siblings, so CSS can place them freely:
+
+<CodeBlock language="css" title="styles/product-detail.css (template)">{pdp}</CodeBlock>
+
+<Illustration src="/img/illustrations/luma-pdp-desktop.png" alt="Gallery left, info middle, purchase box right" caption="The Luma product page uses three columns (gallery, info, purchase box); the example above uses two — same sibling regions, different CSS" />
+
+## Rules
+
+- Regions that move between breakpoints must be **siblings** in the layout.
+- Visual order may differ from DOM order only where the reading order stays meaningful.
+- **Optional regions:** space them with margins, not `row-gap`, so a missing region leaves no gap.
+- **Sticky:** three native CSS patterns work, without script:
+  - **one combined top block** — header and navigation stick together as one element, so nothing overlaps;
+  - **bounded heights** — the sticky header has a fixed maximum height in a token, and every other sticky element uses
+    that token as its `top` offset (e.g. `--my-shop-sticky-offset`);
+  - **the app shell** — the page scrolls inside a fixed frame; the Luma theme enables it by listing
+    `styles/sticky-appshell.css`.
+- **Products per row** come from the listing's `columns` input, not from CSS (see [Responsive design](/design/responsive)).
+- **Insertions** between products: CSS on `[data-prism-insertion]`, sized with `grid-column: span min(n, var(--prism-cols))`
+  or a style variant. Place an insertion after a product number that every column count divides (e.g. after product 12
+  for 4, 3 and 2 columns), so the rows stay full at every breakpoint. `grid-auto-flow: dense` is not supported in
+  product grids. (The Luma reference places its insertions after products 6 and 8 to demonstrate both a full-row band
+  and a 2 × 2 tile; for a production grid prefer positions such as 12.)
+- Tables, anchors and labels: native HTML is allowed in views; `for`/`aria-controls` references are rewritten per
+  instance by the HUB so two instances never collide.
+
+<Illustration src="/img/illustrations/luma-men-jackets-desktop.png" alt="Category with a sidebar and a two-column insertion" caption="Sidebar layout and a two-column insertion" />

@@ -1,0 +1,8 @@
+- id: hero-winter
+  component: exp.home.hero
+  styleVariant: dark
+  inputs:
+    eyebrow: "Winter"
+    title: "Built for cold mornings"
+    actions:
+      - { label: "Shop jackets", href: =context.routes.category, emphasis: primary }

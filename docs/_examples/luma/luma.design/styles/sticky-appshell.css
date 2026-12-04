@@ -1,0 +1,8 @@
+@media (min-height: 30em) {
+  [data-prism-region="shell"] { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
+  [data-prism-region="top"] { z-index: 20; box-shadow: 0 1px 0 var(--luma-color-line); }
+  [data-prism-region="viewport"] { overflow-y: auto; overscroll-behavior-y: contain; }
+  [data-prism-region="filters"]:has(> [data-prism-style~="sidebar"]) > [data-prism-component="listing.controls"] { position: sticky; top: 1rem; max-height: calc(100% - 2rem); overflow: auto; }
+}
+
+@media (max-width: 700px) and (min-height: 30em) { [data-prism-region="viewport"]:has([data-prism-region="buybox"]) { scroll-padding-bottom: 7.5rem; } }

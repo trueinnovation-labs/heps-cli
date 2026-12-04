@@ -1,0 +1,2 @@
+/* has no effect — private markup of a foreign component; check reports E_CSS_SCOPE */
+[data-prism-component="com.plp.product-card"] .price-wrapper { display: none; }

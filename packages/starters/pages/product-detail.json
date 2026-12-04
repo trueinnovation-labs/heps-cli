@@ -1,0 +1,42 @@
+{
+  "surface": "product-detail",
+  "label": "Product detail",
+  "note": "Product page: product.variants and product.purchase are required (Commerce). Place and style them; never rebuild price, stock or cart.",
+  "layout": {
+    "children": [
+      {
+        "id": "gallery"
+      },
+      {
+        "id": "info"
+      },
+      {
+        "id": "buybox"
+      }
+    ]
+  },
+  "composition": {
+    "gallery": [
+      {
+        "id": "gallery",
+        "capability": "product.gallery"
+      }
+    ],
+    "info": [
+      {
+        "id": "info",
+        "capability": "product.details"
+      }
+    ],
+    "buybox": [
+      {
+        "id": "variants",
+        "capability": "product.variants"
+      },
+      {
+        "id": "purchase",
+        "capability": "product.purchase"
+      }
+    ]
+  }
+}

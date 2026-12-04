@@ -1,0 +1,50 @@
+---
+title: Development workflow
+sidebar_position: 1
+---
+
+# Development workflow
+
+## Your day in four activities
+
+| Activity | Command | How often | In the prototype today |
+|---|---|---|---|
+| start | `npx @heps/cli@latest create project my-shop` · inside the project `npx heps create component …` | once | `create project` ✓ · `create component` — not yet |
+| develop | `npm run dev` · `npm run check` · `npm run build` | constantly | not yet (integrated prototype) |
+| look up | `npx heps inspect` · `npx heps inspect com.plp.product-card --json` · [Component Explorer](/components) | daily | Component Explorer ✓ · `inspect` — not yet |
+| deliver | upload the ZIP in the HUB Marketplace · later `heps package install --dry-run --target dev` | per delivery | simulated |
+
+## The loop
+
+```mermaid
+flowchart TD
+ accTitle: Diagram — The loop
+ A[Customer change request] --> B[Find the file: what do I want to change?]
+ B --> C[Edit YAML or CSS]
+ C --> D[npm run dev: preview with live reload]
+ D --> E[npm run check]
+ E -->|diagnostic with file and position| C
+ E -->|clean| F[Review: interface changes, variants, protected functions]
+ F --> G[npm run build: ZIP for delivery]
+```
+
+[What do I want to change?](/architecture/project-structure#what-do-i-want-to-change) tells you the file. Every
+diagnostic names the file and the position, so the fix is local.
+
+## Offline and connected
+
+| Offline — no HUB needed | Connected — an authorized HUB environment (later) |
+|---|---|
+| create, dev, check, build, inspect (with the pinned catalog) | `inspect --refresh`, `dev --target` (draft preview, read-only), `auth`, package lifecycle |
+
+The HUB stays authoritative: it re-validates on install and alone decides authorization and what goes live.
+
+## Humans and AI agents
+
+The same commands, files and diagnostics for both. Agents read `heps --help --json`, use `--json` and `--dry-run`, and
+stop when the contract is silent. [Automation and non-interactive usage](/reference/automation).
+
+:::info Prototype
+Only `heps create project` is built. `dev`, `check`, `build` and `inspect` answer `E_NOT_AVAILABLE`; delivery is the
+Marketplace upload (simulated in the prototype).
+:::

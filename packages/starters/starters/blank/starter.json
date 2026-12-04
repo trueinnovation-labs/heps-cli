@@ -1,0 +1,17 @@
+{
+  "id": "blank",
+  "order": 3,
+  "label": "Blank Starter",
+  "description": "Minimal package structure with one example component.",
+  "templates": [
+    {
+      "id": "blank",
+      "label": "Blank",
+      "description": "Minimal package structure.",
+      "pages": {
+        "include": []
+      },
+      "shell": false
+    }
+  ]
+}

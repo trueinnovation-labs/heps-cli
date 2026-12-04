@@ -1,0 +1,41 @@
+# Example component "story-teaser" — yours to inspect, change, copy or delete.
+# It shows the parts of an own component:
+#   inputs        content that editors fill in (typed)
+#   settings      options that change the behaviour (schema = the only source of defaults, types, labels)
+#   styleVariants looks that editors may choose; their CSS lives in this component's stylesheet
+#   view          the HTML structure; data-prism-part marks the public parts others may style
+#   examples      per input: sample values for the preview only — never saved as content
+story-teaser:
+  styles: styles/story-teaser.css
+  styleVariants:
+    - { id: emphasized, label: Emphasized }
+    - { id: compact, label: Compact }
+  inputs:
+    image: { type: Asset, examples: [story] }
+    imageAlt: { type: String, examples: ["Trail runner at sunrise"] }
+    title: { type: String, examples: ["Trail stories"] }
+    text: { type: String, examples: ["Three routes, one jacket."] }
+    link: { type: URL, examples: ["/stories/trail"] }
+    linkLabel: { type: String, maxLength: 30, label: Link label, examples: ["Read the story"] }
+  settings:
+    showLink: { type: boolean, default: true, label: Show link }
+  view:
+    element: article
+    attrs: { class: story-teaser }
+    children:
+      - element: img
+        attrs: { src: =asset(input.image), alt: =input.imageAlt, data-prism-part: image }
+      - element: div
+        attrs: { data-prism-part: body }
+        children:
+          - element: h3
+            attrs: { data-prism-part: title }
+            children: [ { text: =input.title } ]
+          - element: p
+            attrs: { data-prism-part: text }
+            children: [ { text: =input.text } ]
+          - if: =settings.showLink
+            then:
+              - element: a
+                attrs: { href: =input.link, data-prism-part: link }
+                children: [ { text: =input.linkLabel } ]

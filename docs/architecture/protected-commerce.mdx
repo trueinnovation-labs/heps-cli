@@ -1,0 +1,52 @@
+---
+title: Protected commerce and rendering responsibilities
+sidebar_label: Protected commerce
+sidebar_position: 9
+---
+
+# Protected commerce and rendering responsibilities
+
+| The HUB renders and guarantees | Your package decides |
+|---|---|
+| prices, stock, variants, add to cart, cart, checkout, payment | where these functions are placed and how their public parts look |
+| media controls (play, pause), zoom dialog | the look of the parts around them |
+| data from Commerce, CMS and DAM | which data a component shows (inputs), within the public context |
+| validation at install, rendering, sanitizing rich text | your files — checked with the same rules |
+
+**Capabilities** are Commerce functions you place by name. **Commerce-owned** means the data and logic come from Commerce; **protected** (marked in the catalog) additionally means the function itself — e.g. add to cart, checkout — can never be replaced or rebuilt, only placed and styled. Capabilities: `product.purchase`, `product.variants`,
+`product.gallery`, `product.details`, `listing.controls`, `listing.items`, `listing.pagination`, `checkout.*`
+([Commerce capabilities](/components)). You place and style them; you never rebuild price, stock or cart. Your CSS must
+never hide mandatory information (price, compare price, size, action, delivery) or block media controls.
+
+## Products inside CMS articles
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — Products inside CMS articles
+ CMS[CMS article] -->|content reference| P["HUB article projection: typed blocks"]
+ P --> B1[block: text]
+ P --> B2[block: image]
+ P --> B3["block: product (product reference)"]
+ B3 --> PR[typed product data]
+ PR --> T[product teaser + protected add to cart]
+```
+
+- A CMS article keeps its text in the CMS. The HUB renders it as typed blocks: text, image, product.
+- A product block stores only a product reference; the HUB resolves it into the product data and renders a normal
+  product teaser with the protected add to cart. An unavailable product leaves no gap and is reported.
+- The **CMS editor** chooses the product. If a landing page has no editorial workflow in your CMS, build it as a HUB composition instead.
+
+## Security boundaries
+
+No package code · an HTML allowlist for views and a stricter profile for rich text · one URL policy · package-relative
+paths only · structural CSS isolation · protected Commerce functions. `heps check` advises; the HUB re-validates at
+install and refuses what fails. These boundaries are design rules; no security certification is claimed.
+
+```mermaid
+flowchart TD
+ accTitle: Diagram — Security boundaries
+ A[edit] --> B[heps check: schema, paths, CSS rules, interface, URLs, rich text]
+ B -->|diagnostic + path| A
+ B --> C[preview from examples]
+ C --> D[install / update: same checks, fail-closed]
+```

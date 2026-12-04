@@ -1,0 +1,99 @@
+---
+title: Introduction
+sidebar_position: 1
+---
+
+# Introduction
+
+## What HEPS Prism is
+
+| Term | What it is |
+|---|---|
+| **HUB** | **HUB XOS — Experience Operating System for Commerce.** The platform that runs storefronts and customer experiences on top of a company's existing systems. It takes products, prices, cart and checkout from the **commerce system**, content from the **CMS**, images and videos from the **DAM** and customer segments from the **CDP**, assembles the pages, renders them and decides which experience each visitor sees. It connects to these systems through adapters; packages never talk to them directly. |
+| **HEPS** | The HUB's standard for **design and page packages**: how an agency describes components, page templates, layouts and styles so that the HUB can validate, install and render them. |
+| **Prism** | The current version of HEPS (contract `prism/1.x`). It replaces the earlier HEPS format; there is no compatibility layer. |
+| **Package** | One folder of HEPS Prism files (YAML + CSS + assets), delivered as one ZIP. A package can be a single component, a theme, a campaign or a complete storefront — always the same format. |
+| **Studio** | The part of the HUB where merchants and editors arrange and edit pages: they fill and change the fields your package releases, and publish. |
+| **Experience Setup** | The part of the HUB where campaigns and experiences are configured: which template and content a category, a campaign or a customer segment (audience) gets, and when. |
+| **Marketplace** | The part of the HUB where an authorized operator uploads, installs and updates packages. Installing never makes anything live — publishing in Studio or Experience Setup does. |
+
+**The problem it solves:** agencies design and build storefront experiences in plain HTML/CSS thinking — without
+touching Commerce logic, without the HUB's source code and without a server of their own — while the company keeps
+control over data, checkout and what goes live.
+
+## Who does what
+
+| The agency develops and delivers | The HUB provides and operates |
+|---|---|
+| the design: tokens, theme, CSS | rendering of the pages for every visitor |
+| page types: templates, layouts, compositions | the data: products, prices, stock, content, assets, segments |
+| own components and the look of the HUB's components | protected Commerce: add to cart, cart, checkout, payment |
+| editor dialogs and what editors may change (policies) | Studio, Experience Setup, Marketplace |
+| one validated package ZIP | validation at install, versioning, publishing, the decision which experience a visitor sees |
+
+**A complete storefront or an Experience?** A **storefront** package defines all shop pages, header, footer and
+navigation. An **Experience** package adds campaign and landing pages to an existing storefront and uses its header,
+footer and navigation. Both are the same package format ([Choose your starter](/get-started/choose-starter)).
+
+## Start here — by role
+
+| You are… | Your question | Start here |
+|---|---|---|
+| **Designer** | What can I design, and how does my design become a Prism project? | [Design foundations](/design/foundations) → [CSS styling guide](/design/css-styling-guide) |
+| **Developer** | How do I create, extend, check and deliver a project? | [Level 1](/get-started/level-1) → [Development workflow](/develop/workflow) |
+| **Project manager** | How is a customer project structured, delivered and accepted? | [Project lifecycle and roles](/get-started/project-lifecycle) |
+| **Architect** | Who owns what, which contracts and boundaries apply? | [How HEPS Prism works](/architecture/overview) |
+| **AI agent** | Where are the rules, examples, interfaces and checks? | [For AI agents](/get-started/for-ai-agents) |
+
+Everyone uses the same pages; there is no separate documentation per role.
+
+**Learn by building:** the three levels build one project, `my-shop`, step by step —
+[Level 1](/get-started/level-1) · [Level 2](/get-started/level-2) · [Level 3](/get-started/level-3).
+**Luma** is a separate, complete reference storefront (a fictional sportswear shop in four packages) used for advanced
+examples ([Package architecture](/architecture/packages)).
+
+## What you need to know beforehand
+
+HTML and CSS. YAML is learned on the way: indentation plus `key: value`. You do **not** need the HUB source code, a
+local HUB, an account or JavaScript.
+
+## Status and versions
+
+This documentation describes the **decided target state** of HEPS Prism and its integration in the HUB. Where the tools
+of the current test phase behave differently, a **Prototype** note says so, right next to the affected step.
+
+| Phase | What exists | Status |
+|---|---|---|
+| Decided | the package model, file formats, CSS rules, field rules, versioning — what this documentation describes | decided |
+| Prototype (0.9.x) | `heps create project`, the starters, this website, example projects checked by a prototype checker | usable now |
+| Integrated prototype | preview, check and build in one project; the interactive component preview | next step |
+| Production | the production validator and renderer, the complete catalog, published npm packages, CLI delivery | later |
+
+| Version you will see | Example | Meaning |
+|---|---|---|
+| tool versions | `@heps/cli 0.9.0`, `@heps/core 0.9.0`, `@heps/starters 0.9.0` | the prototype tools; production tools start at 1.0 |
+| contract version | `contract: prism/1.2` in `package.yaml` | the rules your files follow; independent of all other versions |
+| package version | `version: 0.1.0` (my-shop), `1.1.0` (Luma) | your own package's version (semver) |
+| HUB release | e.g. `2026.12` | the platform's release; independent of your package |
+
+Examples on the [Versioning](/reference/versioning) page such as `@heps/core 1.3.1` are illustrative.
+
+## The contract decides
+
+The binding rules are the **HEPS Prism contract** (specification, schemas, catalog). This website is its public
+explanation; the catalog and the surfaces reach you inside the tools (`@heps/core`, `.heps/catalog.json`). The
+consolidated text and the schemas of the target version follow together. What is public today and what is still open:
+[The contract](/reference/contract). If this documentation and the contract ever differ, the contract wins — and the
+documentation is corrected.
+
+## For project managers
+
+| Question | Answer |
+|---|---|
+| What is delivered? | One **package** ZIP built from the project; larger projects bundle several packages. |
+| Who installs it? | An authorized operator in the HUB Marketplace. Installing never makes anything live — editors publish in Studio / Experience Setup. |
+| What can a merchant change later? | Only what the package releases in `policies.yaml` and `theme.yaml` ([Policies](/develop/policies)). |
+| What stays with the HUB and Commerce? | Prices, stock, cart, checkout, media controls, data — the package places and styles them, never rebuilds them ([Protected commerce](/architecture/protected-commerce)). |
+| How is validity ensured? | `npm run check` runs the same rules the HUB runs at install; the HUB validates again and refuses what fails ([Check, build and deliver](/develop/check-build-deliver)). |
+
+More: [Project lifecycle and roles](/get-started/project-lifecycle).

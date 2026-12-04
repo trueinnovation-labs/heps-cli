@@ -1,0 +1,18 @@
+hero-running:
+  file: luma/home-hero-running.webp
+  type: image/webp
+  source: DAM
+  purpose: Home page hero
+  defaultAlt: Home hero — high performance starts here
+story-autumn:
+  file: luma/magazine-autumn-trends.jpg
+  type: image/jpeg
+  source: DAM
+  purpose: Story teaser Autumn trends
+  defaultAlt: Autumn fashion in the Luma magazine
+story-sustainability:
+  file: luma/magazine-sustainability.jpg
+  type: image/jpeg
+  source: DAM
+  purpose: Story teaser Sustainability
+  defaultAlt: Sustainable materials in the Luma magazine

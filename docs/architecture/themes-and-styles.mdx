@@ -1,0 +1,44 @@
+---
+title: Themes and styles
+sidebar_position: 7
+---
+
+# Themes and styles
+
+Every stylesheet has exactly **one role**, given by where it is referenced:
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — Themes and styles
+ T[templates.yaml] -->|styles: path| TC[template CSS]
+ K[components.yaml] -->|styles: path| KC[component CSS]
+ TH[theme.yaml] -->|styles: paths| GC[theme CSS]
+ TH -->|styleVariants.X.styles| VC[variant CSS for a core/foreign component X]
+ B[HUB build] -->|wraps each file by its role| W["@layer + @scope (generated)"]
+ TC --> B
+ KC --> B
+ GC --> B
+ VC --> B
+```
+
+You write **plain CSS**. The build wraps each file by its role — you never write `@layer` or `@scope` yourself:
+
+| Your file's role | Generated wrap (simplified) | Reaches |
+|---|---|---|
+| theme | `@layer prism.theme { @scope (html) to (<foreign non-parts>) { … } }` | everything except private markup of other packages' components |
+| template | `@layer prism.template { @scope ([data-prism-template=…]) to (<foreign non-parts>) { … } }` | the pages of the templates that reference the file |
+| own component | `@layer prism.component { @scope ([data-prism-component=X]) to (nested components) { … } }` | your component, including its private markup |
+| variant of a core/foreign component | `@layer prism.theme { @scope ([data-prism-component=X]) to (nested components, non-parts) { … } }` | published parts of X only |
+
+<Illustration src="/img/illustrations/css-isolation.svg" source="diagram" alt="Cascade layers core < component < theme < template; a template rule stops at a foreign component's private markup but reaches its published parts" caption="Generated layers and the structural boundary" />
+
+- **Layer order:** `prism.core` < component < theme < template. A template rule beats a theme rule; inside one layer
+  normal specificity applies.
+- **Tokens and inherited properties cross the boundary; selectors do not.** Colour and font set on a page reach nested
+  components — that is intended for theming. Scoping is a styling boundary, not a security sandbox.
+- **Theme** = shared design: tokens, the content grid, shell, shared looks, variants of core components.
+  **Template CSS** = page-specific geometry and look. **Component CSS** = your own component.
+- `prism-c-…`, `prism-t-…`, `prism-s-…` classes are added by the HUB for browser compatibility (a Firefox `@scope`
+  defect); they are not hooks.
+
+Where exactly your CSS goes, with examples: [CSS styling guide](/design/css-styling-guide).

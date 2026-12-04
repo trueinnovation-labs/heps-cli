@@ -1,0 +1,72 @@
+---
+title: Editor dialogs
+sidebar_position: 10
+---
+
+import dialogYaml from '!!raw-loader!../../packages/starters/templates/components/story-teaser/dialog.yaml';
+
+# Editor dialogs
+
+What merchants see in Studio and Experience Setup comes from your component's fields.
+
+1. **Declare the fields** — the `inputs` and `settings` of the component. Each has a type and optional constraints.
+2. **Preview values** — `examples` are for the preview only; content comes from editors. An image is an `Asset`
+   (`asset://…` in content), a list is a `list` field.
+3. **Group the fields** in `dialogs.yaml` (optional — without it Studio derives a dialog):
+
+<CodeBlock language="yaml" title="dialogs.yaml (from the starter)">{dialogYaml}</CodeBlock>
+
+   Exactly one dialog applies per instance: your package's arrangement, else the component owner's, else the derived
+   one — never merged. You may arrange core components' dialogs the same way. An arrangement only groups, orders and
+   adds help or `visibleIf`; it never changes fields, rules or defaults.
+   - an unknown field in an arrangement is reported at install;
+   - placement fields (`styleVariant`, `preset`) can be listed like other fields;
+   - a listed field that is not released stays read-only;
+   - new fields of a core component appear under "More".
+4. **Release the fields** in [`policies.yaml`](/develop/policies).
+5. **What the editor sees:** the released fields, values from the package marked "from package", and the actions
+   replace and reset. On a package update field ids stay stable; a locked field takes the new package value.
+
+## Field notation
+
+Illustrative until the next contract text — the keywords and rules are decided:
+
+```yaml
+inputs:
+  title:    { type: String, maxLength: 80, examples: ["Trail stories"] }
+  startsAt: { type: String, format: date-time }            # with offset: 2026-12-01T10:00:00+01:00
+  price:    { type: Number, minimum: 0, multipleOf: 0.01 } # 19.99 valid, 19.995 invalid
+  tags:     { type: list, items: { enum: [new, sale] }, uniqueItems: true }
+  link:     { type: URL }
+  body:     { type: RichText }
+```
+
+- **Allowed keywords:** `type`, `enum`, `items`, `minItems`, `maxItems`, `uniqueItems`, `minimum`, `maximum`,
+  `multipleOf`, `minLength`, `maxLength`, `pattern` (short), `format` (`date`, `date-time`). Nothing else; no code.
+- **Groups and lists:** a dialog groups fields under labels; a repeating field is a `list` whose `items` describe one
+  entry; editors add and remove entries within `minItems`/`maxItems`.
+- **URLs:** one policy everywhere — accepted `https:`, `mailto:`, `tel:` and same-site relative (`/sale`, `#top`);
+  rejected `javascript:` in any spelling, `data:`, `http:`, protocol-relative `//host` and `/\host`, and links to other sites without `https:`.
+- **Rich text is restricted HTML:** `p strong em a ul ol li br` and `href` on `a`. Everything else (`div`, headings,
+  `style`/`class`/`id`/`data-*`, `target`/`rel`, scripts, SVG, comments, empty or nested links) is rejected with a
+  position, never silently cleaned — at `check`, at install and again when an editor saves. For long CMS articles use a
+  content reference instead.
+- **Video:** `autoplay` is `off` or `muted`.
+
+## Reuse fields with fragments
+
+`fragments.yaml` holds reusable field definitions: a fragment with `field:` defines **one** field, a fragment with
+`fields:` a **group** of fields; components include them where needed. The HUB provides `hub.video` and `hub.playback`.
+
+```yaml
+fragments:
+  link: { fields: { label: { type: String }, href: { type: URL } } }
+  cta:  { fields: { link: { fragment: link }, emphasis: { type: String, enum: [primary, secondary] } } }
+```
+
+Includes may nest; a cycle, an unknown fragment or an oversized expansion is rejected, naming the include chain. A
+fragment cannot be narrowed — if a field needs a different rule, write the field.
+
+:::info Prototype
+The files on this page are decided and checked in the documentation examples; Studio and the dialog view are not part of the offline prototype; the field notation is illustrative until the next contract text.
+:::

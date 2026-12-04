@@ -1,0 +1,62 @@
+---
+title: Project lifecycle and roles
+sidebar_label: For project managers
+sidebar_position: 7
+---
+
+# Project lifecycle and roles
+
+How a customer project with HEPS Prism runs, who does what, and what "done" means at each stage.
+
+## Roles
+
+| Role | Works in | Responsible for |
+|---|---|---|
+| **Designer** | design tool, `styles/*.css`, `theme.yaml` | the visual identity: tokens, theme, the look of pages and components |
+| **Developer** | the project in VS Code | templates, layouts, compositions, own components, dialogs, policies, checking and building the package |
+| **Project manager** | — | scope, starter choice, planning, acceptance, coordination with the platform operator |
+| **Editor** | HUB Studio | filling and changing the released fields, publishing pages |
+| **Experience manager** | HUB Experience Setup | assigning templates and content to campaigns, categories and audiences |
+| **Platform operator** | HUB Marketplace | uploading, installing and updating packages in an HUB environment |
+| **HUB** | — | validation at install, rendering, data, protected Commerce, the experience decision |
+
+## The stages
+
+```mermaid
+flowchart LR
+ accTitle: Diagram — The stages
+ A[1 · Scope and starter] --> B[2 · Design system]
+ B --> C[3 · Components and pages]
+ C --> D[4 · Editorial enablement]
+ D --> E[5 · Quality assurance]
+ E --> F[6 · Package and delivery]
+ F --> G[7 · Installation, configuration, publishing]
+```
+
+| Stage | What happens | Result | Docs |
+|---|---|---|---|
+| 1 · Scope and starter | decide: complete storefront, Experience (campaign pages) or single components; choose the starter | a project created from the starter | [Choose your starter](/get-started/choose-starter) |
+| 2 · Design system | tokens, typography, colours, the theme; variants of HUB components | `theme.yaml`, `styles/theme.css` | [Design](/design/foundations) |
+| 3 · Components and pages | own components, templates, layouts, compositions, page CSS | the page types of the project | [Develop](/develop/workflow) |
+| 4 · Editorial enablement | dialogs (what editors see) and policies (what editors may change) | `dialogs.yaml`, `policies.yaml` | [Editor dialogs](/develop/editor-dialogs), [Policies](/develop/policies) |
+| 5 · Quality assurance | check, preview, accessibility (contrast, focus, zoom, long labels), review of interface changes | a package without diagnostics | [Check, build and deliver](/develop/check-build-deliver) |
+| 6 · Package and delivery | build the ZIP; version it | `dist/<id>-<version>.zip` | [Versioning](/reference/versioning) |
+| 7 · Installation, configuration, publishing | the operator installs; experience managers assign; editors fill and publish | the experience is live | [Experience selection](/architecture/experience-selection) |
+
+Stages 1–6 are agency work; stage 7 needs the platform operator and the merchant's team. Plan that coordination early.
+
+## What "done" means
+
+| Level | Meaning | Shown by |
+|---|---|---|
+| development complete | all agreed page types and components exist | the project files |
+| package valid | the package passes the same checks the HUB runs at install | `npm run check` without errors |
+| visually accepted | the look is accepted on the agreed pages and devices | the preview; real data only on an HUB environment |
+| production ready | installed in the target environment, assigned and published | the HUB (Marketplace, Experience Setup, Studio) |
+
+The offline preview proves structure, CSS and content flow — not real prices, stock or checkout behaviour.
+
+:::info Prototype
+Today you can create projects and read the decided target state on this website. Check, preview and build inside a
+project and the installation path follow with the integrated prototype ([Status and versions](/get-started/introduction#status-and-versions)).
+:::

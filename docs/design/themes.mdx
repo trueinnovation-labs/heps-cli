@@ -1,0 +1,33 @@
+---
+title: Themes
+sidebar_position: 3
+---
+
+import lumaTheme from '!!raw-loader!../_examples/luma/luma.design/theme.yaml';
+import starterTheme from '!!raw-loader!../../packages/starters/starters/full-storefront/files/theme.yaml';
+
+# Themes
+
+The **theme** is the shared design of a package: which stylesheets are global, the design values, which of them
+merchants may change, the breakpoints and the variants of HUB components.
+
+<CodeBlock language="yaml" title="theme.yaml (Full Storefront Starter)">{starterTheme.replaceAll('__PACKAGE__', 'my-shop')}</CodeBlock>
+
+The Luma reference keeps its theme in its own package, `luma.design`, and lists two global stylesheets — one of them is
+the chosen sticky pattern:
+
+<CodeBlock language="yaml" title="luma.design/theme.yaml">{lumaTheme}</CodeBlock>
+
+| Key | Meaning |
+|---|---|
+| `styles` | global stylesheets, by direct path, in order |
+| `settings` | the tokens merchants may change (type and label) |
+| `breakpoints` | your breakpoint names and widths — used by `columns` inputs |
+| `styleVariants` | variants of core or foreign components, each with its own CSS file |
+
+- A package with templates needs a theme. An **Experience** has its own theme for its own pages; it never replaces the
+  storefront's header and footer. Whether an Experience theme may **style** that inherited header and footer is still
+  open in the contract ([The contract](/reference/contract)).
+- One theme per look: put shared looks once in the theme; templates override only what differs.
+
+[Create a theme](/develop/create-theme)

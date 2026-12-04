@@ -1,0 +1,9 @@
+# Editor dialog of story-teaser: how Studio groups its fields. Optional — without it Studio derives a dialog.
+story-teaser:
+  groups:
+    - label: Content
+      fields: [image, imageAlt, title, text]
+    - label: Link
+      fields: [showLink, linkLabel, link]
+    - label: Design
+      fields: [styleVariant]

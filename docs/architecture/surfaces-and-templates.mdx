@@ -1,0 +1,65 @@
+---
+title: Surfaces and templates
+sidebar_position: 4
+---
+
+import lumaTpl from '!!raw-loader!../_examples/luma/luma.storefront/templates.yaml';
+import shells from '!!raw-loader!../_examples/luma/luma.storefront/shells.yaml';
+
+# Surfaces and templates
+
+## Surfaces — the page types
+
+A **surface** is a page type defined by the HUB, not a file. Each surface has a context type: the data the HUB provides
+on that page.
+
+| Surface | Context type | Data on this page |
+|---|---|---|
+| `home` | `HomeContext` | routes, selected products |
+| `category` | `CategoryContext` | routes, the category (title, description), the listing |
+| `product-detail` | `ProductContext` | routes, the product, the product session, related products |
+| `checkout` | `CheckoutContext` | routes, the checkout session |
+| `cart`, `search`, `experience-landing` | not defined yet | you can build these pages from layout, your own components and their inputs; they just get no data context from the HUB yet. Luma's landing page uses a provisional context (`selectedProducts`, `routes`) — see [Package architecture](/architecture/packages) |
+
+Field details: [Expressions and public context](/reference/expressions-and-context).
+
+## How a page gets its URL
+
+A package never defines URLs. The HUB owns routing: category and product URLs come from the commerce system, and the
+HUB maps each request to a surface (a product URL is a `product-detail` page) and — through its experience decision —
+to a template. Inside a package, links are expressions such as `=context.routes.category`; there are no hard-coded
+links. How campaign and landing pages receive their URLs is configured in the HUB and is not part of the package
+contract.
+
+## Templates — the page blueprint
+
+A **template** ties a surface to a layout, a composition and stylesheets. Everything is named explicitly; nothing is
+looked up by convention.
+
+```yaml
+landing-summer:
+  surface: experience-landing        # the page type
+  layout: luma.layouts:page          # regions — from another package
+  composition: landing-summer        # what goes into the regions
+  styles: [styles/landing.css]       # this page's stylesheet, by direct path
+```
+
+- The template id identifies the template inside its package; it is not the URL.
+- `luma.layouts:page` is layout `page` of package `luma.layouts`.
+- Several templates may serve one surface (e.g. `pdp` and `pdp-vip`) — the HUB decides which one a visitor sees
+  ([Experience selection](/architecture/experience-selection)).
+- Each page has four explicit definitions: template, layout, composition, CSS. It is more to write than one file, but
+  every question has one place and every part is reusable.
+
+The complete templates of the Luma reference:
+
+<CodeBlock language="yaml" title="luma.storefront/templates.yaml">{lumaTpl}</CodeBlock>
+
+## Shells — the shared frame
+
+A shell is the frame around every page: header, the main area, footer. Templates without `shell:` use the package's
+`defaultShell`. A reduced frame (e.g. for checkout) is a second shell record:
+
+<CodeBlock language="yaml" title="luma.storefront/shells.yaml">{shells}</CodeBlock>
+
+[Create a template](/develop/create-template)

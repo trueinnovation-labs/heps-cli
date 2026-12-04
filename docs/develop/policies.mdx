@@ -1,0 +1,27 @@
+---
+title: Policies and release options
+sidebar_position: 11
+---
+
+import policies from '!!raw-loader!../_examples/level-2/policies.yaml';
+
+# Policies and release options
+
+Only **released** fields are editable in Studio. Absent = locked.
+
+<CodeBlock language="yaml" title="policies.yaml — home.main (Level 2)">{policies}</CodeBlock>
+
+The key is `<composition>.<region>`; below it, per instance id, the released fields.
+
+| Scope | Where | Releases |
+|---|---|---|
+| package policies | `policies.yaml` | fields of placed instances, per region |
+| core component ceiling | the catalog (`presentationOptions` of the component; not shown in the prototype catalog yet) | the maximum a core component allows — your policy can only stay below it |
+| theme release list | `theme.yaml` `settings` | global design values (tokens) |
+
+**Nested settings** (e.g. `card.preset`, `card.settings.showColors`): a policy only **narrows**, never widens, and
+never releases protected properties or Commerce functions.
+
+:::info Prototype
+The files on this page are decided and checked in the documentation examples; Studio and the editing view are not part of the offline prototype.
+:::

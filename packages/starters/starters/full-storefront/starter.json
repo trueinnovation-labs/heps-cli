@@ -1,0 +1,26 @@
+{
+  "id": "full-storefront",
+  "order": 1,
+  "label": "Full Storefront Starter",
+  "description": "Complete storefront with all shop pages, header, footer, navigation, search and Commerce components.",
+  "templates": [
+    {
+      "id": "empty-storefront",
+      "label": "Empty Storefront",
+      "description": "Full storefront structure without predefined design.",
+      "pages": {
+        "include": [
+          "home",
+          "category",
+          "product-detail",
+          "cart",
+          "checkout",
+          "search",
+          "experience-landing"
+        ]
+      },
+      "shell": true,
+      "examples": true
+    }
+  ]
+}

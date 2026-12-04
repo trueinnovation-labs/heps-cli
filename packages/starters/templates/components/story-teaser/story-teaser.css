@@ -1,0 +1,14 @@
+/* Component stylesheet of story-teaser. The build scopes it to this component; it never reaches inside nested components.
+   :scope = the component's root element. Responsive: one column on small screens, image beside the text from 700px. */
+:scope { display: grid; gap: .75rem; }
+[data-prism-part~="image"] { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+[data-prism-part~="title"] { margin: 0; font-size: 1.25rem; }
+[data-prism-part~="text"] { margin: 0; }
+[data-prism-part~="link"] { font-weight: 600; color: var(--__PACKAGE__-color-accent, #1979c3); }
+@media (min-width: 700px) {
+  :scope { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+/* Style variants (declared in components.yaml) */
+:scope[data-prism-style~="emphasized"] { padding: 1rem; border-radius: 12px; background: var(--__PACKAGE__-color-surface, #f3f5f7); }
+:scope[data-prism-style~="compact"] { grid-template-columns: 1fr; }
+:scope[data-prism-style~="compact"] [data-prism-part~="image"] { aspect-ratio: 16 / 9; }

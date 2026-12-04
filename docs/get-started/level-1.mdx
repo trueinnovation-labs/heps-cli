@@ -1,0 +1,136 @@
+---
+title: "Level 1 — Your first experience"
+sidebar_label: "Level 1 · Your first experience"
+sidebar_position: 4
+---
+
+import heroYaml from '!!raw-loader!../_examples/level-1/home-hero.yaml';
+import brandCss from '!!raw-loader!../_examples/level-1/theme-brand.css';
+import heroCss from '!!raw-loader!../_examples/level-1/hero-parts.css';
+import themeCss from '!!raw-loader!../../packages/starters/starters/full-storefront/files/styles/theme.css';
+import themeYaml from '!!raw-loader!../../packages/starters/starters/full-storefront/files/theme.yaml';
+
+# Level 1 — Your first experience
+
+**Beginner · about 30 minutes.** You create `my-shop`, give it your brand and put a styled hero on the home page.
+
+:::tip What you can run today
+Creating the project works now. The file changes of this level are **checked** (the downloadable result passes the
+prototype checker), but `npm run dev` (preview) and `npm run check` inside your project follow with the integrated
+prototype — until then compare your files with the download, and use the illustrations to see the intended result.
+The downloads contain the files of the project and a `package.json` with the tool versions (`^0.9.0`); there is no
+`node_modules` folder. Running `npm install` in a download needs the published tools, which follow later.
+:::
+
+## What you will build
+
+A home page that opens with the HUB hero in your brand colours and fonts, followed by the example story teaser.
+
+<Illustration src="/img/illustrations/luma-landing-desktop.png" alt="A landing page with a dark hero 'Made for movement' and a story teaser below" caption="A comparable result in the Luma reference project: hero with eyebrow, title and action, story teaser below" />
+
+## What you will learn
+
+- the files of a project and what each one is for;
+- how a **composition** places a component on a page;
+- how **design tokens** carry your brand;
+- how to style a HUB component through its **public parts**.
+
+## Prerequisites
+
+Node.js 22+, VS Code, and the project from [Installation](/get-started/installation) — created with the
+**Full Storefront Starter** and the name `my-shop`.
+
+**Starting state:** the project exactly as the starter creates it — [download `my-shop-start.zip`](pathname:///downloads/my-shop-start.zip).
+
+## Step by step
+
+### 1. Look around
+
+```bash
+cd my-shop && code .
+```
+
+| Open | You see | Why it matters |
+|---|---|---|
+| `templates.yaml` | `home: { surface: home, layout: home, composition: home }` | a template ties a page type to its layout and composition |
+| `layouts.yaml` | `home:` with one region `main` | the regions of the page — no widths, geometry is CSS |
+| `compositions.yaml` | `home: main: - id: story …` | **what** sits in each region, in reading order |
+| `styles/theme.css` | your design tokens on `:scope` | the shared look of the whole shop |
+| `theme.yaml` | which stylesheets are global, which tokens editors may change, breakpoints | the theme's settings (used in Level 2) |
+| `components.yaml` | the example component `story-teaser` | your own components |
+| `dialogs.yaml`, `policies.yaml` | how editors see the fields, what they may change | editing in Studio (Level 2) |
+| `.heps/catalog.json` | the HUB components and Commerce capabilities you can use | also in the [Component Explorer](/components) |
+
+### 2. Put the HUB hero on the home page
+
+The hero is a **core component** of the HUB: you place it and style it, the HUB renders it. Add it at the top of
+`home → main` in `compositions.yaml` (indented under `main:`):
+
+<CodeBlock language="yaml" title="compositions.yaml — home.main, first item">{heroYaml}</CodeBlock>
+
+**Explanation**
+- `id: hero` is the **instance id**. Keep it stable — saved editor values are keyed by composition and instance.
+- `inputs` are the content. `=context.routes.category` is an **expression**: the URL of the category page, provided by
+  the HUB.
+- The order of the list is the reading order on the page. Move the `story` item above the hero and the story comes
+  first — that is all a re-order takes.
+
+### 3. Give the shop your brand
+
+Design values are **CSS custom properties** in your package namespace (`--my-shop-…`), set on `:scope`. The starter
+wrote neutral values:
+
+<CodeBlock language="css" title="styles/theme.css (as created for my-shop)">{themeCss.replaceAll('__PACKAGE__', 'my-shop')}</CodeBlock>
+
+Add your brand at the end of `styles/theme.css`:
+
+<CodeBlock language="css" title="styles/theme.css — add">{brandCss}</CodeBlock>
+
+**Explanation:** `:scope` (not `:root`) is the root of your stylesheet's reach. Everything that reads
+`var(--my-shop-color-accent)` now uses the new colour — your own components and your theme rules.
+[More on tokens](/design/design-tokens).
+
+### 4. Style the hero through its public parts
+
+You cannot change the hero's HTML, but it publishes **parts** — named elements you may style:
+
+<CodeBlock language="css" title="styles/theme.css — add">{heroCss}</CodeBlock>
+
+**Explanation:** `[data-prism-component="exp.home.hero"]` selects the hero, `[data-prism-part~="title"]` one of its
+parts. Selectors that try to reach inside (e.g. `.hero-inner h2`) are rejected by the check — internal markup may change
+in any update. The hero's parts are listed in the [component page](/components/experience/exp.home.hero).
+
+## Expected result
+
+The home page shows the hero with your heading font and accent-coloured primary button, followed by the story teaser
+(comparable to the illustration at the top).
+
+## Verify
+
+```bash
+npm run check        # validates your files with the same rules the HUB uses on install
+```
+
+:::info Prototype
+`npm run check` and `npm run dev` inside your project follow with the integrated prototype. The result of this level
+(download below) has been checked with the prototype checker: 0 errors.
+:::
+
+## Common mistakes
+
+| Mistake | What happens | Fix |
+|---|---|---|
+| the hero item not indented under `main:` | the YAML is invalid or the hero lands in the wrong place | indent `- id: hero` by 4 spaces, like the story item |
+| `:root { … }` instead of `:scope { … }` | `E_CSS_SCOPE` | use `:scope` |
+| `--accent` without your package id | `E_CSS_SCOPE` | `--my-shop-accent` |
+| `[data-prism-component="exp.home.hero"] h1` | `E_CSS_SCOPE` — the hero's inner markup is private | select its parts: `[data-prism-part~="title"]` |
+
+## Complete example
+
+The project after this level: [download `my-shop-level-1.zip`](pathname:///downloads/my-shop-level-1.zip)
+(generated from the files shown on this page; checked, 0 errors).
+
+## Next step
+
+[Level 2 — Your own design](/get-started/level-2): variants, a second hero with a different look, the product card,
+your own component and the editor dialog.

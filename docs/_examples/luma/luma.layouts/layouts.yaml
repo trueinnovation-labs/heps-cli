@@ -1,0 +1,40 @@
+shell:
+  children:
+    - id: top
+      children:
+        - { id: announcement, optional: true }
+        - { id: header }
+    - id: viewport
+      children:
+        - { id: main }
+        - { id: footer }
+page:
+  children:
+    - { id: main }
+editorial-listing:
+  children:
+    - { id: hero }
+    - { id: filters }
+    - { id: listing }
+sidebar-listing:
+  children:
+    - { id: intro }
+    - { id: filters }
+    - { id: listing }
+pdp:
+  children:
+    - { id: gallery }
+    - { id: info }
+    - { id: buybox }
+    - { id: details }
+    - { id: reviews, optional: true }
+    - { id: recommendations, optional: true }
+luma-home:
+  children:
+    - { id: hero }
+    - { id: teasers }
+    - { id: main }
+luma-category-listing:
+  children:
+    - { id: intro }
+    - { id: listing }

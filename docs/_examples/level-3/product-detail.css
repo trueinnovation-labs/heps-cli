@@ -1,0 +1,4 @@
+@media (min-width: 1024px) {
+  [data-prism-region="product-detail"] { display: grid; grid-template-columns: 3fr 2fr; column-gap: 2rem; }
+  [data-prism-region="gallery"] { grid-row: span 2; }
+}

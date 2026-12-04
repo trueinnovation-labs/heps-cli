@@ -1,41 +1,22 @@
 {
-  "name": "@heps/cli",
-  "version": "0.4.0",
-  "description": "HEPS CLI — create, check and build HEPS v2 design packages.",
+  "name": "heps-prism",
+  "private": true,
+  "description": "HEPS Prism — developer kit (prototype 0.9.x) and developer documentation",
   "type": "module",
-  "bin": {
-    "heps": "./bin/heps.js"
-  },
+  "workspaces": ["packages/*", "website"],
+  "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node scripts/clean.mjs && tsc",
-    "test": "npm run build && node --test",
-    "prepublishOnly": "npm run build"
-  },
-  "files": [
-    "bin/",
-    "lib/",
-    "starters/"
-  ],
-  "keywords": [
-    "heps",
-    "commerce",
-    "experience",
-    "theme",
-    "cli"
-  ],
-  "license": "MIT",
-  "engines": {
-    "node": ">=18"
+    "prototype:link": "node scripts/prototype-link.mjs",
+    "docs:dev": "npm run build -w website && npm run serve -w website",
+    "docs:watch": "npm run start -w website",
+    "docs:build": "npm run build -w website",
+    "verify": "node scripts/verify.mjs",
+    "heps": "node packages/cli/bin/heps.js"
   },
   "dependencies": {
-    "@clack/prompts": "^0.9.1",
-    "js-yaml": "^4.3.2",
-    "postcss-selector-parser": "^7.2.1",
-    "yaml": "^2.7.0"
+    "@heps/core": "file:.prototype/heps-core-0.9.0.tgz"
   },
-  "devDependencies": {
-    "@types/js-yaml": "^4.0.9",
-    "@types/node": "^22.0.0",
-    "typescript": "^5.6.0"
+  "overrides": {
+    "@heps/core": "$@heps/core"
   }
 }

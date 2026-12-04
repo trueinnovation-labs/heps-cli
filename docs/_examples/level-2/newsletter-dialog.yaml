@@ -1,0 +1,8 @@
+newsletter-teaser:
+  groups:
+    - label: Content
+      fields: [title, text]
+    - label: Link
+      fields: [linkLabel, link]
+    - label: Design
+      fields: [styleVariant]

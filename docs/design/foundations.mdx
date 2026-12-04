@@ -1,0 +1,46 @@
+---
+title: Design foundations
+sidebar_position: 1
+---
+
+import TokenTable from '@site/src/components/TokenTable';
+import tokens from '@site/../docs/_generated/tokens.json';
+
+# Design foundations
+
+As a designer you control the **visual identity** of a storefront completely — with native CSS, without touching the
+HTML of the HUB's components and without breaking Commerce.
+
+| What you design | Where | Page |
+|---|---|---|
+| colours, typography, spacing (the design tokens) | `styles/theme.css` on `:scope` | [Design tokens](/design/design-tokens) |
+| the shared look of all pages | the theme | [Themes](/design/themes) |
+| where your CSS belongs | theme · template · component · variant file | [CSS styling guide](/design/css-styling-guide) |
+| the look of HUB components | their public parts | [Component anatomy and parts](/design/component-anatomy) |
+| alternative looks merchants can choose | style variants | [Style variants](/design/style-variants) |
+| page layouts and grids | template CSS on the layout's regions | [Layouts and grids](/design/layouts-and-grids) |
+| phones, tablets, desktop | media queries, breakpoints, `columns` | [Responsive design](/design/responsive) |
+| contrast, focus, zoom | every variant and page | [Accessibility](/design/accessibility) |
+
+## A theme, documented
+
+The tokens below are read from the real theme stylesheets at build time — no values are invented here.
+
+### Full Storefront Starter (neutral start values)
+
+<TokenTable tokens={tokens.starter} />
+
+### Luma reference theme
+
+<TokenTable tokens={tokens.luma} />
+
+<Illustration src="/img/illustrations/luma-women-jackets-desktop.png" alt="Luma category page using the Luma tokens" caption="The Luma tokens in use" />
+
+## What is fixed and what is yours
+
+- **Yours:** every colour, font, spacing, radius, shadow, grid and breakpoint; the look of your own components; the
+  look of the HUB components through their parts and published tokens; alternative looks (variants).
+- **Fixed by the HUB:** the markup inside HUB components, the Commerce functions, media controls, and the host values
+  `--hub-*` / `--prism-*` (read-only).
+
+[Design recipes](/design/recipes) solve the most common tasks in a few lines.
