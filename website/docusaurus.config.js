@@ -1,4 +1,6 @@
-// HEPS Prism developer documentation — Docusaurus site. Local build only (no deployment).
+// HEPS Prism developer documentation — Docusaurus site.
+// Local build: http://localhost:3000. Public site: GitHub Pages of this repository (`npm run docs:deploy`,
+// which sets HEPS_SITE_URL / HEPS_BASE_URL and pushes the build to the gh-pages branch).
 import { themes as prismThemes } from "prism-react-renderer";
 
 /** @type {import('@docusaurus/types').Config} */
@@ -6,8 +8,12 @@ export default {
   title: "HEPS Prism",
   tagline: "",
   favicon: "img/favicon.svg",
-  url: "http://localhost:3000",
-  baseUrl: "/",
+  url: process.env.HEPS_SITE_URL || "http://localhost:3000",
+  baseUrl: process.env.HEPS_BASE_URL || "/",
+  organizationName: "trueinnovation-labs",
+  projectName: "heps-cli",
+  deploymentBranch: "gh-pages",
+  trailingSlash: false,
   onBrokenLinks: "throw",
   onBrokenAnchors: "throw",
   markdown: { mermaid: true, hooks: { onBrokenMarkdownLinks: "throw" } },

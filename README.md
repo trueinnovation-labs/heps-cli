@@ -4,6 +4,8 @@
 component templates (`packages/starters`, `@heps/starters`) and the developer documentation (`docs/`, served by the
 Docusaurus site in `website/`). `@heps/core` is a dependency, not part of this repository.
 
+**Documentation:** <https://trueinnovation-labs.github.io/heps-cli/>
+
 ## Run the documentation website locally
 
 Prototype prerequisites: Node.js 22 or later, and the prototype archives (`heps-core-0.9.0.tgz`, …) in a folder —
@@ -30,6 +32,23 @@ HEPS_PRISM_CHECKER=<folder of the prototype checker> npm run verify
 One command: prerequisites → site build with broken-link check → all documentation examples applied to a fresh
 project and checked (0 errors; the negative example must be rejected) → search queries → public-content check.
 The full log is written to `.verify/verify.log`.
+
+## Publish the documentation (GitHub Pages)
+
+The public site is the same Docusaurus build, served by GitHub Pages from the `gh-pages` branch. Publish only a state
+that passed `npm run verify` on `main`:
+
+```bash
+npm run docs:build:pages   # optional: the build with the public address and the /heps-cli/ path, broken-link check
+npm run docs:deploy        # builds with the public address and pushes the result to the gh-pages branch
+```
+
+The build needs the same prerequisites as above (the `@heps/core` prototype archive), so it runs locally, not in CI,
+until the packages are published.
+
+## Earlier versions
+
+The earlier HEPS v2 tool is preserved in the tag `main-pre-prism`.
 
 ## License
 
