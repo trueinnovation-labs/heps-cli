@@ -55,7 +55,7 @@ export default {
         { type: "docSidebar", sidebarId: "reference", label: "Reference", position: "left" },
       ],
     },
-    footer: { style: "light", copyright: "HEPS Prism · prototype documentation · local build" },
+    footer: { style: "light", copyright: "HEPS Prism · prototype documentation" },
     prism: { theme: prismThemes.github, darkTheme: prismThemes.dracula, additionalLanguages: ["bash", "yaml", "json"] },
     mermaid: { theme: { light: "neutral", dark: "dark" } },
     docs: { sidebar: { hideable: true } },
