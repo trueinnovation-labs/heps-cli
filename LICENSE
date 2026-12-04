@@ -1,21 +1,63 @@
-MIT License
+HEPS Prism License
 
-Copyright (c) 2026 HEPS
+Copyright (c) 2026 trueinnovation GmbH & Co. KG. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository is publicly visible. Its software and content are proprietary. Use is permitted only as set out
+below. All rights not expressly granted are reserved.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Scope
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+   This license covers the software and content in this repository authored by trueinnovation GmbH & Co. KG
+   ("Licensor"):
+   - the HEPS Prism command line tool (packages/cli, npm package @heps/cli),
+   - the starters, component templates and examples (packages/starters, npm package @heps/starters, docs/_examples),
+   - the documentation and the documentation website (docs/, website/),
+   - the scripts in this repository.
+
+   Third-party components keep their own licenses (see section 6).
+
+2. Using the tools
+
+   You may install and use the HEPS Prism command line tool to create, check, build and deliver HEPS Prism packages,
+   for your own projects and for your customers' projects, including commercial projects.
+
+3. Starters, templates and examples
+
+   You may copy, modify and use the starters, component templates and examples as part of the HEPS Prism packages
+   you create, for yourself or for your customers, including commercially. The packages you create with them may be
+   delivered to and used by your customers.
+
+4. Documentation
+
+   The documentation is publicly accessible. You may read it and use it to build HEPS Prism packages, and you may
+   quote short excerpts with a reference to the source. Any other reproduction or republication requires the
+   Licensor's prior written consent.
+
+5. Not permitted without the Licensor's prior written consent
+
+   - redistributing, selling, renting or sublicensing the tools, the documentation or this repository as such,
+     in original or modified form;
+   - offering a product or service that substitutes the tools or the HEPS Prism platform, based on this repository;
+   - removing or altering copyright or license notices.
+
+6. Third-party components
+
+   Third-party components used or bundled by the tools (for example npm dependencies) are licensed under their own
+   licenses. Those licenses remain unaffected.
+
+7. Earlier versions
+
+   Versions of this repository published before this license took effect were provided under the MIT License. The
+   rights granted under the MIT License for those versions remain unaffected. This license applies to the versions
+   published from the commit that introduces it onward.
+
+8. No warranty, liability
+
+   The software and content are provided "as is", without warranty of any kind. The Licensor's liability is limited
+   to the extent permitted by applicable law.
+
+9. Applicable law
+
+   The law of the Federal Republic of Germany applies.
+
+Contact for licensing questions: trueinnovation GmbH & Co. KG (https://www.trueinnovation.de/impressum).
