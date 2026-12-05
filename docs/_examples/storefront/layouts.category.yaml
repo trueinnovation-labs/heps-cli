@@ -1,0 +1,5 @@
+category:
+  children:
+    - id: intro
+    - id: filters
+    - id: listing

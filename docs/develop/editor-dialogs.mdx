@@ -12,9 +12,9 @@ What merchants see in Studio and Experience Setup comes from your component's fi
 1. **Declare the fields** — the `inputs` and `settings` of the component. Each has a type and optional constraints.
 2. **Preview values** — `examples` are for the preview only; content comes from editors. An image is an `Asset`
    (`asset://…` in content), a list is a `list` field.
-3. **Group the fields** in `dialogs.yaml` (optional — without it Studio derives a dialog):
+3. **Group the fields** in the component's `dialog.yaml`, named in `component.yaml` with `dialog:` (optional — without it Studio derives a dialog):
 
-<CodeBlock language="yaml" title="dialogs.yaml (from the starter)">{dialogYaml}</CodeBlock>
+<CodeBlock language="yaml" title="components/story-teaser/dialog.yaml (from the starter)">{dialogYaml}</CodeBlock>
 
    Exactly one dialog applies per instance: your package's arrangement, else the component owner's, else the derived
    one — never merged. You may arrange core components' dialogs the same way. An arrangement only groups, orders and

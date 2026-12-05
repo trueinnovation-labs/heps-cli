@@ -46,7 +46,7 @@ flowchart LR
 | remove or rename a part/variant/token/setting, tighten an enum, format or length, make an input required | **major** |
 
 ```text
-error E_INTERFACE_BREAKING  components.yaml:teaser  public part 'title' removed since 1.1.0 — restore it or release a new major version
+error E_INTERFACE_BREAKING  components/teaser/component.yaml:12  public part 'title' removed since 1.1.0 — restore it or release a new major version
 ```
 
 ## Deliver
@@ -60,8 +60,9 @@ storefront.
 :::
 
 :::info Prototype
-`check`, `dev` and `build` inside a project and the Marketplace installation follow in a later prototype step
-(installation is a labelled simulation). The CLI delivery commands (`heps auth`, `heps package …`) and the connected
+`check`, `dev` and `build` work in the prototype with the prototype tools ([Installation](/get-started/installation)):
+`npm run build` checks first, resolves `requires`, writes one ZIP per package and one bundle to `dist/`, and `heps.lock`.
+The Marketplace installation is not part of the prototype. The CLI delivery commands (`heps auth`, `heps package …`) and the connected
 preview (`heps dev --target`) come later.
 
 The examples of this documentation are checked today with a prototype checker. It checks CSS roles, isolation and

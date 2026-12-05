@@ -15,7 +15,7 @@ sidebar_position: 15
 | a reduced checkout frame | `shells.yaml` + template | `secureShell: { layout: shell, composition: secure-shell }`, `shell: secureShell` |
 | a second hero with another look | theme + composition | [Style variants](/design/style-variants) |
 | let editors change a field | `policies.yaml` | add the field to the instance's list |
-| a component from a template | CLI (**not yet** in the prototype — copy the template folder by hand) | `npx heps create component my-banner --from story-teaser` |
+| a component from scratch or from a template | CLI | `npx heps create component my-banner` (empty) · `… --from story-teaser` |
 | reuse a group of fields | `fragments.yaml` | a fragment with `fields:`, included where needed |
 | a VIP product page | templates + CSS | [Audience and category experiences](/develop/audiences-and-categories) |
 | use another vendor's component | `package.yaml` + `vendor/` | `requires`, then `component: acme.reviews:rating` |

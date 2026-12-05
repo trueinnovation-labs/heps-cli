@@ -33,22 +33,23 @@ control over data, checkout and what goes live.
 
 **A complete storefront or an Experience?** A **storefront** package defines all shop pages, header, footer and
 navigation. An **Experience** package adds campaign and landing pages to an existing storefront and uses its header,
-footer and navigation. Both are the same package format ([Choose your starter](/get-started/choose-starter)).
+footer and navigation. Both are the same package format ([Choose your starter](/get-started/more/choose-starter)).
 
 ## Start here — by role
 
 | You are… | Your question | Start here |
 |---|---|---|
 | **Designer** | What can I design, and how does my design become a Prism project? | [Design foundations](/design/foundations) → [CSS styling guide](/design/css-styling-guide) |
-| **Developer** | How do I create, extend, check and deliver a project? | [Level 1](/get-started/level-1) → [Development workflow](/develop/workflow) |
+| **Developer** | How do I create, extend, check and deliver a project? | [Before you start](/get-started/installation) → [Build your storefront](/get-started/storefront) |
 | **Project manager** | How is a customer project structured, delivered and accepted? | [Project lifecycle and roles](/get-started/project-lifecycle) |
 | **Architect** | Who owns what, which contracts and boundaries apply? | [How HEPS Prism works](/architecture/overview) |
 | **AI agent** | Where are the rules, examples, interfaces and checks? | [For AI agents](/get-started/for-ai-agents) |
 
 Everyone uses the same pages; there is no separate documentation per role.
 
-**Learn by building:** the three levels build one project, `my-shop`, step by step —
-[Level 1](/get-started/level-1) · [Level 2](/get-started/level-2) · [Level 3](/get-started/level-3).
+**Learn by building:** [Before you start](/get-started/installation), then [Build your storefront](/get-started/storefront) —
+9 steps from an empty folder to a delivered bundle; you start from a skeleton and only add — the shop grows visibly with every step. Smaller tutorials on a
+single package: [Level 1](/get-started/more/level-1) · [Level 2](/get-started/more/level-2) · [Level 3](/get-started/more/level-3).
 **Luma** is a separate, complete reference storefront (a fictional sportswear shop in four packages) used for advanced
 examples ([Package architecture](/architecture/packages)).
 

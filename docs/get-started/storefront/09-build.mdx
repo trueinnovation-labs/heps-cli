@@ -1,0 +1,74 @@
+---
+title: "Step 9 · Build and deliver"
+sidebar_label: "9 · Build and deliver"
+sidebar_position: 10
+---
+
+# Step 9 of 9 · Build and deliver
+
+| | |
+|---|---|
+| **Goal** | One bundle that contains your storefront and the packages it needs — ready for the HUB Marketplace. |
+| **Who** | Developer · about 2 min |
+| **You start with** | Steps 1–8 done. |
+| **Tools** | `npm run build` checks first, resolves `requires`, writes one ZIP per package, one bundle and `heps.lock`. |
+
+## Why this step
+
+The HUB installs **one file**. The build checks everything once more, resolves `requires` to exact versions and packs your storefront with the packages it needs. `heps.lock` records the versions and content hashes — the same input always gives the same bundle.
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+npm run build
+```
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `dist/<package>-0.1.0.zip` (four) | one artifact per package |
+| `dist/my.storefront-0.1.0.bundle.zip` | the storefront with everything it requires — the file you upload |
+| `heps.lock` | exact versions and content hashes |
+
+## Verify
+
+The output of `npm run build` ends with:
+
+```text
+  my.design                0.1.0    dist/my.design-0.1.0.zip
+  my.layouts               0.1.0    dist/my.layouts-0.1.0.zip
+  my.reviews               0.1.0    dist/my.reviews-0.1.0.zip
+  my.storefront            0.1.0    dist/my.storefront-0.1.0.zip
+  bundle                   dist/my.storefront-0.1.0.bundle.zip
+  lock                              heps.lock
+✓ heps build — 0 errors, 0 warnings (… ms)  [prototype build]
+  Deliver: upload the bundle in the HUB Marketplace (not part of the prototype).
+```
+
+**Terminal 2:** `unzip -l dist/my.storefront-0.1.0.bundle.zip` lists the four package ZIPs and `heps.lock` inside the bundle.
+
+**You should see** in the project folder: `dist/my.storefront-0.1.0.bundle.zip` — the file you upload in the HUB Marketplace — and `heps.lock` with the exact versions and content hashes.
+
+## What you can do now
+
+- deliver a storefront as one checked bundle
+- see in `heps.lock` exactly which versions were delivered
+
+Read more (optional): [Check, build and deliver](/develop/check-build-deliver)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_REQUIRES_UNRESOLVED` / `E_REQUIRES_VERSION` | a package in `requires` is missing or has another version |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [What's next](/get-started/storefront/next-steps)

@@ -1,0 +1,3 @@
+
+/* Product card (HUB component com.plp.product-card) */
+[data-prism-component="com.plp.product-card"] [data-prism-part~="price"] { color: var(--my-color-accent); }

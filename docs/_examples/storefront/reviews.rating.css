@@ -1,0 +1,6 @@
+/* Stylesheet of rating. The build scopes it to this component: it never reaches other components.
+   :scope = the component's root element. Use your package tokens, e.g. var(--my-space, 1.5rem). */
+:scope { display: grid; gap: .25rem; padding: 1rem; border: 1px solid #e7e5e4; border-radius: 8px; }
+[data-prism-part~="title"] { margin: 0; font-size: 1.1rem; }
+[data-prism-part~="stars"] { margin: 0; color: #b45309; letter-spacing: .1em; }
+[data-prism-part~="count"] { margin: 0; font-size: .9rem; color: #57534e; }

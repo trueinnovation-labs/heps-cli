@@ -1,0 +1,28 @@
+---
+title: Troubleshooting
+sidebar_position: 14
+---
+
+# Troubleshooting
+
+Every message names a **code**, a **file** and usually a **line**. In the preview, errors appear as a red banner (the
+last valid page stays visible), warnings as a yellow box at the bottom left. Fix the file, save — the message disappears.
+
+| Message | Meaning | Fix |
+|---|---|---|
+| `E_PROTOTYPE_TOOLS` | the prototype tools are not connected in this terminal | `export HEPS_PROTOTYPE_TOOLS=…` ([Before you start](/get-started/installation)) |
+| `E_YAML_SYNTAX` | the file cannot be read: indentation or a duplicate key | two spaces per level; one key only once |
+| `E_REF_UNRESOLVED` | a name or path points nowhere: layout, composition, stylesheet, style variant | check the spelling; paths are relative to the package and case-sensitive |
+| `E_CSS_SCOPE_ROOT` | `:root`, `html` or `body` in a stylesheet | use `:scope` |
+| `E_CSS_NAMESPACE` | a custom property, `@keyframes` or font family without your namespace | `--my-…` |
+| `E_CSS_SCOPE` | a selector reaches the private markup of another component | style only its published parts |
+| `E_PART_PRIVATE_WRAPPER` | a part inside an element without `data-prism-part` | give the wrapper a part name or remove it |
+| `W_BINDING_UNKNOWN` | the view reads an input or setting that is not declared | check the spelling |
+| `W_UNKNOWN_REFERENCE` | a placed component does not exist | check `component:` — own id, `package:id`, or a catalog id (`npx heps inspect`) |
+| `W_REGION_UNKNOWN` | a composition fills a region the layout does not have | compare with the layout |
+| `W_REQUIRES_MISSING` | a component of another package, but that package is not in `requires` | add it to `package.yaml` |
+
+**Try it once on purpose:** add `:root { color: red; }` to `packages/my.design/styles/theme.css` and save — you see the
+red banner with the file and line; delete the line and save — it disappears.
+
+The preview stopped? Run `npm run dev` again in terminal 1. All codes: [Diagnostics](/reference/diagnostics).

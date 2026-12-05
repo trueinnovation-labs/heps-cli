@@ -1,0 +1,8 @@
+# The theme: global stylesheets, breakpoints and the design values editors may change in Studio.
+# Looks (style variants) of HUB components are declared here too, under styleVariants.
+styles: [styles/theme.css]
+settings:
+  --__NS__-color-accent: { type: color, label: Accent color }
+breakpoints:
+  tablet: 1024
+  mobile: 700

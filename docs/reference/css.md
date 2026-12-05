@@ -34,7 +34,7 @@ sidebar_position: 5
 | theme | `theme.yaml` `styles` | `prism.theme` |
 | variant of a core/foreign component | `theme.yaml` `styleVariants.X.styles` | `prism.theme` (scoped to X, parts only) |
 | template | `templates.yaml` `styles` | `prism.template` |
-| own component | `components.yaml` `styles` | `prism.component` |
+| own component | `component.yaml` `styles` | `prism.component` |
 
 Order: core < component < theme < template. Host values `--hub-*` (e.g. `--hub-inset-bottom`) and `--prism-*`
 (e.g. `--prism-cols`) are read-only. Details: [CSS styling guide](/design/css-styling-guide).

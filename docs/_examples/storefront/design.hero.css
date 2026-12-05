@@ -1,0 +1,5 @@
+
+/* Hero (HUB component exp.home.hero) */
+[data-prism-component="exp.home.hero"] [data-prism-part~="content"] { position: relative; padding: 4rem var(--my-space); color: #fff; }
+[data-prism-component="exp.home.hero"] [data-prism-part~="title"] { font-family: var(--my-font-display); font-size: clamp(2rem, 5vw, 3.5rem); margin: 0 0 1rem; }
+[data-prism-component="exp.home.hero"] [data-prism-part~="action-primary"] { background: var(--my-color-accent); color: #fff; border-radius: 999px; }

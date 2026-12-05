@@ -1,0 +1,4 @@
+home:
+  children:
+    - id: hero
+    - id: content

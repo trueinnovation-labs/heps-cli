@@ -1,0 +1,5 @@
+category:
+  surface: category
+  layout: my.layouts:category
+  composition: category
+  styles: [styles/category.css]

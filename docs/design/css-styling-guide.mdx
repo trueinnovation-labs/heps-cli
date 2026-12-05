@@ -17,9 +17,9 @@ boundaries. This guide explains every construct you use, with a concrete case.
 |---|---|---|---|
 | the whole shop: tokens, fonts, shared looks, HUB components everywhere | `styles/theme.css` | theme | [`theme.yaml` → `styles`](/design/themes) |
 | one page type: its grid, its sections, one instance | `styles/<page>.css` | template | [`templates.yaml` → `styles`](/develop/create-template) |
-| my own component | `styles/<component>.css` | component | [`components.yaml` → `styles`](/develop/create-component) |
+| my own component | `components/<name>/<name>.css` | component | [`component.yaml` → `styles`](/develop/create-component) |
 | an alternative look of a HUB component (a variant) | `styles/variants/<component>.css` | component scope of that component, parts only | [`theme.yaml` → `styleVariants`](/design/style-variants#1-declare-the-variant-where-it-belongs) |
-| an alternative look of my own component | its own stylesheet | component | [`components.yaml` → `styleVariants`](/design/style-variants#1-declare-the-variant-where-it-belongs) |
+| an alternative look of my own component | its own stylesheet | component | [`component.yaml` → `styleVariants`](/design/style-variants#1-declare-the-variant-where-it-belongs) |
 
 ```mermaid
 flowchart TD

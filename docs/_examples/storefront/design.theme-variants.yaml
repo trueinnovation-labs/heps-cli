@@ -1,0 +1,5 @@
+styleVariants:
+  listing.controls:
+    styles: styles/variants/listing-controls.css
+    variants:
+      - { id: sidebar, label: Sidebar }

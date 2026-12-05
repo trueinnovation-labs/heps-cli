@@ -1,0 +1,11 @@
+# Editor dialog of promo-banner: how Studio groups its fields. Optional — without it Studio derives a dialog.
+promo-banner:
+  groups:
+    - label: Content
+      fields: [title, text]
+    - label: Image
+      fields: [showImage, image, imageAlt]
+    - label: Link
+      fields: [linkLabel, link]
+    - label: Design
+      fields: [styleVariant]

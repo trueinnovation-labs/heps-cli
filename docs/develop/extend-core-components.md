@@ -15,7 +15,7 @@ Core components belong to the HUB (`exp.home.hero`, `com.plp.product-card`, …)
 | 3 | **public parts** | `[data-prism-component="exp.home.hero"] [data-prism-part~="title"] { … }` | theme or template CSS |
 | 4 | **presets and settings** | `card: { component: com.plp.product-card, preset: compact }` | composition |
 | 5 | **slots** | replace the hero's primary button by your own component, by **role** (`action-primary`) | composition |
-| 6 | **own presentation** | your own component that uses the same data (and places the protected capability) | `components.yaml` |
+| 6 | **own presentation** | your own component that uses the same data (and places the protected capability) | `components/<name>/` |
 
 ```mermaid
 flowchart LR

@@ -11,7 +11,7 @@ Every stylesheet has exactly **one role**, given by where it is referenced:
 flowchart LR
  accTitle: Diagram — Themes and styles
  T[templates.yaml] -->|styles: path| TC[template CSS]
- K[components.yaml] -->|styles: path| KC[component CSS]
+ K[component.yaml] -->|styles: path| KC[component CSS]
  TH[theme.yaml] -->|styles: paths| GC[theme CSS]
  TH -->|styleVariants.X.styles| VC[variant CSS for a core/foreign component X]
  B[HUB build] -->|wraps each file by its role| W["@layer + @scope (generated)"]

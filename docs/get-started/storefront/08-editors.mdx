@@ -1,0 +1,68 @@
+---
+title: "Step 8 · Release fields to editors"
+sidebar_label: "8 · Release fields to editors"
+sidebar_position: 9
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-08/packages/my.storefront/policies.yaml';
+
+# Step 8 of 9 · Release fields to editors
+
+| | |
+|---|---|
+| **Goal** | Editors may change the texts and the look of the promo banner and the story teaser in Studio — nothing else. |
+| **Who** | Developer, with the merchant · about 5 min |
+| **You start with** | Steps 1–7 done. |
+| **Tools** | `policies.yaml` releases fields per page region and instance. What is not released stays locked. |
+
+## Why this step
+
+After delivery, **editors** change texts and images in Studio — without a developer. You decide **what** they may change: per page region and component instance. Everything not released stays locked, so layout and brand stay intact.
+
+## How
+
+### Change the files
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Create** | `packages/my.storefront/policies.yaml` | releases `promo` and `story` in the home region `content` |
+
+<CodeBlock language="yaml" title="1 · packages/my.storefront/policies.yaml — new file">{f1}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `policies.yaml` (new) | `promo`: title, text, image, link, show image, look; `story`: the same fields of the story teaser |
+
+**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **The prototype does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. Check by hand: every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`). `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+```
+
+**You should see** in the preview: no change — see above.
+
+## What you can do now
+
+- release exactly the fields editors need
+- protect everything else
+
+Read more (optional): [Policies](/develop/policies)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_YAML_SYNTAX` | indentation — compare with the file above |
+| a field is not editable in Studio (later, in the HUB) | the instance id (`promo`, `story`) or the field name differs from the composition or the component |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 9 · Build and deliver](/get-started/storefront/build)

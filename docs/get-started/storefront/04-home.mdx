@@ -1,0 +1,104 @@
+---
+title: "Step 4 · Design the home page"
+sidebar_label: "4 · Design the home page"
+sidebar_position: 5
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-04/packages/my.layouts/layouts.yaml';
+import f2 from '!!raw-loader!../../_generated/storefront/step-04/packages/my.design/styles/theme.css';
+import f3 from '!!raw-loader!../../_generated/storefront/step-04/packages/my.storefront/styles/home.css';
+import f4 from '!!raw-loader!../../_generated/storefront/step-04/packages/my.storefront/compositions.yaml';
+import f5 from '!!raw-loader!../../_generated/storefront/step-04/packages/my.storefront/templates.yaml';
+
+# Step 4 of 9 · Design the home page
+
+| | |
+|---|---|
+| **Goal** | The home page: a full-width hero with your texts, below it the story teaser in a centred column. |
+| **Who** | Developer and designer · about 20 min |
+| **You start with** | Steps 1–3 done. |
+| **Tools** | A page = **template** (names the parts) + **layout** (its regions) + **composition** (what is placed in each region) + **stylesheet** (how the regions are arranged). `npx heps inspect exp.home.hero` lists the hero's inputs and parts (it still shows the older inputs `primaryCta…`/`secondaryCta…` next to the decided `actions` — use `actions`). |
+
+## Why this step
+
+Now the first page gets its form. HEPS describes a page in four parts — each in its own file, so you change one without touching the others:
+
+| Part | Answers | File |
+|---|---|---|
+| **layout** | which regions does the page have? (no widths, no columns) | `my.layouts/layouts.yaml` |
+| **composition** | which component is placed in which region? | `compositions.yaml` |
+| **stylesheet** | how are the regions arranged? | `styles/home.css` |
+| **template** | which layout, composition and stylesheet does the page use? | `templates.yaml` |
+
+The home page already had one region (`content`, with the story teaser). You **add** a second one, `hero`, and place the HUB hero in it.
+
+## How
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Change** | `packages/my.layouts/layouts.yaml` | the home page gets a second region: `hero`, above `content` |
+| 2 | **Change** | `packages/my.design/styles/theme.css` | the look of the HUB hero: title in the display font, the button in your accent colour |
+| 3 | **Create** | `packages/my.storefront/styles/home.css` | how the home regions are arranged: hero full width, content centred |
+| 4 | **Change** | `packages/my.storefront/compositions.yaml` | the HUB hero with your texts in the region `hero` |
+| 5 | **Change** | `packages/my.storefront/templates.yaml` | one line: the home page uses `styles/home.css` |
+
+<CodeBlock language="yaml" metastring="{9}" title="1 · packages/my.layouts/layouts.yaml — complete file · highlighted = new in this step">{f1}</CodeBlock>
+
+<CodeBlock language="css" metastring="{24-27}" title="2 · packages/my.design/styles/theme.css — complete file · highlighted = new in this step">{f2}</CodeBlock>
+
+<CodeBlock language="css" title="3 · packages/my.storefront/styles/home.css — new file">{f3}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{10-18}" title="4 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f4}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{6}" title="5 · packages/my.storefront/templates.yaml — complete file · highlighted = new in this step">{f5}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `layouts.yaml` — `home` | a new region `hero` above `content` |
+| `theme.css` — `exp.home.hero` | the hero's title in the display font, its button in your accent colour — the look of a HUB component belongs to the brand |
+| `styles/home.css` | the hero full width, then a centred content column |
+| `compositions.yaml` — `home` | the HUB hero with your texts in `hero` |
+| `templates.yaml` — `home` | the page uses its stylesheet |
+
+**In the browser — before and after:**
+
+<BeforeAfter before="/img/illustrations/storefront/tutorial/step-03-home.png" after="/img/illustrations/storefront/tutorial/step-04-home.png" beforeLabel="Before this step" afterLabel="After this step" caption="Home: the hero with your texts and the orange button, the story teaser centred below" />
+
+<Illustration src="/img/illustrations/storefront/tutorial/step-04-regions.png" alt="The same page with its regions outlined (for this picture only): the frame (header, main, footer) and the home regions hero and content" caption="The same page with its regions outlined (for this picture only): the frame (header, main, footer) and the home regions hero and content" source="tutorial" />
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+```
+
+**You should see** in the preview: **home**: a full-width hero *Gear for every trail* with an orange button *Shop jackets*; below it the story teaser, centred. (The button links to the category page, which you build in step 6.)
+
+## What you can do now
+
+- build a page from layout, composition, stylesheet and template
+- place a HUB component and fill its inputs
+- arrange regions with CSS, without touching the content
+
+Read more (optional): [Create a template](/develop/create-template) · [Create a layout](/develop/create-layout) · [Create a composition](/develop/create-composition)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `W_REGION_UNKNOWN` | the composition fills a region the layout does not have — save `layouts.yaml` first |
+| the hero is not full width | is `styles/home.css` named in `templates.yaml`? |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 5 · Build your own component](/get-started/storefront/own-component)

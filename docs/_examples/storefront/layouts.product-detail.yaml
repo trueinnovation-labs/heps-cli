@@ -1,0 +1,6 @@
+product-detail:
+  children:
+    - id: gallery
+    - id: info
+    - id: buybox
+    - { id: reviews, optional: true }

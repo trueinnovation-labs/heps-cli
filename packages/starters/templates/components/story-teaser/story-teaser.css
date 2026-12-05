@@ -8,7 +8,7 @@
 @media (min-width: 700px) {
   :scope { grid-template-columns: 1fr 1fr; align-items: center; }
 }
-/* Style variants (declared in components.yaml) */
+/* Style variants (declared in component.yaml) */
 :scope[data-prism-style~="emphasized"] { padding: 1rem; border-radius: 12px; background: var(--__PACKAGE__-color-surface, #f3f5f7); }
 :scope[data-prism-style~="compact"] { grid-template-columns: 1fr; }
 :scope[data-prism-style~="compact"] [data-prism-part~="image"] { aspect-ratio: 16 / 9; }

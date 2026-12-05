@@ -1,6 +1,6 @@
 ---
 title: For AI agents
-sidebar_position: 8
+sidebar_position: 11
 ---
 
 # For AI agents
@@ -17,7 +17,7 @@ what.
 | a component's public interface (parts, variants, settings, input constraints) | the catalog; for your own components the derived manifest of `heps build` |
 | supported expressions and context fields | [Expressions and public context](/reference/expressions-and-context) |
 | the CSS rules and selectors | [CSS reference](/reference/css), [CSS styling guide](/design/css-styling-guide) |
-| checked example projects | the downloads on [Level 1](/get-started/level-1), [Level 2](/get-started/level-2), [Level 3](/get-started/level-3) and the Luma reference |
+| checked example projects | the downloads on [Level 1](/get-started/more/level-1), [Level 2](/get-started/more/level-2), [Level 3](/get-started/more/level-3) and the Luma reference |
 | package ownership boundaries | [Compositions and components](/architecture/compositions-and-components), [Protected commerce](/architecture/protected-commerce) |
 | commands and machine-readable output | [CLI commands](/reference/cli), [Automation](/reference/automation) |
 | diagnostics | [Diagnostics](/reference/diagnostics) — every rule has a code and a path |
@@ -46,6 +46,6 @@ diagnostic's code and path; stop and ask when the contract is silent; never act 
 approval.
 
 :::info Prototype
-`heps check`, `heps build` and `heps inspect` follow with the integrated prototype; the catalog and the documentation
-are available now.
+`heps check`, `heps dev`, `heps inspect` and `heps create component` work in the prototype (`check` and `dev` need the
+prototype tools, see [Before you start](/get-started/installation)); `heps build` follows. All accept `--json`.
 :::

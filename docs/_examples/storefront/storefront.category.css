@@ -1,0 +1,8 @@
+/* Category page geometry: intro on top, filters left, products right; one column on phones. */
+[data-prism-region="category"] { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-areas: "intro intro" "filters listing"; gap: var(--my-space, 1.5rem); padding: var(--my-space, 1.5rem); }
+[data-prism-region="intro"] { grid-area: intro; }
+[data-prism-region="filters"] { grid-area: filters; }
+[data-prism-region="listing"] { grid-area: listing; }
+@media (max-width: 700px) {
+  [data-prism-region="category"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "filters" "listing"; }
+}

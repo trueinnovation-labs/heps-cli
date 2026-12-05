@@ -1,0 +1,13 @@
+home:
+  hero:
+    - id: hero
+      component: exp.home.hero
+      inputs:
+        eyebrow: New season
+        title: Gear for every trail
+        description: Light, tough and made to move.
+        actions:
+          - { label: Shop jackets, href: /category, emphasis: primary }
+  content:
+    - id: story
+      component: story-teaser

@@ -1,0 +1,16 @@
+product-detail:
+  gallery:
+    - id: gallery
+      capability: product.gallery
+  info:
+    - id: info
+      capability: product.details
+  buybox:
+    - id: variants
+      capability: product.variants
+    - id: purchase
+      capability: product.purchase
+  reviews:
+    - id: reviews
+      component: my.reviews:rating
+      inputs: { mode: full }

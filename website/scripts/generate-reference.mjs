@@ -184,7 +184,7 @@ const partsOf = (node, acc = new Set()) => {
   return acc;
 };
 const constraints = (f) => Object.entries(f).filter(([k]) => !["type", "examples", "label", "default"].includes(k)).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(", ");
-for (const id of readdirSync(tplRoot).sort()) {
+for (const id of readdirSync(tplRoot).sort().filter((t) => t !== "empty")) {   // `empty` is the from-scratch skeleton of `heps create component`, not a reusable template
   const files = starters.componentTemplate(id); const doc = parse(files["component.yaml"]); const c = doc[id] ?? Object.values(doc)[0];
   const dialog = files["dialog.yaml"] ? parse(files["dialog.yaml"])?.[id] : undefined; const parts = [...partsOf(c.view)];
   const cssFile = Object.keys(files).find((f) => f.endsWith(".css"));
@@ -199,7 +199,7 @@ for (const id of readdirSync(tplRoot).sort()) {
     + `## Configuration\n\n**Inputs** — content; \`examples\` are preview values only.\n\n` + table(["Input", "Type", "Constraints", "Label", "Examples"], Object.entries(c.inputs ?? {}).map(([k, f]) => [code(k), f.type, constraints(f), f.label, (f.examples ?? []).map((e) => JSON.stringify(e)).join(", ")]))
     + `\n**Settings**\n\n` + table(["Setting", "Type", "Default", "Label"], Object.entries(c.settings ?? {}).map(([k, f]) => [code(k), f.type, f.default === undefined ? "" : JSON.stringify(f.default), f.label]))
     + `\n**Editor dialog**\n\n` + (dialog?.groups ? table(["Group", "Fields"], dialog.groups.map((g) => [g.label, g.fields.map(code).join(", ")])) : "Derived by Studio.\n")
-    + `\n## Examples\n\nIn the template the component is one folder with one file per concern (\`component.yaml\`, \`dialog.yaml\`, \`assets.yaml\`, its CSS). When it is copied into a project, its entries go into the project files \`components.yaml\`, \`dialogs.yaml\` and \`assets.yaml\`.\n\n` + fence("yaml", files["component.yaml"], "component.yaml (template file → goes into components.yaml)") + `\n[Tutorial: Level 1](/get-started/level-1) · [Create a component](/develop/create-component)\n\n`
+    + `\n## Examples\n\nIn the template the component is one folder with one file per concern (\`component.yaml\`, \`dialog.yaml\`, \`assets.yaml\`, its CSS). \`npx heps create component <name> --from <template>\` copies it into your project as \`components/<name>/\` and lists it in \`package.yaml\`; images go into the package's \`assets.yaml\`.\n\n` + fence("yaml", files["component.yaml"], "component.yaml (template file)") + `\n[Tutorial: Level 1](/get-started/more/level-1) · [Create a component](/develop/create-component)\n\n`
     + `## Reference\n\n` + table(["File", "Purpose"], Object.keys(files).sort().map((f) => [code(f), f === "component.yaml" ? "inputs, settings, variants, view" : f.endsWith(".css") ? "the component stylesheet" : f === "dialog.yaml" ? "editor dialog" : f === "assets.yaml" ? "asset ids → files" : "asset file"]))
     + `\n## Boundaries\n\nYours completely once copied: root, parts and private markup. Keep parts outside unpublished wrappers; published parts, variants and input constraints become your public interface.\n`);
 }

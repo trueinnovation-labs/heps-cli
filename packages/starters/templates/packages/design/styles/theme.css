@@ -1,0 +1,9 @@
+/* Theme stylesheet of __ID__. Design values are custom properties in your namespace (--__NS__-…), set on :scope.
+   Style HUB components only through their published parts (npx heps inspect <id>). */
+:scope {
+  --__NS__-color-ink: #222222;
+  --__NS__-color-accent: #1f6feb;
+  --__NS__-space: 1.5rem;
+  font-family: system-ui, sans-serif;
+  color: var(--__NS__-color-ink);
+}

@@ -1,0 +1,5 @@
+promo:
+  file: assets/promo.svg
+  type: image/svg+xml
+  purpose: Image of the promo banner
+  defaultAlt: Hiker in the snow

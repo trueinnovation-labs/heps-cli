@@ -1,0 +1,8 @@
+
+/* Header, navigation and footer: the HUB components shell.header and shell.footer, styled through their parts. */
+[data-prism-component="shell.header"] { display: flex; align-items: center; gap: 2rem; padding: 1rem var(--my-space); border-bottom: 1px solid var(--my-color-line); }
+[data-prism-component="shell.header"] [data-prism-part~="logo"] { font-family: var(--my-font-display); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+[data-prism-component="shell.header"] [data-prism-part~="nav"] { display: flex; gap: 1rem; }
+[data-prism-component="shell.header"] [data-prism-part~="cart"] { margin-inline-start: auto; }
+[data-prism-component="shell.footer"] { margin-top: 3rem; padding: 2rem var(--my-space); border-top: 1px solid var(--my-color-line); background: var(--my-color-surface); }
+[data-prism-component="shell.footer"] [data-prism-part~="legal"] { font-size: .9rem; color: #57534e; }

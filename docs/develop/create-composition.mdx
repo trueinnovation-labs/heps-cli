@@ -29,7 +29,7 @@ A composition says **what** goes into each region of a layout, in reading order.
 - Instances that merchants add in Studio belong to the package that owns the composition.
 
 The complete compositions of the Luma reference — landing, two categories (with insertions) and the product page. Luma
-has its **own** `story-teaser` (in `luma.storefront/components.yaml`), which declares more inputs than the starter's
+has its **own** `story-teaser` (in `luma.storefront/components.yaml` — the reference still uses the aggregated file, see [Project structure](/architecture/project-structure)), which declares more inputs than the starter's
 template — for example `product: ProductRef?` and a slot `extra`:
 
 <CodeBlock language="yaml" title="luma.storefront/compositions.yaml">{lumaComp}</CodeBlock>
