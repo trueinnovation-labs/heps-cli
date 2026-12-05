@@ -1,0 +1,24 @@
+# rating — your own component, started empty. Build it up step by step:
+#   inputs    content that editors fill in (typed); `examples` are sample values for the preview only
+#   settings  options with a default
+#   view      your HTML as a YAML tree; data-prism-part marks the public parts others may style
+#   styles    this component's stylesheet (rating.css in this folder)
+rating:
+  styles: components/rating/rating.css
+  inputs:
+    mode: { type: Enum, values: [summary, full], label: Display, examples: [summary] }
+  view:
+    element: section
+    attrs: { aria-label: Customer reviews }
+    children:
+      - element: h2
+        attrs: { data-prism-part: title }
+        children: [ { text: Customer reviews } ]
+      - element: p
+        attrs: { data-prism-part: stars }
+        children: [ { text: "★★★★½" } ]
+      - if: =input.mode == "full"
+        then:
+          - element: p
+            attrs: { data-prism-part: count }
+            children: [ { text: 128 reviews } ]

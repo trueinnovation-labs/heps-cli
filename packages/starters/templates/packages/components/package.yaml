@@ -1,0 +1,8 @@
+# Package __ID__ — created with heps create package (start content: __CONTENT__).
+# Its CSS namespace is the part of the id before the first dot: --__NS__-….
+id: __ID__
+version: "0.1.0"
+contract: __CONTRACT__
+requires: []
+# Your components: one folder each, listed here explicitly (prototype assumption). Add one: heps create component <name> --package __ID__
+components: []

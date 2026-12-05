@@ -1,0 +1,107 @@
+---
+title: "Step 2 · Create your brand"
+sidebar_label: "2 · Create your brand"
+sidebar_position: 3
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-02/packages/my.design/package.yaml';
+import f2 from '!!raw-loader!../../_generated/storefront/step-02/packages/my.design/styles/theme.css';
+import f3 from '!!raw-loader!../../_generated/storefront/step-02/packages/my.design/theme.yaml';
+import f4 from '!!raw-loader!../../_generated/storefront/step-02/packages/my.storefront/package.yaml';
+
+# Step 2 of 9 · Create your brand
+
+| | |
+|---|---|
+| **Goal** | Your brand — colours, fonts, spacing — in its own package `my.design`. |
+| **Who** | Designer · about 15 min |
+| **You start with** | Step 1 done. |
+| **Tools** | `heps create package` adds a package; `--content design` starts it with a theme. Design values are CSS custom properties in your namespace (`--my-…`, the part of the package id before the dot). |
+
+## Why this step
+
+**Your brand belongs in its own package.** Colours, fonts and spacing are defined once and used by every page — and by every other storefront or campaign of the same customer. When the brand changes, you change one package.
+
+Design values are **custom properties** (`--my-color-accent` …) on `:scope` — "the whole storefront". Everything that reads them follows: your story teaser's link already uses `--my-color-accent`.
+
+Your storefront now uses a second package, so it names it in **`requires`** — that is how a package declares what it is delivered with. You add every dependency yourself, deliberately. (The check warns when a layout or a component of another package is used without `requires`; for the brand's theme the prototype does not warn yet.)
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+npx heps create package my.design --content design
+```
+
+Creates `packages/my.design/` with `package.yaml`, `theme.yaml` and `styles/theme.css`. The command reminds you to name the package in `requires` — you do that below.
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | Keep (shown below) | `packages/my.design/package.yaml` | as created — no change |
+| 2 | **Change** | `packages/my.design/styles/theme.css` | your design values instead of the neutral ones, and the font of headings |
+| 3 | Keep (shown below) | `packages/my.design/theme.yaml` | as created — its stylesheet, breakpoints and the colour editors may change |
+| 4 | **Change** | `packages/my.storefront/package.yaml` | `requires`: your storefront now uses `my.design` |
+
+<CodeBlock language="yaml" title="1 · packages/my.design/package.yaml — as it is now">{f1}</CodeBlock>
+
+<CodeBlock language="css" metastring="{4-8,10,14}" title="2 · packages/my.design/styles/theme.css — complete file · highlighted = new in this step">{f2}</CodeBlock>
+
+<CodeBlock language="yaml" title="3 · packages/my.design/theme.yaml — as it is now">{f3}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{11}" title="4 · packages/my.storefront/package.yaml — complete file · highlighted = new in this step">{f4}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| created `my.design` (`create package`) | the brand, managed independently of the pages |
+| `styles/theme.css` — design values | ink, accent, surface and line colours, radius, spacing and the display font instead of the neutral start values |
+| `styles/theme.css` — headings | `h1`, `h2` in the display font — visible from step 5 (your banner's headline) |
+| `theme.yaml` (as created) | declares the stylesheet, the breakpoints and the colour editors may change in Studio |
+| `requires` in `my.storefront/package.yaml` | the storefront declares that it uses `my.design` |
+
+**In the browser — before and after:**
+
+<BeforeAfter before="/img/illustrations/storefront/tutorial/step-01-home.png" after="/img/illustrations/storefront/tutorial/step-02-home.png" beforeLabel="Before this step" afterLabel="After this step" caption="Home: the story teaser's link changes from blue to your accent colour (orange)" />
+
+You did not touch the story teaser — it changed because its CSS reads `--my-color-accent`. Change the value in `theme.css` once and every place that uses it follows.
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+```
+
+**You should see** in the preview: **home**: the story teaser's link *Read the story* turns from blue to orange (your accent colour). That is the only visible change so far — the other values are used from step 3 on.
+
+## What you can do now
+
+- define a brand as design values and change it in one place
+- release a design value to editors (`settings` in `theme.yaml`)
+- declare a package dependency (`requires`)
+- try it: set `--my-color-accent` to `#0f766e` and save — the link turns green; set it back afterwards
+
+Read more (optional): [Design tokens](/design/design-tokens) · [CSS styling guide](/design/css-styling-guide)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_CSS_NAMESPACE` | a custom property without your namespace — write `--my-…` |
+| `E_CSS_SCOPE_ROOT` | `:root`, `html` or `body` in a stylesheet — use `:scope` |
+| `E_YAML_SYNTAX` in `package.yaml` | the new line under `requires:` needs the same indentation as the one above |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 3 · Header, navigation and footer](/get-started/storefront/header-footer)

@@ -13,7 +13,7 @@ explains it; where the two ever differ, the contract wins and the documentation 
 | Part | What it defines | Publicly available today |
 |---|---|---|
 | Specification | the rules in text: package, templates and shells, layout and responsive geometry, components and data, styling and assets, editor policies, validation and diagnostics | explained on this website; the consolidated text of the target version is not published yet |
-| Schemas | the machine-readable form of every project file (`package.yaml`, `layouts.yaml`, `components.yaml`, …) | not yet — see below |
+| Schemas | the machine-readable form of every project file (`package.yaml`, `layouts.yaml`, `component.yaml`, …) | not yet — see below |
 | Catalog | the core components, Commerce capabilities, their parts and their status | yes — `.heps/catalog.json` in every project and download, and the [Component Explorer](/components); inside `@heps/core` once the tools are published |
 | Surfaces and context types | the page types and the data each one receives | yes — [Surfaces and templates](/architecture/surfaces-and-templates) and [Expressions and context](/reference/expressions-and-context); inside `@heps/core` once the tools are published |
 | Diagnostics | the error codes the checks report | yes — [Diagnostics](/reference/diagnostics) |

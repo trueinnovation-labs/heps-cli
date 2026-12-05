@@ -1,0 +1,10 @@
+/* Stylesheet of promo-banner. The build scopes it to this component: it never reaches other components.
+   :scope = the component's root element. Use your package tokens, e.g. var(--my-space, 1.5rem). */
+:scope { display: grid; gap: 1rem; align-items: center; padding: var(--my-space, 1.5rem); border-radius: var(--my-radius, 10px); background: var(--my-color-surface, #f5f5f4); }
+[data-prism-part~="image"] { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--my-radius, 10px); }
+[data-prism-part~="title"] { margin: 0 0 .5rem; font-size: 1.75rem; }
+[data-prism-part~="text"] { margin: 0 0 1rem; }
+[data-prism-part~="link"] { font-weight: 700; color: var(--my-color-accent, #c2410c); }
+@media (min-width: 700px) { :scope { grid-template-columns: 1fr 1fr; } }
+:scope[data-prism-style~="accent"] { background: var(--my-color-accent, #c2410c); color: #fff; }
+:scope[data-prism-style~="accent"] [data-prism-part~="link"] { color: #fff; }

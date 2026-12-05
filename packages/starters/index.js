@@ -11,6 +11,20 @@ export const contract = pkg.hepsContract.produces;
 export const starters = () => readdirSync(join(root, "starters")).sort().map((d) => ({ dir: join(root, "starters", d), ...json(`starters/${d}/starter.json`) }));
 export const page = (surface) => json(`pages/${surface}.json`);
 export const examplesDir = () => join(root, "templates", "examples");
+/** Start contents for `heps create package` (one package format; the content is only a starting point, not a type). */
+export const PACKAGE_CONTENTS = { empty: "package.yaml only", design: "a theme: theme.yaml + styles/theme.css with design tokens", layouts: "layouts.yaml with one example layout", components: "an empty component list — add components with heps create component" };
+export const packageTemplate = (content) => {
+  const dir = join(root, "templates", "packages", content);
+  const files = {};
+  const walk = (rel) => { for (const f of readdirSync(join(dir, rel))) { const r = rel ? `${rel}/${f}` : f; statSync(join(dir, r)).isDirectory() ? walk(r) : (files[r] = readFileSync(join(dir, r), "utf8")); } };
+  walk("");
+  return files;
+};
+/** The component development templates: id + the first comment line of their component.yaml as description. */
+export const componentTemplates = () => readdirSync(join(root, "templates", "components")).sort().map((id) => {
+  const first = readFileSync(join(root, "templates", "components", id, "component.yaml"), "utf8").split("\n")[0].replace(/^#\s*/, "");
+  return { id, description: first.replace(/__NAME__/g, id) };
+});
 export const componentTemplate = (id) => {
   const dir = join(root, "templates", "components", id);
   const files = {};

@@ -1,0 +1,3 @@
+/* Home page geometry: full-width hero, then a centred content column. */
+[data-prism-region="home"] { display: grid; gap: var(--my-space, 1.5rem); }
+[data-prism-region="content"] { display: grid; gap: var(--my-space, 1.5rem); width: min(72rem, 100% - 2 * var(--my-space, 1.5rem)); margin-inline: auto; }

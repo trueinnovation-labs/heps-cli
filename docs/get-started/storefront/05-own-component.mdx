@@ -1,0 +1,126 @@
+---
+title: "Step 5 · Build your own component"
+sidebar_label: "5 · Build your own component"
+sidebar_position: 6
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-05/packages/my.storefront/assets/promo.svg';
+import f2 from '!!raw-loader!../../_generated/storefront/step-05/packages/my.storefront/assets.yaml';
+import f3 from '!!raw-loader!../../_generated/storefront/step-05/packages/my.storefront/components/promo-banner/component.yaml';
+import f4 from '!!raw-loader!../../_generated/storefront/step-05/packages/my.storefront/components/promo-banner/promo-banner.css';
+import f5 from '!!raw-loader!../../_generated/storefront/step-05/packages/my.storefront/components/promo-banner/dialog.yaml';
+import f6 from '!!raw-loader!../../_generated/storefront/step-05/packages/my.storefront/package.yaml';
+import f7 from '!!raw-loader!../../_generated/storefront/step-05/packages/my.storefront/compositions.yaml';
+
+# Step 5 of 9 · Build your own component
+
+| | |
+|---|---|
+| **Goal** | A promo banner, built by you, on the home page: image, headline, text, link, one setting, one look, an editor dialog. |
+| **Who** | Developer · about 20 min |
+| **You start with** | Steps 1–4 done. |
+| **Tools** | `heps create component` with the **empty** start creates the component folder. The view is your HTML as a YAML tree; `data-prism-part` marks the parts others may style; `examples` are preview values only. |
+
+## Why this step
+
+When no HUB component fits, you build your own. It follows the **same model** as the HUB components, so editors and the HUB treat it the same way:
+
+| Part of the component | What it is for |
+|---|---|
+| `inputs` | the content editors fill in (title, text, image, link) |
+| `settings` | switches (here: show the image or not) |
+| `styleVariants` | looks to choose from (here: `accent`) |
+| `data-prism-part` | the parts others may style |
+| `dialog.yaml` | how its fields are grouped in Studio |
+| `examples` | sample values for the preview only |
+
+The command created an empty start — the comment that explains the parts, the stylesheet and dialog paths and an empty `section`. Everything you write is **added** to it. You see the banner when you place it on the home page — the last file of this step.
+
+**Where the texts come from:** the composition sets no texts, so the preview shows the `examples`. In the HUB, editors fill these fields in Studio — step 8 releases them.
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+npx heps create component promo-banner --package my.storefront
+```
+
+Choose **Empty component — start from scratch** and **Yes** for the editor dialog. It creates `components/promo-banner/` and lists it in `package.yaml`.
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Create** | `packages/my.storefront/assets/promo.svg` | the banner's picture — any image; this one is a simple SVG |
+| 2 | **Change** | `packages/my.storefront/assets.yaml` | the picture gets the id `promo` |
+| 3 | **Change** | `packages/my.storefront/components/promo-banner/component.yaml` | build on the empty start: inputs, a setting, a style variant and the view |
+| 4 | **Change** | `packages/my.storefront/components/promo-banner/promo-banner.css` | its look, incl. the style variant `accent` |
+| 5 | **Change** | `packages/my.storefront/components/promo-banner/dialog.yaml` | how editors see its fields in Studio |
+| 6 | Keep (shown below) | `packages/my.storefront/package.yaml` | as changed by the command — no change |
+| 7 | **Change** | `packages/my.storefront/compositions.yaml` | the banner in the home region `content`, before the story teaser, with the look `accent` |
+
+<CodeBlock language="xml" title="1 · packages/my.storefront/assets/promo.svg — new file">{f1}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{7-11}" title="2 · packages/my.storefront/assets.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{9-19,22-38}" title="3 · packages/my.storefront/components/promo-banner/component.yaml — complete file · highlighted = new in this step">{f3}</CodeBlock>
+
+<CodeBlock language="css" metastring="{3-10}" title="4 · packages/my.storefront/components/promo-banner/promo-banner.css — complete file · highlighted = new in this step">{f4}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{3-11}" title="5 · packages/my.storefront/components/promo-banner/dialog.yaml — complete file · highlighted = new in this step">{f5}</CodeBlock>
+
+<CodeBlock language="yaml" title="6 · packages/my.storefront/package.yaml — as it is now">{f6}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{20-22}" title="7 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f7}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `create component promo-banner` | the component folder, listed in `package.yaml` |
+| `assets/promo.svg` + `assets.yaml` | a picture with the id `promo`, used through `asset(input.image)` |
+| `component.yaml` | inputs, the setting `showImage`, the style variant `accent` and the view |
+| `promo-banner.css` | its layout and the `accent` look (orange background, white text) |
+| `dialog.yaml` | four groups in Studio: Content, Image, Link, Design |
+| `compositions.yaml` — `home` | the banner in the `content` region with `styleVariant: accent` |
+
+**In the browser — before and after:**
+
+<BeforeAfter before="/img/illustrations/storefront/tutorial/step-04-home.png" after="/img/illustrations/storefront/tutorial/step-05-home.png" beforeLabel="Before this step" afterLabel="After this step" caption="Home: your promo banner between the hero and the story teaser" />
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+```
+
+**You should see** in the preview: **home**: between the hero and the story teaser your banner *Winter sale: 30 % off* on an orange background.
+
+## What you can do now
+
+- build a component: inputs, settings, view, parts
+- offer looks as style variants and choose one on the page
+- decide how editors see its fields (dialog)
+
+Read more (optional): [Create a component](/develop/create-component) · [Editor dialogs](/develop/editor-dialogs)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_PART_PRIVATE_WRAPPER` | a part sits inside an element without `data-prism-part` — give the wrapper a part name or remove it |
+| `W_BINDING_UNKNOWN` | `=input.…` or `=settings.…` names something not declared |
+| `W_UNKNOWN_REFERENCE` | `component: promo-banner` must match the id in `component.yaml` |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 6 · Design the category page](/get-started/storefront/category)

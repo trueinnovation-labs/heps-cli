@@ -1,4 +1,4 @@
-# Example component "story-teaser" — yours to inspect, change, copy or delete.
+# Example component "story-teaser" — yours to inspect, change or copy.
 # It shows the parts of an own component:
 #   inputs        content that editors fill in (typed)
 #   settings      options that change the behaviour (schema = the only source of defaults, types, labels)

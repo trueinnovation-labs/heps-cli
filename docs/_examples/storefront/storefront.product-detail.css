@@ -1,0 +1,10 @@
+/* Product page geometry: gallery and info left, the purchase box right (sticky); stacked on phones. */
+[data-prism-region="product-detail"] { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr); grid-template-areas: "gallery buybox" "info buybox" "reviews buybox"; gap: var(--my-space, 1.5rem); padding: var(--my-space, 1.5rem); }
+[data-prism-region="gallery"] { grid-area: gallery; }
+[data-prism-region="info"] { grid-area: info; }
+[data-prism-region="buybox"] { grid-area: buybox; align-self: start; position: sticky; top: 1rem; }
+[data-prism-region="reviews"] { grid-area: reviews; }
+@media (max-width: 700px) {
+  [data-prism-region="product-detail"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "info" "buybox" "reviews"; }
+  [data-prism-region="buybox"] { position: static; }
+}

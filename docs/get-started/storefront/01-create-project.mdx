@@ -1,0 +1,110 @@
+---
+title: "Step 1 · Create the project"
+sidebar_label: "1 · Create the project"
+sidebar_position: 2
+---
+
+# Step 1 of 9 · Create the project
+
+| | |
+|---|---|
+| **Goal** | A storefront skeleton with a live preview: header, navigation, footer and a home page. |
+| **Who** | Developer · about 5 min |
+| **You start with** | An empty folder and the setup from [Before you start](/get-started/installation). |
+| **Tools** | `heps create project` creates the project and installs its tools. `npm run dev` starts the live preview, `npm run check` checks every file. |
+
+## Why this step
+
+You start from a **skeleton**, not from a finished example: the frame every page shares (header, navigation, footer), one page (home) and one example component. Everything it contains stays — each following step **adds** to it. Nothing has to be deleted or renamed later.
+
+The skeleton is **deliberately plain**: what you see at the end is entirely your work. Every step from 2 to 7 makes the shop visibly more finished.
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+mkdir -p ~/heps-acceptance && cd ~/heps-acceptance
+npx --yes --offline --package ~/.heps-prototype/heps-cli-0.9.0.tgz \
+  --package ~/.heps-prototype/heps-core-0.9.0.tgz --package ~/.heps-prototype/heps-starters-0.9.0.tgz \
+  heps create project my-storefront --template storefront-packages
+cd my-storefront
+code .
+```
+
+It creates the project and installs the tools into it; this takes a few seconds. The output names the *Full Storefront Starter*: the skeleton is its prototype template. A line *Update available (simulated …)* is part of the prototype — ignore it.
+
+**Terminal 1:**
+
+```bash
+cd ~/heps-acceptance/my-storefront
+npm run dev
+```
+
+Leave it running. Open the address it prints.
+
+The command created a **skeleton** — only what every storefront needs and keeps. You will add to these files; you never have to delete or rename one.
+
+```text
+my-storefront/
+  packages/
+    my.storefront/            your storefront: pages, own components, page CSS
+      package.yaml            id, version, the packages it uses (requires), its components
+      shells.yaml             the frame of every page: header, main, footer
+      templates.yaml          one line per page — so far: home
+      compositions.yaml       what is placed where: header, footer, and the story teaser on home
+      components/story-teaser/   an example component (component.yaml, CSS, dialog.yaml)
+      assets.yaml, assets/    its image
+    my.layouts/               the page structures (layouts), shared by all pages
+      package.yaml
+      layouts.yaml            the frame (header, main, footer) and the home page (one region: content)
+  .heps/catalog.json          what the HUB offers (core components, Commerce capabilities)
+  .vscode/                    editor settings (see Before you start)
+  package.json                the tools
+  README.md, .gitignore       a short project description; what git ignores (node_modules, dist)
+```
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| created the project `my-storefront` | one folder that holds your packages, the tools and the preview |
+| `my.storefront` | your storefront: the frame, the pages, your components |
+| `my.layouts` | the page structures, kept apart from the pages so other storefronts and campaigns can use them too |
+| started `npm run dev` | a live preview: every save updates the browser, errors appear right there |
+
+**In the browser:**
+
+<Illustration src="/img/illustrations/storefront/tutorial/step-01-home.png" alt="Your starting point: header, story teaser and footer — no design yet" caption="Your starting point: header, story teaser and footer — no design yet" source="tutorial" />
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+```
+
+**You should see** in the preview: At `http://localhost:4321`: the page list shows **home**. It has the header (*my-storefront*, the navigation, *Cart 0*), the story teaser and the footer — all unstyled.
+
+## What you can do now
+
+- create a project and start the live preview
+- find your way around: packages, frame, pages, components
+- see in the browser what every file change does
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_PROTOTYPE_TOOLS` | the variable is missing in this terminal — [Before you start](/get-started/installation) |
+| `port 4321 is in use` | another preview is still running — stop it, or use `npm run dev -- --port 4322` and open that address |
+| `command not found: code` | open the folder in VS Code via *File › Open Folder* |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 2 · Create your brand](/get-started/storefront/brand)

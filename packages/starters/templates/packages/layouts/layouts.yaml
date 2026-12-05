@@ -1,0 +1,5 @@
+# Layouts: region trees only — no widths, no columns. Name the regions; CSS arranges them.
+# Use a layout from another package as  layout: __ID__:<key>  in templates.yaml.
+page:
+  children:
+    - { id: content }

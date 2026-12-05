@@ -175,7 +175,7 @@ export async function createProject(values, positionals) {
   }
   starterId = starterId ?? CREATE_OPTIONS.starter.default;
   const starter = ST[starterId];
-  const template = pickTemplate(starter);
+  const template = pickTemplate(starter) ?? (templateId === undefined ? starter.templates.find((t) => t.default) : undefined);
   if (!template) return emitError(json, "E_INPUT_MISSING", `missing input: template (starter ${starterId} offers ${starter.templates.map((t) => t.id).join(", ")})`, EXIT.usage, { missing: ["template"] });
   pages = pages ?? (template.pages.defaults ?? template.pages.include);
   const order = template.pages.offered ?? template.pages.include;   // the template's own page order

@@ -24,9 +24,13 @@ $ npx @heps/cli@latest create project
 | **Blank Starter** | a minimal package with one example component | a single component or a small extension |
 
 - **"Empty Storefront"** in the CLI output is the name of the Full Storefront Starter's template: all shop pages, with
-  no predefined design. It is not a fourth starter.
+  no predefined design. It is not a fourth starter. Its second template, **"Storefront skeleton in packages"**
+  (`--template storefront-packages`, prototype), is the start of the tutorial [Build your storefront](/get-started/storefront):
+  header, navigation, footer and a home page with the example component, in `packages/<id>/` plus a layout package —
+  the project name's first hyphen becomes a dot (`my-storefront` → `my.storefront`), so the part before the dot is your
+  CSS namespace. No theme and no other pages: you add them step by step ([Working with multiple packages](/develop/multiple-packages)).
 - The starter decides the **initial content only** — every file is yours to change, rename or delete.
-- Every starter contains the example component **`story-teaser`** ([Level 1](/get-started/level-1) starts there).
+- Every starter contains the example component **`story-teaser`** ([Level 1](/get-started/more/level-1) starts there).
 - An Experience never replaces the storefront's header, footer or navigation; it uses the storefront it is installed
   into. Its offline preview shows that storefront from the mock `.heps/preview/storefront-context.yaml`.
 - If a newer compatible CLI or starter version exists, `create project` tells you; it never installs anything into an

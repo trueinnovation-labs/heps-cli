@@ -1,0 +1,5 @@
+product-detail:
+  surface: product-detail
+  layout: my.layouts:product-detail
+  composition: product-detail
+  styles: [styles/product-detail.css]

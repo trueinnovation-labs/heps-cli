@@ -3,16 +3,19 @@
 import { parseArgs } from "node:util";
 import { createProject, CREATE_OPTIONS, STARTER_INFO } from "./create.js";
 import { EXIT, emitError } from "./out.js";
+import { check, dev, build } from "./dev.js";
+import { createComponent, createPackage, inspect, COMPONENT_OPTIONS, PACKAGE_OPTIONS } from "./component.js";
 
 import { readFileSync } from "node:fs";
 const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;   // PROTOTYPE version
 const COMMANDS = {
   "create project": { summary: "Create a new HEPS Prism project", run: createProject, options: CREATE_OPTIONS },
-  "create component": { summary: "Create a component inside the project" },
-  "dev": { summary: "Preview with live reload" },
-  "check": { summary: "Validate the package" },
-  "build": { summary: "Build the package ZIP" },
-  "inspect": { summary: "Look up core components and capabilities" },
+  "create package": { summary: "Add a package to the project (packages/<id>/)", run: createPackage, options: PACKAGE_OPTIONS },
+  "create component": { summary: "Create a component inside the project", run: createComponent, options: COMPONENT_OPTIONS },
+  "dev": { summary: "Preview with live reload", run: dev, options: { port: { type: "string", description: "port of the local preview (default 4321)" }, target: { type: "string", description: "connected preview — later release" } } },
+  "check": { summary: "Validate the package", run: check, options: {} },
+  "build": { summary: "Build the package ZIP", run: build, options: { out: { type: "string", description: "output folder (default dist)" } } },
+  "inspect": { summary: "Look up core components and capabilities", run: inspect, options: {} },
 };
 const DEFERRED = ["auth login", "auth logout", "package install", "package activate", "package deactivate", "package uninstall", "package status", "inspect --refresh", "dev --target"];
 const ERRORS = {
@@ -25,7 +28,7 @@ function helpJson(prefix) {
     tool: "heps", version: VERSION, prototype: true,
     commands: cmds.map(([name, c]) => ({
       name, summary: c.summary, available: !!c.run,
-      arguments: name === "create project" ? [{ name: "<name>", required: false, description: "project name (lowercase letters, digits, hyphens) or `.` for the current empty folder; asked interactively, required without a terminal unless --yes in an empty folder" }] : undefined,
+      arguments: name === "create package" ? [{ name: "<id>", required: true, description: "package id, e.g. my.design (lowercase, dots allowed; the part before the first dot is the CSS namespace)" }] : name === "create project" ? [{ name: "<name>", required: false, description: "project name (lowercase letters, digits, hyphens) or `.` for the current empty folder; asked interactively, required without a terminal unless --yes in an empty folder" }] : undefined,
       options: c.options ? [...Object.entries(c.options).map(([k, o]) => ({ name: `--${k}`, type: o.type, default: o.default, description: o.description, values: o.values })),
         { name: "--json", type: "boolean", description: "machine-readable result on stdout; never asks questions" }] : undefined,
       errors: ERRORS[name],

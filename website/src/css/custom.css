@@ -83,6 +83,9 @@ div[class*="announcementBar_"] { background-color: var(--hub-muted) !important; 
 /* illustrations */
 figure.prism-figure { margin: 1.5rem 0; }
 figure.prism-figure img { border: 1px solid var(--hub-border); max-width: 100%; }
+figure.prism-ba .prism-ba-grid { display: grid; gap: 1rem; }
+figure.prism-ba .prism-ba-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--hub-muted-foreground); margin-bottom: .3rem; }
+figure.prism-ba .prism-ba-after { color: var(--ifm-color-primary); }
 figure.prism-figure figcaption { font-size: .82rem; color: var(--hub-muted-foreground); margin-top: .35rem; }
 
 /* component explorer */

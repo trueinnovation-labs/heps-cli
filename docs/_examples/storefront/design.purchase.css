@@ -1,0 +1,3 @@
+
+/* Purchase box (HUB component product.purchase) */
+[data-prism-component="product.purchase"] [data-prism-part~="action"] { background: var(--my-color-accent); color: #fff; border: 0; border-radius: var(--my-radius); }

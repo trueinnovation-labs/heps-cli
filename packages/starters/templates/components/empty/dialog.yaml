@@ -1,0 +1,3 @@
+# Editor dialog of __NAME__: how Studio groups its fields. Optional — without it Studio derives a dialog.
+empty:
+  groups: []

@@ -1,0 +1,49 @@
+---
+title: Build your storefront
+sidebar_label: Overview
+sidebar_position: 1
+---
+
+# Build your storefront
+
+**In 9 steps from an empty folder to a delivered bundle** — the way an agency builds a customer storefront. You start from a skeleton and only **add**: nothing you create is deleted or renamed later. The shop grows visibly with every step: brand, header and footer, home page, your own component, category page, product page; then editor settings and delivery. Each step
+is one page with the same parts: **Why** this step · **How** (commands and complete files) · **Result** (what changed and why, before/after in the browser) · **Verify** · **What you can do now**. Every file is
+shown complete; after every step `npm run check` reports `0 errors`.
+
+<Illustration src="/img/illustrations/storefront/tutorial/step-05-home.png" alt="The home page you will build" caption="Where you are going: the home page after step 5 (prototype preview, sample data)" source="tutorial" />
+
+**What you will have:** a storefront in four packages, like the [Luma reference](/architecture/packages):
+
+```text
+my-storefront/packages/
+  my.storefront/   pages, own components, page CSS, editor settings
+  my.design/       the brand: tokens, theme, looks of HUB components
+  my.layouts/      page structures shared by all pages
+  my.reviews/      a reusable component package
+```
+
+| Step | | Who | Time |
+|---|---|---|---|
+| 1 | [Create the project](/get-started/storefront/create-project) | Developer | 5 min |
+| 2 | [Create your brand](/get-started/storefront/brand) | Designer | 15 min |
+| 3 | [Header, navigation and footer](/get-started/storefront/header-footer) | Designer | 10 min |
+| 4 | [Design the home page](/get-started/storefront/home) | Developer and designer | 20 min |
+| 5 | [Build your own component](/get-started/storefront/own-component) | Developer | 20 min |
+| 6 | [Design the category page](/get-started/storefront/category) | Developer and designer | 20 min |
+| 7 | [Product page with reviews](/get-started/storefront/product) | Developer and designer | 20 min |
+| 8 | [Release fields to editors](/get-started/storefront/editors) | Developer, with the merchant | 5 min |
+| 9 | [Build and deliver](/get-started/storefront/build) | Developer | 2 min |
+
+**Before step 1:** [Before you start](/get-started/installation) (Node.js, VS Code, the prototype archives and tools).
+
+:::info Prototype
+Everything here runs in the prototype. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
+Experience Setup and the Marketplace installation are not part of it. Two details of the component folders are prototype
+assumptions ([Project structure](/architecture/project-structure)). The prototype does not yet check every contract rule
+(not the fields in dialogs and policies, not the element allowlist in views) — the rules still apply.
+:::
+
+**Downloads:** [the project after step 1](pathname:///downloads/my-storefront-start.zip) ·
+[the complete storefront](pathname:///downloads/my-storefront-complete.zip) — to compare when something differs.
+
+**Start:** [Step 1 · Create the project](/get-started/storefront/create-project)

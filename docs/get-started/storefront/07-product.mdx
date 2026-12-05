@@ -1,0 +1,127 @@
+---
+title: "Step 7 · Product page with reviews"
+sidebar_label: "7 · Product page with reviews"
+sidebar_position: 8
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.layouts/layouts.yaml';
+import f2 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.reviews/package.yaml';
+import f3 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.reviews/components/rating/component.yaml';
+import f4 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.reviews/components/rating/rating.css';
+import f5 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.storefront/package.yaml';
+import f6 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.design/styles/theme.css';
+import f7 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.storefront/styles/product-detail.css';
+import f8 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.storefront/compositions.yaml';
+import f9 from '!!raw-loader!../../_generated/storefront/step-07/packages/my.storefront/templates.yaml';
+
+# Step 7 of 9 · Product page with reviews
+
+| | |
+|---|---|
+| **Goal** | The product page: gallery, details and the protected purchase box from the HUB, and customer reviews from a reusable package `my.reviews`. |
+| **Who** | Developer and designer · about 20 min |
+| **You start with** | Steps 1–6 done. |
+| **Tools** | `create package --content components` starts a component package; `create component … --package` adds a component to it. A component of another package is placed as `package:id`. |
+
+## Why this step
+
+On the product page the **Commerce functions** — gallery, variants, price, *Add to cart* — stay with the HUB: prices, stock and the cart are always right and protected. You **place and style** them.
+
+Customer reviews are useful in many shops. That is why you build them as a **component package** `my.reviews`: versioned on its own, usable by any storefront — like a component of another vendor. Your storefront names it in `requires` and places it as `my.reviews:rating`.
+
+`mode` is an **input**, not a setting, because the page that places the reviews chooses it (`mode: full`). Your brand's heading font reaches your own components; HUB components such as the product title keep their own heading style unless you style their parts.
+
+In the preview, gallery, variants and purchase box are **stand-ins with sample data** (the size appears twice: once in the variants component, once in the purchase box). The reviews show fixed sample text — this tutorial builds the presentation, not a review service.
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+npx heps create package my.reviews --content components
+npx heps create component rating --package my.reviews --yes --no-dialog
+```
+
+The second command creates `components/rating/` and lists it in `my.reviews/package.yaml`.
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Change** | `packages/my.layouts/layouts.yaml` | the product page structure: `gallery`, `info`, `buybox`, optional `reviews` |
+| 2 | Keep (shown below) | `packages/my.reviews/package.yaml` | as created by the two commands — no change |
+| 3 | **Change** | `packages/my.reviews/components/rating/component.yaml` | one input (`mode`) and its view: title, stars, count |
+| 4 | **Change** | `packages/my.reviews/components/rating/rating.css` | its own neutral look |
+| 5 | **Change** | `packages/my.storefront/package.yaml` | `requires`: your storefront now uses `my.reviews` |
+| 6 | **Change** | `packages/my.design/styles/theme.css` | the *Add to cart* button of the HUB purchase box in your accent colour |
+| 7 | **Create** | `packages/my.storefront/styles/product-detail.css` | how the product regions are arranged; the purchase box sticky on wide screens |
+| 8 | **Change** | `packages/my.storefront/compositions.yaml` | the `product-detail` block, incl. `my.reviews:rating` |
+| 9 | **Change** | `packages/my.storefront/templates.yaml` | the product page |
+
+<CodeBlock language="yaml" metastring="{16-21}" title="1 · packages/my.layouts/layouts.yaml — complete file · highlighted = new in this step">{f1}</CodeBlock>
+
+<CodeBlock language="yaml" title="2 · packages/my.reviews/package.yaml — as it is now">{f2}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{8-9,12-24}" title="3 · packages/my.reviews/components/rating/component.yaml — complete file · highlighted = new in this step">{f3}</CodeBlock>
+
+<CodeBlock language="css" metastring="{3-6}" title="4 · packages/my.reviews/components/rating/rating.css — complete file · highlighted = new in this step">{f4}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{12}" title="5 · packages/my.storefront/package.yaml — complete file · highlighted = new in this step">{f5}</CodeBlock>
+
+<CodeBlock language="css" metastring="{32-33}" title="6 · packages/my.design/styles/theme.css — complete file · highlighted = new in this step">{f6}</CodeBlock>
+
+<CodeBlock language="css" title="7 · packages/my.storefront/styles/product-detail.css — new file">{f7}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{42-57}" title="8 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f8}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{12-16}" title="9 · packages/my.storefront/templates.yaml — complete file · highlighted = new in this step">{f9}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `layouts.yaml` — `product-detail` | the regions `gallery`, `info`, `buybox` and the optional `reviews` |
+| created `my.reviews` with `rating` | a reusable component in its own package: input `mode` (`summary`/`full`), its own neutral look |
+| `requires` adds `my.reviews` | the storefront declares the new package |
+| `theme.css` — purchase box | *Add to cart* in your accent colour |
+| `styles/product-detail.css` | gallery and details left, purchase box right and sticky while scrolling; stacked on phones |
+| `compositions.yaml`, `templates.yaml` | the new page with the HUB functions and `my.reviews:rating` (`mode: full`) |
+
+**In the browser:**
+
+<Illustration src="/img/illustrations/storefront/tutorial/step-07-product-detail.png" alt="The new product page: the purchase box on the right, the customer reviews below the product details" caption="The new product page: the purchase box on the right, the customer reviews below the product details" source="tutorial" />
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+```
+
+**You should see** in the preview: **product-detail** (new in the page list): the gallery on the left, the purchase box on the right with an orange *Add to cart*, below the product details the box *Customer reviews* with stars and *128 reviews*.
+
+## What you can do now
+
+- arrange protected Commerce functions without rebuilding them
+- build a component package and use it from another package (`package:id`)
+- show parts of a view only under a condition (`if`)
+
+Read more (optional): [Working with multiple packages](/develop/multiple-packages) · [Protected commerce](/architecture/protected-commerce)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `W_UNKNOWN_REFERENCE … has no component` | `my.reviews:rating` — package id, colon, component id |
+| `W_REQUIRES_MISSING` | `my.reviews` is missing in `requires` |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 8 · Release fields to editors](/get-started/storefront/editors)

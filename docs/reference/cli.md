@@ -21,11 +21,12 @@ The documentation writes `heps <command>` for short; type `npx heps <command>` i
 | Command | Purpose | Local / connected | Important options | Prototype today |
 |---|---|---|---|---|
 | `heps create project [<name>]` | a new project from a starter | local | `--starter`, `--pages`, `--yes`, `--json` | ✓ |
-| `heps create component <name>` | a new component in the project | local | `--from <template>` | not yet |
-| `heps dev` | preview with live reload and continuous check | local; later `--target <env>` = connected draft preview, read-only, never production by default | `--port`, `--open` | not yet |
-| `heps check` | validation, offline and deterministic | local | `--json` | not yet |
-| `heps build` | the package artifact (runs `check` first) | local | `--out` | not yet |
-| `heps inspect [<id>]` | components, parts, variants, tokens, settings from `.heps/catalog.json` | local; later `--refresh --target <env>` | `--json` | not yet |
+| `heps create package <id>` | a new package in `packages/<id>/` (projects in the packages form) | local | `--content empty\|design\|layouts\|components`, `--yes`, `--json` | ✓ |
+| `heps create component <name>` | a new component in the project | local | `--from <template>` (default `empty`), `--yes`, `--no-dialog`, `--json` | ✓ |
+| `heps dev` | preview with live reload and continuous check | local; later `--target <env>` = connected draft preview, read-only, never production by default | `--port` | ✓ with the prototype tools (Python), preview `http://localhost:4321` |
+| `heps check` | validation, offline and deterministic | local | `--json` | ✓ with the prototype tools (Python) |
+| `heps build` | the package artifacts, the bundle and `heps.lock` (runs `check` first) | local | `--out` (default `dist`) | ✓ with the prototype tools |
+| `heps inspect [<id>]` | components, parts, variants, tokens, settings from `.heps/catalog.json` | local; later `--refresh --target <env>` | `--json` | ✓ |
 | `heps auth login\|logout` | connect to an authorized HUB environment | connected (later) | `--target` | later |
 | `heps package install\|activate\|deactivate\|uninstall\|status` | lifecycle through the one HUB installer | connected (later) | `--target`, `--dry-run`, `--allow-live`, `--yes`, `--json` | later |
 

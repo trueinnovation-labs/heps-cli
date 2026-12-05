@@ -1,0 +1,38 @@
+# promo-banner — your own component, started empty. Build it up step by step:
+#   inputs    content that editors fill in (typed); `examples` are sample values for the preview only
+#   settings  options with a default
+#   view      your HTML as a YAML tree; data-prism-part marks the public parts others may style
+#   styles    this component's stylesheet (promo-banner.css in this folder)
+promo-banner:
+  styles: components/promo-banner/promo-banner.css
+  dialog: components/promo-banner/dialog.yaml
+  styleVariants:
+    - { id: accent, label: Accent background }
+  inputs:
+    title: { type: String, maxLength: 60, label: Title, examples: ["Winter sale: 30 % off"] }
+    text: { type: String, maxLength: 140, label: Text, examples: ["Jackets and layers for cold days."] }
+    image: { type: Asset, label: Image, examples: [promo] }
+    imageAlt: { type: String, label: Image description, examples: ["Hiker in the snow"] }
+    link: { type: URL, label: Link, examples: ["/category"] }
+    linkLabel: { type: String, maxLength: 24, label: Link label, examples: ["Shop the sale"] }
+  settings:
+    showImage: { type: boolean, default: true, label: Show image }
+  view:
+    element: section
+    children:
+      - if: =settings.showImage
+        then:
+          - element: img
+            attrs: { src: =asset(input.image), alt: =input.imageAlt, data-prism-part: image }
+      - element: div
+        attrs: { data-prism-part: body }
+        children:
+          - element: h2
+            attrs: { data-prism-part: title }
+            children: [ { text: =input.title } ]
+          - element: p
+            attrs: { data-prism-part: text }
+            children: [ { text: =input.text } ]
+          - element: a
+            attrs: { href: =input.link, data-prism-part: link }
+            children: [ { text: =input.linkLabel } ]

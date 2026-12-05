@@ -24,6 +24,9 @@ npm run docs:dev         # builds the site and serves it at http://localhost:300
 Prerequisites: the steps above (`npm run prototype:link`, `npm install`), Python 3, and the prototype checker folder
 (the folder that contains `werkzeuge/build.py`, provided by your team with the archives).
 
+`heps check`, `heps dev` and `heps build` also need the prototype tools: set `HEPS_PROTOTYPE_TOOLS` to the folder
+that contains `prism_dev.py` (provided with the prototype); without it the CLI stops with `E_PROTOTYPE_TOOLS`.
+
 ```bash
 HEPS_PRISM_CHECKER=<folder of the prototype checker> npm run verify
 # optional: HEPS_PRIVATE_TERMS="term1,term2" adds private terms to the public-content check

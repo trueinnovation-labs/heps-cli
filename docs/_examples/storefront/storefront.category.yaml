@@ -1,0 +1,17 @@
+category:
+  intro:
+    - id: intro
+      component: page-intro
+  filters:
+    - id: controls
+      capability: listing.controls
+      styleVariant: sidebar
+  listing:
+    - id: listing
+      capability: listing.items
+      inputs:
+        session: "=context.listing"
+        card: { component: com.plp.product-card, preset: compact }
+        columns: { default: 3, tablet: 2, mobile: 1 }
+    - id: pagination
+      capability: listing.pagination

@@ -1,0 +1,126 @@
+---
+title: "Step 6 · Design the category page"
+sidebar_label: "6 · Design the category page"
+sidebar_position: 7
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.layouts/layouts.yaml';
+import f2 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.storefront/components/page-intro/component.yaml';
+import f3 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.storefront/components/page-intro/page-intro.css';
+import f4 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.storefront/package.yaml';
+import f5 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.design/styles/variants/listing-controls.css';
+import f6 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.design/theme.yaml';
+import f7 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.design/styles/theme.css';
+import f8 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.storefront/styles/category.css';
+import f9 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.storefront/compositions.yaml';
+import f10 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.storefront/templates.yaml';
+
+# Step 6 of 9 · Design the category page
+
+| | |
+|---|---|
+| **Goal** | The category page: your page heading, the HUB filters as a sidebar, the product list in three columns with prices in your colour. |
+| **Who** | Developer and designer · about 20 min |
+| **You start with** | Steps 1–5 done. |
+| **Tools** | A **style variant** gives a HUB component a look; the brand package declares it, the page chooses it with `styleVariant`. |
+
+## Why this step
+
+The category page is where customers browse. The **HUB delivers the function** — filters, product list, paging (*capabilities*). **You decide** where they sit and how they look.
+
+You add a second page the same way as the first: its layout to `my.layouts`, its composition and template to `my.storefront`, its stylesheet. The *sidebar* look of the filters and the price colour go into the **brand package**: every page and storefront using `my.design` can use them. `preset: compact` asks the HUB for its compact product card (the prototype stand-in looks the same).
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+npx heps create component page-intro --package my.storefront --yes --no-dialog
+```
+
+The heading of the page — no editor dialog.
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Change** | `packages/my.layouts/layouts.yaml` | the category page structure: `intro`, `filters`, `listing` |
+| 2 | **Change** | `packages/my.storefront/components/page-intro/component.yaml` | title and text |
+| 3 | **Change** | `packages/my.storefront/components/page-intro/page-intro.css` | its look |
+| 4 | Keep (shown below) | `packages/my.storefront/package.yaml` | as changed by the command — no change |
+| 5 | **Create** | `packages/my.design/styles/variants/listing-controls.css` | the look *sidebar* of the HUB filters — in the new folder `styles/variants/` |
+| 6 | **Change** | `packages/my.design/theme.yaml` | declares that look (`styleVariants`) |
+| 7 | **Change** | `packages/my.design/styles/theme.css` | prices on the HUB product card in your accent colour |
+| 8 | **Create** | `packages/my.storefront/styles/category.css` | how the category regions are arranged |
+| 9 | **Change** | `packages/my.storefront/compositions.yaml` | the `category` block: heading, filters (look `sidebar`), product list with 3 / 2 / 1 columns |
+| 10 | **Change** | `packages/my.storefront/templates.yaml` | the category page |
+
+<CodeBlock language="yaml" metastring="{11-15}" title="1 · packages/my.layouts/layouts.yaml — complete file · highlighted = new in this step">{f1}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{8-10,13-21}" title="2 · packages/my.storefront/components/page-intro/component.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
+
+<CodeBlock language="css" metastring="{3-4}" title="3 · packages/my.storefront/components/page-intro/page-intro.css — complete file · highlighted = new in this step">{f3}</CodeBlock>
+
+<CodeBlock language="yaml" title="4 · packages/my.storefront/package.yaml — as it is now">{f4}</CodeBlock>
+
+<CodeBlock language="css" title="5 · packages/my.design/styles/variants/listing-controls.css — new file">{f5}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{9-13}" title="6 · packages/my.design/theme.yaml — complete file · highlighted = new in this step">{f6}</CodeBlock>
+
+<CodeBlock language="css" metastring="{29-30}" title="7 · packages/my.design/styles/theme.css — complete file · highlighted = new in this step">{f7}</CodeBlock>
+
+<CodeBlock language="css" title="8 · packages/my.storefront/styles/category.css — new file">{f8}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{25-41}" title="9 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f9}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{7-11}" title="10 · packages/my.storefront/templates.yaml — complete file · highlighted = new in this step">{f10}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `layouts.yaml` — `category` | the regions `intro`, `filters`, `listing` |
+| `page-intro` component | the page heading *Jackets* with a short text |
+| `styles/variants/listing-controls.css` + `theme.yaml` | the look *sidebar* of the HUB filters, declared in `my.design` |
+| `theme.css` — product card | prices in your accent colour |
+| `styles/category.css` | heading on top, filters left (15rem), products right; one column on phones |
+| `compositions.yaml`, `templates.yaml` | the new page: heading, filters with `styleVariant: sidebar`, product list with 3 / 2 / 1 columns |
+
+**In the browser:**
+
+<Illustration src="/img/illustrations/storefront/tutorial/step-06-category.png" alt="The new category page: your heading, the filters as a sidebar, three columns, orange prices" caption="The new category page: your heading, the filters as a sidebar, three columns, orange prices" source="tutorial" />
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+```
+
+**You should see** in the preview: **category** (new in the page list): the heading *Jackets*, the filters in a column on the left, products in three columns, prices in orange.
+
+## What you can do now
+
+- add a page: layout, composition, stylesheet, template
+- give a HUB component a look of your own (style variant) and reuse it
+- set columns per breakpoint and build a responsive grid
+
+Read more (optional): [Style variants](/design/style-variants) · [Layouts and grids](/design/layouts-and-grids)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_REF_UNRESOLVED … style variant 'sidebar' is not declared` | the variant file or its declaration in `my.design/theme.yaml` is missing |
+| `W_REGION_UNKNOWN` | save `layouts.yaml` before `compositions.yaml` |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 7 · Product page with reviews](/get-started/storefront/product)

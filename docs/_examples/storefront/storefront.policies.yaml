@@ -1,0 +1,5 @@
+# What editors may change in Studio (only released fields are editable).
+home.content:
+  fields:
+    promo: [title, text, image, imageAlt, link, linkLabel, showImage, styleVariant]
+    story: [image, imageAlt, title, text, link, linkLabel, showLink, styleVariant]

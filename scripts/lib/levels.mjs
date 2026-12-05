@@ -1,12 +1,30 @@
 // Shared: applies the documented example files of one learning level to a project folder (used by verify and export).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+const CLI = new URL("../../packages/cli/bin/heps.js", import.meta.url).pathname;
 const rd = (f) => readFileSync(f, "utf8");
 const indent = (t, n) => t.trimEnd().replace(/^/gm, " ".repeat(n)) + "\n";
-export function applyLevel(ex, level, P) {
+export function applyLevel(ex, level, P, onCheckpoint) {
   const dir = join(ex, level);
+  let touched = [];                                           // files changed since the last checkpoint (in order)
   for (const o of JSON.parse(rd(join(dir, "apply.json")))) {
-    const target = join(P, o.file); const text = rd(join(dir, o.from));
+    if (o.op === "checkpoint") { if (onCheckpoint) onCheckpoint(o.name, touched); touched = []; continue; }   // the documented state after one step
+    if (o.op === "run") {                         // a documented CLI command, run for real (heps create package / component)
+      const r = spawnSync("node", [CLI, ...o.args], { cwd: P, encoding: "utf8" });
+      if (r.status !== 0) throw new Error(`${level}: heps ${o.args.join(" ")} failed: ${r.stderr || r.stdout}`);
+      continue;
+    }
+    const target = join(P, o.file);
+    if (o.op === "show") {                         // a file a command wrote, shown unchanged on the page
+      if (!touched.some((t) => t.file === o.file)) touched.push({ file: o.file, removed: false, before: rd(target) });
+      continue;
+    }
+    const seen = touched.find((t) => t.file === o.file);
+    if (!seen) touched.push({ file: o.file, removed: o.op === "remove", before: existsSync(target) ? rd(target) : null });   // state before this step
+    else if (o.op === "remove") seen.removed = true;
+    if (o.op === "remove") { if (existsSync(target)) rmSync(target); continue; }   // a file that moves to another package
+    const text = rd(join(dir, o.from));
     let cur = existsSync(target) ? rd(target) : "";
     if (o.op === "put") { mkdirSync(join(target, ".."), { recursive: true }); cur = text; }
     else if (o.op === "append") {

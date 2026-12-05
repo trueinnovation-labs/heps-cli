@@ -51,24 +51,22 @@ const c = run("node", [join(root, "packages/cli/bin/heps.js"), "create", "projec
 const P = join(work, "my-shop");
 const rd = (f) => readFileSync(f, "utf8");
 const walkAll = (d, acc = []) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walkAll(p, acc) : acc.push(p); } return acc; };
-const check = (dir, shim = false) => {
-  const r = mkdtempSync(join(tmpdir(), "heps-check-"));
-  if (shim) {                              // prototype checker limit: it still knows listing.controls as listing.filters
-    cpSync(dir, r, { recursive: true });
-    const walkFix = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walkFix(p); else if (/\.(ya?ml|css)$/.test(f)) writeFileSync(p, rd(p).replaceAll("listing.controls", "listing.filters").replaceAll("listing-controls", "listing-filters").replaceAll('[data-prism-component="product.gallery"] [data-prism-part~="main"]', '[data-prism-component="product.gallery"] [data-prism-part~="image"]').replaceAll('[data-prism-component="product.gallery"] [data-prism-part~="thumbs"]', '[data-prism-component="product.gallery"] [data-prism-part~="image"]')); if (f.includes("listing-controls")) cpSync(p, join(d, f.replace("listing-controls", "listing-filters"))); } };
-    walkFix(r);
-  } else cpSync(dir, join(r, "my-shop"), { recursive: true });
-  const o = run("python3", ["werkzeuge/build.py", r, "--check-only"], { cwd: checker, env: { ...process.env, PRISM_DIST: mkdtempSync(join(tmpdir(), "heps-dist-")) } });
+// The examples are checked with the same prototype tools as `heps check` (they normalize component folders and map the two
+// earlier checker names): HEPS_PROTOTYPE_TOOLS, or the tools folder next to the checker.
+const toolsDir = process.env.HEPS_PROTOTYPE_TOOLS || (checker ? join(checker, "..", "..", "06-integrated", "werkzeuge") : "");
+const check = (dir) => {
+  const o = run("python3", [join(toolsDir, "prism_dev.py"), "check", dir]);
   const out = (o.stdout ?? "") + (o.stderr ?? "");
-  const m = out.match(/(\d+) stylesheets?, (\d+) templates?, (\d+) errors?, (\d+) warnings?/);
-  return { out, sheets: m && +m[1], templates: m && +m[2], errors: m ? +m[3] : -1, warnings: m ? +m[4] : -1 };
+  let r = null; try { r = JSON.parse((o.stdout || "").trim().split("\n").pop()); } catch { /* reported below */ }
+  const d = r?.diagnostics ?? [];
+  return { out, packages: r?.packages?.length ?? 0, errors: r ? d.filter((x) => x.level === "error").length : -1, warnings: r ? d.filter((x) => x.level === "warning").length : -1 };
 };
 if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
   for (const level of ["level-1", "level-2", "level-3"]) {
     try {
       applyLevelTo(ex, level, P);
       const r = check(P);
-      step(`examples: ${level} complete state passes the prototype checker`, r.errors === 0 && r.warnings === 0, `${r.sheets} stylesheets, ${r.templates} templates, ${r.errors} errors, ${r.warnings} warnings`);
+      step(`examples: ${level} complete state passes the prototype check`, r.errors === 0 && r.warnings === 0, `${r.errors} errors, ${r.warnings} warnings`);
     } catch (e) { step(`examples: ${level}`, false, String(e.message)); }
   }
   const neg = join(work, "neg"); cpSync(P, neg, { recursive: true });
@@ -76,8 +74,30 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
   const n = check(neg);
   step("examples: negative example is rejected with E_CSS_SCOPE", n.errors > 0 && /E_CSS_SCOPE\b/.test(n.out), `${n.errors} errors`);
 } else step("examples: fresh project", false, "project creation failed — see .verify/verify.log");
-const l = check(join(ex, "luma"), true);
-step("examples: Luma reference project (4 packages) passes the prototype checker", l.errors === 0 && l.warnings === 0, `${l.sheets} stylesheets, ${l.templates} templates, ${l.errors} errors, ${l.warnings} warnings (checker name shim: listing.controls, gallery parts main/thumbs)`);
+// the end-to-end storefront of "Build your own storefront": 4 packages, checked and built
+{
+  const sw = mkdtempSync(join(tmpdir(), "heps-sf-"));
+  run("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-storefront", "--template", "storefront-packages", "--yes", "--no-install"], { cwd: sw, env: { ...process.env, HEPS_PROTOTYPE_HOME: home } });
+  const SP = join(sw, "my-storefront");
+  try {
+    // the documented CLI commands (create package / create component) run for real inside the steps (op "run" in apply.json)
+    const broken = [];
+    applyLevelTo(ex, "storefront", SP, (name) => { const c = check(SP); if (c.errors !== 0 || c.warnings !== 0) broken.push(`${name}: ${c.errors} errors, ${c.warnings} warnings`); });
+    if (broken.length) throw new Error(`intermediate states must check clean — ${broken.join("; ")}`);
+    // the workflow only adds: no step deletes a file
+    const ops = JSON.parse(rd(join(ex, "storefront", "apply.json")));
+    if (ops.some((o) => o.op === "remove")) throw new Error("a tutorial step deletes a file — the workflow must only add");
+    const r = check(SP);
+    const b = run("python3", [join(toolsDir, "prism_dev.py"), "build", SP, join(SP, "dist")]);
+    let br = null; try { br = JSON.parse((b.stdout || "").trim().split("\n").pop()); } catch { /* reported below */ }
+    step("examples: Build your storefront (9 steps, 4 packages) — every step checks clean, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
+      `${r.packages} packages, ${r.errors} errors, ${r.warnings} warnings; build ${br?.ok ? "ok" : "failed"}: ${(br?.packages ?? []).length} package artifacts, ${(br?.bundles ?? []).length} bundle, heps.lock`);
+  } catch (e) { step("examples: own storefront", false, String(e.message)); }
+}
+const lp = mkdtempSync(join(tmpdir(), "heps-luma-")); cpSync(join(ex, "luma"), join(lp, "packages"), { recursive: true });
+mkdirSync(join(lp, ".heps"), { recursive: true }); if (existsSync(join(P, ".heps", "catalog.json"))) cpSync(join(P, ".heps", "catalog.json"), join(lp, ".heps", "catalog.json"));
+const l = check(lp);
+step("examples: Luma reference project (4 packages) passes the prototype check", l.errors === 0 && l.warnings === 0, `${l.packages} packages, ${l.errors} errors, ${l.warnings} warnings (the prototype checker maps listing.controls and the gallery parts main/thumbs to its earlier names)`);
 // Expression paths in the examples must stay inside the public context (the prototype checker does not check them).
 const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout)$/;
 const badPaths = [];

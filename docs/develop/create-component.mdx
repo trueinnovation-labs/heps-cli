@@ -14,25 +14,34 @@ import assetsYaml from '!!raw-loader!../../packages/starters/templates/component
 Your own (custom) components follow **the same model as the HUB's core components**: inputs, settings, a view, parts,
 variants. You bring HTML and CSS; the view is your HTML as a small YAML tree.
 
-## From a component template
+## Create it
 
 ```bash
-npx heps create component hero-banner              # searchable list of component templates
-npx heps create component hero-banner --from hero  # direct
+npx heps create component hero-banner                      # asks: empty component or a template, editor dialog yes/no
+npx heps create component hero-banner --yes                # empty component, with editor dialog — start from scratch
+npx heps create component trail-story --from story-teaser  # from a component template
 ```
 
-It adds the component to `components.yaml`, its CSS to `styles/hero-banner.css` and an optional dialog. Templates are
-listed in the [Component Explorer](/components).
+It creates one folder, `components/hero-banner/`, with `component.yaml`, its stylesheet `hero-banner.css` and — unless
+`--no-dialog` — its editor dialog `dialog.yaml`, and lists the folder in `package.yaml` under `components:`. In a project
+with several packages name the package: `--package my.storefront`. Nothing is overwritten: an existing name stops with `E_TARGET_EXISTS`. The **empty** template
+gives you only what stays: a comment that explains inputs, settings, view and styles, the stylesheet (and dialog) path and an
+empty `section` — everything you write is added to it. Templates are listed in the [Component Explorer](/components).
+
+Then place it on a page in `compositions.yaml` (in a region of the page, for example `content`: `- { id: banner, component: hero-banner }`)
+and run `npm run dev`: every save shows up in the preview. `npm run check` reports binding typos — a view that reads an
+input or setting you did not declare. The prototype shows them as a warning; the production validator decides the
+severity (a path outside the declared type is `E_BINDING_TYPE` in the contract).
 
 :::info Prototype
-`heps create component` follows in a later prototype step. Until then copy `story-teaser`: rename the key in
-`components.yaml`, its `styles:` path and the CSS file, its entry in `dialogs.yaml`, and the instance ids where you
-place it.
+`create component` works as is; `check` and `dev` need the prototype tools ([Installation](/get-started/installation)).
+The prototype checker does not yet check every rule of the contract (for example the element allowlist inside views);
+those rules still apply and are checked by the HUB at install.
 :::
 
 ## Anatomy of a component file
 
-<CodeBlock language="yaml" title="components.yaml — story-teaser (from the starter)">{storyYaml}</CodeBlock>
+<CodeBlock language="yaml" title="components/story-teaser/component.yaml (from the starter)">{storyYaml.replace('styles: styles/story-teaser.css', 'styles: components/story-teaser/story-teaser.css\n  dialog: components/story-teaser/dialog.yaml')}</CodeBlock>
 
 | Key | Meaning |
 |---|---|
@@ -78,11 +87,11 @@ place it.
 
 ## A complete example: the newsletter teaser (Level 2)
 
-<CodeBlock language="yaml" title="components.yaml — add">{nlYaml}</CodeBlock>
+<CodeBlock language="yaml" title="components/newsletter-teaser/component.yaml">{nlYaml}</CodeBlock>
 <CodeBlock language="css" title="styles/newsletter-teaser.css">{nlCss}</CodeBlock>
 
 Then place it in a composition (`- { id: newsletter, component: newsletter-teaser }`), group its fields in
-[`dialogs.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
+[its `dialog.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
 
 ## Images
 

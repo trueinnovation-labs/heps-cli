@@ -32,7 +32,7 @@ sidebar_position: 9
 | shell | the frame around pages (header, main, footer) |
 | component | a building block with inputs, settings, view, parts, variants |
 | core component | a component of the HUB (`exp.home.hero`, `com.plp.product-card`) |
-| own component | a component your package defines in `components.yaml` |
+| own component | a component your package defines in its own folder `components/<name>/` |
 | component template | a copyable starting point for your own component |
 | capability | a Commerce function you place by name but do not implement (`listing.items`, `product.purchase`, …); some are additionally **protected** |
 | protected | marked in the catalog: can only be placed and styled, never replaced or rebuilt (e.g. add to cart, checkout) |

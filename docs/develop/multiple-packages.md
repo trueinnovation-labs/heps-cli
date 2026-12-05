@@ -28,6 +28,19 @@ my-project/
 
 The four-package Luma reference: [Package architecture](/architecture/packages).
 
+## Start a project in packages
+
+```bash
+npx heps create project my-storefront --template storefront-packages   # creates packages/my.storefront/ and packages/my.layouts/
+```
+
+The project files (`package.json`, `.heps/`) stay at the root. Add a package with `npx heps create package <id>` — with a start content of
+`empty`, `design` (theme), `layouts` or `components` (an empty component list). The content is only a starting point;
+every package has the same format. Name the new package in `requires` of the package that uses it — deliberately, by hand; no command does it for you. `npx heps create component <name> --package my.storefront` adds a component to one package. `npm run check`,
+`npm run dev` and `npm run build` always run in the project root and cover all packages.
+
 :::info Prototype
-The files on this page are decided and checked in the documentation examples; `heps.lock`, `vendor/` resolution and the bundle build follow in a later prototype step.
+`check`, `dev` and `build` work for several packages; `build` resolves `requires` against `packages/` and `vendor/`,
+writes `heps.lock` and the bundle. A dependency without a version (a store profile of the HUB environment) is reported
+as a warning — it is provided by the HUB and cannot be checked offline.
 :::

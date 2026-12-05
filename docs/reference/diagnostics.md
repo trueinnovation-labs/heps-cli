@@ -19,12 +19,29 @@ Every diagnostic: **code, path, expected, actual, repair hint** — in the termi
 | `E_INTERFACE_BREAKING`\* | a public part, variant, token or setting removed or tightened | restore it, or release a new major version |
 | `E_ALLOWLIST` | element or attribute not allowed (views, rich text) | use an allowed element |
 | `E_CONTRACT_UNSUPPORTED` | the package or catalog needs a contract your tools do not support | update `@heps/cli` / `@heps/core` |
-| `E_TARGET_EXISTS`, `E_INPUT_MISSING`, `E_INSTALL_FAILED` | `create project` situations | [Choose your starter](/get-started/choose-starter) |
+| `E_TARGET_EXISTS`, `E_INPUT_MISSING`, `E_INSTALL_FAILED` | `create project` / `create package` / `create component` situations (folder, id or name exists, name missing, install failed) | [Choose your starter](/get-started/more/choose-starter), [Create a component](/develop/create-component) |
 
 \* prototype codes; the final list comes with the production validator. The prototype checker reports finer CSS codes
 for the cases under `E_CSS_SCOPE`: `E_CSS_SCOPE_ROOT` (`:root`, `html`, `body`), `E_CSS_NAMESPACE`, `E_CSS_IMPORTANT`,
 `E_CSS_AT_RULE` (`@import`), `E_CSS_WRAP` (`@scope` by hand), `E_CSS_RESERVED` (`prism-` prefix), and template
 structure codes `E_TEMPLATE_COMPOSITION`, `E_LAYOUT_ID`, `E_SHELL_MAIN`.
+
+## Prototype diagnostics
+
+The prototype tools add a few codes of their own. They help while you work; the production validator decides the final
+codes and their severity — no contract rule is relaxed by them.
+
+| Code | Meaning |
+|---|---|
+| `E_YAML_SYNTAX` | the YAML file cannot be read (indentation, a duplicate key) — with file and line |
+| `W_BINDING_UNKNOWN` | a view reads an input or setting that is not declared (typo?) |
+| `W_UNKNOWN_REFERENCE` | a composition places an id that is neither your component nor in the catalog, or `pkg:id` names a package or component that does not exist |
+| `W_REQUIRES_MISSING` | a page places a component of another package that is missing in `requires` |
+| `W_REGION_UNKNOWN` (shared layouts) | also checked against a layout of another package (`my.layouts:category`) |
+| `W_REGION_UNKNOWN` | a composition fills a region the layout does not have |
+| `W_CATALOG_MISSING` | the project has no `.heps/catalog.json` |
+| `E_PROJECT_LAYOUT` | `create package` in a project whose package sits at the root — several packages need the `packages/` form |
+| `E_PROTOTYPE_TOOLS` | the prototype tools or Python/PyYAML are not set up |
 
 ## Typical mistakes (from the Luma reference test set)
 

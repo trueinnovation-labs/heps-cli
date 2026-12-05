@@ -15,8 +15,7 @@ A project is a normal folder. Each question has exactly one file.
 | `layouts.yaml` | The **regions** of a page — no widths, no columns |
 | `templates.yaml` | One template per page type: surface, layout, composition, stylesheets |
 | `compositions.yaml` | **What** is placed in which region, with inputs |
-| `components.yaml` + `styles/<name>.css` | Your own components and their CSS |
-| `dialogs.yaml` | How Studio groups a component's fields (optional) |
+| `components/<name>/` | One folder per own component: `component.yaml` (inputs, settings, view), `<name>.css`, `dialog.yaml` (optional) — listed in `package.yaml` under `components:` |
 | `fragments.yaml` | Reusable groups of fields, included in components (optional) |
 | `locales.yaml` | Translations for another storefront language (optional) |
 | `policies.yaml` | What editors may change |
@@ -25,6 +24,15 @@ A project is a normal folder. Each question has exactly one file.
 | `.heps/catalog.json` | What the HUB offers: core components and capabilities |
 | `.heps/preview/` | Preview context only — never a dependency |
 | `package.json`, `package-lock.json` | The tools and their exact versions |
+
+:::note Prototype assumption — component folders
+Own components live in one folder each and are listed explicitly in `package.yaml`; a component names its dialog with
+`dialog:`. No file is picked up implicitly, and the build folds the folders into one normalized package. This follows
+the decided direction "component-local files, explicit ids, no implicit file discovery, the build normalizes"; the
+final technical form (file names, the list in `package.yaml`) is still to be specified, so treat these two details as
+provisional. The earlier form — all components in one `components.yaml` and all dialogs in `dialogs.yaml` — is still
+read (the Luma reference uses it), but new projects use the folders.
+:::
 
 **One package or several?** A new project is one package: the files above sit at the project root. When you split it —
 for example a shared design used by several shops — each package becomes a folder in `packages/<id>/`
@@ -43,9 +51,9 @@ flowchart TD
  A -->|page blueprint and its references| C[templates.yaml]
  A -->|structural regions| D[layouts.yaml]
  A -->|page-specific look| E[template CSS]
- A -->|own component| F[components.yaml + its CSS]
+ A -->|own component| F[components/name/: component.yaml + CSS]
  A -->|shared design| G[theme.yaml + theme CSS]
- A -->|editor fields| H[dialogs.yaml]
+ A -->|editor fields| H[components/name/dialog.yaml]
  A -->|allowed editorial changes| I[policies.yaml]
  A -->|identity and dependencies| J[package.yaml]
 ```
@@ -58,7 +66,7 @@ flowchart TD
 | change colours, fonts, spacing for the whole shop | `styles/theme.css` (+ `theme.yaml` to release them) | each component |
 | change the look of one component everywhere | its stylesheet (own) or `styles/theme.css` through its parts (core) | the template CSS |
 | change one instance only | a style variant, or instance CSS in the template stylesheet | a copy of the component |
-| change what an editor may edit | `policies.yaml` | `components.yaml` |
+| change what an editor may edit | `policies.yaml` | `component.yaml` |
 | add a page type | `templates.yaml` + `layouts.yaml` + `compositions.yaml` | a new starter |
 
 ## Taking over an existing project
@@ -66,7 +74,7 @@ flowchart TD
 ```bash
 git clone <project repository> && cd <project>
 npm ci            # installs exactly the versions in package-lock.json
-npm run dev       # not yet in the prototype — follows with the integrated prototype
+npm run dev       # in the prototype: needs the prototype tools (see Installation)
 ```
 
 Content that comes from Commerce (product title, price, stock) is not in your files — you change its look through

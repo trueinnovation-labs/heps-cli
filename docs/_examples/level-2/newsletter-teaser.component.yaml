@@ -1,5 +1,6 @@
 newsletter-teaser:
-  styles: styles/newsletter-teaser.css
+  styles: components/newsletter-teaser/newsletter-teaser.css
+  dialog: components/newsletter-teaser/dialog.yaml
   styleVariants:
     - { id: inverted, label: Inverted }
   inputs:

@@ -1,0 +1,14 @@
+/* Theme stylesheet of my.design. Design values are custom properties in your namespace (--my-…), set on :scope.
+   Style HUB components only through their published parts (npx heps inspect <id>). */
+:scope {
+  --my-color-ink: #1c1917;
+  --my-color-accent: #c2410c;
+  --my-color-surface: #f5f5f4;
+  --my-color-line: #e7e5e4;
+  --my-radius: 10px;
+  --my-space: 1.5rem;
+  --my-font-display: Georgia, "Times New Roman", serif;
+  font-family: system-ui, sans-serif;
+  color: var(--my-color-ink);
+}
+h1, h2 { font-family: var(--my-font-display); }

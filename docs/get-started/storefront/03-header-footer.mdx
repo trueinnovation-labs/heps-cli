@@ -1,0 +1,86 @@
+---
+title: "Step 3 · Header, navigation and footer"
+sidebar_label: "3 · Header, navigation and footer"
+sidebar_position: 4
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-03/packages/my.design/styles/theme.css';
+
+# Step 3 of 9 · Header, navigation and footer
+
+| | |
+|---|---|
+| **Goal** | The frame of every page in your brand: header with logo, navigation and cart in one row; a footer. |
+| **Who** | Designer · about 10 min |
+| **You start with** | Steps 1–2 done. |
+| **Tools** | Header and footer are **HUB components** (`shell.header`, `shell.footer`). You style them through their published *parts*: `npx heps inspect shell.header` lists `logo`, `nav`, `nav-link`, `cart` … |
+
+## Why this step
+
+The header, navigation and footer appear on **every page** — the frame of your storefront. They are **HUB components**: the HUB fills them (logo, the shop's navigation, the cart count) and maintains them. You do not change their code, so HUB updates never break your design. You change their **look** through their published **parts** (`logo`, `nav`, `cart`, `legal` …).
+
+Because it is part of your brand, the frame's look goes into `my.design` — every page and storefront using the brand gets it.
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+npx heps inspect shell.header
+npx heps inspect shell.footer
+```
+
+Shows the parts you can style — `logo`, `nav`, `cart` … in the header, `legal` in the footer. (The navigation links themselves come from the HUB — the shop's categories and pages.)
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Change** | `packages/my.design/styles/theme.css` | the header in one row, the logo in the display font, the cart on the right; the footer with a top line and a light background |
+
+<CodeBlock language="css" metastring="{16-22}" title="1 · packages/my.design/styles/theme.css — complete file · highlighted = new in this step">{f1}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `theme.css` — `shell.header` | one row; the logo (`logo`) in the display font; the navigation (`nav`) with spacing; the cart (`cart`) on the right |
+| `theme.css` — `shell.footer` | space above, a top line, a light background; the legal line (`legal`) smaller and muted |
+
+**In the browser — before and after:**
+
+<BeforeAfter before="/img/illustrations/storefront/tutorial/step-02-home.png" after="/img/illustrations/storefront/tutorial/step-03-home.png" beforeLabel="Before this step" afterLabel="After this step" caption="Header in one row with logo, navigation and cart; the footer on a light background" />
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+```
+
+**You should see** in the preview: **every page**: the header in one row — logo left in the serif font, navigation next to it, *Cart 0* on the right; the footer on a light grey background.
+
+## What you can do now
+
+- style any HUB component through its parts — `npx heps inspect <id>` lists them
+- give every page the same frame in your brand
+
+Read more (optional): [CSS styling guide](/design/css-styling-guide)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_CSS_SCOPE` | a selector reaches inside a HUB component without a part — use `[data-prism-part~="…"]` |
+| nothing changes | is `styles/theme.css` saved? does the selector say `shell.header` exactly? |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 4 · Design the home page](/get-started/storefront/home)

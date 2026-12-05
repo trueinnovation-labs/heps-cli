@@ -1,0 +1,4 @@
+/* Look "sidebar" of the HUB filters (listing.controls): stacked groups in a column. :scope = the component root. */
+:scope[data-prism-style~="sidebar"] { display: grid; gap: 1rem; align-content: start; }
+:scope[data-prism-style~="sidebar"] [data-prism-part~="group"] { display: grid; gap: .35rem; margin: 0; padding: 0 0 1rem; border: 0; border-bottom: 1px solid var(--my-color-line, #e7e5e4); }
+:scope[data-prism-style~="sidebar"] [data-prism-part~="legend"] { font-weight: 700; padding: 0 0 .5rem; }
