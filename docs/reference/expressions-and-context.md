@@ -20,9 +20,9 @@ Values starting with `=` are expressions. Exactly eight constructs:
 | `not` | `=not settings.compact` |
 | presence test | `if: =input.image` |
 
-Not available: `length`, `concat`, `or`, `<`, `>`, `<=`, `>=`, comparing two paths, a `state` root. Instead use a
+Not available: `length`, `concat`, `or`, index access such as `media[0]`, `<`, `>`, `<=`, `>=`, comparing two paths, a `state` root. Instead use a
 field the data already provides (e.g. `comparePrice` instead of comparing two prices), adjacent `text` nodes,
-`if/else` or the presence test. `item` is the current entry inside an `each` loop ([example](/develop/create-component#from-html-to-the-view)). A path outside the context type gives
+`if/else` or the presence test. Inside an `each` loop the current entry is the variable you name with `as` (e.g. `as: item` → `=item.name`), and `=each.index` is its zero-based position ([example](/develop/create-component#from-html-to-the-view)). A path outside the context type gives
 `E_BINDING_TYPE`.
 
 ### Two condition forms — do not mix them up
