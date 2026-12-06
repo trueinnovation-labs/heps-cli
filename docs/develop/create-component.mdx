@@ -65,7 +65,7 @@ those rules still apply and are checked by the HUB at install.
 | buy button | a protected capability placed inside the view — you place it, the HUB runs it. Inside your own card: `capability: product.quickAdd` (decided; its parts and inputs are not published yet, see [Quick add](/components/capabilities/product.quickAdd)); on the product page: `product.purchase` |
 | image | `src: =asset(input.image)` |
 
-**Repeating elements:** `each` loops over a list; inside the loop the current entry is available under the name you give with `as` (default `item`), and `key` identifies each entry:
+**Repeating elements:** `each` loops over a list; inside the loop the current entry is available under the name you give with `as`, and `key` identifies each entry:
 
 ```yaml
 - each: =input.links
