@@ -49,8 +49,12 @@ inputs:
   rejected `javascript:` in any spelling, `data:`, `http:`, protocol-relative `//host` and `/\host`, and links to other sites without `https:`.
 - **Rich text is restricted HTML:** `p strong em a ul ol li br` and `href` on `a`. Everything else (`div`, headings,
   `style`/`class`/`id`/`data-*`, `target`/`rel`, scripts, SVG, comments, empty or nested links) is rejected with a
-  position, never silently cleaned — at `check`, at install and again when an editor saves. For long CMS articles use a
-  content reference instead.
+  position, never silently cleaned — when the HUB installs the package and again when an editor saves. For long CMS
+  articles use a content reference instead.
+- **Prototype tools today:** `heps check` does **not** report unsafe URLs, disallowed elements or attributes yet.
+  `heps dev` blocks them — disallowed elements (e.g. `script`, `iframe`), inline events (`on…`), raw `style` strings
+  and URLs outside the policy, also when they come from a bound value — and shows a red error in the preview instead.
+  Rich text is shown escaped.
 - **Video:** `autoplay` is `off` or `muted`.
 
 ## Reuse fields with fragments
