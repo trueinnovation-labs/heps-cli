@@ -52,8 +52,9 @@ inputs:
   position, never silently cleaned — when the HUB installs the package and again when an editor saves. For long CMS
   articles use a content reference instead.
 - **Prototype tools today:** `heps check` does **not** report unsafe URLs, disallowed elements or attributes yet.
-  `heps dev` blocks them — disallowed elements (e.g. `script`, `iframe`), inline events (`on…`), raw `style` strings
-  and URLs outside the policy, also when they come from a bound value — and shows a red error in the preview instead.
+  `heps dev` blocks them — disallowed elements (e.g. `script`, `iframe`), inline events (`on…`), unbound or reserved
+  `data-*`, raw `style` strings and URLs outside the policy, in your components, nested components, slots and values
+  bound from compositions — and shows a red error in the preview instead.
   Rich text is shown escaped.
 - **Video:** `autoplay` is `off` or `muted`.
 
