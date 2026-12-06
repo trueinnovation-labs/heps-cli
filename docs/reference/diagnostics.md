@@ -17,7 +17,7 @@ Every diagnostic: **code, path, expected, actual, repair hint** — in the termi
 | `E_VARIANT_DUPLICATE`\* | two packages declare the same variant name for one component | rename one |
 | `E_PART_PRIVATE_WRAPPER`\* | a part inside an unpublished wrapper | make the wrapper a part |
 | `E_INTERFACE_BREAKING`\* | a public part, variant, token or setting removed or tightened | restore it, or release a new major version |
-| `E_ALLOWLIST` | element or attribute not allowed (views, rich text) | use an allowed element |
+| `E_ALLOWLIST` | element or attribute not allowed (views, rich text), unbound or host-reserved `data-*`, raw `style` string; inline events: `E_ACTION_DENIED`; a URL outside the URL policy is rejected too (final code set by the HUB validator) | use an allowed element, a bound `data-*`, a style map of custom properties, a permitted URL. **Prototype:** not reported by `heps check` yet — `heps dev` blocks it and shows a red error in the preview |
 | `E_CONTRACT_UNSUPPORTED` | the package or catalog needs a contract your tools do not support | update `@heps/cli` / `@heps/core` |
 | `E_TARGET_EXISTS`, `E_INPUT_MISSING`, `E_INSTALL_FAILED` | `create project` / `create package` / `create component` situations (folder, id or name exists, name missing, install failed) | [Choose your starter](/get-started/more/choose-starter), [Create a component](/develop/create-component) |
 
