@@ -12,7 +12,7 @@ export const starters = () => readdirSync(join(root, "starters")).sort().map((d)
 export const page = (surface) => json(`pages/${surface}.json`);
 export const examplesDir = () => join(root, "templates", "examples");
 /** Start contents for `heps create package` (one package format; the content is only a starting point, not a type). */
-export const PACKAGE_CONTENTS = { empty: "package.yaml only", design: "a theme: theme.yaml + styles/theme.css with design tokens", layouts: "layouts.yaml with one example layout", components: "an empty component list — add components with heps create component" };
+export const PACKAGE_CONTENTS = { empty: "package.yaml only", design: "a theme: theme.yaml + styles/theme.css with design tokens", layouts: "layouts.yaml with one example layout", components: "ready for components — add them with heps create component" };
 export const packageTemplate = (content) => {
   const dir = join(root, "templates", "packages", content);
   const files = {};

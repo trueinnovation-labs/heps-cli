@@ -1,8 +1,7 @@
 rating:
-  styles: styles/rating.css
-  parts: [title, stars, count]
+  styles: [styles/rating.css]
   inputs:
-    mode: { type: Enum, values: [summary, full] }
+    mode: { type: String, enum: [summary, full] }
   view:
     element: section
     children:

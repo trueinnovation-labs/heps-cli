@@ -7,8 +7,8 @@ sidebar_position: 10
 
 | Task | Where | Solution |
 |---|---|---|
-| change the brand colour | `styles/theme.css` | `:scope { --my-shop-color-accent: #c2410c; }` |
-| let merchants change it | `theme.yaml` | `settings: { --my-shop-color-accent: { type: color, label: Accent color } }` |
+| change the brand colour | `styles/theme.css` | `:scope { --my-color-accent: #c2410c; }` |
+| let merchants change it | `theme.yaml` | `settings: { --my-color-accent: { type: Color, label: Accent color } }` |
 | a heading font everywhere | `styles/theme.css` | `:scope h1, :scope h2 { font-family: var(--my-shop-font-heading, serif); }` |
 | make the price bigger, only the price | `styles/theme.css` | `[data-prism-component="com.plp.product-card"] [data-prism-part~="price"] { font-size: 1.35rem; }` |
 | price above the title on the card | `styles/theme.css` | `[data-prism-component="com.plp.product-card"] [data-prism-part~="prices"] { order: -1; }` (flex/grid card; check reading order) |

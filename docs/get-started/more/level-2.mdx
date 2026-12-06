@@ -61,7 +61,7 @@ stylesheet: [`:scope` by file](/design/css-styling-guide#scope-by-file).
 
 Add a second hero below the first one in `home → main` and choose the variant on the placement:
 
-<CodeBlock language="yaml" title="compositions.yaml — home.main, add">{secondHero}</CodeBlock>
+<CodeBlock language="yaml" title="compositions.yaml — home.content, add">{secondHero}</CodeBlock>
 
 The first hero keeps the default look; `hero-winter` is dark. No copy of the component, no change to the layout.
 
@@ -86,7 +86,7 @@ editor dialog. Create the folder with `npx heps create component newsletter-teas
 
 Place it on the home page with its variant:
 
-<CodeBlock language="yaml" title="compositions.yaml — home.main, add">{placeNl}</CodeBlock>
+<CodeBlock language="yaml" title="compositions.yaml — home.content, add">{placeNl}</CodeBlock>
 
 **Explanation:** `examples` are preview values only. `data-prism-part` publishes the parts others may style. Your own
 component may declare its own variants (`inverted`) — its CSS lives in its own stylesheet.
@@ -94,7 +94,7 @@ component may declare its own variants (`inverted`) — its CSS lives in its own
 
 ### 5. Group the fields for editors
 
-<CodeBlock language="yaml" title="components/newsletter-teaser/dialog.yaml">{dialog}</CodeBlock>
+<CodeBlock language="yaml" title="dialogs.yaml — newsletter-teaser, add">{dialog}</CodeBlock>
 
 `package.yaml` lists both component folders (`create component` added the second line):
 
@@ -107,17 +107,17 @@ components:
 ### 6. Release what merchants may change
 
 Only released fields are editable in Studio. The starter's `policies.yaml` releases the story teaser on four pages; its
-`home.main` block reads:
+`home.content` block reads:
 
 ```yaml
-home.main:
+home.content:
   fields:
     story: [image, imageAlt, title, text, link, linkLabel, showLink, styleVariant]
 ```
 
 Replace that block with:
 
-<CodeBlock language="yaml" title="policies.yaml — home.main">{policies}</CodeBlock>
+<CodeBlock language="yaml" title="policies.yaml — home.content">{policies}</CodeBlock>
 
 The first hero's look stays locked (`styleVariant` not released); merchants may switch `hero-winter` and the newsletter
 between their variants. [More: Policies](/develop/policies).

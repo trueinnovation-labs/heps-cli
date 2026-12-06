@@ -1,4 +1,4 @@
-home.main:
+home.content:
   fields:
     story: [image, imageAlt, title, text, link, linkLabel, showLink, styleVariant]
     hero: [eyebrow, title]

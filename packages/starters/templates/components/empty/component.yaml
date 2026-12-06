@@ -4,6 +4,6 @@
 #   view      your HTML as a YAML tree; data-prism-part marks the public parts others may style
 #   styles    this component's stylesheet (__NAME__.css in this folder)
 empty:
-  styles: styles/empty.css
+  styles: [styles/empty.css]
   view:
     element: section

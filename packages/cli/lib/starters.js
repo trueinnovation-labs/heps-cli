@@ -41,18 +41,17 @@ function readTree(dir, rel = "", out = {}) {
 const EDITABLE = ["image", "imageAlt", "title", "text", "link", "linkLabel", "showLink", "styleVariant"];
 
 /** Assemble all project files in memory (the caller writes them in ONE step). */
-/** A component template's component.yaml as a component file: stylesheet path inside the component folder, dialog named
- *  explicitly (component-local layout — prototype assumption). */
-export function componentFile(text, from, name, withDialog) {
-  let t = text.replace(new RegExp(`^${from}:`, "m"), `${name}:`).replaceAll(`styles: styles/${from}.css`, `styles: components/${name}/${name}.css`);
-  if (withDialog) t = t.replace(`styles: components/${name}/${name}.css`, `styles: components/${name}/${name}.css\n  dialog: components/${name}/dialog.yaml`);
-  return t;
+/** A component template's component.yaml as a component file: stylesheet path inside the component folder. The editor
+ *  dialog is an entry of the package's dialogs.yaml, never named in the component. */
+export function componentFile(text, from, name) {
+  return text.replace(new RegExp(`^${from}:`, "m"), `${name}:`).replaceAll(`styles: [styles/${from}.css]`, `styles: [components/${name}/${name}.css]`);
 }
 
 export function generateProject({ name, starter, template, pages, lang, contract, archives, versions }) {
-  // "Storefront in packages": the package lives in packages/<vendor>.storefront (my-storefront → my.storefront); project files stay at the root
+  // "Storefront in packages": the package lives in packages/<vendor>.storefront; project files stay at the root.
+  // A package id is always <namespace>.<name> (my-storefront → my.storefront, shop → shop.storefront).
   const packed = template.layout === "packages";
-  const pkgId = packed ? (name.includes("-") ? name.replace("-", ".") : `${name}.storefront`) : name;
+  const pkgId = name.includes("-") ? name.replace("-", ".") : `${name}.storefront`;
   const ns = pkgId.split(".")[0];                  // package namespace for custom properties (R2): --<vendor>-…
   const sub = (t) => t.replaceAll("__PACKAGE__", ns);
   // the skeleton (tutorial start, prototype) brings no theme: the design gets its own package, nothing is replaced later
@@ -81,19 +80,19 @@ export function generateProject({ name, starter, template, pages, lang, contract
   f["package.yaml"] = comment(`The package manifest. A project starts with one package; larger projects add packages in packages/<id>/.\nIts id is also the namespace of your CSS custom properties (--${ns}-…).\nCreated from: ${starter.label} · ${template.label} (@heps/starters ${versions.starters}).`)
     + yaml({ id: pkgId, version: "0.1.0", contract, ...(template.shell ? { defaultShell: "shell" } : {}) })
     + (skeleton ? `\n# The packages this one uses. Add each one deliberately when your pages start using it.\nrequires:\n  - { id: ${lpid}, version: "^0.1" }\n` : "\nrequires: []\n")
-    + "\n# Your components: one folder each, listed here explicitly (prototype assumption, see Project structure).\ncomponents:\n  - components/story-teaser/component.yaml\n";
+    + "\n# Your components: one folder each, listed here explicitly (the only place a component file is registered).\ncomponents:\n  - components/story-teaser/component.yaml\n";
   if (lang !== "en") f["locales.yaml"] = `# Default storefront language. Labels stay English plain text; translations are keyed by the English text.\ndefault: ${lang}\n`;
 
   if (!skeleton) for (const [rel, text] of Object.entries(readTree(join(starter.dir, "files")))) f[rel] = sub(text);
   if (template.examples) for (const [rel, text] of Object.entries(readTree(S.examplesDir()))) f[`examples/${rel}`] = text;   // one shared copy in @heps/starters
 
   // the common example component — a component development template of @heps/starters
-  // Component-local layout (prototype assumption; the final technical form is decided later): one folder per component,
-  // listed explicitly in package.yaml, the dialog named explicitly in the component.
+  // One folder per component, listed explicitly in package.yaml; the editor dialog is an entry of dialogs.yaml.
   const ct = S.componentTemplate("story-teaser");
-  f["components/story-teaser/component.yaml"] = componentFile(ct["component.yaml"], "story-teaser", "story-teaser", true);
+  f["components/story-teaser/component.yaml"] = componentFile(ct["component.yaml"], "story-teaser", "story-teaser");
   f["components/story-teaser/story-teaser.css"] = sub(ct["story-teaser.css"]);
-  f["components/story-teaser/dialog.yaml"] = ct["dialog.yaml"];
+  f["dialogs.yaml"] = "# Editor dialogs of this package's components (optional; without an entry Studio derives the dialog).\n"
+    + ct["dialog.yaml"].split("\n").filter((l) => !l.startsWith("#")).join("\n");
   f["assets.yaml"] = "# Images and media used by the package (referenced by id).\n" + ct["assets.yaml"];
   f["assets/story.svg"] = ct["assets/story.svg"];
 
@@ -174,13 +173,14 @@ npm run build   # build the package ZIPs and the bundle for the Marketplace
 \`\`\`
 
 ## Start here: the example component
-\`components/story-teaser/\` (\`component.yaml\`, \`story-teaser.css\`, \`dialog.yaml\`) shows inputs, settings, style variants, public parts, responsive CSS and an editor dialog. Inspect it and change it${skeleton ? "" : " — or delete it (and its line in `package.yaml`)"}. New components: \`npx heps create component <name>\`.
+\`components/story-teaser/\` (\`component.yaml\`, \`story-teaser.css\`) and its entry in \`dialogs.yaml\` show inputs, settings, style variants, public parts, responsive CSS and an editor dialog. Inspect it and change it${skeleton ? "" : " — or delete it (and its line in `package.yaml`)"}. New components: \`npx heps create component <name>\`.
 
 ## Where things go
 | File | What it is for |
 |---|---|
 | \`package.yaml\` | id, version, contract version; the part of the id before the first dot is your CSS namespace (\`--${ns}-…\`) |
-${row("theme.yaml", "global stylesheets and the design values editors may change")}${row("styles/theme.css", "design values (custom properties) and global styles")}${row("shells.yaml", "the frame shared by all pages (header, main, footer)")}${row("layouts.yaml", "region trees of the pages; geometry is CSS")}${row("templates.yaml", "one template per page: surface, layout, composition")}${row("compositions.yaml", "what is placed in which region")}| \`components/<name>/\` | one folder per own component: \`component.yaml\`, its stylesheet, its editor dialog (\`dialog.yaml\`, optional); listed in \`package.yaml\` |
+${row("theme.yaml", "global stylesheets and the design values editors may change")}${row("styles/theme.css", "design values (custom properties) and global styles")}${row("shells.yaml", "the frame shared by all pages (header, main, footer)")}${row("layouts.yaml", "region trees of the pages; geometry is CSS")}${row("templates.yaml", "one template per page: surface, layout, composition")}${row("compositions.yaml", "what is placed in which region")}| \`components/<name>/\` | one folder per own component: \`component.yaml\` and its stylesheet; listed in \`package.yaml\` |
+| \`dialogs.yaml\` | optional editor dialogs of the components, keyed by component id |
 ${row("policies.yaml", "what editors may change in Studio")}| \`assets.yaml\` | images and media by id |
 ${row("examples/", "templates and layouts to copy")}${row(".heps/preview/storefront-context.yaml", "MOCK storefront context for the offline preview — not a dependency")}| \`.heps/catalog.json\` | the core components and capabilities you can use (\`heps inspect\`) |
 ${starter.id === "experience" ? "\n## Header and footer\nAn experience uses the header, footer and navigation of the storefront it is installed into. It never replaces them.\n" : ""}

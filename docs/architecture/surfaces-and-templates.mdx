@@ -19,7 +19,9 @@ on that page.
 | `category` | `CategoryContext` | routes, the category (title, description), the listing |
 | `product-detail` | `ProductContext` | routes, the product, the product session, related products |
 | `checkout` | `CheckoutContext` | routes, the checkout session |
-| `cart`, `search`, `experience-landing` | not defined yet | you can build these pages from layout, your own components and their inputs; they just get no data context from the HUB yet. Luma's landing page uses a provisional context (`selectedProducts`, `routes`) — see [Package architecture](/architecture/packages) |
+| `experience-landing` | `HomeContext` | the same data as the home page: routes, navigation, selected products |
+
+`cart` and `search` pages are not part of this contract version; the HUB's own cart and search pages stay as they are.
 
 Field details: [Expressions and public context](/reference/expressions-and-context).
 

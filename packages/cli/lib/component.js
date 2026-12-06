@@ -15,7 +15,7 @@ const read = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
 
 export const COMPONENT_OPTIONS = {
   from: { type: "string", description: "component template (default: empty — start from scratch)" },
-  yes: { type: "boolean", description: "no questions: empty template, with editor dialog" },
+  yes: { type: "boolean", description: "no questions: empty template (a template that brings a dialog adds it to dialogs.yaml)" },
   "no-dialog": { type: "boolean", description: "do not add an editor dialog" },
   package: { type: "string", description: "the package to add it to (projects with packages/<id>/)" },
 };
@@ -40,7 +40,7 @@ export async function createComponent(values, positionals) {
   const interactive = process.stdin.isTTY && process.stdout.isTTY && !process.env.CI && !values.yes && !json;
   let name = positionals[0], from = values.from, dialog = !values["no-dialog"];
 
-  const taken = (n) => topKeys(read(join(dir, "components.yaml"))).has(n) || existsSync(join(dir, "components", n));
+  const taken = (n) => topKeys(read(join(dir, "components.yaml"))).has(n) || topKeys(read(join(dir, "dialogs.yaml"))).has(n) || existsSync(join(dir, "components", n));
   const nameProblem = (n) => (!NAME.test(n || "") ? `use lowercase letters, digits and hyphens, e.g. hero-banner` : taken(n) ? `"${n}" already exists in this project` : null);
 
   if (from !== undefined && !ids.includes(from)) return emitError(json, "E_INPUT_INVALID", `unknown component template "${from}" (available: ${ids.join(", ")})`, EXIT.usage);
@@ -64,8 +64,8 @@ export async function createComponent(values, positionals) {
       });
       if (p.isCancel(r)) return bail(); from = r;
     }
-    if (!values["no-dialog"]) {
-      const r = await p.confirm({ message: "Add an editor dialog (dialog.yaml in the component folder)?", initialValue: true });
+    if (!values["no-dialog"] && S.componentTemplate(from)["dialog.yaml"]) {   // only templates that bring a dialog
+      const r = await p.confirm({ message: "Add an editor dialog (an entry in dialogs.yaml)?", initialValue: true });
       if (p.isCancel(r)) return bail(); dialog = r;
     }
   } else if (name === undefined) {
@@ -84,10 +84,13 @@ export async function createComponent(values, positionals) {
     if (existsSync(f)) appendFileSync(f, (read(f).endsWith("\n") ? "\n" : "\n\n") + text); else writeFileSync(f, text);
   };
   mkdirSync(join(dir, base), { recursive: true });
-  writeFileSync(join(dir, base, "component.yaml"), sub(componentFile(t["component.yaml"], from, name, dialog && !!t["dialog.yaml"]))); written.push([`${base}/component.yaml`, "new"]);
+  writeFileSync(join(dir, base, "component.yaml"), sub(componentFile(t["component.yaml"], from, name))); written.push([`${base}/component.yaml`, "new"]);
   writeFileSync(join(dir, base, `${name}.css`), sub(t[`${from}.css`] ?? ":scope { display: block; }\n")); written.push([`${base}/${name}.css`, "new"]);
-  if (dialog && t["dialog.yaml"]) {
-    writeFileSync(join(dir, base, "dialog.yaml"), sub(t["dialog.yaml"]).replace(new RegExp(`^${from}:`, "m"), `${name}:`)); written.push([`${base}/dialog.yaml`, "new"]);
+  if (dialog && t["dialog.yaml"]) {                          // one dialogs.yaml per package, keyed by component id
+    const isNew = !existsSync(join(dir, "dialogs.yaml"));
+    const entry = sub(t["dialog.yaml"]).replace(new RegExp(`^${from}:`, "m"), `${name}:`);
+    add("dialogs.yaml", (isNew ? "# Editor dialogs of this package's components (optional; without an entry Studio derives the dialog).\n" : "") + entry.split("\n").filter((l) => !l.startsWith("#")).join("\n"));
+    written.push(["dialogs.yaml", isNew ? "new" : `+ ${name}`]);
   }
   if (t["assets.yaml"]) {                                     // template images: only ids the package does not have yet
     const have = topKeys(read(join(dir, "assets.yaml")));
@@ -113,7 +116,7 @@ export async function createComponent(values, positionals) {
   if (json) { console.log(JSON.stringify({ ok: true, component: name, template: from, files: written.map(([f, w]) => ({ file: f, change: w })) }, null, 2)); return EXIT.ok; }
   const lines = written.map(([f, w]) => `  ${f.padEnd(26)} ${w}`).join("\n");
   const ref = dir === cwd || !values.package || existsSync(join(dir, "templates.yaml")) ? name : `${pid}:${name}`;   // own id inside the package with the pages
-  const next = `Next: build it up in ${where}components/${name}/ — component.yaml (inputs, settings, view), ${name}.css${dialog ? " and dialog.yaml" : ""}. Then place it in a region of a page, in compositions.yaml of the package with your pages:\n\n      - id: <instance id>\n        component: ${ref}\n${ref.includes(":") ? `\nThat package also needs ${pid} in its \`requires\`.\n` : ""}\nnpm run dev shows every save.`;
+  const next = `Next: build it up in ${where}components/${name}/ — component.yaml (inputs, settings, view), ${name}.css${dialog && t["dialog.yaml"] ? " (and its dialog in dialogs.yaml)" : ""}. Then place it in a region of a page, in compositions.yaml of the package with your pages:\n\n      - id: <instance id>\n        component: ${ref}\n${ref.includes(":") ? `\nThat package also needs ${pid} in its \`requires\`.\n` : ""}\nnpm run dev shows every save.`;
   if (interactive) { p.note(lines, `${name} created from "${from}"`); p.outro(next); }
   else console.log(`${paint("32", "✓")} ${name} created from "${from}"\n${lines}\n\n${next}`);
   return EXIT.ok;

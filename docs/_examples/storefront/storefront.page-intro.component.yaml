@@ -4,7 +4,7 @@
 #   view      your HTML as a YAML tree; data-prism-part marks the public parts others may style
 #   styles    this component's stylesheet (page-intro.css in this folder)
 page-intro:
-  styles: components/page-intro/page-intro.css
+  styles: [components/page-intro/page-intro.css]
   inputs:
     title: { type: String, maxLength: 60, label: Title, examples: ["Jackets"] }
     text: { type: String, maxLength: 200, label: Text, examples: ["Warm, dry and light: for every season."] }

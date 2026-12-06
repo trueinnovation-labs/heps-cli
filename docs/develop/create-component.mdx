@@ -18,14 +18,14 @@ variants. You bring HTML and CSS; the view is your HTML as a small YAML tree.
 
 ```bash
 npx heps create component hero-banner                      # asks: empty component or a template, editor dialog yes/no
-npx heps create component hero-banner --yes                # empty component, with editor dialog — start from scratch
+npx heps create component hero-banner --yes                # empty component — start from scratch
 npx heps create component trail-story --from story-teaser  # from a component template
 ```
 
 It creates one folder, `components/hero-banner/`, with `component.yaml`, its stylesheet `hero-banner.css` and — unless
-`--no-dialog` — its editor dialog `dialog.yaml`, and lists the folder in `package.yaml` under `components:`. In a project
+`--no-dialog` — its editor dialog as an entry in the package's `dialogs.yaml`, and lists the component file in `package.yaml` under `components:`. In a project
 with several packages name the package: `--package my.storefront`. Nothing is overwritten: an existing name stops with `E_TARGET_EXISTS`. The **empty** template
-gives you only what stays: a comment that explains inputs, settings, view and styles, the stylesheet (and dialog) path and an
+gives you only what stays: a comment that explains inputs, settings, view and styles, the stylesheet path and an
 empty `section` — everything you write is added to it. Templates are listed in the [Component Explorer](/components).
 
 Then place it on a page in `compositions.yaml` (in a region of the page, for example `content`: `- { id: banner, component: hero-banner }`)
@@ -41,7 +41,7 @@ those rules still apply and are checked by the HUB at install.
 
 ## Anatomy of a component file
 
-<CodeBlock language="yaml" title="components/story-teaser/component.yaml (from the starter)">{storyYaml.replace('styles: styles/story-teaser.css', 'styles: components/story-teaser/story-teaser.css\n  dialog: components/story-teaser/dialog.yaml')}</CodeBlock>
+<CodeBlock language="yaml" title="components/story-teaser/component.yaml (from the starter)">{storyYaml.replace('styles: [styles/story-teaser.css]', 'styles: [components/story-teaser/story-teaser.css]')}</CodeBlock>
 
 | Key | Meaning |
 |---|---|
@@ -91,7 +91,7 @@ those rules still apply and are checked by the HUB at install.
 <CodeBlock language="css" title="styles/newsletter-teaser.css">{nlCss}</CodeBlock>
 
 Then place it in a composition (`- { id: newsletter, component: newsletter-teaser }`), group its fields in
-[its `dialog.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
+[its entry in `dialogs.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
 
 ## Images
 

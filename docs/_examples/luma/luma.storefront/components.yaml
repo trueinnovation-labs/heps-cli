@@ -1,5 +1,5 @@
 luma-cta:
-  styles: styles/luma-cta.css
+  styles: [styles/luma-cta.css]
   inputs:
     label: String
     href: URL
@@ -13,7 +13,7 @@ luma-cta:
         children: [ { text: "→" } ]
 
 luma-badge:
-  styles: styles/luma-badge.css
+  styles: [styles/luma-badge.css]
   inputs:
     product: Product
   view:
@@ -25,7 +25,7 @@ luma-badge:
         else: [ { text: "New" } ]
 
 luma-product-card:
-  styles: styles/luma-product-card.css
+  styles: [styles/luma-product-card.css]
   inputs:
     product: Product
   view:
@@ -34,8 +34,8 @@ luma-product-card:
     children:
       - element: img
         attrs:
-          src: =asset(input.product.media[0].asset)
-          alt: =input.product.media[0].alt
+          src: =asset(input.product.primaryImage.asset)
+          alt: =input.product.primaryImage.alt
           data-prism-part: image
       - element: div
         attrs: { class: luma-card__body, data-prism-part: body }
@@ -55,7 +55,7 @@ luma-product-card:
             inputs: { productId: =input.product.id }
 
 story-teaser:
-  styles: styles/story-teaser.css
+  styles: [styles/story-teaser.css]
   styleVariants:
     - { id: emphasized, label: Emphasized }
     - { id: tile-2x2,   label: "Large tile (2 × 2)" }
@@ -99,7 +99,7 @@ luma-announcement:
   inputs: { text: String }
   view: { element: div, attrs: { role: note }, children: [ { element: p, attrs: { data-prism-part: text }, children: [ { text: =input.text } ] } ] }
 luma-promo:
-  styles: styles/luma-promo.css
+  styles: [styles/luma-promo.css]
   styleVariants: [ { id: band, label: "Full-width band" } ]
   inputs: { title: String, text: String }
   view: { element: aside, attrs: { class: luma-promo }, children: [ { element: h3, attrs: { data-prism-part: title }, children: [ { text: =input.title } ] }, { element: p, attrs: { data-prism-part: text }, children: [ { text: =input.text } ] } ] }
@@ -110,6 +110,30 @@ luma-product-info:
   inputs: { product: Product }
   view: { element: div, children: [ { element: h1, attrs: { data-prism-part: title }, children: [ { text: =input.product.title } ] } ] }
 luma-specs:
-  styles: styles/luma-specs.css
+  styles: [styles/luma-specs.css]
   inputs: { product: Product }
   view: { element: section, children: [ { element: table, attrs: { data-prism-part: table } } ] }
+
+luma-product-rail:
+  styles: [styles/luma-product-rail.css]
+  inputs:
+    title: String
+    products: { type: list, items: Product }
+  view:
+    element: section
+    children:
+      - element: h2
+        attrs: { data-prism-part: title }
+        children: [ { text: =input.title } ]
+      - element: ul
+        attrs: { data-prism-part: items }
+        children:
+          - each: =input.products
+            as: product
+            key: =product.id
+            body:
+              - element: li
+                children:
+                  - component: com.plp.product-card
+                    preset: compact
+                    inputs: { product: =product }

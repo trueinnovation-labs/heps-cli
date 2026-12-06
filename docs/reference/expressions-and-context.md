@@ -40,14 +40,16 @@ diagnostic.
 
 | Surface | Context type | Fields |
 |---|---|---|
-| `home` | `HomeContext` | `routes` (`home`, `category`, `product`: URL), `selectedProducts` (list of `Product`) |
+| `home` | `HomeContext` | `routes`, `navigation` (list of `{ label, href, children }`), `selectedProducts` (list of `Product`) |
 | `category` | `CategoryContext` | `routes`, `category` (`title`, `description`), `listing` (opaque session) |
 | `product-detail` | `ProductContext` | `routes`, `product`, `productSession` (opaque), `relatedProducts` |
 | `checkout` | `CheckoutContext` | `routes`, `checkout` (opaque session) |
-| `cart`, `search`, `experience-landing` | not defined yet | — |
+| `experience-landing` | `HomeContext` | as `home` |
 
-`Product`: `id`, `title`, `url`, `media` (at least one: `asset`, `alt`), `price` (`amount`, `currency`),
-`comparePrice?`, `colors`, `description`.
+Every context also has `routes` — `home`, `category`, `product`, `cart`, `account`, `signIn`, `search`, `filteredCategory` (URLs; the names after `product` are provisional in this version) — and `navigation`.
+
+`Product`: `id`, `title`, `url`, `primaryImage` (`asset`, `alt`), `media` (at least one), `price` (`amount`, `currency`),
+`comparePrice?`, `colors`, `description`. Use `primaryImage` for one image; there is no index access such as `media[0]`.
 
 There is **no audience field** and **no category id** — audiences and categories are assigned in the HUB.
 

@@ -4,8 +4,7 @@
 #   view      your HTML as a YAML tree; data-prism-part marks the public parts others may style
 #   styles    this component's stylesheet (promo-banner.css in this folder)
 promo-banner:
-  styles: components/promo-banner/promo-banner.css
-  dialog: components/promo-banner/dialog.yaml
+  styles: [components/promo-banner/promo-banner.css]
   styleVariants:
     - { id: accent, label: Accent background }
   inputs:
@@ -16,7 +15,7 @@ promo-banner:
     link: { type: URL, label: Link, examples: ["/category"] }
     linkLabel: { type: String, maxLength: 24, label: Link label, examples: ["Shop the sale"] }
   settings:
-    showImage: { type: boolean, default: true, label: Show image }
+    showImage: { type: Boolean, default: true, label: Show image }
   view:
     element: section
     children:

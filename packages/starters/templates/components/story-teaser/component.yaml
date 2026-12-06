@@ -6,7 +6,7 @@
 #   view          the HTML structure; data-prism-part marks the public parts others may style
 #   examples      per input: sample values for the preview only — never saved as content
 story-teaser:
-  styles: styles/story-teaser.css
+  styles: [styles/story-teaser.css]
   styleVariants:
     - { id: emphasized, label: Emphasized }
     - { id: compact, label: Compact }
@@ -18,7 +18,7 @@ story-teaser:
     link: { type: URL, examples: ["/stories/trail"] }
     linkLabel: { type: String, maxLength: 30, label: Link label, examples: ["Read the story"] }
   settings:
-    showLink: { type: boolean, default: true, label: Show link }
+    showLink: { type: Boolean, default: true, label: Show link }
   view:
     element: article
     attrs: { class: story-teaser }

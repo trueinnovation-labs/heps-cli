@@ -19,7 +19,7 @@ $ npx @heps/cli@latest create project
 
 | Starter | Starts with | Use it for |
 |---|---|---|
-| **Full Storefront Starter** | all shop pages (home, category, product detail, cart, checkout, search, landing page), header, footer, navigation and the Commerce components — no predefined design | a complete storefront design |
+| **Full Storefront Starter** | the shop pages home, category, product detail, checkout and a landing page, header, footer, navigation and the Commerce components — no predefined design | a complete storefront design |
 | **Experience Starter** | campaign and landing pages for an existing storefront; a third question lets you pick the pages (Landing page preselected) | campaigns, promotions, seasonal pages |
 | **Blank Starter** | a minimal package with one example component | a single component or a small extension |
 

@@ -1,5 +1,6 @@
 story:
   file: assets/story.svg
   type: image/svg+xml
+  source: package
   purpose: Example image of the story-teaser component
   defaultAlt: Example image

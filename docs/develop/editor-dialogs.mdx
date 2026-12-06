@@ -12,9 +12,9 @@ What merchants see in Studio and Experience Setup comes from your component's fi
 1. **Declare the fields** — the `inputs` and `settings` of the component. Each has a type and optional constraints.
 2. **Preview values** — `examples` are for the preview only; content comes from editors. An image is an `Asset`
    (`asset://…` in content), a list is a `list` field.
-3. **Group the fields** in the component's `dialog.yaml`, named in `component.yaml` with `dialog:` (optional — without it Studio derives a dialog):
+3. **Group the fields** in the package's `dialogs.yaml`, under the component id (optional — without an entry Studio derives a dialog):
 
-<CodeBlock language="yaml" title="components/story-teaser/dialog.yaml (from the starter)">{dialogYaml}</CodeBlock>
+<CodeBlock language="yaml" title="dialogs.yaml — the story-teaser entry (from the starter)">{dialogYaml}</CodeBlock>
 
    Exactly one dialog applies per instance: your package's arrangement, else the component owner's, else the derived
    one — never merged. You may arrange core components' dialogs the same way. An arrangement only groups, orders and
@@ -29,18 +29,19 @@ What merchants see in Studio and Experience Setup comes from your component's fi
 
 ## Field notation
 
-Illustrative until the next contract text — the keywords and rules are decided:
+One notation for inputs and settings. The short form `title: String` (required) or `image: Asset?` (optional) means the same as the object form `{ type: String }` / `{ type: Asset, required: false }`:
 
 ```yaml
 inputs:
   title:    { type: String, maxLength: 80, examples: ["Trail stories"] }
   startsAt: { type: String, format: date-time }            # with offset: 2026-12-01T10:00:00+01:00
   price:    { type: Number, minimum: 0, multipleOf: 0.01 } # 19.99 valid, 19.995 invalid
-  tags:     { type: list, items: { enum: [new, sale] }, uniqueItems: true }
+  tags:     { type: list, items: { type: String, enum: [new, sale] }, uniqueItems: true }
   link:     { type: URL }
   body:     { type: RichText }
 ```
 
+- **Types** are written with a capital letter (`String`, `Text`, `Integer`, `Number`, `Boolean`, `Color`, `URL`, `RichText`, `Asset`, `Product` …); `list` (with `items`) and `object` (with `fields`) build lists and groups. Settings additionally know `Length` and `ResponsiveColumns` and always have a `default`.
 - **Allowed keywords:** `type`, `enum`, `items`, `minItems`, `maxItems`, `uniqueItems`, `minimum`, `maximum`,
   `multipleOf`, `minLength`, `maxLength`, `pattern` (short), `format` (`date`, `date-time`). Nothing else; no code.
 - **Groups and lists:** a dialog groups fields under labels; a repeating field is a `list` whose `items` describe one

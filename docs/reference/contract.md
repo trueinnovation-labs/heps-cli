@@ -46,5 +46,5 @@ These details are not decided yet. The documentation says so where they matter a
 | the object notation for inputs (type, label, required, constraints) | [YAML schemas](/reference/yaml) |
 | how web fonts are delivered with a package | [Design tokens](/design/design-tokens) |
 | whether an Experience theme may style the header and footer of the storefront it is installed into | [Themes](/design/themes) |
-| the data context of `cart`, `search` and `experience-landing` | [Surfaces and templates](/architecture/surfaces-and-templates) |
+| `cart` and `search` pages (not part of this contract version) | [Surfaces and templates](/architecture/surfaces-and-templates) |
 | parts, inputs and tokens of most core components | [Component Explorer](/components) (status per entry) |

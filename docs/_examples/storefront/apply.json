@@ -19,7 +19,7 @@
   {"op": "append", "file": "packages/my.storefront/assets.yaml", "from": "storefront.assets.yaml"},
   {"op": "put", "file": "packages/my.storefront/components/promo-banner/component.yaml", "from": "storefront.promo-banner.component.yaml"},
   {"op": "put", "file": "packages/my.storefront/components/promo-banner/promo-banner.css", "from": "storefront.promo-banner.css"},
-  {"op": "put", "file": "packages/my.storefront/components/promo-banner/dialog.yaml", "from": "storefront.promo-banner.dialog.yaml"},
+  {"op": "append", "file": "packages/my.storefront/dialogs.yaml", "from": "storefront.promo-banner.dialog.yaml"},
   {"op": "show", "file": "packages/my.storefront/package.yaml"},
   {"op": "replaceBlock", "file": "packages/my.storefront/compositions.yaml", "block": "home", "from": "storefront.home.yaml"},
   {"op": "checkpoint", "name": "step-05"},

@@ -58,7 +58,7 @@ cd my-shop && code .
 | `compositions.yaml` | `home: main: - id: story …` | **what** sits in each region, in reading order |
 | `styles/theme.css` | your design tokens on `:scope` | the shared look of the whole shop |
 | `theme.yaml` | which stylesheets are global, which tokens editors may change, breakpoints | the theme's settings (used in Level 2) |
-| `components/story-teaser/` | the example component: `component.yaml`, its CSS, its `dialog.yaml` | your own components, one folder each |
+| `components/story-teaser/` | the example component: `component.yaml` and its CSS (its dialog is in `dialogs.yaml`) | your own components, one folder each |
 | `policies.yaml` | how editors see the fields, what they may change | editing in Studio (Level 2) |
 | `.heps/catalog.json` | the HUB components and Commerce capabilities you can use | also in the [Component Explorer](/components) |
 
@@ -67,7 +67,7 @@ cd my-shop && code .
 The hero is a **core component** of the HUB: you place it and style it, the HUB renders it. Add it at the top of
 `home → main` in `compositions.yaml` (indented under `main:`):
 
-<CodeBlock language="yaml" title="compositions.yaml — home.main, first item">{heroYaml}</CodeBlock>
+<CodeBlock language="yaml" title="compositions.yaml — home.content, first item">{heroYaml}</CodeBlock>
 
 **Explanation**
 - `id: hero` is the **instance id**. Keep it stable — saved editor values are keyed by composition and instance.

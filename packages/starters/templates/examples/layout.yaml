@@ -1,5 +1,5 @@
 # Copy into layouts.yaml and rename. Regions only; columns and widths belong in CSS.
 my-two-columns:
   children:
-    - { id: main }
+    - { id: content }
     - { id: aside, optional: true }

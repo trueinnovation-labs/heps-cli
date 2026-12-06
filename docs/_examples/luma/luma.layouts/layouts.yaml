@@ -10,7 +10,7 @@ shell:
         - { id: footer }
 page:
   children:
-    - { id: main }
+    - { id: content }
 editorial-listing:
   children:
     - { id: hero }
@@ -33,7 +33,7 @@ luma-home:
   children:
     - { id: hero }
     - { id: teasers }
-    - { id: main }
+    - { id: content, optional: true }
 luma-category-listing:
   children:
     - { id: intro }

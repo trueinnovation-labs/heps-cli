@@ -15,7 +15,8 @@ A project is a normal folder. Each question has exactly one file.
 | `layouts.yaml` | The **regions** of a page — no widths, no columns |
 | `templates.yaml` | One template per page type: surface, layout, composition, stylesheets |
 | `compositions.yaml` | **What** is placed in which region, with inputs |
-| `components/<name>/` | One folder per own component: `component.yaml` (inputs, settings, view), `<name>.css`, `dialog.yaml` (optional) — listed in `package.yaml` under `components:` |
+| `components/<name>/` | One folder per own component: `component.yaml` (inputs, settings, view) and `<name>.css` — listed in `package.yaml` under `components:` |
+| `dialogs.yaml` | Editor dialogs of the components, keyed by component id (optional) |
 | `fragments.yaml` | Reusable groups of fields, included in components (optional) |
 | `locales.yaml` | Translations for another storefront language (optional) |
 | `policies.yaml` | What editors may change |
@@ -25,13 +26,11 @@ A project is a normal folder. Each question has exactly one file.
 | `.heps/preview/` | Preview context only — never a dependency |
 | `package.json`, `package-lock.json` | The tools and their exact versions |
 
-:::note Prototype assumption — component folders
-Own components live in one folder each and are listed explicitly in `package.yaml`; a component names its dialog with
-`dialog:`. No file is picked up implicitly, and the build folds the folders into one normalized package. This follows
-the decided direction "component-local files, explicit ids, no implicit file discovery, the build normalizes"; the
-final technical form (file names, the list in `package.yaml`) is still to be specified, so treat these two details as
-provisional. The earlier form — all components in one `components.yaml` and all dialogs in `dialogs.yaml` — is still
-read (the Luma reference uses it), but new projects use the folders.
+:::note Component files and dialogs
+Every component file is listed in `package.yaml` under `components:` — the only place a component file is registered;
+nothing is picked up implicitly. A component may live in its own folder (`components/<name>/component.yaml`) or several
+components may share one file (`components.yaml`); both are just listed files. Editor dialogs of all components live in
+one `dialogs.yaml` per package, keyed by component id.
 :::
 
 **One package or several?** A new project is one package: the files above sit at the project root. When you split it —
@@ -53,7 +52,7 @@ flowchart TD
  A -->|page-specific look| E[template CSS]
  A -->|own component| F[components/name/: component.yaml + CSS]
  A -->|shared design| G[theme.yaml + theme CSS]
- A -->|editor fields| H[components/name/dialog.yaml]
+ A -->|editor fields| H[dialogs.yaml]
  A -->|allowed editorial changes| I[policies.yaml]
  A -->|identity and dependencies| J[package.yaml]
 ```

@@ -4,12 +4,12 @@
   "layout": {
     "children": [
       {
-        "id": "main"
+        "id": "content"
       }
     ]
   },
   "composition": {
-    "main": [
+    "content": [
       {
         "id": "story",
         "component": "story-teaser"

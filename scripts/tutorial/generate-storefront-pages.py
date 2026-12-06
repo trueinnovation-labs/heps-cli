@@ -23,7 +23,7 @@ my-storefront/
       shells.yaml             the frame of every page: header, main, footer
       templates.yaml          one line per page — so far: home
       compositions.yaml       what is placed where: header, footer, and the story teaser on home
-      components/story-teaser/   an example component (component.yaml, CSS, dialog.yaml)
+      components/story-teaser/   an example component (component.yaml, CSS); its dialog is in dialogs.yaml
       assets.yaml, assets/    its image
     my.layouts/               the page structures (layouts), shared by all pages
       package.yaml
@@ -77,12 +77,12 @@ my-storefront/
   goal="A promo banner, built by you, on the home page: image, headline, text, link, one setting, one look, an editor dialog.",
   start="Steps 1–4 done.",
   tools="`heps create component` with the **empty** start creates the component folder. The view is your HTML as a YAML tree; `data-prism-part` marks the parts others may style; `examples` are preview values only.",
-  cmds=[("Terminal 2", "npx heps create component promo-banner --package my.storefront", "Choose **Empty component — start from scratch** and **Yes** for the editor dialog. It creates `components/promo-banner/` and lists it in `package.yaml`.")],
+  cmds=[("Terminal 2", "npx heps create component promo-banner --package my.storefront", "Choose **Empty component — start from scratch**. It creates `components/promo-banner/` and lists it in `package.yaml`; its editor dialog goes into `dialogs.yaml` in this step.")],
   files=[("create", "packages/my.storefront/assets/promo.svg", "the banner's picture — any image; this one is a simple SVG"),
          ("edit", "packages/my.storefront/assets.yaml", "the picture gets the id `promo`"),
          ("edit", "packages/my.storefront/components/promo-banner/component.yaml", "build on the empty start: inputs, a setting, a style variant and the view"),
          ("edit", "packages/my.storefront/components/promo-banner/promo-banner.css", "its look, incl. the style variant `accent`"),
-         ("edit", "packages/my.storefront/components/promo-banner/dialog.yaml", "how editors see its fields in Studio"),
+         ("edit", "packages/my.storefront/dialogs.yaml", "how editors see its fields in Studio"),
          ("show", "packages/my.storefront/package.yaml", "as changed by the command — no change"),
          ("edit", "packages/my.storefront/compositions.yaml", "the banner in the home region `content`, before the story teaser, with the look `accent`")],
   check_term=CHECK, check_cmd="npm run check",
@@ -210,17 +210,17 @@ The home page already had one region (`content`, with the story teaser). You **a
 | `settings` | switches (here: show the image or not) |
 | `styleVariants` | looks to choose from (here: `accent`) |
 | `data-prism-part` | the parts others may style |
-| `dialog.yaml` | how its fields are grouped in Studio |
+| `dialogs.yaml` | how its fields are grouped in Studio (one entry per component) |
 | `examples` | sample values for the preview only |
 
-The command created an empty start — the comment that explains the parts, the stylesheet and dialog paths and an empty `section`. Everything you write is **added** to it. You see the banner when you place it on the home page — the last file of this step.
+The command created an empty start — the comment that explains the parts, the stylesheet path and an empty `section`. Everything you write is **added** to it. You see the banner when you place it on the home page — the last file of this step.
 
 **Where the texts come from:** the composition sets no texts, so the preview shows the `examples`. In the HUB, editors fill these fields in Studio — step 8 releases them.""",
  changed=[("`create component promo-banner`", "the component folder, listed in `package.yaml`"),
           ("`assets/promo.svg` + `assets.yaml`", "a picture with the id `promo`, used through `asset(input.image)`"),
           ("`component.yaml`", "inputs, the setting `showImage`, the style variant `accent` and the view"),
           ("`promo-banner.css`", "its layout and the `accent` look (orange background, white text)"),
-          ("`dialog.yaml`", "four groups in Studio: Content, Image, Link, Design"),
+          ("`dialogs.yaml`", "four groups in Studio: Content, Image, Link, Design"),
           ("`compositions.yaml` — `home`", "the banner in the `content` region with `styleVariant: accent`")],
  visual=("ba", [(f"{IMG}/step-04-home.png", f"{IMG}/step-05-home.png", "Home: your promo banner between the hero and the story teaser")]),
  can=["build a component: inputs, settings, view, parts", "offer looks as style variants and choose one on the page", "decide how editors see its fields (dialog)"]),

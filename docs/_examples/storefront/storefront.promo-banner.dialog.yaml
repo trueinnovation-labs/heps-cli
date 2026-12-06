@@ -1,4 +1,4 @@
-# Editor dialog of promo-banner: how Studio groups its fields. Optional — without it Studio derives a dialog.
+# Editor dialog of promo-banner (an entry of dialogs.yaml): how Studio groups its fields. Optional — without it Studio derives a dialog.
 promo-banner:
   groups:
     - label: Content

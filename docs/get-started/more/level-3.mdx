@@ -63,10 +63,8 @@ surface) and its **stylesheet** (geometry and look).
 <CodeBlock language="yaml" title="templates.yaml — add">{tpl}</CodeBlock>
 <CodeBlock language="css" title="styles/my-landing.css">{landingCss}</CodeBlock>
 
-`experience-landing` is a surface for campaign and landing pages. Its data context is not defined yet: the page gets no
-product or category data — you build it from layout, your own components and their inputs, as here. (The Luma
-reference landing page already binds `context.selectedProducts` and `context.routes`; that part of Luma is provisional
-until the contract defines this context — [Package architecture](/architecture/packages).)
+`experience-landing` is a surface for campaign and landing pages. It has the same data as the home page (routes,
+navigation, selected products); here you build it from layout, your own components and their inputs.
 
 **Explanation:** the layout has no widths — `[data-prism-region="main"]` becomes a grid with named lines in CSS. The
 `aside` region is `optional`: if it is empty, it disappears without a gap. The last rule targets **one instance**
