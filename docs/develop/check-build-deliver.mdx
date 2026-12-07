@@ -54,19 +54,24 @@ error E_INTERFACE_BREAKING  components/teaser/component.yaml:12  public part 'ti
 Upload the ZIP in the HUB Marketplace. Installing never makes anything live — editors decide that in Studio.
 
 :::note Offline preview — what it proves and what not
-The offline preview renders your package with sample values and labelled stand-ins for Commerce data and core
-components. It proves structure, CSS and content flow — not real prices, stock, carts or the behaviour on a real
-storefront.
+The offline preview renders your pages with the values you author, sample Commerce data and labelled stand-ins for
+core components. It shows structure, CSS and content flow — including presets, settings and style variants of nested
+components, `each`, `t()`, `formatMoney`, insertions, own listing cards and hero slot fills — and it shows authoring
+errors visibly on the page (a missing or unknown input, an unsupported expression, an unknown region, shell or
+component) with file, instance and field. It does not prove real prices, stock, carts, the production rendering or the
+behaviour on a real storefront.
 :::
 
-:::info Prototype
-`check`, `dev` and `build` work in the prototype with the prototype tools ([Installation](/get-started/installation)):
+:::info Preview
+`check`, `dev` and `build` work in the preview (Python 3.9 or later, [Before you start](/get-started/installation)):
 `npm run build` checks first, resolves `requires`, writes one ZIP per package and one bundle to `dist/`, and `heps.lock`.
-The Marketplace installation is not part of the prototype. The CLI delivery commands (`heps auth`, `heps package …`) and the connected
+The Marketplace installation is not part of the preview. The CLI delivery commands (`heps auth`, `heps package …`) and the connected
 preview (`heps dev --target`) come later.
 
-The examples of this documentation are checked today with a prototype checker. It checks CSS roles, isolation and
-stylesheet references; it still knows some earlier names (`listing.controls` and the gallery parts `main`/`thumbs` are
+The examples of this documentation are checked today with the preview engine and their preview must show no error.
+The checker checks the V1.2 file forms, CSS roles, isolation and stylesheet references — a green `check` is not full
+conformance: further authoring errors appear in the preview (see above), and the production validator adds the
+remaining rules; it still knows some earlier names (`listing.controls` and the gallery parts `main`/`thumbs` are
 checked through a name mapping), and it does **not** check `eligibility` conditions against the context type — a field
 that does not exist is not reported. Use only the fields listed in [Expressions and context](/reference/expressions-and-context).
 :::

@@ -1,4 +1,4 @@
-# Editor dialog of story-teaser: how Studio groups its fields. Optional — without it Studio derives a dialog.
+# Editor dialog of story-teaser (an entry of the package's dialogs.yaml): how Studio groups its fields. Optional — without it Studio derives a dialog.
 story-teaser:
   groups:
     - label: Content

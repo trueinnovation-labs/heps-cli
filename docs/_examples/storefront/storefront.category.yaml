@@ -2,6 +2,9 @@ category:
   intro:
     - id: intro
       component: page-intro
+      inputs:
+        title: =context.category.title
+        text: =context.category.description
   filters:
     - id: controls
       capability: listing.controls

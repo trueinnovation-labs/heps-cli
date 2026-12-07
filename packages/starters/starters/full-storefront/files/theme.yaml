@@ -2,7 +2,7 @@
 # Empty Storefront: neutral values only — replace them with your design.
 styles: [styles/theme.css]
 settings:
-  --__PACKAGE__-color-accent: { type: color, label: Accent color }
+  --__PACKAGE__-color-accent: { type: Color, label: Accent color }
 breakpoints:
   tablet: 1024
   mobile: 700

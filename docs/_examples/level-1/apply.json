@@ -1,5 +1,5 @@
 [
-  { "op": "insertAfter", "file": "compositions.yaml", "anchor": "home:\n  main:\n", "from": "home-hero.yaml", "indent": 4 },
+  { "op": "insertAfter", "file": "compositions.yaml", "anchor": "home:\n  content:\n", "from": "home-hero.yaml", "indent": 4 },
   { "op": "append", "file": "styles/theme.css", "from": "theme-brand.css" },
   { "op": "append", "file": "styles/theme.css", "from": "hero-parts.css" }
 ]

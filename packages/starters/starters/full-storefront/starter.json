@@ -13,9 +13,7 @@
           "home",
           "category",
           "product-detail",
-          "cart",
           "checkout",
-          "search",
           "experience-landing"
         ]
       },
@@ -25,8 +23,8 @@
     },
     {
       "id": "storefront-packages",
-      "label": "Storefront skeleton in packages (prototype)",
-      "description": "PROTOTYPE · the starting point of the tutorial \"Build your storefront\": header, navigation, footer and a home page with one example component, in packages/<id>/ (my-storefront → my.storefront) plus a layout package <vendor>.layouts. No theme and no other pages yet — you add design, pages and components step by step.",
+      "label": "Storefront skeleton in packages",
+      "description": "The starting point of the tutorial \"Build your storefront\": header, navigation, footer and a home page with one example component, in packages/<id>/ (my-storefront → my.storefront) plus a layout package <vendor>.layouts. No theme and no other pages yet — you add design, pages and components step by step.",
       "pages": {
         "include": [
           "home"

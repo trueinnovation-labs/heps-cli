@@ -1,4 +1,5 @@
 id: acme.reviews
 version: 2.0.0
 contract: prism/1.2
+components: [components.yaml]
 requires: []

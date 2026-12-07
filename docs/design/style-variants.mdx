@@ -21,7 +21,8 @@ changing the page structure.
 <CodeBlock language="yaml" title="theme.yaml — add">{variants}</CodeBlock>
 <CodeBlock language="css" title="styles/variants/exp-home-hero.css">{heroVariantCss}</CodeBlock>
 
-**Your own component** → in its `styleVariants`, CSS in its own stylesheet:
+**Your own component** → in its `styleVariants`, CSS in its own stylesheet (a placement or a component node inside a
+view chooses one with `styleVariant`; an undeclared variant is an error and is not applied):
 
 <CodeBlock language="css" title="components/story-teaser/story-teaser.css (as created for my-shop)">{storyCss.replaceAll('__PACKAGE__', 'my-shop')}</CodeBlock>
 
@@ -55,4 +56,4 @@ Text contrast and a visible focus ring, in every variant ([Accessibility](/desig
 
 <Illustration src="/img/illustrations/luma-landing-desktop.png" alt="A dark hero variant" caption="The dark hero variant in the Luma reference" />
 
-\* prototype code.
+\* preview code.

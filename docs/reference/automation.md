@@ -19,9 +19,9 @@ flowchart TD
 ```
 
 ```bash
-npx @heps/cli@latest create project my-shop --starter full-storefront --yes --json   # no project yet: use npx
-npx @heps/cli@latest create --help --json   # starters, options, defaults, error codes — machine-readable
-npx heps check --json                       # inside the project; diagnostics with code, file, path (not yet in the prototype)
+npx @trueinnovation/heps-cli@preview create project my-shop --starter full-storefront --yes --json   # no project yet: use npx
+npx @trueinnovation/heps-cli@preview create --help --json   # starters, options, defaults, error codes — machine-readable
+npx heps check --json                       # inside the project; diagnostics with code, file, path (not yet in the preview)
 ```
 
 - `--yes` or a non-terminal: never asks; missing values → `E_INPUT_MISSING` (exit 2) with the list.
@@ -32,6 +32,6 @@ npx heps check --json                       # inside the project; diagnostics wi
 **For AI authors:** every rule produces a deterministic diagnostic with a file and path — repair against it, never
 invent syntax, and stop when the contract is silent. Use only the documented files, fields and context paths.
 
-:::info Prototype
+:::info Preview
 The schema version field of `--json` is not emitted yet.
 :::

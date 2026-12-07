@@ -7,12 +7,10 @@ shell:
     - { id: footer, component: shell.footer }
 
 landing-summer:
-  main:
+  content:
     - { id: hero, component: exp.home.hero, styleVariant: dark, inputs: { eyebrow: "Summer", title: "Made for movement", actions: [ { label: "Discover", href: =context.routes.category, emphasis: primary } ] } }
-    - { id: story, component: story-teaser, styleVariant: emphasized, inputs: { title: "Trail stories", text: "Three routes, one jacket.", linkLabel: "Read the story" } }
-    - id: products
-      capability: listing.items
-      inputs: { session: =context.selectedProducts, card: { component: com.plp.product-card, preset: compact }, columns: { default: 4, tablet: 2, mobile: 1 } }
+    - { id: story, component: story-teaser, styleVariant: emphasized, inputs: { image: story-autumn, imageAlt: "Trail runner on a summer ridge", title: "Trail stories", text: "Three routes, one jacket.", link: =context.routes.category, linkLabel: "Read the story" } }
+    - { id: products, component: luma-product-rail, inputs: { title: "Picked for summer", products: =context.selectedProducts } }
 
 women-jackets:
   hero:
@@ -27,7 +25,7 @@ women-jackets:
         card: { component: com.plp.product-card, preset: feature }
         columns: { default: 3, tablet: 2, mobile: 1 }
         insertions:
-          - { id: lookbook, afterProduct: 6, instance: { component: story-teaser, styleVariant: tile-2x2, inputs: { title: "Lookbook: city layers", text: "Five ways to layer a shell.", linkLabel: "Open the lookbook" } } }
+          - { id: lookbook, afterProduct: 6, instance: { component: story-teaser, styleVariant: tile-2x2, inputs: { image: story-autumn, imageAlt: "City layers lookbook", title: "Lookbook: city layers", text: "Five ways to layer a shell.", link: =context.routes.category, linkLabel: "Open the lookbook" } } }
           - { id: campaign-band, afterProduct: 8, whenShort: hide, instance: { component: luma-promo, styleVariant: band, inputs: { title: "Rain-ready", text: "Waterproof shells from 79 €" } } }
 
 men-jackets:
@@ -49,28 +47,23 @@ pdp:
   gallery:
     - { id: gallery, capability: product.gallery }
   info:
-    - { id: info, component: luma-product-info }
+    - { id: info, component: luma-product-info, inputs: { product: =context.product } }
   buybox:
     - { id: buybox, capability: product.purchase, styleVariant: compact }
   details:
-    - { id: specs, component: luma-specs }
+    - { id: specs, component: luma-specs, inputs: { product: =context.product } }
     - id: styled
       component: story-teaser
-      inputs: { title: "Styled by our team", text: "How our stylists wear it.", linkLabel: "See the look" }
+      inputs: { image: story-sustainability, imageAlt: "Styled outfit with the product", title: "Styled by our team", text: "How our stylists wear it.", link: =context.routes.category, linkLabel: "See the look" }
       anatomy:
         slots:
           extra: { component: acme.reviews:rating, inputs: { mode: summary } }
   reviews:
     - { id: reviews, component: acme.reviews:rating, inputs: { mode: full } }
   recommendations:
-    - id: recommendations
-      capability: listing.items
-      inputs:
-        session: =context.relatedProducts
-        card: { component: com.plp.product-card, preset: compact }
-        columns: { default: 4, tablet: 3, mobile: 2 }
-        insertions:
-          - { id: care-tip, afterProduct: 2, instance: { component: luma-promo, inputs: { title: "Care tip", text: "Reproof your shell once a year." } } }
+    # a curated list is a wrapper component around the core product card (listing.items only on category pages)
+    - { id: recommendations, component: luma-product-rail, inputs: { title: "You may also like", products: =context.relatedProducts } }
+    - { id: care-tip, component: luma-promo, inputs: { title: "Care tip", text: "Reproof your shell once a year." } }
 
 home:
   hero:
@@ -98,7 +91,7 @@ home:
         imageUrl: hero-running
       anatomy:
         slots:
-          action-primary: { component: luma-cta }
+          action-primary: { component: luma-cta, inputs: { label: "Shop gear", href: =context.routes.category } }
   teasers:
     - id: teaser-autumn
       component: story-teaser
@@ -121,6 +114,8 @@ home:
         link: "/magazine/sustainability"
         linkLabel: "Read the article"
 category-women:
+  intro:
+    - { id: intro, component: luma-category-intro, inputs: { title: "Women", text: "Jackets, knitwear and everyday essentials." } }
   listing:
     - id: listing
       capability: listing.items

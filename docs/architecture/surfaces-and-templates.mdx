@@ -19,7 +19,9 @@ on that page.
 | `category` | `CategoryContext` | routes, the category (title, description), the listing |
 | `product-detail` | `ProductContext` | routes, the product, the product session, related products |
 | `checkout` | `CheckoutContext` | routes, the checkout session |
-| `cart`, `search`, `experience-landing` | not defined yet | you can build these pages from layout, your own components and their inputs; they just get no data context from the HUB yet. Luma's landing page uses a provisional context (`selectedProducts`, `routes`) — see [Package architecture](/architecture/packages) |
+| `experience-landing` | `HomeContext` | the same data as the home page: routes, navigation, selected products |
+
+`cart` and `search` pages are not part of this contract version; the HUB's own cart and search pages stay as they are.
 
 Field details: [Expressions and public context](/reference/expressions-and-context).
 
@@ -58,7 +60,9 @@ The complete templates of the Luma reference:
 ## Shells — the shared frame
 
 A shell is the frame around every page: header, the main area, footer. Templates without `shell:` use the package's
-`defaultShell`. A reduced frame (e.g. for checkout) is a second shell record:
+`defaultShell`. The shell's composition fills header and footer; its `main` region is always filled by the template —
+never by the shell composition. An unknown shell or shell composition is an error: the preview shows it and never
+falls back to a default frame. A reduced frame (e.g. for checkout) is a second shell record:
 
 <CodeBlock language="yaml" title="luma.storefront/shells.yaml">{shells}</CodeBlock>
 

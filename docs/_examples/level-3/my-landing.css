@@ -1,5 +1,5 @@
-[data-prism-region="main"] { display: grid; grid-template-columns: [full-start] 1fr [wide-start] minmax(0, 6rem) [content-start] minmax(0, 72rem) [content-end] minmax(0, 6rem) [wide-end] 1fr [full-end]; }
-[data-prism-region="main"] > * { grid-column: content; }        /* every instance sits on the content line … */
+[data-prism-region="content"] { display: grid; grid-template-columns: [full-start] 1fr [wide-start] minmax(0, 6rem) [content-start] minmax(0, 72rem) [content-end] minmax(0, 6rem) [wide-end] 1fr [full-end]; }
+[data-prism-region="content"] > * { grid-column: content; }        /* every instance sits on the content line … */
 [data-prism-instance="story"] { grid-column: wide; }            /* … except the story, which breaks out to "wide" */
 @media (min-width: 1024px) { [data-prism-region="aside"] { position: sticky; top: 1rem; } }
 /* one instance only: the "more" teaser in the aside (instance CSS belongs in the owning template stylesheet) */

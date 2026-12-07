@@ -1,19 +1,27 @@
 {
   "surface": "experience-landing",
   "label": "Landing page",
-  "note": "Surface \"experience-landing\": its context type is not defined in the contract yet. Until then this page holds layout and your own content only.",
+  "note": "Surface \"experience-landing\" uses the home context (routes, navigation, selectedProducts).",
   "layout": {
     "children": [
       {
-        "id": "main"
+        "id": "content"
       }
     ]
   },
   "composition": {
-    "main": [
+    "content": [
       {
         "id": "story",
-        "component": "story-teaser"
+        "component": "story-teaser",
+        "inputs": {
+          "image": "story",
+          "imageAlt": "Trail runner at sunrise",
+          "title": "Trail stories",
+          "text": "Three routes, one jacket.",
+          "link": "/stories/trail",
+          "linkLabel": "Read the story"
+        }
       }
     ]
   }

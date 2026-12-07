@@ -25,9 +25,10 @@ flowchart LR
 
 - Hero buttons are an `actions` list (`label`, `href`, `emphasis: primary | secondary`); replacing one goes through the
   slot by role, never by list position.
-- **Slots in the Luma reference (prototype form):** a component declares its slots (`slots: { extra: { accepts: [acme.reviews:rating] } }`)
-  and a placement fills them with `anatomy: slots: { action-primary: { component: luma-cta } }`. This form is used and
-  checked in the prototype; the final syntax comes with the next contract text, so treat it as provisional.
+- **Slots:** a component declares its slots (`slots: { extra: { accepts: [acme.reviews:rating] } }`) and a placement
+  fills them with `anatomy: slots: { action-primary: { component: luma-cta, inputs: { label: …, href: … } } }`. The fill
+  brings its own inputs. The offline preview renders the fill in place of the part with that role (it carries the part
+  names); the preview `check` does not yet check the `accepts` list of a slot.
 - Media controls (play, pause), the zoom dialog and Commerce behaviour stay with the HUB.
 - Each core component's parts, presets and variants: [Component Explorer](/components).
 - A HUB component's internal markup is private and may change in any update — only what the catalog publishes is

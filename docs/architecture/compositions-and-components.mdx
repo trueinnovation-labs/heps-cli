@@ -11,15 +11,14 @@ A **composition** lists, per region, the instances placed there — in reading o
 
 ```yaml
 landing-summer:
-  main:
-    - { id: hero, component: exp.home.hero, styleVariant: dark, inputs: { eyebrow: "Summer", title: "Made for movement" } }
-    - id: products
-      capability: listing.items
-      inputs: { session: =context.selectedProducts, card: { component: com.plp.product-card, preset: compact }, columns: { default: 4, tablet: 2, mobile: 1 } }
+  content:
+    - { id: hero, component: exp.home.hero, styleVariant: dark, inputs: { eyebrow: "Summer", title: "Made for movement", actions: [ { label: "Discover", href: =context.routes.category, emphasis: primary } ] } }
     - { id: story, component: story-teaser, styleVariant: emphasized, inputs: { title: "Trail stories" } }
+    - { id: products, component: luma-product-rail, inputs: { title: "Picked for summer", products: =context.selectedProducts } }
 ```
 
 - `component:` places a component (core or own); `capability:` places a Commerce function (some capabilities are additionally protected).
+- `listing.items` is the functional product listing (filter, sort, pages) and needs a listing session — it belongs on category pages. A curated list of products (home, landing page, recommendations) is your own component that places the core product card per product, like `luma-product-rail`.
 - `inputs` carry content; `styleVariant` picks a look; `preset` a predefined configuration.
 - **Instance ids are stable.** Saved editor values are keyed by composition and instance — never rename an id just to
   reorder.
@@ -56,13 +55,13 @@ time. Removing or tightening any of it is a breaking change ([Versioning](/refer
 ```mermaid
 flowchart TD
  accTitle: Diagram — Components — view, inputs, public interface
- T[Template: landing-summer] --> R[Region: main]
+ T[Template: landing-summer] --> R[Region: content]
  R --> H["Instance hero · exp.home.hero · style dark"]
  H --> A[part: title]
  H --> B[part: media]
  H --> C["part: action action-primary"]
  R --> S["Instance story · story-teaser"]
- R --> L["Instance products · listing.items"]
+ R --> L["Instance products · luma-product-rail"]
 ```
 
 An explanatory anatomy, not a guaranteed DOM tree.

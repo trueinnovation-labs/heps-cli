@@ -1,11 +1,34 @@
 {
-  "name": "@heps/starters",
-  "version": "0.9.0",
-  "description": "PROTOTYPE — starter templates and component development templates for heps create. Maintained in GitHub, delivered via npm. Data only, no code that runs in a project.",
+  "name": "@trueinnovation/heps-starters",
+  "version": "0.10.0-preview.1",
+  "description": "HEPS Prism starter templates and component templates (preview) for heps create.",
   "type": "module",
-  "exports": { ".": "./index.js" },
-  "files": ["index.js", "starters/", "pages/", "templates/"],
-  "engines": { "node": ">=22" },
-  "hepsContract": { "produces": "prism/1.2" },
-  "license": "UNLICENSED"
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "starters/",
+    "pages/",
+    "templates/",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "hepsContract": {
+    "produces": "prism/1.2"
+  },
+  "license": "Apache-2.0",
+  "author": "trueinnovation GmbH & Co. KG",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trueinnovation-labs/heps-cli.git",
+    "directory": "packages/starters"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "preview"
+  }
 }

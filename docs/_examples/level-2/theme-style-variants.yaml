@@ -1,5 +1,5 @@
 styleVariants:
   exp.home.hero:
-    styles: styles/variants/exp-home-hero.css
+    styles: [styles/variants/exp-home-hero.css]
     variants:
       - { id: dark, label: Dark }

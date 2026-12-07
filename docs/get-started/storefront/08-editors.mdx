@@ -37,14 +37,14 @@ After delivery, **editors** change texts and images in Studio — without a deve
 |---|---|
 | `policies.yaml` (new) | `promo`: title, text, image, link, show image, look; `story`: the same fields of the story teaser |
 
-**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **The prototype does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. Check by hand: every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`). `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.
+**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **The preview does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. Check by hand: every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`). `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.
 
 ## Verify
 
 **Terminal 2:** `npm run check`
 
 ```text
-✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
 ```
 
 **You should see** in the preview: no change — see above.

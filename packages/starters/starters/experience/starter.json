@@ -14,9 +14,7 @@
           "home",
           "category",
           "product-detail",
-          "cart",
-          "checkout",
-          "search"
+          "checkout"
         ],
         "defaults": [
           "experience-landing"

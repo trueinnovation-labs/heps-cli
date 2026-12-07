@@ -1,1 +1,1 @@
-- { id: newsletter, component: newsletter-teaser, styleVariant: inverted }
+- { id: newsletter, component: newsletter-teaser, styleVariant: inverted, inputs: { title: "Stay in the loop", text: "New drops and trail stories, once a month.", link: /newsletter, linkLabel: "Sign up" } }

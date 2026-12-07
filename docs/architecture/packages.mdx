@@ -59,11 +59,8 @@ flowchart LR
 - References across packages use the package id: `layout: luma.layouts:pdp`, `component: acme.reviews:rating`.
   A package id is an identity, not a folder path.
 - One package is enough to start; several packages show reuse, they are not required.
-- `store-profile.luma` in `requires` names a store profile of the HUB environment the reference was built for. It is
-  not part of the download and not needed to read the example.
-- The Luma landing page (`landing-summer`, surface `experience-landing`) binds `context.selectedProducts` and
-  `context.routes`. The contract has not defined the data context of `experience-landing` yet; this part of the
-  reference is provisional until it is.
+- The Luma landing page (`landing-summer`, surface `experience-landing`) uses the home context: `context.selectedProducts`
+  in its own product rail and `context.routes` for links.
 
 ## Dependencies, lock and bundle
 
@@ -79,14 +76,16 @@ flowchart LR
 ```mermaid
 flowchart LR
  accTitle: Diagram — The tools are packages too
- CORE["@heps/core — Prism core and contract data (owned by the HUB)"]
- CLI["@heps/cli — the heps command"] --> CORE
- ST["@heps/starters — starters and component templates"]
+ CORE["@trueinnovation/heps-core — Prism core: contract data, catalog, engine (owned by the HUB)"]
+ CLI["@trueinnovation/heps-cli — the heps command"] --> CORE
+ ST["@trueinnovation/heps-starters — starters and component templates"]
  CLI --> ST
  PROJ["your project"] -->|devDependency + lockfile| CLI
  PROJ --- CAT[(".heps/catalog.json")]
 ```
 
-- The HUB installer and the CLI use the **same** `@heps/core` — one validator, no copy.
-- Each tool package is versioned on its own; updating one never changes your files.
+- The HUB installer and the CLI use the **same** `@trueinnovation/heps-core` — one validator, no copy.
+- Each tool package is versioned on its own and published on npm; updating one never changes your files.
+- The core's engine (`@trueinnovation/heps-core/engine`) is the one interface behind `check`, `dev` and `build`. **Preview:**
+  a preview engine on Python 3.9+, shipped inside the core; from 1.0 the production implementation behind the same interface.
 - `.heps/catalog.json` is the pinned catalog of one HUB environment: the core components and capabilities you can use.

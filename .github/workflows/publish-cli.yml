@@ -1,0 +1,78 @@
+# Publishes @trueinnovation/heps-cli to npm — its one release path.
+# Trigger: a tag `heps-cli-v<version>` whose version equals packages/cli/package.json.
+# Authentication: npm Trusted Publishing (GitHub OIDC) — no access token is stored anywhere. The package's trusted
+# publisher (this repository + this workflow file + environment `npm-publish`) is configured on npmjs.com after the
+# first, manual publish by the owner, with "Allow npm dist-tag" enabled. Until 1.0 only preview versions
+# (x.y.z-preview.N) are published, to the dist-tag `preview`; any other version stops the workflow. The npm registry keeps a
+# `latest` tag on every package (removing it was refused with HTTP 400): until 1.0 it points to the same version as
+# `preview` (set and checked below), so an install without a tag and every preview range (^x.y.z-preview.N) resolve to the
+# newest preview. Push one release tag at a time. A re-run of a published version only repairs the dist-tags, and only if
+# the published integrity equals this build. The full validation (`npm run verify`) must pass first,
+# and every dependency of the package must already be on the registry (publish starters before the CLI).
+# Actions are pinned to commit SHAs (the tag in the comment).
+name: publish-cli
+on:
+  push:
+    tags: ["heps-cli-v*"]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: publish-cli
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: npm with Trusted Publishing support
+        run: npm install -g npm@^11.21.0   # Trusted Publishing ≥ 11.5.1; dist-tags with OIDC ≥ 11.21.0 (npm docs)
+      - name: Version matches the tag and is a preview version
+        run: |
+          v=$(node -p "require('./packages/cli/package.json').version")
+          test "heps-cli-v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME does not match version $v"; exit 1; }
+          case "$v" in *-preview.*) ;; *) echo "only preview versions (x.y.z-preview.N) are published until 1.0 — got $v"; exit 1;; esac
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - name: Every dependency is on the registry
+        run: |
+          node -e "const d=require('./packages/cli/package.json').dependencies||{}; for (const [n,r] of Object.entries(d)) console.log(n+'@'+r)" | while read -r spec; do
+            npm view "$spec" version >/dev/null || { echo "$spec is not on the registry"; exit 1; }
+          done
+      - run: npm ci
+      - name: npm run verify (includes the public-content check of the package contents)
+        run: npm run verify
+        env:
+          HEPS_PRIVATE_TERMS: ${{ secrets.HEPS_PRIVATE_TERMS }}
+      - name: Publish (an already published version is only accepted if its integrity equals this build — then the run only repairs the dist-tags)
+        working-directory: packages/cli
+        run: |
+          if npm view "@trueinnovation/heps-cli@$VERSION" version --prefer-online >/dev/null 2>&1; then
+            built=$(npm pack --dry-run --json 2>/dev/null | node -e 'let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => console.log(JSON.parse(s)[0].integrity))')
+            published=$(npm view "@trueinnovation/heps-cli@$VERSION" dist.integrity --prefer-online)
+            if [ -z "$built" ] || [ "$built" != "$published" ]; then
+              echo "@trueinnovation/heps-cli@$VERSION is already published with different content (published $published, this build $built) — dist-tags are not changed"; exit 1
+            fi
+            echo "@trueinnovation/heps-cli@$VERSION is already published with identical content ($published) — skipping publish, repairing dist-tags"
+          else
+            npm publish --access public --tag preview
+          fi
+      - name: latest follows preview (until 1.0)
+        run: |
+          npm dist-tag add "@trueinnovation/heps-cli@$VERSION" preview
+          npm dist-tag add "@trueinnovation/heps-cli@$VERSION" latest
+      - name: preview and latest both name this version
+        run: |
+          for i in 1 2 3 4 5 6; do
+            t=$(npm view @trueinnovation/heps-cli dist-tags --json --prefer-online 2>/dev/null || echo '{}')
+            node -e 'let t = {}; try { t = JSON.parse(process.argv[1]); } catch {} process.exit(t.preview === process.argv[2] && t.latest === process.argv[2] ? 0 : 1)' "$t" "$VERSION" && { echo "dist-tags ok: $t"; exit 0; }
+            sleep 10
+          done
+          echo "dist-tags do not both name $VERSION: $t"; exit 1

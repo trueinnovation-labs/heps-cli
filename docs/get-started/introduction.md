@@ -61,28 +61,28 @@ local HUB, an account or JavaScript.
 ## Status and versions
 
 This documentation describes the **decided target state** of HEPS Prism and its integration in the HUB. Where the tools
-of the current test phase behave differently, a **Prototype** note says so, right next to the affected step.
+of the current test phase behave differently, a **Preview** note says so, right next to the affected step.
 
 | Phase | What exists | Status |
 |---|---|---|
 | Decided | the package model, file formats, CSS rules, field rules, versioning — what this documentation describes | decided |
-| Prototype (0.9.x) | `heps create project`, the starters, this website, example projects checked by a prototype checker | usable now |
-| Integrated prototype | preview, check and build in one project; the interactive component preview | next step |
-| Production | the production validator and renderer, the complete catalog, published npm packages, CLI delivery | later |
+| Preview (0.10.x) | `heps create`, `check`, `dev`, `build` and `inspect`, the starters, this website — published on npm under the dist-tag `preview`; check, preview and build run on the preview engine (Python) | usable now |
+| Next preview steps | the interactive component preview | next step |
+| Production | the production validator and renderer (no Python), the complete catalog, CLI delivery, versions from 1.0 under the dist-tag `latest` | later |
 
 | Version you will see | Example | Meaning |
 |---|---|---|
-| tool versions | `@heps/cli 0.9.0`, `@heps/core 0.9.0`, `@heps/starters 0.9.0` | the prototype tools; production tools start at 1.0 |
+| tool versions | `@trueinnovation/heps-cli 0.10.0-preview.1`, `@trueinnovation/heps-core 0.10.0-preview.1`, `@trueinnovation/heps-starters 0.10.0-preview.1` | the preview tools (`npx @trueinnovation/heps-cli@preview`); production tools start at 1.0 |
 | contract version | `contract: prism/1.2` in `package.yaml` | the rules your files follow; independent of all other versions |
 | package version | `version: 0.1.0` (my-shop), `1.1.0` (Luma) | your own package's version (semver) |
 | HUB release | e.g. `2026.12` | the platform's release; independent of your package |
 
-Examples on the [Versioning](/reference/versioning) page such as `@heps/core 1.3.1` are illustrative.
+Examples on the [Versioning](/reference/versioning) page such as `@trueinnovation/heps-core 1.3.1` are illustrative.
 
 ## The contract decides
 
 The binding rules are the **HEPS Prism contract** (specification, schemas, catalog). This website is its public
-explanation; the catalog and the surfaces reach you inside the tools (`@heps/core`, `.heps/catalog.json`). The
+explanation; the catalog and the surfaces reach you inside the tools (`@trueinnovation/heps-core`, `.heps/catalog.json`). The
 consolidated text and the schemas of the target version follow together. What is public today and what is still open:
 [The contract](/reference/contract). If this documentation and the contract ever differ, the contract wins — and the
 documentation is corrected.

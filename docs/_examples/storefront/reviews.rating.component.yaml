@@ -1,12 +1,12 @@
 # rating — your own component, started empty. Build it up step by step:
-#   inputs    content that editors fill in (typed); `examples` are sample values for the preview only
+#   inputs    content that editors fill in (typed); `examples` are sample values for the isolated component preview only (never a page)
 #   settings  options with a default
 #   view      your HTML as a YAML tree; data-prism-part marks the public parts others may style
 #   styles    this component's stylesheet (rating.css in this folder)
 rating:
-  styles: components/rating/rating.css
+  styles: [components/rating/rating.css]
   inputs:
-    mode: { type: Enum, values: [summary, full], label: Display, examples: [summary] }
+    mode: { type: String, enum: [summary, full], label: Display, examples: [summary] }
   view:
     element: section
     attrs: { aria-label: Customer reviews }

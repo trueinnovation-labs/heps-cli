@@ -63,5 +63,12 @@ sidebar_position: 9
 - Write labels as English plain text; the default storefront language is English (`en`). For another storefront
   language add `locales.yaml` (for German: `default: de`) and
   translations **keyed by the English text**. A single-language project needs no `locales.yaml`.
+  In a view, `=t("Read more")` returns the translation for the storefront language and falls back to the English text.
+  The offline preview uses the `default` language of `locales.yaml`:
+  ```yaml
+  default: de
+  de:
+    Read more: Mehr lesen
+  ```
 - Omitted optional fields mean "empty"; required inputs stay required. Component settings have their default once
   (`default:`); inputs have none; theme design values stay in the CSS. A value you write is an intentional override.

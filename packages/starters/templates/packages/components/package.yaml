@@ -4,5 +4,5 @@ id: __ID__
 version: "0.1.0"
 contract: __CONTRACT__
 requires: []
-# Your components: one folder each, listed here explicitly (prototype assumption). Add one: heps create component <name> --package __ID__
-components: []
+# Your components: one folder each, listed under `components:` — the only place a component file is registered.
+# Add the first one with: heps create component <name> --package __ID__ (it adds the list).

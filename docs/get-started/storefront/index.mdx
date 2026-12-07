@@ -10,7 +10,7 @@ sidebar_position: 1
 is one page with the same parts: **Why** this step · **How** (commands and complete files) · **Result** (what changed and why, before/after in the browser) · **Verify** · **What you can do now**. Every file is
 shown complete; after every step `npm run check` reports `0 errors`.
 
-<Illustration src="/img/illustrations/storefront/tutorial/step-05-home.png" alt="The home page you will build" caption="Where you are going: the home page after step 5 (prototype preview, sample data)" source="tutorial" />
+<Illustration src="/img/illustrations/storefront/tutorial/step-05-home.png" alt="The home page you will build" caption="Where you are going: the home page after step 5 (preview, sample data)" source="tutorial" />
 
 **What you will have:** a storefront in four packages, like the [Luma reference](/architecture/packages):
 
@@ -34,13 +34,14 @@ my-storefront/packages/
 | 8 | [Release fields to editors](/get-started/storefront/editors) | Developer, with the merchant | 5 min |
 | 9 | [Build and deliver](/get-started/storefront/build) | Developer | 2 min |
 
-**Before step 1:** [Before you start](/get-started/installation) (Node.js, VS Code, the prototype archives and tools).
+**Before step 1:** [Before you start](/get-started/installation) (Node.js, Python, VS Code).
 
-:::info Prototype
-Everything here runs in the prototype. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
-Experience Setup and the Marketplace installation are not part of it. Two details of the component folders are prototype
-assumptions ([Project structure](/architecture/project-structure)). The prototype does not yet check every contract rule
-(not the fields in dialogs and policies, not the element allowlist in views) — the rules still apply.
+:::info Preview
+Everything here runs with the preview tools. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
+Experience Setup and the Marketplace installation are not part of it. Two details of the component folders are preview
+assumptions ([Project structure](/architecture/project-structure)). The preview does not yet check every contract rule
+(not the fields in dialogs and policies; `heps check` does not report elements outside the allowlist — the preview blocks
+them and shows the error) — the rules still apply.
 :::
 
 **Downloads:** [the project after step 1](pathname:///downloads/my-storefront-start.zip) ·

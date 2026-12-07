@@ -1,12 +1,12 @@
 [
   {"op": "append", "file": "theme.yaml", "from": "theme-style-variants.yaml"},
   {"op": "put", "file": "styles/variants/exp-home-hero.css", "from": "exp-home-hero.css"},
-  {"op": "append", "file": "compositions.yaml", "into": "home.main", "from": "home-second-hero.yaml"},
+  {"op": "append", "file": "compositions.yaml", "into": "home.content", "from": "home-second-hero.yaml"},
   {"op": "append", "file": "styles/theme.css", "from": "card-parts.css"},
   {"op": "put", "file": "components/newsletter-teaser/component.yaml", "from": "newsletter-teaser.component.yaml"},
   {"op": "put", "file": "components/newsletter-teaser/newsletter-teaser.css", "from": "newsletter-teaser.css"},
-  {"op": "append", "file": "compositions.yaml", "into": "home.main", "from": "home-newsletter.yaml"},
-  {"op": "put", "file": "components/newsletter-teaser/dialog.yaml", "from": "newsletter-dialog.yaml"},
+  {"op": "append", "file": "compositions.yaml", "into": "home.content", "from": "home-newsletter.yaml"},
+  {"op": "append", "file": "dialogs.yaml", "from": "newsletter-dialog.yaml"},
   {"op": "replaceLine", "file": "package.yaml", "match": "  - components/story-teaser/component.yaml", "from": "package-components.yaml"},
-  {"op": "replaceBlock", "file": "policies.yaml", "block": "home.main", "from": "policies.yaml"}
+  {"op": "replaceBlock", "file": "policies.yaml", "block": "home.content", "from": "policies.yaml"}
 ]

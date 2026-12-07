@@ -28,7 +28,7 @@ import f10 from '!!raw-loader!../../_generated/storefront/step-06/packages/my.st
 
 The category page is where customers browse. The **HUB delivers the function** — filters, product list, paging (*capabilities*). **You decide** where they sit and how they look.
 
-You add a second page the same way as the first: its layout to `my.layouts`, its composition and template to `my.storefront`, its stylesheet. The *sidebar* look of the filters and the price colour go into the **brand package**: every page and storefront using `my.design` can use them. `preset: compact` asks the HUB for its compact product card (the prototype stand-in looks the same).
+You add a second page the same way as the first: its layout to `my.layouts`, its composition and template to `my.storefront`, its stylesheet. The *sidebar* look of the filters and the price colour go into the **brand package**: every page and storefront using `my.design` can use them. `preset: compact` asks the HUB for its compact product card (the preview stand-in looks the same).
 
 ## How
 
@@ -75,7 +75,7 @@ Every file is shown **complete**. In files that already exist, the **highlighted
 
 <CodeBlock language="css" title="8 · packages/my.storefront/styles/category.css — new file">{f8}</CodeBlock>
 
-<CodeBlock language="yaml" metastring="{25-41}" title="9 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f9}</CodeBlock>
+<CodeBlock language="yaml" metastring="{39-58}" title="9 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f9}</CodeBlock>
 
 <CodeBlock language="yaml" metastring="{7-11}" title="10 · packages/my.storefront/templates.yaml — complete file · highlighted = new in this step">{f10}</CodeBlock>
 
@@ -101,7 +101,7 @@ Every file is shown **complete**. In files that already exist, the **highlighted
 **Terminal 2:** `npm run check`
 
 ```text
-✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
 ```
 
 **You should see** in the preview: **category** (new in the page list): the heading *Jackets*, the filters in a column on the left, products in three columns, prices in orange.

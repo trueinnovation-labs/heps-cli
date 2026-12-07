@@ -20,9 +20,9 @@ Values starting with `=` are expressions. Exactly eight constructs:
 | `not` | `=not settings.compact` |
 | presence test | `if: =input.image` |
 
-Not available: `length`, `concat`, `or`, `<`, `>`, `<=`, `>=`, comparing two paths, a `state` root. Instead use a
+Not available: `length`, `concat`, `or`, index access such as `media[0]`, `<`, `>`, `<=`, `>=`, comparing two paths, a `state` root. Instead use a
 field the data already provides (e.g. `comparePrice` instead of comparing two prices), adjacent `text` nodes,
-`if/else` or the presence test. `item` is the current entry inside an `each` loop ([example](/develop/create-component#from-html-to-the-view)). A path outside the context type gives
+`if/else` or the presence test. Inside an `each` loop the current entry is the variable you name with `as` (e.g. `as: item` → `=item.name`), and `=each.index` is its zero-based position ([example](/develop/create-component#from-html-to-the-view)). A path outside the context type gives
 `E_BINDING_TYPE`.
 
 ### Two condition forms — do not mix them up
@@ -40,18 +40,20 @@ diagnostic.
 
 | Surface | Context type | Fields |
 |---|---|---|
-| `home` | `HomeContext` | `routes` (`home`, `category`, `product`: URL), `selectedProducts` (list of `Product`) |
+| `home` | `HomeContext` | `routes`, `navigation` (list of `{ label, href, children }`), `selectedProducts` (list of `Product`) |
 | `category` | `CategoryContext` | `routes`, `category` (`title`, `description`), `listing` (opaque session) |
 | `product-detail` | `ProductContext` | `routes`, `product`, `productSession` (opaque), `relatedProducts` |
 | `checkout` | `CheckoutContext` | `routes`, `checkout` (opaque session) |
-| `cart`, `search`, `experience-landing` | not defined yet | — |
+| `experience-landing` | `HomeContext` | as `home` |
 
-`Product`: `id`, `title`, `url`, `media` (at least one: `asset`, `alt`), `price` (`amount`, `currency`),
-`comparePrice?`, `colors`, `description`.
+Every context also has `routes` — `home`, `category`, `product`, `cart`, `account`, `signIn`, `search`, `filteredCategory` (URLs; the names after `product` are provisional in this version) — and `navigation`. **Preview:** the offline preview knows `routes.home`, `routes.category` and `routes.product` (they point to your preview pages); the other route names show `E_BINDING_TYPE` in the preview until they are published.
+
+`Product`: `id`, `title`, `url`, `primaryImage` (`asset`, `alt`), `media` (at least one), `price` (`amount`, `currency`),
+`comparePrice?`, `colors`, `description`. Use `primaryImage` for one image; there is no index access such as `media[0]`.
 
 There is **no audience field** and **no category id** — audiences and categories are assigned in the HUB.
 
-:::info Prototype
-The prototype checker does not yet check expression paths against the context type; the production validator reports
+:::info Preview
+The preview engine does not yet check expression paths against the context type; the production validator reports
 them with `E_BINDING_TYPE`. Use only the fields above.
 :::

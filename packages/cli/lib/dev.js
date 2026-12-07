@@ -1,25 +1,15 @@
-// `heps check` and `heps dev` — PROTOTYPE.
-// The checks and the preview come from the prototype tools, found through HEPS_PROTOTYPE_TOOLS (Python 3 + PyYAML).
-// Prototype only: the production check and the production preview are part of the platform, not of these tools.
-import { spawnSync } from "node:child_process";
+// `heps check`, `heps build` and `heps dev` — operate the engine of @trueinnovation/heps-core.
+// The CLI calls only the engine interface (info, check, render, build); what runs behind it is the core's business
+// (preview versions: a Python engine inside the core package; later: the production implementation).
 import { createServer } from "node:http";
 import { existsSync, readFileSync, readdirSync, statSync, watch, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, extname, normalize } from "node:path";
+import * as engine from "@trueinnovation/heps-core/engine";
 import { EXIT, emitError, paint } from "./out.js";
 
-const TOOL = "prism_dev.py";
-
-function tools(json) {
-  const dir = process.env.HEPS_PROTOTYPE_TOOLS;
-  if (!dir || !existsSync(join(dir, TOOL))) {
-    emitError(json, "E_PROTOTYPE_TOOLS",
-      "the prototype tools are not connected. Set HEPS_PROTOTYPE_TOOLS to the folder that contains prism_dev.py " +
-      "(provided with the prototype), e.g. export HEPS_PROTOTYPE_TOOLS=<folder>. Python 3 with PyYAML is required.", EXIT.usage);
-    return null;
-  }
-  return join(dir, TOOL);
-}
+const kind = () => engine.info().kind;
+const setupError = (json, res) => emitError(json, res.setup.code, res.setup.message, EXIT.usage);
 
 function project(json) {
   const dir = process.cwd();                       // one package at the root, or several in packages/<id>/
@@ -29,17 +19,6 @@ function project(json) {
     return null;
   }
   return dir;
-}
-
-const SETUP = "Python 3 with PyYAML is required for the prototype tools (install: python3 -m pip install pyyaml).";
-function runTool(tool, args) {
-  const r = spawnSync("python3", [tool, ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-  if (r.error?.code === "ENOENT") return { setup: `python3 was not found. ${SETUP}` };
-  if (/No module named '?yaml'?/.test(r.stderr || "")) return { setup: `PyYAML is missing. ${SETUP}` };
-  const line = (r.stdout || "").trim().split("\n").pop();
-  try { return JSON.parse(line); } catch {
-    return { ok: false, diagnostics: [{ level: "error", code: "E_PROTOTYPE_TOOL", file: null, line: null, message: (r.stderr || r.stdout || "no output").trim().split("\n").pop() }] };
-  }
 }
 
 function printDiagnostics(diags) {
@@ -56,25 +35,23 @@ const summary = (diags) => {
 
 export async function check(values) {
   const json = !!values.json;
-  const tool = tools(json); if (!tool) return EXIT.usage;
   const dir = project(json); if (!dir) return EXIT.usage;
   const t0 = Date.now();
-  const res = runTool(tool, ["check", dir]);
-  if (res.setup) return emitError(json, "E_PROTOTYPE_TOOLS", res.setup, EXIT.usage);
+  const res = engine.check(dir);
+  if (res.setup) return setupError(json, res);
   const diags = res.diagnostics || [];
   if (json) { console.log(JSON.stringify({ ok: res.ok, diagnostics: diags }, null, 2)); return res.ok ? EXIT.ok : EXIT.invalid; }
   printDiagnostics(diags);
-  console.log(`${res.ok ? paint("32", "✓") : paint("31", "✗")} heps check — ${summary(diags)} (${Date.now() - t0} ms)  [prototype checker]`);
+  console.log(`${res.ok ? paint("32", "✓") : paint("31", "✗")} heps check — ${summary(diags)} (${Date.now() - t0} ms)  [${kind()} engine]`);
   return res.ok ? EXIT.ok : EXIT.invalid;
 }
 
 export async function build(values) {
   const json = !!values.json;
-  const tool = tools(json); if (!tool) return EXIT.usage;
   const dir = project(json); if (!dir) return EXIT.usage;
   const out = join(dir, values.out || "dist");
-  const res = runTool(tool, ["build", dir, out]);
-  if (res.setup) return emitError(json, "E_PROTOTYPE_TOOLS", res.setup, EXIT.usage);
+  const res = engine.build(dir, out);
+  if (res.setup) return setupError(json, res);
   const diags = res.diagnostics || [];
   if (json) { console.log(JSON.stringify(res, null, 2)); return res.ok ? EXIT.ok : EXIT.invalid; }
   printDiagnostics(diags);
@@ -82,7 +59,7 @@ export async function build(values) {
   for (const p of res.packages || []) console.log(`  ${p.id.padEnd(24)} ${String(p.version).padEnd(8)} ${p.artifact}`);
   for (const b of res.bundles || []) console.log(`  ${paint("1", "bundle")}${" ".repeat(18)} ${b}`);
   console.log(`  ${"lock".padEnd(24)} ${" ".repeat(8)} ${res.lock}`);
-  console.log(`${paint("32", "✓")} heps build — ${summary(diags)} (${res.ms} ms)  [prototype build]\n  Deliver: upload the bundle in the HUB Marketplace (not part of the prototype).`);
+  console.log(`${paint("32", "✓")} heps build — ${summary(diags)} (${res.ms} ms)  [${kind()} engine]\n  Deliver: upload the bundle in the HUB Marketplace.`);
   return EXIT.ok;
 }
 
@@ -109,7 +86,6 @@ const LIVE = `(() => {
 export async function dev(values) {
   const json = !!values.json;
   if (values.target) return emitError(json, "E_NOT_AVAILABLE", "heps dev --target (connected preview) comes in a later release.", EXIT.usage);
-  const tool = tools(json); if (!tool) return EXIT.usage;
   const dir = project(json); if (!dir) return EXIT.usage;
   const out = mkdtempSync(join(tmpdir(), "heps-dev-"));
   const cleanup = () => { try { rmSync(out, { recursive: true, force: true }); } catch { /* ignore */ } process.exit(0); };
@@ -122,8 +98,8 @@ export async function dev(values) {
     if (busy) { again = true; return; }
     busy = true;
     const t0 = Date.now();
-    status = runTool(tool, ["render", dir, out]);
-    if (status.setup) { emitError(json, "E_PROTOTYPE_TOOLS", status.setup, EXIT.usage); rmSync(out, { recursive: true, force: true }); process.exit(EXIT.usage); }
+    status = engine.render(dir, out);
+    if (status.setup) { setupError(json, status); rmSync(out, { recursive: true, force: true }); process.exit(EXIT.usage); }
     const ms = Date.now() - t0;
     if (status.ok) {
       printDiagnostics(status.diagnostics || []);
@@ -166,11 +142,11 @@ export async function dev(values) {
   await new Promise((ok, fail) => { server.once("error", fail); server.listen(port, "127.0.0.1", ok); }).catch((e) => {
     emitError(json, "E_PORT_IN_USE", `port ${port} is in use (${e.code}). Use --port <n>.`, EXIT.usage); rmSync(out, { recursive: true, force: true }); process.exit(EXIT.usage);
   });
-  console.log(`\n  Preview: ${paint("36", `http://localhost:${port}/`)}   (prototype preview — Ctrl+C to stop)\n`);
+  console.log(`\n  Preview: ${paint("36", `http://localhost:${port}/`)}   (${kind()} engine — Ctrl+C to stop)\n`);
 
   let timer = null;
   watch(dir, { recursive: true }, (_, f) => {
-    if (!f || /(^|\/)(node_modules|\.git|dist)(\/|$)|\.heps\/preview/.test(f) || /~$|\.swp$/.test(f)) return;
+    if (!f || /(^|[\\/])(node_modules|\.git|dist)([\\/]|$)|\.heps[\\/]preview/.test(f) || /~$|\.swp$/.test(f)) return;   // / and \\ (Windows)
     clearTimeout(timer); timer = setTimeout(() => rebuild(`changed ${f}`), 150);
   });
   await new Promise(() => {});   // runs until Ctrl+C

@@ -10,11 +10,11 @@ import dialogYaml from '!!raw-loader!../../packages/starters/templates/component
 What merchants see in Studio and Experience Setup comes from your component's fields.
 
 1. **Declare the fields** — the `inputs` and `settings` of the component. Each has a type and optional constraints.
-2. **Preview values** — `examples` are for the preview only; content comes from editors. An image is an `Asset`
+2. **Preview values** — `examples` fill the isolated component preview only (never a page); content comes from editors. An image is an `Asset`
    (`asset://…` in content), a list is a `list` field.
-3. **Group the fields** in the component's `dialog.yaml`, named in `component.yaml` with `dialog:` (optional — without it Studio derives a dialog):
+3. **Group the fields** in the package's `dialogs.yaml`, under the component id (optional — without an entry Studio derives a dialog):
 
-<CodeBlock language="yaml" title="components/story-teaser/dialog.yaml (from the starter)">{dialogYaml}</CodeBlock>
+<CodeBlock language="yaml" title="dialogs.yaml — the story-teaser entry (from the starter)">{dialogYaml}</CodeBlock>
 
    Exactly one dialog applies per instance: your package's arrangement, else the component owner's, else the derived
    one — never merged. You may arrange core components' dialogs the same way. An arrangement only groups, orders and
@@ -29,18 +29,19 @@ What merchants see in Studio and Experience Setup comes from your component's fi
 
 ## Field notation
 
-Illustrative until the next contract text — the keywords and rules are decided:
+One notation for inputs and settings. The short form `title: String` (required) or `image: Asset?` (optional) means the same as the object form `{ type: String }` / `{ type: Asset, required: false }`:
 
 ```yaml
 inputs:
   title:    { type: String, maxLength: 80, examples: ["Trail stories"] }
   startsAt: { type: String, format: date-time }            # with offset: 2026-12-01T10:00:00+01:00
   price:    { type: Number, minimum: 0, multipleOf: 0.01 } # 19.99 valid, 19.995 invalid
-  tags:     { type: list, items: { enum: [new, sale] }, uniqueItems: true }
+  tags:     { type: list, items: { type: String, enum: [new, sale] }, uniqueItems: true }
   link:     { type: URL }
   body:     { type: RichText }
 ```
 
+- **Types** are written with a capital letter (`String`, `Text`, `Integer`, `Number`, `Boolean`, `Color`, `URL`, `RichText`, `Asset`, `Product` …); `list` (with `items`) and `object` (with `fields`) build lists and groups. Settings additionally know `Length` and `ResponsiveColumns` and always have a `default`.
 - **Allowed keywords:** `type`, `enum`, `items`, `minItems`, `maxItems`, `uniqueItems`, `minimum`, `maximum`,
   `multipleOf`, `minLength`, `maxLength`, `pattern` (short), `format` (`date`, `date-time`). Nothing else; no code.
 - **Groups and lists:** a dialog groups fields under labels; a repeating field is a `list` whose `items` describe one
@@ -51,7 +52,7 @@ inputs:
   `style`/`class`/`id`/`data-*`, `target`/`rel`, scripts, SVG, comments, empty or nested links) is rejected with a
   position, never silently cleaned — when the HUB installs the package and again when an editor saves. For long CMS
   articles use a content reference instead.
-- **Prototype tools today:** `heps check` does **not** report unsafe URLs, disallowed elements or attributes yet.
+- **Preview engine today:** `heps check` does **not** report unsafe URLs, disallowed elements or attributes yet.
   `heps dev` blocks them — disallowed elements (e.g. `script`, `iframe`), inline events (`on…`), unbound or reserved
   `data-*`, raw `style` strings and URLs outside the policy, in your components, nested components, slots and values
   bound from compositions — and shows a red error in the preview instead.
@@ -72,6 +73,6 @@ fragments:
 Includes may nest; a cycle, an unknown fragment or an oversized expansion is rejected, naming the include chain. A
 fragment cannot be narrowed — if a field needs a different rule, write the field.
 
-:::info Prototype
-The files on this page are decided and checked in the documentation examples; Studio and the dialog view are not part of the offline prototype; the field notation is illustrative until the next contract text.
+:::info Preview
+The files on this page follow the decided contract (`prism/1.2`). The preview `check` covers their presence and YAML syntax; the dialog and fragment rules (an unknown or undeclared field, a widget that does not fit the type, a field named twice, an unknown fragment) are checked by the production validator, not yet by the preview — the preview does not expand fragments. Studio and the dialog view are not part of the offline prototype.
 :::

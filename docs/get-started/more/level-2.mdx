@@ -20,8 +20,8 @@ import policies from '!!raw-loader!../../_examples/level-2/policies.yaml';
 
 :::tip What you can run today
 Creating the project works now. The file changes of this level are **checked** (the downloadable result passes the
-prototype checker). `npm run check` and `npm run dev` (live preview) run inside your project once the prototype tools
-are connected ([Installation](/get-started/installation)); the preview shows HUB components and Commerce data as
+preview engine). `npm run check` and `npm run dev` (live preview) run inside your project (Python 3.9 or later,
+[Before you start](/get-started/installation)); the preview shows HUB components and Commerce data as
 labelled stand-ins. Compare your files with the download if something differs.
 :::
 
@@ -61,7 +61,7 @@ stylesheet: [`:scope` by file](/design/css-styling-guide#scope-by-file).
 
 Add a second hero below the first one in `home → main` and choose the variant on the placement:
 
-<CodeBlock language="yaml" title="compositions.yaml — home.main, add">{secondHero}</CodeBlock>
+<CodeBlock language="yaml" title="compositions.yaml — home.content, add">{secondHero}</CodeBlock>
 
 The first hero keeps the default look; `hero-winter` is dark. No copy of the component, no change to the layout.
 
@@ -86,15 +86,15 @@ editor dialog. Create the folder with `npx heps create component newsletter-teas
 
 Place it on the home page with its variant:
 
-<CodeBlock language="yaml" title="compositions.yaml — home.main, add">{placeNl}</CodeBlock>
+<CodeBlock language="yaml" title="compositions.yaml — home.content, add">{placeNl}</CodeBlock>
 
-**Explanation:** `examples` are preview values only. `data-prism-part` publishes the parts others may style. Your own
+**Explanation:** `examples` fill only the isolated component preview (never a page). `data-prism-part` publishes the parts others may style. Your own
 component may declare its own variants (`inverted`) — its CSS lives in its own stylesheet.
 [More: Create a component](/develop/create-component).
 
 ### 5. Group the fields for editors
 
-<CodeBlock language="yaml" title="components/newsletter-teaser/dialog.yaml">{dialog}</CodeBlock>
+<CodeBlock language="yaml" title="dialogs.yaml — newsletter-teaser, add">{dialog}</CodeBlock>
 
 `package.yaml` lists both component folders (`create component` added the second line):
 
@@ -107,17 +107,17 @@ components:
 ### 6. Release what merchants may change
 
 Only released fields are editable in Studio. The starter's `policies.yaml` releases the story teaser on four pages; its
-`home.main` block reads:
+`home.content` block reads:
 
 ```yaml
-home.main:
+home.content:
   fields:
     story: [image, imageAlt, title, text, link, linkLabel, showLink, styleVariant]
 ```
 
 Replace that block with:
 
-<CodeBlock language="yaml" title="policies.yaml — home.main">{policies}</CodeBlock>
+<CodeBlock language="yaml" title="policies.yaml — home.content">{policies}</CodeBlock>
 
 The first hero's look stays locked (`styleVariant` not released); merchants may switch `hero-winter` and the newsletter
 between their variants. [More: Policies](/develop/policies).
@@ -133,8 +133,8 @@ with bold prices above the title. In Studio: the newsletter fields in three grou
 npm run check
 ```
 
-:::info Prototype
-`npm run check` needs the prototype tools ([Installation](/get-started/installation)); the result below is checked (0 errors).
+:::info Preview
+`npm run check` needs Python 3.9 or later ([Before you start](/get-started/installation)); the result below is checked (0 errors).
 Studio, the dialog view and the release of fields are HUB functions and cannot be seen offline.
 :::
 

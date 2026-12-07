@@ -18,36 +18,36 @@ variants. You bring HTML and CSS; the view is your HTML as a small YAML tree.
 
 ```bash
 npx heps create component hero-banner                      # asks: empty component or a template, editor dialog yes/no
-npx heps create component hero-banner --yes                # empty component, with editor dialog — start from scratch
+npx heps create component hero-banner --yes                # empty component — start from scratch
 npx heps create component trail-story --from story-teaser  # from a component template
 ```
 
 It creates one folder, `components/hero-banner/`, with `component.yaml`, its stylesheet `hero-banner.css` and — unless
-`--no-dialog` — its editor dialog `dialog.yaml`, and lists the folder in `package.yaml` under `components:`. In a project
+`--no-dialog` — its editor dialog as an entry in the package's `dialogs.yaml`, and lists the component file in `package.yaml` under `components:`. In a project
 with several packages name the package: `--package my.storefront`. Nothing is overwritten: an existing name stops with `E_TARGET_EXISTS`. The **empty** template
-gives you only what stays: a comment that explains inputs, settings, view and styles, the stylesheet (and dialog) path and an
+gives you only what stays: a comment that explains inputs, settings, view and styles, the stylesheet path and an
 empty `section` — everything you write is added to it. Templates are listed in the [Component Explorer](/components).
 
 Then place it on a page in `compositions.yaml` (in a region of the page, for example `content`: `- { id: banner, component: hero-banner }`)
 and run `npm run dev`: every save shows up in the preview. `npm run check` reports binding typos — a view that reads an
-input or setting you did not declare. The prototype shows them as a warning; the production validator decides the
+input or setting you did not declare. The preview shows them as a warning; the production validator decides the
 severity (a path outside the declared type is `E_BINDING_TYPE` in the contract).
 
-:::info Prototype
-`create component` works as is; `check` and `dev` need the prototype tools ([Installation](/get-started/installation)).
-The prototype checker does not yet check every rule of the contract (for example the element allowlist inside views);
+:::info Preview
+`create component` works as is; `check` and `dev` need Python 3.9 or later ([Before you start](/get-started/installation)).
+The preview engine does not yet check every rule of the contract (for example the element allowlist inside views);
 those rules still apply and are checked by the HUB at install.
 :::
 
 ## Anatomy of a component file
 
-<CodeBlock language="yaml" title="components/story-teaser/component.yaml (from the starter)">{storyYaml.replace('styles: styles/story-teaser.css', 'styles: components/story-teaser/story-teaser.css\n  dialog: components/story-teaser/dialog.yaml')}</CodeBlock>
+<CodeBlock language="yaml" title="components/story-teaser/component.yaml (from the starter)">{storyYaml.replace('styles: [styles/story-teaser.css]', 'styles: [components/story-teaser/story-teaser.css]')}</CodeBlock>
 
 | Key | Meaning |
 |---|---|
 | `styles` | the component's stylesheet, by direct path |
 | `styleVariants` | looks editors may choose; their CSS is in this stylesheet |
-| `inputs` | typed content; `examples` are preview values only, never saved |
+| `inputs` | typed content; `examples` are values for the isolated component preview only — a page never uses them, and they are never saved |
 | `settings` | options that change behaviour, with `default` and `label` |
 | `view` | the HTML structure |
 
@@ -65,7 +65,7 @@ those rules still apply and are checked by the HUB at install.
 | buy button | a protected capability placed inside the view — you place it, the HUB runs it. Inside your own card: `capability: product.quickAdd` (decided; its parts and inputs are not published yet, see [Quick add](/components/capabilities/product.quickAdd)); on the product page: `product.purchase` |
 | image | `src: =asset(input.image)` |
 
-**Repeating elements:** `each` loops over a list; inside the loop the current entry is available under the name you give with `as` (default `item`), and `key` identifies each entry:
+**Repeating elements:** `each` loops over a list; inside the loop the current entry is available under the name you give with `as`, and `key` identifies each entry:
 
 ```yaml
 - each: =input.links
@@ -76,6 +76,41 @@ those rules still apply and are checked by the HUB at install.
       attrs: { href: =item.href, data-prism-part: link }
       children: [ { text: =item.label } ]
 ```
+
+`as`, `key` and `body` are required. Inside the loop, `=each.index` is the zero-based position of the current entry
+(`0`, `1`, …).
+
+**Components inside a view:** a view may place another of your components or a core component — `component: <id>` with
+its own `inputs`, `settings`, `preset` and `styleVariant`. Inside a view, `inputs` are expressions of the outer view
+(`=input.title`, a loop variable). The preview applies the settings, the preset and the style variant exactly as on a
+page; a missing required input, an undeclared style variant or an unknown preset is shown as an error. A component
+must not include itself (directly or through others).
+
+**Allowed HTML in a view:** elements `a`, `article`, `aside`, `blockquote`, `br`, `button`, `caption`, `col`, `colgroup`, `dd`, `del`, `details`, `div`, `dl`, `dt`, `em`, `fieldset`, `figcaption`, `figure`, `footer`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `header`, `hr`, `img`, `input`, `label`, `legend`, `li`, `main`, `nav`, `ol`, `option`, `p`, `picture`, `section`, `select`, `small`, `source`, `span`, `strong`, `sub`, `summary`, `sup`, `table`, `tbody`, `td`, `textarea`, `tfoot`, `th`, `thead`, `time`, `tr`, `ul`, `video`. Attributes `alt`, `autocomplete`, `checked`, `cite`, `class`, `colspan`, `controls`, `data-prism-part`, `datetime`, `decoding`, `dir`, `disabled`, `for`, `headers`, `height`, `href`, `id`, `lang`, `loading`, `muted`, `name`, `open`, `playsinline`, `popover`, `popovertarget`, `popovertargetaction`, `poster`, `role`, `rowspan`, `scope`, `selected`, `sizes`, `span`, `src`, `srcset`, `tabindex`, `title`, `type`, `value`, `width`, `aria-*`, and `data-*` only when bound to an input or setting (`data-prism-*` and `data-heps-*` are reserved; `data-prism-part` marks parts). `style` is a map of custom properties only (`style: { --my-gap: =settings.gap }`); inline events (`on…`) are never allowed; links and sources use `https:`, `mailto:`, `tel:` or a relative URL. The preview blocks anything else and shows the error; `heps check` does not report it yet (Diagnostics).
+
+**Presets** are named sets of setting values; a placement or a view chooses one with `preset:`; settings written next
+to it override single values:
+
+```yaml
+  settings:
+    showLink: { type: Boolean, default: true, label: Show link }
+  presets:
+    quiet: { showLink: false }
+```
+
+**Slots** let a placement put one of the accepted components into your view. Declare the slot and mark where it goes;
+the slot's element carries the slot's part names:
+
+```yaml
+  slots:
+    extra: { accepts: [acme.reviews:rating] }
+  view:
+    element: article
+    children:
+      - slot: extra
+```
+
+A placement fills it with `anatomy: { slots: { extra: { component: acme.reviews:rating, inputs: { mode: summary } } } }`.
 
 **Expressions** — values starting with `=`. There are exactly eight constructs: path, `formatMoney`, `t`, `asset`,
 `==`/`!=` against a literal, `and`, `not`, presence test ([full list](/reference/expressions-and-context)).
@@ -90,8 +125,8 @@ those rules still apply and are checked by the HUB at install.
 <CodeBlock language="yaml" title="components/newsletter-teaser/component.yaml">{nlYaml}</CodeBlock>
 <CodeBlock language="css" title="styles/newsletter-teaser.css">{nlCss}</CodeBlock>
 
-Then place it in a composition (`- { id: newsletter, component: newsletter-teaser }`), group its fields in
-[its `dialog.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
+Then place it in a composition and set its required inputs — a page never uses the `examples` (`- { id: newsletter, component: newsletter-teaser, inputs: { title: "Stay in the loop", text: "…", link: /newsletter, linkLabel: "Sign up" } }`), group its fields in
+[its entry in `dialogs.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
 
 ## Images
 

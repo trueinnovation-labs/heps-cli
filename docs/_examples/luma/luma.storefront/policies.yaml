@@ -9,7 +9,7 @@ home.teasers:
   fields:
     teaser-autumn: [image, imageAlt, title, text, link, linkLabel, product, styleVariant]
     teaser-sustainability: [image, imageAlt, title, text, link, linkLabel]
-landing-summer.main:
+landing-summer.content:
   allowed: [story-teaser, luma-promo]
   add: true
   remove: true

@@ -1,13 +1,13 @@
 // Generates the Component Explorer (docs/components/, git-ignored) and the design-token data (docs/_generated/) at build
-// time — only from real files: the catalog of @heps/core, the component templates of @heps/starters, and the verified
+// time — only from real files: the catalog of @trueinnovation/heps-core, the component templates of @trueinnovation/heps-starters, and the verified
 // examples in docs/_examples (Luma reference + learning levels). No rendering, no second catalog, nothing invented.
 import { mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { catalog, surfaces } from "@heps/core/contract";
-import { version as coreVersion } from "@heps/core";
-import * as starters from "@heps/starters";
+import { catalog, surfaces } from "@trueinnovation/heps-core/contract";
+import { version as coreVersion } from "@trueinnovation/heps-core";
+import * as starters from "@trueinnovation/heps-starters";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, "..", "..", "docs");
@@ -25,7 +25,7 @@ const table = (head, rows) => rows.length
   : "_none listed_\n";
 const front = (o) => "---\n" + Object.entries(o).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join("\n") + "\n---\n\n";
 const write = (rel, text) => writeFileSync(join(out, rel), text);
-const startersRoot = dirname(fileURLToPath(import.meta.resolve("@heps/starters")));
+const startersRoot = dirname(fileURLToPath(import.meta.resolve("@trueinnovation/heps-starters")));
 
 // ---------- real usage and styling examples from the verified example files ----------
 const walk = (d, acc = []) => { if (!existsSync(d)) return acc; for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p, acc) : acc.push(p); } return acc; };
@@ -113,7 +113,7 @@ const ILLUS = {          // crops of the Luma reference rendering — only where
 };
 const illus = (id) => ILLUS[id] ? `<Illustration src="/img/illustrations/components/${id}.png" alt="${ILLUS[id]}" caption="${ILLUS[id]}" />\n\n` : "";
 const anatomy = (id, parts) => "The root and its public parts (a flat list of names — nesting inside the component is not published):\n\n```mermaid\nflowchart LR\n accTitle: Public parts of " + id + "\n accDescr: The root of " + id + " and its public parts: " + parts.join(", ") + "\n R[\"" + id + "<br/>(root)\"]\n" + parts.map((p, i) => ` R --> P${i}["${p}"]`).join("\n") + "\n```\n\n" + table(["Part", "Selector"], parts.map((p) => [code(p), code(`[data-prism-part~=\"${p}\"]`)]));
-const genNote = `:::note Generated\nGenerated from the catalog of \`@heps/core\` ${coreVersion} (contract ${catalog.contract}), the component templates of \`@heps/starters\` ${starters.version} and the verified examples of this documentation. Illustrations are labelled and are not live renderings.\n:::\n\n`;
+const genNote = `:::note Generated\nGenerated from the catalog of \`@trueinnovation/heps-core\` ${coreVersion} (contract ${catalog.contract}), the component templates of \`@trueinnovation/heps-starters\` ${starters.version} and the verified examples of this documentation. Illustrations are labelled and are not live renderings.\n:::\n\n`;
 const protoNote = `:::info Catalog status\nThe catalog lists what is decided for each entry. Where parts, inputs or tokens are marked "not yet published", they follow with the next contract text; nothing on this page is invented to fill the gap. The interactive preview follows with the integrated prototype.\n:::\n`;
 
 const items = [];
@@ -196,7 +196,7 @@ for (const id of readdirSync(tplRoot).sort().filter((t) => t !== "empty")) {   /
     + `## Usage\n\n` + sectionUsage(id, "component") + "\n"
     + `## Styling\n\n` + (cssFile ? fence("css", files[cssFile], cssFile) : "") + "\n`__PACKAGE__` becomes your package id when the files are copied.\n\n"
     + `## Variants\n\n` + table(["Variant", "Label", "Selector"], (c.styleVariants ?? []).map((v) => [code(v.id), v.label, code(`:scope[data-prism-style~="${v.id}"]`)])) + "\n"
-    + `## Configuration\n\n**Inputs** — content; \`examples\` are preview values only.\n\n` + table(["Input", "Type", "Constraints", "Label", "Examples"], Object.entries(c.inputs ?? {}).map(([k, f]) => [code(k), f.type, constraints(f), f.label, (f.examples ?? []).map((e) => JSON.stringify(e)).join(", ")]))
+    + `## Configuration\n\n**Inputs** — content; \`examples\` fill only the isolated component preview (never a page).\n\n` + table(["Input", "Type", "Constraints", "Label", "Examples"], Object.entries(c.inputs ?? {}).map(([k, f]) => [code(k), f.type, constraints(f), f.label, (f.examples ?? []).map((e) => JSON.stringify(e)).join(", ")]))
     + `\n**Settings**\n\n` + table(["Setting", "Type", "Default", "Label"], Object.entries(c.settings ?? {}).map(([k, f]) => [code(k), f.type, f.default === undefined ? "" : JSON.stringify(f.default), f.label]))
     + `\n**Editor dialog**\n\n` + (dialog?.groups ? table(["Group", "Fields"], dialog.groups.map((g) => [g.label, g.fields.map(code).join(", ")])) : "Derived by Studio.\n")
     + `\n## Examples\n\nIn the template the component is one folder with one file per concern (\`component.yaml\`, \`dialog.yaml\`, \`assets.yaml\`, its CSS). \`npx heps create component <name> --from <template>\` copies it into your project as \`components/<name>/\` and lists it in \`package.yaml\`; images go into the package's \`assets.yaml\`.\n\n` + fence("yaml", files["component.yaml"], "component.yaml (template file)") + `\n[Tutorial: Level 1](/get-started/more/level-1) · [Create a component](/develop/create-component)\n\n`

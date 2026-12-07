@@ -27,14 +27,12 @@ The skeleton is **deliberately plain**: what you see at the end is entirely your
 
 ```bash
 mkdir -p ~/heps-acceptance && cd ~/heps-acceptance
-npx --yes --offline --package ~/.heps-prototype/heps-cli-0.9.0.tgz \
-  --package ~/.heps-prototype/heps-core-0.9.0.tgz --package ~/.heps-prototype/heps-starters-0.9.0.tgz \
-  heps create project my-storefront --template storefront-packages
+npx @trueinnovation/heps-cli@preview create project my-storefront --template storefront-packages
 cd my-storefront
 code .
 ```
 
-It creates the project and installs the tools into it; this takes a few seconds. The output names the *Full Storefront Starter*: the skeleton is its prototype template. A line *Update available (simulated …)* is part of the prototype — ignore it.
+npx downloads the tools from npm (answer `y` if it asks *Ok to proceed?*), creates the project and installs the tools into it; this takes up to a minute. The output names the *Full Storefront Starter*: the skeleton is one of its templates.
 
 **Terminal 1:**
 
@@ -55,7 +53,7 @@ my-storefront/
       shells.yaml             the frame of every page: header, main, footer
       templates.yaml          one line per page — so far: home
       compositions.yaml       what is placed where: header, footer, and the story teaser on home
-      components/story-teaser/   an example component (component.yaml, CSS, dialog.yaml)
+      components/story-teaser/   an example component (component.yaml, CSS); its dialog is in dialogs.yaml
       assets.yaml, assets/    its image
     my.layouts/               the page structures (layouts), shared by all pages
       package.yaml
@@ -86,7 +84,7 @@ my-storefront/
 **Terminal 2:** `npm run check`
 
 ```text
-✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
 ```
 
 **You should see** in the preview: At `http://localhost:4321`: the page list shows **home**. It has the header (*my-storefront*, the navigation, *Cart 0*), the story teaser and the footer — all unstyled.
@@ -101,7 +99,7 @@ my-storefront/
 
 | You see | Do this |
 |---|---|
-| `E_PROTOTYPE_TOOLS` | the variable is missing in this terminal — [Before you start](/get-started/installation) |
+| `E_ENGINE_SETUP` | Python 3.9 or later is missing or not on the PATH — [Before you start](/get-started/installation) |
 | `port 4321 is in use` | another preview is still running — stop it, or use `npm run dev -- --port 4322` and open that address |
 | `command not found: code` | open the folder in VS Code via *File › Open Folder* |
 
