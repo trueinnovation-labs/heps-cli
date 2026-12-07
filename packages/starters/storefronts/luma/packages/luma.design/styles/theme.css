@@ -87,6 +87,8 @@
 [data-prism-component="listing.items"] [data-prism-part~="count"] { margin: 0 0 15px; color: var(--luma-color-ink); font-size: 13px; }
 [data-prism-component="listing.items"] [data-prism-part~="more"] { display: block; margin: 30px auto 0; padding: 7px 15px; border: 1px solid #cdcdcd; border-radius: 3px; background: #f2f2f2; color: var(--luma-color-ink); font-weight: 600; }
 
+[data-prism-component="listing.pagination"] { display: flex; justify-content: flex-end; gap: 12px; margin-top: 30px; font-size: 14px; }
+
 /* buy box (product page) */
 [data-prism-component="product.purchase"] { display: grid; gap: 15px; background: #fff; }
 [data-prism-component="product.purchase"] [data-prism-part~="prices"] { margin: 0; }

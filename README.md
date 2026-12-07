@@ -1,6 +1,6 @@
 # HEPS Prism — developer kit and documentation
 
-**Preview 0.10.x.** This repository holds the `heps` command line (`packages/cli`, `@trueinnovation/heps-cli`), the starters and
+**Preview 0.11.x (core 0.10.x).** This repository holds the `heps` command line (`packages/cli`, `@trueinnovation/heps-cli`), the starters and
 component templates (`packages/starters`, `@trueinnovation/heps-starters`) and the developer documentation (`docs/`, served by the
 Docusaurus site in `website/`). `@trueinnovation/heps-core` (contract, schemas and the preview engine) is a dependency from the
 npm registry, not part of this repository.

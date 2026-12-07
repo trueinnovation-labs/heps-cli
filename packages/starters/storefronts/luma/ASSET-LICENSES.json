@@ -4,34 +4,34 @@
     {
       "file": "packages/luma.design/assets/fonts/opensans-300.woff2",
       "sha256": "69fd4fd58ab3812b5b43a91478b13191fee58a0a438a5901345c89ea4991e9ca",
-      "work": "Open Sans (Steve Matteson, Ascender Corp.)",
+      "work": "Open Sans \u2014 Copyright 2010, 2011 Google Corporation (designed by Steve Matteson, Ascender Corp.)",
       "license": "Apache-2.0",
       "source": "https://github.com/magento/magento2/tree/2.4-develop/lib/web/fonts/opensans",
-      "licenseText": "Apache License 2.0 \u2014 see the LICENSE of @trueinnovation/heps-starters"
+      "licenseText": "packages/luma.design/LICENSE-Apache-2.0.txt"
     },
     {
       "file": "packages/luma.design/assets/fonts/opensans-400.woff2",
       "sha256": "b367d278abdbff97dcca334e31b1714fae2f7922f2347c5e76a6fd2c67f15079",
-      "work": "Open Sans (Steve Matteson, Ascender Corp.)",
+      "work": "Open Sans \u2014 Copyright 2010, 2011 Google Corporation (designed by Steve Matteson, Ascender Corp.)",
       "license": "Apache-2.0",
       "source": "https://github.com/magento/magento2/tree/2.4-develop/lib/web/fonts/opensans",
-      "licenseText": "Apache License 2.0 \u2014 see the LICENSE of @trueinnovation/heps-starters"
+      "licenseText": "packages/luma.design/LICENSE-Apache-2.0.txt"
     },
     {
       "file": "packages/luma.design/assets/fonts/opensans-600.woff2",
       "sha256": "e970869c33bf34e4efdffeed811711d5e1d3956d08ed64a85865d544099b3395",
-      "work": "Open Sans (Steve Matteson, Ascender Corp.)",
+      "work": "Open Sans \u2014 Copyright 2010, 2011 Google Corporation (designed by Steve Matteson, Ascender Corp.)",
       "license": "Apache-2.0",
       "source": "https://github.com/magento/magento2/tree/2.4-develop/lib/web/fonts/opensans",
-      "licenseText": "Apache License 2.0 \u2014 see the LICENSE of @trueinnovation/heps-starters"
+      "licenseText": "packages/luma.design/LICENSE-Apache-2.0.txt"
     },
     {
       "file": "packages/luma.design/assets/fonts/opensans-700.woff2",
       "sha256": "796de1bd57056646e70e7749841a0f1f15043f263e63cd41f252e238e3a40b1c",
-      "work": "Open Sans (Steve Matteson, Ascender Corp.)",
+      "work": "Open Sans \u2014 Copyright 2010, 2011 Google Corporation (designed by Steve Matteson, Ascender Corp.)",
       "license": "Apache-2.0",
       "source": "https://github.com/magento/magento2/tree/2.4-develop/lib/web/fonts/opensans",
-      "licenseText": "Apache License 2.0 \u2014 see the LICENSE of @trueinnovation/heps-starters"
+      "licenseText": "packages/luma.design/LICENSE-Apache-2.0.txt"
     },
     {
       "file": "packages/luma.storefront/assets/home-eco.jpg",
@@ -39,7 +39,7 @@
       "work": "Magento 2 sample data, home page media",
       "license": "OSL-3.0",
       "source": "https://github.com/magento/magento2-sample-data/tree/2.4-develop/pub/media/wysiwyg/home",
-      "licenseText": "LICENSE-OSL-3.0.txt"
+      "licenseText": "packages/luma.storefront/LICENSE-OSL-3.0.txt"
     },
     {
       "file": "packages/luma.storefront/assets/home-erin.jpg",
@@ -47,7 +47,7 @@
       "work": "Magento 2 sample data, home page media",
       "license": "OSL-3.0",
       "source": "https://github.com/magento/magento2-sample-data/tree/2.4-develop/pub/media/wysiwyg/home",
-      "licenseText": "LICENSE-OSL-3.0.txt"
+      "licenseText": "packages/luma.storefront/LICENSE-OSL-3.0.txt"
     },
     {
       "file": "packages/luma.storefront/assets/home-main.jpg",
@@ -55,7 +55,7 @@
       "work": "Magento 2 sample data, home page media",
       "license": "OSL-3.0",
       "source": "https://github.com/magento/magento2-sample-data/tree/2.4-develop/pub/media/wysiwyg/home",
-      "licenseText": "LICENSE-OSL-3.0.txt"
+      "licenseText": "packages/luma.storefront/LICENSE-OSL-3.0.txt"
     },
     {
       "file": "packages/luma.storefront/assets/home-pants.jpg",
@@ -63,7 +63,7 @@
       "work": "Magento 2 sample data, home page media",
       "license": "OSL-3.0",
       "source": "https://github.com/magento/magento2-sample-data/tree/2.4-develop/pub/media/wysiwyg/home",
-      "licenseText": "LICENSE-OSL-3.0.txt"
+      "licenseText": "packages/luma.storefront/LICENSE-OSL-3.0.txt"
     },
     {
       "file": "packages/luma.storefront/assets/home-performance.jpg",
@@ -71,7 +71,7 @@
       "work": "Magento 2 sample data, home page media",
       "license": "OSL-3.0",
       "source": "https://github.com/magento/magento2-sample-data/tree/2.4-develop/pub/media/wysiwyg/home",
-      "licenseText": "LICENSE-OSL-3.0.txt"
+      "licenseText": "packages/luma.storefront/LICENSE-OSL-3.0.txt"
     },
     {
       "file": "packages/luma.storefront/assets/home-t-shirts.png",
@@ -79,7 +79,7 @@
       "work": "Magento 2 sample data, home page media",
       "license": "OSL-3.0",
       "source": "https://github.com/magento/magento2-sample-data/tree/2.4-develop/pub/media/wysiwyg/home",
-      "licenseText": "LICENSE-OSL-3.0.txt"
+      "licenseText": "packages/luma.storefront/LICENSE-OSL-3.0.txt"
     }
   ]
 }

@@ -5,7 +5,8 @@ sidebar_position: 13
 
 # Working with multiple packages
 
-`heps create project` starts with **one** package — the entry default, not a limit.
+A project can hold as many packages as it needs: the *Starter storefront* starts with four (design, layouts, storefront, an
+example vendor package), the *Empty storefront* with two, the other templates with one.
 
 ```text
 my-project/

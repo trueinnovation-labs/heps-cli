@@ -22,7 +22,7 @@ export const STARTER_INFO = () => starterList().map((s) => ({
 }));
 export const CREATE_OPTIONS = {
   starter: { type: "string", default: "full-storefront", values: ["full-storefront", "experience", "blank"], description: "starter: full-storefront | experience | blank" },
-  template: { type: "string", description: "starter template (default: the starter's only template)" },
+  template: { type: "string", description: "starter template (default: the preselected one — full-storefront: starter-storefront)" },
   pages: { type: "string", description: "comma-separated initial pages (surface ids) where the template offers a choice" },
   lang: { type: "string", default: "en", description: "default storefront language; change it later in locales.yaml" },
   yes: { type: "boolean", description: "accept defaults, never ask" },
@@ -102,6 +102,8 @@ export async function createProject(values, positionals) {
     const bad = pages.filter((x) => !offered.includes(x));
     return bad.length ? `page(s) ${bad.join(", ")} cannot be chosen for ${t.label}${offered.length ? ` (offered: ${offered.join(", ")})` : " (its pages are fixed)"}` : null;
   };
+  // --template / --pages without --starter refer to the default starter (Full Storefront): validate them the same way
+  if (starterId === undefined && (templateId !== undefined || pages)) starterId = CREATE_OPTIONS.starter.default;
   if (starterId !== undefined) {
     const t = pickTemplate(ST[starterId]);
     if (templateId !== undefined && !t) return emitError(json, "E_INPUT_INVALID", `unknown template "${templateId}" for starter ${starterId} (use ${ST[starterId].templates.map((x) => x.id).join(", ")})`, EXIT.usage);

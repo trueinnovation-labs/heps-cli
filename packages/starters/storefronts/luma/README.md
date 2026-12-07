@@ -27,5 +27,6 @@ images and fonts referenced from CSS with `url()` (Open Sans), so headings use t
 packages them correctly. Cart and search pages are not part of the starter: their page contracts are not defined yet.
 
 ## Images and licences
-See `THIRD_PARTY_NOTICES.md`. The sample images are Magento sample data under the OSL 3.0 — replace them with your own
-before you go live.
+See `THIRD_PARTY_NOTICES.md`. The sample images are Magento sample data under the OSL 3.0 (licence text in
+`packages/luma.storefront/`), the fonts Open Sans under the Apache License 2.0 (`packages/luma.design/`) — the licence
+texts travel inside the package ZIPs. Replace the sample images and texts with your own before you go live.

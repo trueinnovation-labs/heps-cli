@@ -145,7 +145,7 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
       if (createHash("sha256").update(readFileSync(join(sf, f))).digest("hex") !== a.sha256) bad.push(`${f}: checksum differs from the licence entry`);
     }
     for (const a of reg) if (!shipped.includes(a.file)) bad.push(`${a.file}: listed but not shipped`);
-    if (!existsSync(join(sf, "LICENSE-OSL-3.0.txt"))) bad.push("LICENSE-OSL-3.0.txt missing");
+    for (const a of reg) if (!existsSync(join(sf, a.licenseText))) bad.push(`${a.file}: licence text ${a.licenseText} missing`);
     step("starter storefront assets: every shipped image and font has a cleared licence entry with a matching checksum", bad.length === 0, bad.length ? bad.join("; ") : `${shipped.length} assets (OSL-3.0 images, Apache-2.0 fonts)`);
   } catch (e) { step("starter storefront assets", false, String(e.message)); }
 }

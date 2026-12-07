@@ -5,7 +5,7 @@
 :scope[data-prism-style~="bar"] [data-prism-part~="option"][data-checked] { background: var(--luma-color-ink); color: #fff; border-color: var(--luma-color-ink); }
 :scope[data-prism-style~="bar"] [data-prism-part~="sort"] { margin-inline-start: auto; }
 :scope[data-prism-style~="sidebar"] { display: grid; gap: 0; align-content: start; }
-:scope[data-prism-style~="sidebar"]::before { content: "Einkaufsoptionen"; padding: 0 10px 12px; font: 600 14px/20px var(--luma-font-body); border-bottom: 1px solid #cccccc; }
+:scope[data-prism-style~="sidebar"]::before { content: "Shopping Options"; padding: 0 10px 12px; font: 600 14px/20px var(--luma-font-body); border-bottom: 1px solid #cccccc; }
 :scope[data-prism-style~="sidebar"] [data-prism-part~="group"] { display: grid; gap: 6px; margin: 0; padding: 10px 10px 12px; border: 0; border-bottom: 1px solid #cccccc; }
 :scope[data-prism-style~="sidebar"] [data-prism-part~="legend"] { float: left; width: 100%; padding: 0 0 4px; font: 600 14px/20px var(--luma-font-body); text-transform: uppercase; }
 :scope[data-prism-style~="sidebar"] [data-prism-part~="option"] { font-size: 14px; color: var(--luma-color-link); }
