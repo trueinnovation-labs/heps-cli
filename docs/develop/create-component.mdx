@@ -47,7 +47,7 @@ those rules still apply and are checked by the HUB at install.
 |---|---|
 | `styles` | the component's stylesheet, by direct path |
 | `styleVariants` | looks editors may choose; their CSS is in this stylesheet |
-| `inputs` | typed content; `examples` are preview values only, never saved |
+| `inputs` | typed content; `examples` are values for the isolated component preview only — a page never uses them, and they are never saved |
 | `settings` | options that change behaviour, with `default` and `label` |
 | `view` | the HTML structure |
 
@@ -76,6 +76,15 @@ those rules still apply and are checked by the HUB at install.
       attrs: { href: =item.href, data-prism-part: link }
       children: [ { text: =item.label } ]
 ```
+
+`as`, `key` and `body` are required. Inside the loop, `=each.index` is the zero-based position of the current entry
+(`0`, `1`, …).
+
+**Components inside a view:** a view may place another of your components or a core component — `component: <id>` with
+its own `inputs`, `settings`, `preset` and `styleVariant`. Inside a view, `inputs` are expressions of the outer view
+(`=input.title`, a loop variable). The preview applies the settings, the preset and the style variant exactly as on a
+page; a missing required input, an undeclared style variant or an unknown preset is shown as an error. A component
+must not include itself (directly or through others).
 
 **Expressions** — values starting with `=`. There are exactly eight constructs: path, `formatMoney`, `t`, `asset`,
 `==`/`!=` against a literal, `and`, `not`, presence test ([full list](/reference/expressions-and-context)).

@@ -32,11 +32,11 @@ When no HUB component fits, you build your own. It follows the **same model** as
 | `styleVariants` | looks to choose from (here: `accent`) |
 | `data-prism-part` | the parts others may style |
 | `dialogs.yaml` | how its fields are grouped in Studio (one entry per component) |
-| `examples` | sample values for the preview only |
+| `examples` | sample values for the isolated component preview only — never on a page, never saved |
 
 The command created an empty start — the comment that explains the parts, the stylesheet path and an empty `section`. Everything you write is **added** to it. You see the banner when you place it on the home page — the last file of this step.
 
-**Where the texts come from:** the composition sets no texts, so the preview shows the `examples`. In the HUB, editors fill these fields in Studio — step 8 releases them.
+**Where the texts come from:** the placement on the home page sets them (`inputs` in `compositions.yaml`). A page never borrows the `examples`: if a required input is missing, the preview shows an error with file, instance and field. The `examples` fill the component only in its isolated preview (`/c/<package>/<component>/`, linked from the preview start page). In the HUB, editors change these texts in Studio — step 8 releases them.
 
 ## How
 
@@ -66,17 +66,17 @@ Every file is shown **complete**. In files that already exist, the **highlighted
 
 <CodeBlock language="xml" title="1 · packages/my.storefront/assets/promo.svg — new file">{f1}</CodeBlock>
 
-<CodeBlock language="yaml" metastring="{7-11}" title="2 · packages/my.storefront/assets.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
+<CodeBlock language="yaml" metastring="{8-12}" title="2 · packages/my.storefront/assets.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
 
-<CodeBlock language="yaml" metastring="{9-19,22-38}" title="3 · packages/my.storefront/components/promo-banner/component.yaml — complete file · highlighted = new in this step">{f3}</CodeBlock>
+<CodeBlock language="yaml" metastring="{8-18,21-37}" title="3 · packages/my.storefront/components/promo-banner/component.yaml — complete file · highlighted = new in this step">{f3}</CodeBlock>
 
 <CodeBlock language="css" metastring="{3-10}" title="4 · packages/my.storefront/components/promo-banner/promo-banner.css — complete file · highlighted = new in this step">{f4}</CodeBlock>
 
-<CodeBlock language="yaml" metastring="{3-11}" title="5 · packages/my.storefront/dialogs.yaml — complete file · highlighted = new in this step">{f5}</CodeBlock>
+<CodeBlock language="yaml" metastring="{10-20}" title="5 · packages/my.storefront/dialogs.yaml — complete file · highlighted = new in this step">{f5}</CodeBlock>
 
 <CodeBlock language="yaml" title="6 · packages/my.storefront/package.yaml — as it is now">{f6}</CodeBlock>
 
-<CodeBlock language="yaml" metastring="{20-22}" title="7 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f7}</CodeBlock>
+<CodeBlock language="yaml" metastring="{20-29}" title="7 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f7}</CodeBlock>
 
 ## Result
 

@@ -61,12 +61,29 @@ const check = (dir) => {
   const d = r?.diagnostics ?? [];
   return { out, packages: r?.packages?.length ?? 0, errors: r ? d.filter((x) => x.level === "error").length : -1, warnings: r ? d.filter((x) => x.level === "warning").length : -1 };
 };
+// The preview of an authored page never fills an input from `examples` and shows every authoring error visibly
+// (missing or unknown input, unsupported expression, unknown reference …). The examples must render without any.
+const preview = (dir) => {
+  const out = mkdtempSync(join(tmpdir(), "heps-preview-"));
+  run("python3", [join(toolsDir, "prism_dev.py"), "render", dir, out]);
+  const pages = existsSync(join(out, "p")) ? readdirSync(join(out, "p")) : [];
+  const shown = [];
+  for (const pg of pages) {
+    const f = join(out, "p", pg, "index.html");
+    if (!existsSync(f)) continue;
+    for (const m of rd(f).matchAll(/data-heps-error="([A-Z_]+)"[^>]*>(?:<strong>[^<]*<\/strong>)?([^<]*)/g)) shown.push(`${pg}: ${m[1]}${m[2].trim().slice(0, 90)}`);
+  }
+  rmSync(out, { recursive: true, force: true });
+  return { pages: pages.length, shown };
+};
 if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
   for (const level of ["level-1", "level-2", "level-3"]) {
     try {
       applyLevelTo(ex, level, P);
       const r = check(P);
-      step(`examples: ${level} complete state passes the prototype check`, r.errors === 0 && r.warnings === 0, `${r.errors} errors, ${r.warnings} warnings`);
+      const v = preview(P);
+      step(`examples: ${level} complete state passes the prototype check and its preview shows no error`, r.errors === 0 && r.warnings === 0 && v.shown.length === 0,
+        `${r.errors} errors, ${r.warnings} warnings; preview: ${v.pages} pages, ${v.shown.length} visible errors${v.shown.length ? " — " + v.shown.slice(0, 3).join("; ") : ""}`);
     } catch (e) { step(`examples: ${level}`, false, String(e.message)); }
   }
   const neg = join(work, "neg"); cpSync(P, neg, { recursive: true });
@@ -82,22 +99,27 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
   try {
     // the documented CLI commands (create package / create component) run for real inside the steps (op "run" in apply.json)
     const broken = [];
-    applyLevelTo(ex, "storefront", SP, (name) => { const c = check(SP); if (c.errors !== 0 || c.warnings !== 0) broken.push(`${name}: ${c.errors} errors, ${c.warnings} warnings`); });
-    if (broken.length) throw new Error(`intermediate states must check clean — ${broken.join("; ")}`);
+    applyLevelTo(ex, "storefront", SP, (name) => {
+      const c = check(SP); if (c.errors !== 0 || c.warnings !== 0) broken.push(`${name}: ${c.errors} errors, ${c.warnings} warnings`);
+      const v = preview(SP); if (v.shown.length) broken.push(`${name}: preview shows ${v.shown.length} errors — ${v.shown.slice(0, 2).join("; ")}`);
+    });
+    if (broken.length) throw new Error(`intermediate states must check clean and preview without errors — ${broken.join("; ")}`);
     // the workflow only adds: no step deletes a file
     const ops = JSON.parse(rd(join(ex, "storefront", "apply.json")));
     if (ops.some((o) => o.op === "remove")) throw new Error("a tutorial step deletes a file — the workflow must only add");
     const r = check(SP);
     const b = run("python3", [join(toolsDir, "prism_dev.py"), "build", SP, join(SP, "dist")]);
     let br = null; try { br = JSON.parse((b.stdout || "").trim().split("\n").pop()); } catch { /* reported below */ }
-    step("examples: Build your storefront (9 steps, 4 packages) — every step checks clean, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
+    step("examples: Build your storefront (9 steps, 4 packages) — every step checks clean and previews without errors, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
       `${r.packages} packages, ${r.errors} errors, ${r.warnings} warnings; build ${br?.ok ? "ok" : "failed"}: ${(br?.packages ?? []).length} package artifacts, ${(br?.bundles ?? []).length} bundle, heps.lock`);
   } catch (e) { step("examples: own storefront", false, String(e.message)); }
 }
 const lp = mkdtempSync(join(tmpdir(), "heps-luma-")); cpSync(join(ex, "luma"), join(lp, "packages"), { recursive: true });
 mkdirSync(join(lp, ".heps"), { recursive: true }); if (existsSync(join(P, ".heps", "catalog.json"))) cpSync(join(P, ".heps", "catalog.json"), join(lp, ".heps", "catalog.json"));
 const l = check(lp);
-step("examples: Luma reference project (4 packages) passes the prototype check", l.errors === 0 && l.warnings === 0, `${l.packages} packages, ${l.errors} errors, ${l.warnings} warnings (the prototype checker maps listing.controls and the gallery parts main/thumbs to its earlier names)`);
+const lv = preview(lp);
+step("examples: Luma reference project (4 packages) passes the prototype check and its preview shows no error", l.errors === 0 && l.warnings === 0 && lv.shown.length === 0,
+  `${l.packages} packages, ${l.errors} errors, ${l.warnings} warnings; preview: ${lv.pages} pages, ${lv.shown.length} visible errors${lv.shown.length ? " — " + lv.shown.slice(0, 3).join("; ") : ""}`);
 // Expression paths in the examples must stay inside the public context (the prototype checker does not check them).
 const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout)$/;
 const badPaths = [];

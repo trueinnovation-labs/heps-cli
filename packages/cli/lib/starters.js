@@ -109,7 +109,9 @@ export function generateProject({ name, starter, template, pages, lang, contract
       const id = s === "experience-landing" ? "landing" : s;
       if (skeleton && s === "home") {                // final region names from the start: the tutorial only adds
         layouts[id] = { children: [{ id: "content" }] };
-        comps[id] = { content: [{ id: "story", component: "story-teaser" }] };
+        // an authored page sets the inputs (examples are preview values only, shown in the isolated component preview)
+        const story = ((p.composition || {}).content || []).find((x) => x && x.component === "story-teaser");
+        comps[id] = { content: [story || { id: "story", component: "story-teaser" }] };
         tpls[id] = { surface: s, layout: `${lpid}:${id}`, composition: id };
       } else {
         layouts[id] = p.layout; comps[id] = p.composition;

@@ -211,11 +211,11 @@ The home page already had one region (`content`, with the story teaser). You **a
 | `styleVariants` | looks to choose from (here: `accent`) |
 | `data-prism-part` | the parts others may style |
 | `dialogs.yaml` | how its fields are grouped in Studio (one entry per component) |
-| `examples` | sample values for the preview only |
+| `examples` | sample values for the isolated component preview only — never on a page, never saved |
 
 The command created an empty start — the comment that explains the parts, the stylesheet path and an empty `section`. Everything you write is **added** to it. You see the banner when you place it on the home page — the last file of this step.
 
-**Where the texts come from:** the composition sets no texts, so the preview shows the `examples`. In the HUB, editors fill these fields in Studio — step 8 releases them.""",
+**Where the texts come from:** the placement on the home page sets them (`inputs` in `compositions.yaml`). A page never borrows the `examples`: if a required input is missing, the preview shows an error with file, instance and field. The `examples` fill the component only in its isolated preview (`/c/<package>/<component>/`, linked from the preview start page). In the HUB, editors change these texts in Studio — step 8 releases them.""",
  changed=[("`create component promo-banner`", "the component folder, listed in `package.yaml`"),
           ("`assets/promo.svg` + `assets.yaml`", "a picture with the id `promo`, used through `asset(input.image)`"),
           ("`component.yaml`", "inputs, the setting `showImage`, the style variant `accent` and the view"),

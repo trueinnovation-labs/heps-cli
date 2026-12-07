@@ -10,7 +10,7 @@ import dialogYaml from '!!raw-loader!../../packages/starters/templates/component
 What merchants see in Studio and Experience Setup comes from your component's fields.
 
 1. **Declare the fields** — the `inputs` and `settings` of the component. Each has a type and optional constraints.
-2. **Preview values** — `examples` are for the preview only; content comes from editors. An image is an `Asset`
+2. **Preview values** — `examples` fill the isolated component preview only (never a page); content comes from editors. An image is an `Asset`
    (`asset://…` in content), a list is a `list` field.
 3. **Group the fields** in the package's `dialogs.yaml`, under the component id (optional — without an entry Studio derives a dialog):
 
@@ -74,5 +74,5 @@ Includes may nest; a cycle, an unknown fragment or an oversized expansion is rej
 fragment cannot be narrowed — if a field needs a different rule, write the field.
 
 :::info Prototype
-The files on this page are decided and checked in the documentation examples; Studio and the dialog view are not part of the offline prototype; the field notation is illustrative until the next contract text.
+The files on this page follow the decided contract (`prism/1.2`). The prototype `check` covers their presence and YAML syntax; the dialog and fragment rules (an unknown or undeclared field, a widget that does not fit the type, a field named twice, an unknown fragment) are checked by the production validator, not yet by the prototype — the prototype does not expand fragments. Studio and the dialog view are not part of the offline prototype.
 :::

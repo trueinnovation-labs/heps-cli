@@ -3,6 +3,6 @@ my-landing:
     - id: story
       component: story-teaser
       styleVariant: emphasized
-      inputs: { title: "Summer edit", text: "Pieces for long days." }   # content for this instance
+      inputs: { image: story, imageAlt: "Summer edit", title: "Summer edit", text: "Pieces for long days.", link: /stories/summer, linkLabel: "Read more" }   # content for this instance
   aside:
-    - { id: more, component: story-teaser, styleVariant: compact }
+    - { id: more, component: story-teaser, styleVariant: compact, inputs: { image: story, imageAlt: "Trail runner at sunrise", title: "More stories", text: "Routes for every season.", link: /stories, linkLabel: "All stories" } }

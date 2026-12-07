@@ -13,7 +13,15 @@
     "content": [
       {
         "id": "story",
-        "component": "story-teaser"
+        "component": "story-teaser",
+        "inputs": {
+          "image": "story",
+          "imageAlt": "Trail runner at sunrise",
+          "title": "Trail stories",
+          "text": "Three routes, one jacket.",
+          "link": "/stories/trail",
+          "linkLabel": "Read the story"
+        }
       }
     ]
   }

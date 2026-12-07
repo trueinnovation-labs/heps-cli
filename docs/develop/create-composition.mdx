@@ -17,15 +17,18 @@ A composition says **what** goes into each region of a layout, in reading order.
 | `id` | the instance id — **stable**: saved editor values are keyed by composition + instance |
 | `component` | a core component (`exp.home.hero`) or your own (`story-teaser`); from another package `acme.reviews:rating` |
 | `capability` | a Commerce function (`listing.items`, `product.purchase`, …); some are additionally protected |
-| `inputs` | content; expressions start with `=` |
+| `inputs` | content; expressions start with `=` (`=context.…`), also inside lists and objects (`actions: [ { href: =context.routes.home } ]`); a text that starts with `=` is written `==` |
 | `styleVariant` | the chosen look |
 | `preset` | a predefined configuration (e.g. the product card's `compact`) |
 
 - **Reorder** = move list items. Never rename ids just to reorder.
 - **Capabilities that a surface requires** (e.g. `listing.items` on `category`, `product.purchase` on
   `product-detail`) must be placed; you arrange and style them.
-- **Insertions** (a teaser between products) are part of the listing's inputs; size them with CSS on
-  `[data-prism-insertion]`.
+- **Insertions** (a teaser between products) are part of the listing's inputs:
+  `{ id, afterProduct, whenShort: end | hide, instance }` — the instance is placed after the given product; size it with
+  CSS on `[data-prism-insertion]`. An insertion id appears once.
+- **Own listing card:** `card: { component: <your card> }` places your card component for every product; it receives
+  the product as its input `product`.
 - Instances that merchants add in Studio belong to the package that owns the composition.
 
 The complete compositions of the Luma reference — landing, two categories (with insertions) and the product page. Luma

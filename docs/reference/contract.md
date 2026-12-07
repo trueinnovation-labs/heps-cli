@@ -27,7 +27,8 @@ placement, inputs with `examples`, style variants declared by their owner.
 The consolidated text and the JSON Schemas of this version are published together, as one baseline. Until then:
 
 - the file formats are described on [Package and file definitions](/reference/files) and [YAML schemas](/reference/yaml);
-- the examples of this documentation are checked with the prototype checker
+- the examples of this documentation are checked with the prototype checker and preview without errors — this
+  covers the file forms, CSS roles, isolation and references, not every rule of the contract
   ([Check, build and deliver](/develop/check-build-deliver));
 - editor completion from schemas follows with them ([VS Code](/develop/vscode)).
 

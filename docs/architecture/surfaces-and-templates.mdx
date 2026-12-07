@@ -60,7 +60,9 @@ The complete templates of the Luma reference:
 ## Shells — the shared frame
 
 A shell is the frame around every page: header, the main area, footer. Templates without `shell:` use the package's
-`defaultShell`. A reduced frame (e.g. for checkout) is a second shell record:
+`defaultShell`. The shell's composition fills header and footer; its `main` region is always filled by the template —
+never by the shell composition. An unknown shell or shell composition is an error: the preview shows it and never
+falls back to a default frame. A reduced frame (e.g. for checkout) is a second shell record:
 
 <CodeBlock language="yaml" title="luma.storefront/shells.yaml">{shells}</CodeBlock>
 

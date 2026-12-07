@@ -5,7 +5,10 @@ sidebar_position: 6
 
 # Diagnostics
 
-Every diagnostic: **code, path, expected, actual, repair hint** — in the terminal, in the preview and with `--json`.
+Every diagnostic names its **code and location** (file and path, or file, instance and field). The production validator
+adds expected, actual and a repair hint and reports every rule in the terminal, in the preview and with `--json`. In the
+prototype, some rules are reported by `heps check` (terminal and `--json`) and others only in the `heps dev` preview —
+see [Where the prototype reports each code](#where-the-prototype-reports-each-code).
 
 | Code | Typical cause | Fix |
 |---|---|---|
@@ -26,6 +29,36 @@ for the cases under `E_CSS_SCOPE`: `E_CSS_SCOPE_ROOT` (`:root`, `html`, `body`),
 `E_CSS_AT_RULE` (`@import`), `E_CSS_WRAP` (`@scope` by hand), `E_CSS_RESERVED` (`prism-` prefix), and template
 structure codes `E_TEMPLATE_COMPOSITION`, `E_LAYOUT_ID`, `E_SHELL_MAIN`.
 
+## Where the prototype reports each code
+
+The contract has these 18 codes. The prototype reports a code in `heps check` (terminal, `--json`, CI), in the `heps dev`
+preview (a red error on the page with file, instance and field — the page never fills a gap with example values), or not
+yet; "not yet" rules are part of the production validator.
+
+| Code | `heps check` | `heps dev` preview |
+|---|---|---|
+| `E_UNKNOWN_FIELD` | some (e.g. a `styles` map in `package.yaml`, an unpublished input of a core component in a view) | unknown input, setting or view key |
+| `E_SCHEMA_INVALID` | `contract` other than `prism/1.2`, `styles` not a list | `each` without `as`/`key`/`body`, a shell composition filling `main` |
+| `E_REF_UNRESOLVED` | files, stylesheets, layouts, compositions, variants | unknown shell or shell composition, unknown component, component cycle, undeclared style variant |
+| `E_SURFACE_UNSUPPORTED` | not yet | not yet |
+| `E_DUPLICATE_ID` | a component id twice in a package | an insertion id twice |
+| `E_INPUT_MISSING` | — | a required input not set |
+| `E_BINDING_TYPE` | — (a typo in a view path is the warning `W_BINDING_UNKNOWN`) | an expression outside the closed list, an unknown path, a removed root |
+| `E_PRESET_UNKNOWN` | a placement preset | a preset in a view or on a listing card |
+| `E_BREAKPOINT_UNKNOWN` | not yet | not yet |
+| `E_AREA_INVALID` | reserved — no rule uses it | — |
+| `E_REGION_MISSING` | — (warning `W_REGION_UNKNOWN`) | the region's instances shown in an error box |
+| `E_REQUIRED_REGION_EMPTY` | not yet | not yet |
+| `E_ACTION_DENIED` | — | inline event attributes (blocked) |
+| `E_REQUIRED_FUNCTION_HIDDEN` | not yet | not yet |
+| `E_ASSET_MISSING` | not yet | not yet |
+| `E_ALLOWLIST` | — | disallowed element or attribute, unbound `data-*`, raw `style`, a URL outside the URL policy (blocked) |
+| `E_BREAKPOINT_DUPLICATED` | not yet (advisory) | not yet |
+| `E_CSS_SCOPE` | CSS roles and isolation | — |
+
+The `create` commands reuse the name `E_INPUT_MISSING` for a missing command argument; that is a CLI usage error, not
+the contract rule.
+
 ## Prototype diagnostics
 
 The prototype tools add a few codes of their own. They help while you work; the production validator decides the final
@@ -42,6 +75,7 @@ codes and their severity — no contract rule is relaxed by them.
 | `W_CATALOG_MISSING` | the project has no `.heps/catalog.json` |
 | `E_PROJECT_LAYOUT` | `create package` in a project whose package sits at the root — several packages need the `packages/` form |
 | `E_PROTOTYPE_TOOLS` | the prototype tools or Python/PyYAML are not set up |
+| `E_PROTOTYPE_TOOL` | the prototype tools could not process the project (for example two packages with the same id) — the message names the cause |
 
 ## Typical mistakes (from the Luma reference test set)
 

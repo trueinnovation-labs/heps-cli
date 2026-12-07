@@ -11,9 +11,9 @@ sidebar_position: 2
 | `theme.yaml` | `styles`, `settings`, `breakpoints`, `styleVariants` | [Themes](/design/themes) |
 | `shells.yaml` | `<shell id>: { layout, composition }` | [Surfaces and templates](/architecture/surfaces-and-templates) |
 | `layouts.yaml` | `<layout id>: { children: [ { id, optional?, children? } ] }` | [Create a layout](/develop/create-layout) |
-| `templates.yaml` | `<template id>: { surface, layout, composition, styles?, shell?, context?, eligibility? }` | [Create a template](/develop/create-template) |
-| `compositions.yaml` | `<composition id>: { <region>: [ { id, component \| capability, inputs?, styleVariant?, preset? } ] }` | [Create a composition](/develop/create-composition) |
-| `components/<name>/component.yaml` | `<component id>: { styles, dialog?, styleVariants?, inputs, settings?, view }` — listed in `package.yaml` `components:` | [Create a component](/develop/create-component) |
+| `templates.yaml` | `<template id>: { surface, layout, composition, styles?, shell?, eligibility? }` — the context comes from the surface | [Create a template](/develop/create-template) |
+| `compositions.yaml` | `<composition id>: { <region>: [ { id, component \| capability, inputs?, settings?, preset?, styleVariant?, anatomy? } ] }` | [Create a composition](/develop/create-composition) |
+| `components/<name>/component.yaml` | `<component id>: { styles, styleVariants?, inputs, settings?, presets?, slots?, view }` — listed in `package.yaml` `components:`; its dialog is in `dialogs.yaml` | [Create a component](/develop/create-component) |
 | `dialogs.yaml` | `<component id>: { groups: [ { label, fields } ] }` | [Editor dialogs](/develop/editor-dialogs) |
 | `policies.yaml` | `<composition>.<region>: { fields: { <instance id>: [fields] } }` | [Policies](/develop/policies) |
 | `fragments.yaml` | `fragments: { <id>: { field \| fields } }` | [Editor dialogs](/develop/editor-dialogs#reuse-fields-with-fragments) |
