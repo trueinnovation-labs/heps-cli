@@ -46,7 +46,15 @@ The full log is written to `.verify/verify.log`. CI runs the same command on eve
 `@trueinnovation/heps-cli` and `@trueinnovation/heps-starters` are published only by the workflows
 `.github/workflows/publish-cli.yml` and `publish-starters.yml`, triggered by a tag `heps-cli-v<version>` or
 `heps-starters-v<version>` that matches the package version. They authenticate with npm Trusted Publishing (GitHub
-OIDC); no access token is stored anywhere. Preview versions (`x.y.z-preview.N`) go to the dist-tag `preview`.
+OIDC); no access token is stored anywhere. Until 1.0 only preview versions (`x.y.z-preview.N`) are published, to the
+dist-tag `preview`. npm keeps a `latest` tag on every package that cannot be removed; until 1.0 it points to the same
+version as `preview` — each workflow sets it and fails unless both tags name the published version. Publish the starters
+before the CLI.
+
+Setup of each package on npmjs.com (Settings): trusted publisher "GitHub Actions" with organisation `trueinnovation-labs`,
+repository `heps-cli`, workflow `publish-cli.yml` or `publish-starters.yml`, environment `npm-publish`; enable
+**"Allow npm dist-tag"** (off by default — without it the `latest` step fails); Publishing access "Require two-factor
+authentication and disallow tokens". The first version of each package is published once by the owner.
 
 ## Publish the documentation (GitHub Pages)
 
