@@ -1,0 +1,51 @@
+# Publishes @trueinnovation/heps-cli to npm — its one release path.
+# Trigger: a tag `heps-cli-v<version>` whose version equals packages/cli/package.json.
+# Authentication: npm Trusted Publishing (GitHub OIDC) — no access token is stored anywhere. The package's trusted
+# publisher (this repository + this workflow file + environment `npm-publish`) is configured on npmjs.com after the
+# first, manual publish by the owner. Until 1.0 only preview versions (x.y.z-preview.N) are published, always to the
+# dist-tag `preview`; any other version stops the workflow. The full validation (`npm run verify`) must pass first,
+# and every dependency of the package must already be on the registry (publish starters before the CLI).
+# Actions are pinned to commit SHAs (the tag in the comment).
+name: publish-cli
+on:
+  push:
+    tags: ["heps-cli-v*"]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: publish-cli
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: npm with Trusted Publishing support
+        run: npm install -g npm@^11.5.1
+      - name: Version matches the tag and is a preview version
+        run: |
+          v=$(node -p "require('./packages/cli/package.json').version")
+          test "heps-cli-v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME does not match version $v"; exit 1; }
+          case "$v" in *-preview.*) ;; *) echo "only preview versions (x.y.z-preview.N) are published until 1.0 — got $v"; exit 1;; esac
+      - name: Every dependency is on the registry
+        run: |
+          node -e "const d=require('./packages/cli/package.json').dependencies||{}; for (const [n,r] of Object.entries(d)) console.log(n+'@'+r)" | while read -r spec; do
+            npm view "$spec" version >/dev/null || { echo "$spec is not on the registry"; exit 1; }
+          done
+      - run: npm ci
+      - name: npm run verify (includes the public-content check of the package contents)
+        run: npm run verify
+        env:
+          HEPS_PRIVATE_TERMS: ${{ secrets.HEPS_PRIVATE_TERMS }}
+      - name: Publish
+        working-directory: packages/cli
+        run: npm publish --access public --tag preview

@@ -1,12 +1,12 @@
-// PROTOTYPE — `heps create component <name> [--from <template>]` and `heps inspect [<id>]`.
-// create component: adds a component to the CURRENT project from a component development template of @heps/starters
+// PREVIEW — `heps create component <name> [--from <template>]` and `heps inspect [<id>]`.
+// create component: adds a component to the CURRENT project from a component development template of @trueinnovation/heps-starters
 // ("empty" = start from scratch). Never overwrites: an existing name or file → E_TARGET_EXISTS, nothing written.
 // inspect: looks up core components and Commerce capabilities in the project's pinned catalog (.heps/catalog.json).
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { componentFile } from "./starters.js";
 import { basename, dirname, join } from "node:path";
 import * as p from "@clack/prompts";
-import * as S from "@heps/starters";
+import * as S from "@trueinnovation/heps-starters";
 import { EXIT, emitError, paint } from "./out.js";
 
 const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;

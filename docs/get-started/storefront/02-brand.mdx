@@ -24,7 +24,7 @@ import f4 from '!!raw-loader!../../_generated/storefront/step-02/packages/my.sto
 
 Design values are **custom properties** (`--my-color-accent` …) on `:scope` — "the whole storefront". Everything that reads them follows: your story teaser's link already uses `--my-color-accent`.
 
-Your storefront now uses a second package, so it names it in **`requires`** — that is how a package declares what it is delivered with. You add every dependency yourself, deliberately. (The check warns when a layout or a component of another package is used without `requires`; for the brand's theme the prototype does not warn yet.)
+Your storefront now uses a second package, so it names it in **`requires`** — that is how a package declares what it is delivered with. You add every dependency yourself, deliberately. (The check warns when a layout or a component of another package is used without `requires`; for the brand's theme the preview does not warn yet.)
 
 ## How
 
@@ -80,7 +80,7 @@ You did not touch the story teaser — it changed because its CSS reads `--my-co
 **Terminal 2:** `npm run check`
 
 ```text
-✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
 ```
 
 **You should see** in the preview: **home**: the story teaser's link *Read the story* turns from blue to orange (your accent colour). That is the only visible change so far — the other values are used from step 3 on.

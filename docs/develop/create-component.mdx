@@ -30,12 +30,12 @@ empty `section` — everything you write is added to it. Templates are listed in
 
 Then place it on a page in `compositions.yaml` (in a region of the page, for example `content`: `- { id: banner, component: hero-banner }`)
 and run `npm run dev`: every save shows up in the preview. `npm run check` reports binding typos — a view that reads an
-input or setting you did not declare. The prototype shows them as a warning; the production validator decides the
+input or setting you did not declare. The preview shows them as a warning; the production validator decides the
 severity (a path outside the declared type is `E_BINDING_TYPE` in the contract).
 
-:::info Prototype
-`create component` works as is; `check` and `dev` need the prototype tools ([Installation](/get-started/installation)).
-The prototype checker does not yet check every rule of the contract (for example the element allowlist inside views);
+:::info Preview
+`create component` works as is; `check` and `dev` need Python 3.9 or later ([Before you start](/get-started/installation)).
+The preview engine does not yet check every rule of the contract (for example the element allowlist inside views);
 those rules still apply and are checked by the HUB at install.
 :::
 

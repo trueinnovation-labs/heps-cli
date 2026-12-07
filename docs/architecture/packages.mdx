@@ -76,14 +76,16 @@ flowchart LR
 ```mermaid
 flowchart LR
  accTitle: Diagram — The tools are packages too
- CORE["@heps/core — Prism core and contract data (owned by the HUB)"]
- CLI["@heps/cli — the heps command"] --> CORE
- ST["@heps/starters — starters and component templates"]
+ CORE["@trueinnovation/heps-core — Prism core: contract data, catalog, engine (owned by the HUB)"]
+ CLI["@trueinnovation/heps-cli — the heps command"] --> CORE
+ ST["@trueinnovation/heps-starters — starters and component templates"]
  CLI --> ST
  PROJ["your project"] -->|devDependency + lockfile| CLI
  PROJ --- CAT[(".heps/catalog.json")]
 ```
 
-- The HUB installer and the CLI use the **same** `@heps/core` — one validator, no copy.
-- Each tool package is versioned on its own; updating one never changes your files.
+- The HUB installer and the CLI use the **same** `@trueinnovation/heps-core` — one validator, no copy.
+- Each tool package is versioned on its own and published on npm; updating one never changes your files.
+- The core's engine (`@trueinnovation/heps-core/engine`) is the one interface behind `check`, `dev` and `build`. **Preview:**
+  a preview engine on Python 3.9+, shipped inside the core; from 1.0 the production implementation behind the same interface.
 - `.heps/catalog.json` is the pinned catalog of one HUB environment: the core components and capabilities you can use.

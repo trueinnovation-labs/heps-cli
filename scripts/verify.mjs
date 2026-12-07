@@ -1,39 +1,35 @@
-// npm run verify — the one local, reproducible validation of this repository (until the packages are distributable).
-// Steps: prerequisites → site build (incl. broken links/anchors) → documentation examples against the prototype checker
-// (asserting 0 errors, and E_CSS_SCOPE for the negative example) → search queries → public-content check.
+// npm run verify — the one reproducible validation of this repository (locally and in CI).
+// Steps: prerequisites → site build (incl. broken links/anchors) → documentation examples against the engine of
+// @trueinnovation/heps-core (asserting 0 errors, and E_CSS_SCOPE for the negative example) → install path from packed
+// archives of this repository → search queries → public-content check.
 // Full log: .verify/verify.log (contains local paths — keep it out of public places). Console: redacted summary.
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { appendFileSync, cpSync, realpathSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { packPrototype } from "./prototype-pack.mjs";
 import { homedir, tmpdir } from "node:os";
+import * as engine from "@trueinnovation/heps-core/engine";
 import { join, relative } from "node:path";
 import { createRequire } from "node:module";
 import { applyLevel as applyLevelTo } from "./lib/levels.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
-const home = process.env.HEPS_PROTOTYPE_HOME || join(homedir(), ".heps-prototype");
-const checker = process.env.HEPS_PRISM_CHECKER;
 mkdirSync(join(root, ".verify"), { recursive: true });
 const logFile = join(root, ".verify", "verify.log");
 writeFileSync(logFile, `verify ${new Date().toISOString()}\n`);
 const log = (s) => appendFileSync(logFile, s + "\n");
 const tmpReal = realpathSync(tmpdir());
-const redact = (s) => String(s).split(checker || "\u0000").join("$HEPS_PRISM_CHECKER").split(tmpReal).join("$TMP").split(tmpdir()).join("$TMP").split(homedir()).join("~").split("/private$TMP").join("$TMP");
+const redact = (s) => String(s).split(tmpReal).join("$TMP").split(tmpdir()).join("$TMP").split(homedir()).join("~").split("/private$TMP").join("$TMP");
 const results = [];
 const step = (name, ok, detail = "") => { results.push({ name, ok, detail }); log(`${ok ? "PASS" : "FAIL"} ${name} ${detail}`); console.log(`${ok ? "✓" : "✗"} ${name}${detail ? " — " + redact(detail) : ""}`); };
 const run = (cmd, args, opts = {}) => { const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts }); log(`$ ${cmd} ${args.join(" ")}\n${r.stdout ?? ""}${r.stderr ?? ""}`); return r; };
-const sha = (f) => createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 16);
 
 // 1 · prerequisites
 const node = Number(process.versions.node.split(".")[0]);
-const archives = ["heps-cli-0.9.0.tgz", "heps-core-0.9.0.tgz", "heps-starters-0.9.0.tgz"].map((f) => join(home, f));
-const missing = archives.filter((f) => !existsSync(f));
-const py = run("python3", ["--version"]);
-const pre = node >= 22 && !missing.length && checker && existsSync(join(checker, "werkzeuge", "build.py")) && py.status === 0;
-step("prerequisites", !!pre, pre
-  ? `node ${process.versions.node}, ${py.stdout.trim()}, archives ${archives.map((f) => `${f.split("/").pop()}#${sha(f)}`).join(" ")}`
-  : `need Node ≥ 22 (have ${process.versions.node}); HEPS_PROTOTYPE_HOME with ${missing.map((f) => f.split("/").pop()).join(", ") || "the archives"}; HEPS_PRISM_CHECKER = folder of the prototype checker (werkzeuge/build.py); python3`);
+const ei = engine.info();
+const probe = engine.check(mkdtempSync(join(tmpdir(), "heps-probe-")));      // an empty folder: answers E_NO_PROJECT when the engine runs
+const pre = node >= 22 && !probe.setup;
+step("prerequisites", pre, pre
+  ? `node ${process.versions.node}, @trueinnovation/heps-core ${ei.version} (${ei.kind} engine, ${ei.contract})`
+  : `need Node ≥ 22 (have ${process.versions.node})${probe.setup ? "; " + probe.setup.message : ""}`);
 if (!pre) finish();
 
 // 2 · site build (generates the component reference; broken links and anchors fail the build)
@@ -48,28 +44,25 @@ step("site build + link check", b.status === 0 && rawRoot.length === 0, b.status
 //     and checked after each level; then the negative example; then the Luma reference project.
 const ex = join(root, "docs", "_examples");
 const work = mkdtempSync(join(tmpdir(), "heps-verify-"));
-const c = run("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-shop", "--yes", "--no-install"], { cwd: work, env: { ...process.env, HEPS_PROTOTYPE_HOME: home } });
+const c = run("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-shop", "--yes", "--no-install"], { cwd: work });
 const P = join(work, "my-shop");
 const rd = (f) => readFileSync(f, "utf8");
 const walkAll = (d, acc = []) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walkAll(p, acc) : acc.push(p); } return acc; };
-// The examples are checked with the same prototype tools as `heps check` (they normalize component folders and map the two
-// earlier checker names): HEPS_PROTOTYPE_TOOLS, or the tools folder next to the checker.
-const toolsDir = process.env.HEPS_PROTOTYPE_TOOLS || (checker ? join(checker, "..", "..", "06-integrated", "werkzeuge") : "");
+// The examples are checked with the same engine as `heps check` (@trueinnovation/heps-core/engine).
 const check = (dir) => {
-  const o = run("python3", [join(toolsDir, "prism_dev.py"), "check", dir]);
-  const out = (o.stdout ?? "") + (o.stderr ?? "");
-  let r = null; try { r = JSON.parse((o.stdout || "").trim().split("\n").pop()); } catch { /* reported below */ }
-  const d = r?.diagnostics ?? [];
-  return { out, packages: r?.packages?.length ?? 0, errors: r ? d.filter((x) => x.level === "error").length : -1, warnings: r ? d.filter((x) => x.level === "warning").length : -1 };
+  const r = engine.check(dir); log(`check ${dir}\n${JSON.stringify(r)}`);
+  const d = r.diagnostics ?? [];
+  const out = d.map((x) => `${x.level} ${x.code} ${x.file ?? ""}:${x.line ?? ""} ${x.message}`).join("\n") + (r.setup ? r.setup.message : "");
+  return { out, packages: r.packages?.length ?? 0, errors: r.setup ? -1 : d.filter((x) => x.level === "error").length, warnings: r.setup ? -1 : d.filter((x) => x.level === "warning").length };
 };
 // The preview of an authored page never fills an input from `examples` and shows every authoring error visibly
 // (missing or unknown input, unsupported expression, unknown reference …). The examples must render without any.
 const preview = (dir) => {
   const out = mkdtempSync(join(tmpdir(), "heps-preview-"));
-  const rr = run("python3", [join(toolsDir, "prism_dev.py"), "render", dir, out]);
+  const rr = engine.render(dir, out); log(`render ${dir}\n${JSON.stringify({ ok: rr.ok, setup: rr.setup, diagnostics: rr.diagnostics })}`);
   const pages = existsSync(join(out, "p")) ? readdirSync(join(out, "p")) : [];
   const shown = [];
-  if (rr.status !== 0 || !pages.length) shown.push(`render failed or produced no page (exit ${rr.status}, ${pages.length} pages)`);
+  if (!rr.ok || !pages.length) shown.push(`render failed or produced no page (${rr.setup?.code ?? (rr.ok ? "ok" : "not ok")}, ${pages.length} pages)`);
   for (const pg of pages) {
     const f = join(out, "p", pg, "index.html");
     if (!existsSync(f)) continue;
@@ -84,7 +77,7 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
       applyLevelTo(ex, level, P);
       const r = check(P);
       const v = preview(P);
-      step(`examples: ${level} complete state passes the prototype check and its preview shows no error`, r.errors === 0 && r.warnings === 0 && v.shown.length === 0,
+      step(`examples: ${level} complete state passes the engine check and its preview shows no error`, r.errors === 0 && r.warnings === 0 && v.shown.length === 0,
         `${r.errors} errors, ${r.warnings} warnings; preview: ${v.pages} pages, ${v.shown.length} visible errors${v.shown.length ? " — " + v.shown.slice(0, 3).join("; ") : ""}`);
     } catch (e) { step(`examples: ${level}`, false, String(e.message)); }
   }
@@ -96,7 +89,7 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
 // the end-to-end storefront of "Build your own storefront": 4 packages, checked and built
 {
   const sw = mkdtempSync(join(tmpdir(), "heps-sf-"));
-  run("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-storefront", "--template", "storefront-packages", "--yes", "--no-install"], { cwd: sw, env: { ...process.env, HEPS_PROTOTYPE_HOME: home } });
+  run("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-storefront", "--template", "storefront-packages", "--yes", "--no-install"], { cwd: sw });
   const SP = join(sw, "my-storefront");
   try {
     // the documented CLI commands (create package / create component) run for real inside the steps (op "run" in apply.json)
@@ -110,36 +103,38 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     const ops = JSON.parse(rd(join(ex, "storefront", "apply.json")));
     if (ops.some((o) => o.op === "remove")) throw new Error("a tutorial step deletes a file — the workflow must only add");
     const r = check(SP);
-    const b = run("python3", [join(toolsDir, "prism_dev.py"), "build", SP, join(SP, "dist")]);
-    let br = null; try { br = JSON.parse((b.stdout || "").trim().split("\n").pop()); } catch { /* reported below */ }
+    const br = engine.build(SP, join(SP, "dist")); log(`build ${SP}\n${JSON.stringify(br)}`);
     step("examples: Build your storefront (9 steps, 4 packages) — every step checks clean and previews without errors, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
       `${r.packages} packages, ${r.errors} errors, ${r.warnings} warnings; build ${br?.ok ? "ok" : "failed"}: ${(br?.packages ?? []).length} package artifacts, ${(br?.bundles ?? []).length} bundle, heps.lock`);
   } catch (e) { step("examples: own storefront", false, String(e.message)); }
 }
-// the documented install path (Before you start + step 1): archives packed from this repository, the project created
-// with npx --offline exactly like step 1 and installed, then `npm run check` inside it
+// the documented install path: the CLI and the starters packed from this repository, @trueinnovation/heps-core from the
+// npm registry; the project is created with the packed CLI exactly like step 1, installed, then `npm run check` inside it
 {
-  const ih = mkdtempSync(join(tmpdir(), "heps-home-")); const iw = mkdtempSync(join(tmpdir(), "heps-install-")); const cache = mkdtempSync(join(tmpdir(), "heps-npm-"));
+  const ip = mkdtempSync(join(tmpdir(), "heps-pack-")); const iw = mkdtempSync(join(tmpdir(), "heps-install-")); const cache = mkdtempSync(join(tmpdir(), "heps-npm-"));
   try {
-    cpSync(join(home, "heps-core-0.9.0.tgz"), join(ih, "heps-core-0.9.0.tgz"));
-    packPrototype(ih, true);
-    const env = { ...process.env, HEPS_PROTOTYPE_HOME: ih, HEPS_PROTOTYPE_TOOLS: toolsDir, npm_config_cache: cache };
-    const a = (f) => join(ih, f);
-    const cr = run("npx", ["--yes", "--offline", "--package", a("heps-cli-0.9.0.tgz"), "--package", a("heps-core-0.9.0.tgz"), "--package", a("heps-starters-0.9.0.tgz"),
-      "heps", "create", "project", "my-storefront", "--template", "storefront-packages", "--yes"], { cwd: iw, env });
-    const ck = cr.status === 0 ? run("npm", ["run", "check"], { cwd: join(iw, "my-storefront"), env }) : { status: -1 };
-    step("install path: archives packed from this repository, project created and installed offline as in step 1, `npm run check` passes",
-      cr.status === 0 && ck.status === 0, cr.status !== 0 ? "create failed — see .verify/verify.log" : ck.status !== 0 ? "npm run check failed — see .verify/verify.log" : "create + install + check ok");
+    const env = { ...process.env, npm_config_cache: cache, CI: "1" };
+    const tgz = ["packages/starters", "packages/cli"].map((d) => {
+      const r = run("npm", ["pack", "--json", "--pack-destination", ip], { cwd: join(root, d), env });
+      return join(ip, JSON.parse(r.stdout)[0].filename);
+    });
+    const cr = run("npx", ["--yes", ...tgz.flatMap((t) => ["--package", t]), "heps", "create", "project", "my-storefront", "--template", "storefront-packages", "--yes", "--no-install"], { cwd: iw, env });
+    const pj = join(iw, "my-storefront");
+    const inst = cr.status === 0 ? run("npm", ["install", "--no-save", "--no-audit", "--no-fund", ...tgz], { cwd: pj, env }) : { status: -1 };
+    const ck = inst.status === 0 ? run("npm", ["run", "check"], { cwd: pj, env }) : { status: -1 };
+    step("install path: CLI and starters packed from this repository, core from the npm registry, project created as in step 1, installed, `npm run check` passes",
+      cr.status === 0 && inst.status === 0 && ck.status === 0,
+      cr.status !== 0 ? "create failed — see .verify/verify.log" : inst.status !== 0 ? "npm install failed — see .verify/verify.log" : ck.status !== 0 ? "npm run check failed — see .verify/verify.log" : "create + install + check ok");
   } catch (e) { step("install path", false, String(e.message)); }
-  finally { for (const d of [ih, iw, cache]) rmSync(d, { recursive: true, force: true }); }
+  finally { for (const d of [ip, iw, cache]) rmSync(d, { recursive: true, force: true }); }
 }
 const lp = mkdtempSync(join(tmpdir(), "heps-luma-")); cpSync(join(ex, "luma"), join(lp, "packages"), { recursive: true });
 mkdirSync(join(lp, ".heps"), { recursive: true }); if (existsSync(join(P, ".heps", "catalog.json"))) cpSync(join(P, ".heps", "catalog.json"), join(lp, ".heps", "catalog.json"));
 const l = check(lp);
 const lv = preview(lp);
-step("examples: Luma reference project (4 packages) passes the prototype check and its preview shows no error", l.errors === 0 && l.warnings === 0 && lv.shown.length === 0,
+step("examples: Luma reference project (4 packages) passes the engine check and its preview shows no error", l.errors === 0 && l.warnings === 0 && lv.shown.length === 0,
   `${l.packages} packages, ${l.errors} errors, ${l.warnings} warnings; preview: ${lv.pages} pages, ${lv.shown.length} visible errors${lv.shown.length ? " — " + lv.shown.slice(0, 3).join("; ") : ""}`);
-// Expression paths in the examples must stay inside the public context (the prototype checker does not check them).
+// Expression paths in the examples must stay inside the public context (the engine does not check them).
 const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout)$/;
 const badPaths = [];
 for (const f of walkAll(ex).filter((f) => /\.ya?ml$/.test(f))) for (const m of rd(f).matchAll(/=context\.([A-Za-z_.]+)/g)) if (!ALLOWED.test(m[1].replace(/\.$/, ""))) badPaths.push(`${relative(root, f)}: context.${m[1]}`);
@@ -179,16 +174,10 @@ try {
 } catch (e) { step("search queries", false, String(e.message)); }
 
 // 5 · public-content check (sources, site HTML + search index, npm package contents)
-// Names of the private repositories are never written here: they are derived from the checker folder's repository
-// (HEPS_PRISM_CHECKER lives inside it); further private terms can be passed locally in HEPS_PRIVATE_TERMS (comma-separated).
+// Names of private repositories are never written here: they are passed in HEPS_PRIVATE_TERMS (comma-separated; in CI
+// from a repository secret).
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const privateTerms = new Set((process.env.HEPS_PRIVATE_TERMS ?? "").split(",").map((t) => t.trim()).filter(Boolean));
-if (checker) {
-  const top = run("git", ["-C", checker, "rev-parse", "--show-toplevel"]).stdout?.trim();
-  if (top) privateTerms.add(top.split("/").pop());
-  const url = run("git", ["-C", checker, "remote", "get-url", "origin"]).stdout?.trim();
-  if (url) privateTerms.add(url.split("/").pop().replace(/\.git$/, ""));
-}
 const patterns = [
   ...(privateTerms.size ? [["private repository or term", new RegExp(`(?<![A-Za-z0-9])(?:${[...privateTerms].map(esc).join("|")})(?![A-Za-z0-9])`, "i")]] : []),
   ["internal path", /\/Users\/[A-Za-z]|\/private\/tmp|docs\/heps-2\.0|Komponentenentwicklung/],

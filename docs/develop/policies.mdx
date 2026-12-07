@@ -16,12 +16,12 @@ The key is `<composition>.<region>`; below it, per instance id, the released fie
 | Scope | Where | Releases |
 |---|---|---|
 | package policies | `policies.yaml` | fields of placed instances, per region |
-| core component ceiling | the catalog (`presentationOptions` of the component; not shown in the prototype catalog yet) | the maximum a core component allows — your policy can only stay below it |
+| core component ceiling | the catalog (`presentationOptions` of the component; not shown in the preview catalog yet) | the maximum a core component allows — your policy can only stay below it |
 | theme release list | `theme.yaml` `settings` | global design values (tokens) |
 
 **Nested settings** (e.g. `card.preset`, `card.settings.showColors`): a policy only **narrows**, never widens, and
 never releases protected properties or Commerce functions.
 
-:::info Prototype
-The files on this page follow the decided contract (`prism/1.2`). The prototype `check` covers their presence and YAML syntax; the policy rules (an unknown component or field, a release that widens) are checked by the production validator, not yet by the prototype. Studio and the editing view are not part of the offline prototype.
+:::info Preview
+The files on this page follow the decided contract (`prism/1.2`). The preview `check` covers their presence and YAML syntax; the policy rules (an unknown component or field, a release that widens) are checked by the production validator, not yet by the preview. Studio and the editing view are not part of the offline prototype.
 :::

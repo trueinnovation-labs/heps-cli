@@ -20,13 +20,13 @@ version and shows the change in the update plan. Versions are immutable.
 
 | Axis | Example | Rule |
 |---|---|---|
-| tool library | `@heps/core 1.3.1` | semver; the CLI accepts every compatible `^1.x` |
+| tool library | `@trueinnovation/heps-core 1.3.1` | semver; the CLI accepts every compatible `^1.x`. **Preview:** `0.10.0-preview.N` under the dist-tag `preview`; the CLI accepts every compatible `^0.10.0-preview.N` until 1.0 |
 | contract | `contract: prism/1.2` in `package.yaml` | the tools select the schemas only by this value; any other value (also `prism/1.1`) is rejected with `E_SCHEMA_INVALID` at `/contract` — `prism/1.2` has no backward compatibility, an older package is never reinterpreted |
 | HUB release | HUB 2026.12 | independent |
 
 | Change | CLI release? | HUB release? |
 |---|---|---|
-| core bug fix | no — `npm update @heps/core` in your project | when convenient |
+| core bug fix | no — `npm update @trueinnovation/heps-core` in your project | when convenient |
 | new HUB component | no — refresh the catalog | yes |
 | CLI improvement | yes | no |
 | new contract version | yes | yes |

@@ -1,17 +1,83 @@
-# Target state: one workflow — tests, example validation and docs build, no deployment.
-# Manual only for now: @heps/core is not distributable yet, so the full validation runs locally (`npm run verify`).
-# Switch the trigger to pull_request once the packages are published.
+# The one CI workflow of this repository: the full validation (`npm run verify`) and the install test on all three
+# operating systems — CLI and starters packed from this branch, @trueinnovation/heps-core from the npm registry, exactly
+# the documented path. No deployment. Actions are pinned to commit SHAs (the tag in the comment).
 name: CI
 on:
-  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - run: echo "Requires the distributable @heps/core package — run 'npm run verify' locally until then." && exit 1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: npm run verify
+        run: npm run verify
+        env:
+          HEPS_PRIVATE_TERMS: ${{ secrets.HEPS_PRIVATE_TERMS }}
+      - name: Keep the log on failure
+        if: failure()
+        run: tail -n 200 .verify/verify.log
+
+  install:
+    name: install (${{ matrix.os }}, Python ${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.9" }
+          - { os: macos-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.12" }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Pack the CLI and the starters of this branch
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack"
+          (cd packages/starters && npm pack --pack-destination "$RUNNER_TEMP/pack")
+          (cd packages/cli && npm pack --pack-destination "$RUNNER_TEMP/pack")
+          ls "$RUNNER_TEMP/pack"
+      - name: Create a project as in step 1 (core from the npm registry)
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          T="$(cd "$RUNNER_TEMP" && pwd)"                    # a POSIX form of the folder, also in Git Bash on Windows
+          P=( "$T"/pack/*.tgz )                              # absolute paths: npx reads `a/b.tgz` as a GitHub shorthand
+          npx --yes --package "${P[0]}" --package "${P[1]}" heps create project ridgeline --yes --no-install
+          cd ridgeline
+          npm install --no-audit --no-fund --no-save "${P[0]}" "${P[1]}"
+      - name: npm run check
+        working-directory: ${{ runner.temp }}/ridgeline
+        run: npm run check
+      - name: npm run build
+        working-directory: ${{ runner.temp }}/ridgeline
+        run: npm run build
+      - name: Without Python, check stops with E_ENGINE_SETUP
+        if: runner.os == 'Linux'
+        working-directory: ${{ runner.temp }}/ridgeline
+        run: |
+          set -uo pipefail
+          out=$(env -i HOME="$HOME" PATH="$(dirname "$(command -v node)")" node node_modules/@trueinnovation/heps-cli/bin/heps.js check --json || true)
+          echo "$out"
+          echo "$out" | grep -q '"E_ENGINE_SETUP"'

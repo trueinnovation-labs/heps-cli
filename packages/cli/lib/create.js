@@ -1,15 +1,14 @@
-// PROTOTYPE — `heps create project`.
+// PREVIEW — `heps create project`.
 // Behaviour:
 //   questions: project name · starter (Full Storefront / Experience / Blank) · pages (Experience only — option A);
 //   a template question appears only when a starter offers more than one template; English by default, never asked;
 //   answers first, then ONE write step; cancel in the dialog writes nothing; a failed/cancelled npm install leaves a usable
 //   project; no overwrite, no --force, no delete logic; the same files interactively and with --yes.
 import { existsSync, mkdirSync, readdirSync, renameSync, rmdirSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import { spawn, execFileSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import * as p from "@clack/prompts";
-import { currentContract, checkContract, version as coreVersion } from "@heps/core";
+import { currentContract, checkContract, version as coreVersion } from "@trueinnovation/heps-core";
 import { generateProject, starterList, startersInfo, pageLabel, SURFACE_ORDER } from "./starters.js";
 import { EXIT, emitError, paint } from "./out.js";
 import { readFileSync } from "node:fs";
@@ -41,32 +40,23 @@ function resolveTarget(name, cwd, here = false) {
   return resolve(cwd, name);
 }
 
-function archives() {
-  const home = process.env.HEPS_PROTOTYPE_HOME || join(homedir(), ".heps-prototype");
-  const a = { home, cli: join(home, "heps-cli-0.9.0.tgz"), core: join(home, "heps-core-0.9.0.tgz"), starters: join(home, "heps-starters-0.9.0.tgz") };
-  return existsSync(a.cli) && existsSync(a.core) && existsSync(a.starters) ? a : null;   // three separately versioned archives
-}
-
-/** SIMULATED update check: reads newer archives from <prototype home>/demo instead of the npm registry.
- *  Local and instant — it never blocks or delays offline work. Only compatible starters are offered. */
-function simulatedUpdates(home, versions) {
-  const dir = join(home, "demo");
-  if (!existsSync(dir)) return [];
-  const best = {};
-  for (const f of readdirSync(dir)) {
-    const m = f.match(/^heps-(cli|starters)-(\d+\.\d+\.\d+)\.tgz$/);
-    if (!m) continue;
-    const [, pkg, v] = m;
-    if (cmpVer(v, versions[pkg]) <= 0) continue;
-    if (pkg === "starters") {
-      try {
-        const meta = JSON.parse(execFileSync("tar", ["-xzOf", join(dir, f), "package/package.json"], { encoding: "utf8" }));
-        if (!checkContract(meta.hepsContract?.produces).ok) continue;   // never offer an incompatible starter version
-      } catch { continue; }
-    }
-    if (!best[pkg] || cmpVer(v, best[pkg]) > 0) best[pkg] = v;
+/** Update notice from the npm registry: newer versions of the CLI and the starters on the dist-tag of the running
+ *  version (a preview checks `preview`, a release `latest`). Short timeout; offline or on any error it shows nothing and
+ *  never delays the work. Only compatible starters are offered. */
+async function registryUpdates(versions) {
+  const tag = /-/.test(versions.cli) ? "preview" : "latest";
+  const ask = async (name) => {
+    try {
+      const r = await fetch(`https://registry.npmjs.org/-/package/${name.replace("/", "%2f")}/dist-tags`, { signal: AbortSignal.timeout(1500) });
+      return r.ok ? (await r.json())[tag] : undefined;
+    } catch { return undefined; }
+  };
+  const out = [];
+  for (const [pkg, name] of [["cli", "@trueinnovation/heps-cli"], ["starters", "@trueinnovation/heps-starters"]]) {
+    const v = await ask(name);
+    if (v && cmpVer(v, versions[pkg]) > 0) out.push({ package: name, from: versions[pkg], to: v });
   }
-  return Object.entries(best).map(([pkg, to]) => ({ package: `@heps/${pkg}`, from: versions[pkg], to, simulated: true }));
+  return out;
 }
 
 export async function createProject(values, positionals) {
@@ -74,14 +64,12 @@ export async function createProject(values, positionals) {
   const json = !!values.json;
   const interactive = process.stdin.isTTY && process.stdout.isTTY && !process.env.CI && !values.yes && !json;
   const cwd = process.cwd();
-  const arch = archives();
-  if (!arch) return emitError(json, "E_INPUT_MISSING", "prototype archives not found — set HEPS_PROTOTYPE_HOME to the folder with the prototype archives (default ~/.heps-prototype)", EXIT.usage);
 
   const info = startersInfo();
   const versions = { cli: CLI_VERSION, core: coreVersion, starters: info.version };
   // Compatibility: the starters must produce a contract the installed core supports — otherwise refuse, never guess.
   const compat = checkContract(info.contract);
-  if (!compat.ok) return emitError(json, "E_CONTRACT_UNSUPPORTED", `@heps/starters ${info.version} creates ${info.contract} projects, but ${compat.message}. Install a compatible @heps/starters version.`, EXIT.invalid);
+  if (!compat.ok) return emitError(json, "E_CONTRACT_UNSUPPORTED", `@trueinnovation/heps-starters ${info.version} creates ${info.contract} projects, but ${compat.message}. Install a compatible @trueinnovation/heps-starters version.`, EXIT.invalid);
 
   const ST = STARTERS();
   let name = positionals[0];
@@ -121,11 +109,11 @@ export async function createProject(values, positionals) {
   }
 
   let tQuestions = 0;
-  const updates = simulatedUpdates(arch.home, versions);
+  const updates = values.json || process.env.CI ? [] : await registryUpdates(versions);
   if (interactive) {
     const tq = now();
     p.intro(" Create a HEPS project ");
-    p.log.message(`HEPS CLI ${versions.cli}  ·  Core ${versions.core}  ·  Prism ${info.contract.replace("prism/", "")}  ·  Starters ${versions.starters}\n${paint("2", `prototype · packages from local archives in ${arch.home}`)}`);
+    p.log.message(`HEPS CLI ${versions.cli}  ·  Core ${versions.core}  ·  Prism ${info.contract.replace("prism/", "")}  ·  Starters ${versions.starters}\n${paint("2", "preview · packages from the npm registry")}`);
     const bail = () => { p.cancel("Cancelled — nothing was written."); return EXIT.cancelled; };
     if (name === undefined) {
       const suggested = isEmptyDir(cwd) ? slug(basename(cwd)) : "my-shop";
@@ -158,7 +146,7 @@ export async function createProject(values, positionals) {
       if (p.isCancel(r)) return bail();
       templateId = r; template = pickTemplate(ST[starterId]);
     }
-    p.log.step(`${template.label}  ${paint("2", `· @heps/starters ${versions.starters} · compatible with Core ${versions.core} (${info.contract})`)}`);
+    p.log.step(`${template.label}  ${paint("2", `· @trueinnovation/heps-starters ${versions.starters} · compatible with Core ${versions.core} (${info.contract})`)}`);
     if (!pages && template.pages.ask) {               // option A: the page selection of an Empty Experience
       const r = await p.multiselect({
         message: `${template.pages.message}  ${paint("2", "(space selects · a = all · enter confirms)")}`,
@@ -184,7 +172,7 @@ export async function createProject(values, positionals) {
 
   // ---- ONE write step: everything is generated in memory, then written into a staging folder and moved into place.
   const tw = now();
-  const files = generateProject({ name, starter, template, pages, lang, contract: currentContract, archives: arch, versions });
+  const files = generateProject({ name, starter, template, pages, lang, contract: currentContract, versions });
   const staging = target === cwd ? cwd : join(dirname(target), `.${basename(target)}.heps-${process.pid}`);
   for (const [rel, content] of Object.entries(files)) {
     const f = join(staging, rel);
@@ -194,7 +182,7 @@ export async function createProject(values, positionals) {
   if (staging !== cwd) { if (existsSync(target)) rmdirSync(target); renameSync(staging, target); }  // target is an empty folder at most
   const tWrite = now() - tw;
 
-  // ---- real npm install (local archives, RM-5); a failure or Ctrl-C leaves the complete project
+  // ---- npm install from the registry; a failure or Ctrl-C leaves the complete project
   let installed = false, installError, tInstall = 0;
   if (!values["no-install"]) {
     const ti = now();
@@ -218,7 +206,7 @@ export async function createProject(values, positionals) {
   if (json) console.log(JSON.stringify({ ok: true, ...result }, null, 2));
   else {
     const next = result.next.map((s) => `  ${s}`).join("\n");
-    const upd = updates.length ? `\n\nUpdate available ${paint("2", "(simulated — the prototype reads its demo folder instead of the npm registry)")}\n${updates.map((u) => `  ${u.package.padEnd(16)} ${u.from} → ${u.to}`).join("\n")}\n  ${paint("2", "Updates never change existing projects. A new starter version is the starting point for new projects.")}` : "";
+    const upd = updates.length ? `\n\nUpdate available\n${updates.map((u) => `  ${u.package.padEnd(16)} ${u.from} → ${u.to}`).join("\n")}\n  ${paint("2", "Updates never change existing projects. A new starter version is the starting point for new projects.")}` : "";
     const lines = `${name} is ready  ·  ${result.files} files  ·  ${starter.label} · ${template.label}${pages.length ? ` (${pages.map(pageLabel).join(", ")})` : ""}  ·  ${((result.durationMs.total - result.durationMs.questions) / 1000).toFixed(1)} s tool time${result.durationMs.questions ? ` (+ ${(result.durationMs.questions / 1000).toFixed(0)} s your answers)` : ""}\n\nNext steps\n${next}${upd}`;
     if (interactive) p.outro(lines); else console.log(lines);
   }
@@ -239,7 +227,9 @@ export async function createProject(values, positionals) {
 
 function runNpmInstall(dir) {
   return new Promise((done) => {
-    const child = spawn(process.platform === "win32" ? "npm.cmd" : "npm", ["install", "--no-audit", "--no-fund", "--no-update-notifier"], { cwd: dir, stdio: ["ignore", "pipe", "pipe"] });
+    // Windows: npm is a .cmd script; since Node 20.12 it must be started through a shell
+    const win = process.platform === "win32";
+    const child = spawn(win ? "npm.cmd" : "npm", ["install", "--no-audit", "--no-fund", "--no-update-notifier"], { cwd: dir, stdio: ["ignore", "pipe", "pipe"], shell: win });
     let out = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (out += d));

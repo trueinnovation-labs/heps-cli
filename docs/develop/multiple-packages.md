@@ -39,7 +39,7 @@ The project files (`package.json`, `.heps/`) stay at the root. Add a package wit
 every package has the same format. Name the new package in `requires` of the package that uses it — deliberately, by hand; no command does it for you. `npx heps create component <name> --package my.storefront` adds a component to one package. `npm run check`,
 `npm run dev` and `npm run build` always run in the project root and cover all packages.
 
-:::info Prototype
+:::info Preview
 `check`, `dev` and `build` work for several packages; `build` resolves `requires` against `packages/` and `vendor/`,
 writes `heps.lock` and the bundle. A dependency without a version (a store profile of the HUB environment) is reported
 as a warning — it is provided by the HUB and cannot be checked offline.

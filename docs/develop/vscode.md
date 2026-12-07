@@ -20,7 +20,7 @@ cd my-shop && code .
 - **Browser DevTools:** `data-prism-component`, `-part`, `-style`, `-region`, `-instance` name the source of every
   element, exactly as in your files.
 
-:::info Prototype
+:::info Preview
 There are no HEPS Prism schemas for the editor yet: no completion, and contract rules are checked by `npm run check`
 and the preview only. Editor schemas are planned.
 :::

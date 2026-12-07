@@ -84,7 +84,7 @@ error E_CSS_SCOPE  styles/my-landing.css:3  `:root` never matches inside the gen
 **`E_CSS_SCOPE` means: this CSS breaks a scope rule.** Either it tries to reach something outside its allowed reach (the
 document root, private markup of a foreign component), or it uses a construct that would break the boundary the build
 generates around each stylesheet (`!important`, `@import`, a hand-written `@layer`/`@scope`, an un-namespaced name, a
-reserved class). The prototype checker reports a more specific code for each rule (in brackets below). All codes:
+reserved class). The preview engine reports a more specific code for each rule (in brackets below). All codes:
 [Diagnostics](/reference/diagnostics).
 
 
@@ -99,7 +99,7 @@ reserved class). The prototype checker reports a more specific code for each rul
 | no foreign private markup | `[data-prism-component="com.plp.product-card"] .price-wrapper` | `[data-prism-component="com.plp.product-card"] [data-prism-part~="price"]` | [`E_CSS_SCOPE`](/reference/diagnostics) |
 | variant selectors only in the variant's file | `[data-prism-component="exp.home.hero"][data-prism-style~="dark"]` in theme.css | the rule in `styles/variants/exp-home-hero.css` | [`E_CSS_VARIANT_LOCATION`](/reference/diagnostics)* |
 
-\* prototype code — the final list comes with the production validator.
+\* preview code — the final list comes with the production validator.
 
 ## Cascade: layers, scope, inheritance
 

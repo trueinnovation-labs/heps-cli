@@ -26,7 +26,7 @@ sidebar_position: 3
 - **Stylesheets:** always a list of paths — `styles: [styles/hero.css]` — on components, templates and the theme.
 - **YAML:** inline nodes `{ a: 1 }` / `[a, b]` are fine; quote text that contains a comma inside an inline node.
 
-:::info Prototype
+:::info Preview
 The JSON Schemas for editor completion are published together with contract version `prism/1.2`
 ([The contract](/reference/contract)).
 :::

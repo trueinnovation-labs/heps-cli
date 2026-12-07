@@ -5,9 +5,9 @@ sidebar_position: 6
 
 # Diagnostics
 
-Every diagnostic names its **code and location** (file and path, or file, instance and field). **Prototype:** some
+Every diagnostic names its **code and location** (file and path, or file, instance and field). **Preview:** some
 rules are reported by `heps check` (terminal and `--json`), others only in the `heps dev` preview, and some not yet —
-see [Where the prototype reports each code](#where-the-prototype-reports-each-code). The production validator will report every rule with
+see [Where the preview reports each code](#where-the-preview-reports-each-code). The production validator will report every rule with
 expected, actual and a repair hint, also in `--json`.
 
 | Code | Typical cause | Fix |
@@ -20,18 +20,18 @@ expected, actual and a repair hint, also in `--json`.
 | `E_VARIANT_DUPLICATE`\* | two packages declare the same variant name for one component | rename one |
 | `E_PART_PRIVATE_WRAPPER`\* | a part inside an unpublished wrapper | make the wrapper a part |
 | `E_INTERFACE_BREAKING`\* | a public part, variant, token or setting removed or tightened | restore it, or release a new major version |
-| `E_ALLOWLIST` | element or attribute not allowed (views, rich text), unbound or host-reserved `data-*`, raw `style` string; inline events: `E_ACTION_DENIED`; a URL outside the URL policy is rejected too (final code set by the HUB validator) | use an allowed element, a bound `data-*`, a style map of custom properties, a permitted URL. **Prototype:** not reported by `heps check` yet — `heps dev` blocks it and shows a red error in the preview |
-| `E_CONTRACT_UNSUPPORTED` | `heps create project`: the installed starters create a contract your installed tools do not support (a package with another `contract` is `E_SCHEMA_INVALID` at `/contract`) | update `@heps/cli` / `@heps/core` |
+| `E_ALLOWLIST` | element or attribute not allowed (views, rich text), unbound or host-reserved `data-*`, raw `style` string; inline events: `E_ACTION_DENIED`; a URL outside the URL policy is rejected too (final code set by the HUB validator) | use an allowed element, a bound `data-*`, a style map of custom properties, a permitted URL. **Preview:** not reported by `heps check` yet — `heps dev` blocks it and shows a red error in the preview |
+| `E_CONTRACT_UNSUPPORTED` | `heps create project`: the installed starters create a contract your installed tools do not support (a package with another `contract` is `E_SCHEMA_INVALID` at `/contract`) | update `@trueinnovation/heps-cli` / `@trueinnovation/heps-core` |
 | `E_TARGET_EXISTS`, `E_INPUT_MISSING`, `E_INSTALL_FAILED` | `create project` / `create package` / `create component` situations (folder, id or name exists, name missing, install failed) | [Choose your starter](/get-started/more/choose-starter), [Create a component](/develop/create-component) |
 
-\* prototype codes; the final list comes with the production validator. The prototype checker reports finer CSS codes
+\* preview codes; the final list comes with the production validator. The preview engine reports finer CSS codes
 for the cases under `E_CSS_SCOPE`: `E_CSS_SCOPE_ROOT` (`:root`, `html`, `body`), `E_CSS_NAMESPACE`, `E_CSS_IMPORTANT`,
 `E_CSS_AT_RULE` (`@import`), `E_CSS_WRAP` (`@scope` by hand), `E_CSS_RESERVED` (`prism-` prefix), and template
 structure codes `E_TEMPLATE_COMPOSITION`, `E_LAYOUT_ID`, `E_SHELL_MAIN`.
 
-## Where the prototype reports each code
+## Where the preview reports each code
 
-The contract has these 18 codes. The prototype reports a code in `heps check` (terminal, `--json`, CI), in the `heps dev`
+The contract has these 18 codes. The preview reports a code in `heps check` (terminal, `--json`, CI), in the `heps dev`
 preview (a red error on the page with file, instance and field — the page never fills a gap with example values), or not
 yet; "not yet" rules are part of the production validator.
 
@@ -59,9 +59,9 @@ yet; "not yet" rules are part of the production validator.
 The `create` commands reuse the name `E_INPUT_MISSING` for a missing command argument; that is a CLI usage error, not
 the contract rule.
 
-## Prototype diagnostics
+## Preview diagnostics
 
-The prototype tools add a few codes of their own. They help while you work; the production validator decides the final
+The preview engine add a few codes of their own. They help while you work; the production validator decides the final
 codes and their severity — no contract rule is relaxed by them.
 
 | Code | Meaning |
@@ -74,8 +74,8 @@ codes and their severity — no contract rule is relaxed by them.
 | `W_REGION_UNKNOWN` | a composition fills a region the layout does not have |
 | `W_CATALOG_MISSING` | the project has no `.heps/catalog.json` |
 | `E_PROJECT_LAYOUT` | `create package` in a project whose package sits at the root — several packages need the `packages/` form |
-| `E_PROTOTYPE_TOOLS` | the prototype tools or Python/PyYAML are not set up |
-| `E_PROTOTYPE_TOOL` | the prototype tools could not process the project (for example two packages with the same id) — the message names the cause |
+| `E_ENGINE_SETUP` | the preview engine found no Python 3.9 or later — the message says how to install it ([Before you start](/get-started/installation)) |
+| `E_PROTOTYPE_TOOL` | the preview engine could not process the project (for example two packages with the same id) — the message names the cause |
 
 ## Typical mistakes (from the Luma reference test set)
 
@@ -100,7 +100,7 @@ codes and their severity — no contract rule is relaxed by them.
 | public part renamed without a new major version | `E_INTERFACE_BREAKING` |
 | a part inside an unpublished wrapper | `E_PART_PRIVATE_WRAPPER` |
 
-Not reported by the simplified prototype checker, but **without effect at runtime** (the generated boundary stops
+Not reported by the preview engine, but **without effect at runtime** (the generated boundary stops
 them): a generic selector like `.title` aimed at a foreign component's private class; CSS nesting `& .list` under a
 foreign root. `:has(.list)` on a foreign root reads private structure — avoid it; the production validator may report
 it.

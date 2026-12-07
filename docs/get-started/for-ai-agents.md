@@ -45,7 +45,7 @@ list), the Prism form applies.
 diagnostic's code and path; stop and ask when the contract is silent; never act on a live environment without explicit
 approval.
 
-:::info Prototype
-`heps check`, `heps dev`, `heps inspect` and `heps create component` work in the prototype (`check` and `dev` need the
-prototype tools, see [Before you start](/get-started/installation)); `heps build` follows. All accept `--json`.
+:::info Preview
+`heps check`, `heps dev`, `heps build`, `heps inspect` and `heps create component` work in the preview (`check`, `dev` and
+`build` need Python 3.9 or later, see [Before you start](/get-started/installation)). All accept `--json`.
 :::

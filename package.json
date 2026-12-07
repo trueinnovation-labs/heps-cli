@@ -1,7 +1,7 @@
 {
   "name": "heps-prism",
   "private": true,
-  "description": "HEPS Prism — developer kit (prototype 0.9.x) and developer documentation",
+  "description": "HEPS Prism — developer tools (preview) and developer documentation",
   "type": "module",
   "workspaces": [
     "packages/*",
@@ -11,8 +11,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "prototype:link": "node scripts/prototype-link.mjs",
-    "prototype:pack": "node scripts/prototype-pack.mjs",
     "docs:dev": "npm run build -w website && npm run serve -w website",
     "docs:watch": "npm run start -w website",
     "docs:build": "npm run build -w website",
@@ -22,10 +20,9 @@
     "docs:deploy": "HEPS_SITE_URL=https://trueinnovation-labs.github.io HEPS_BASE_URL=/heps-cli/ USE_SSH=true npm run deploy -w website"
   },
   "dependencies": {
-    "@heps/core": "file:.prototype/heps-core-0.9.0.tgz"
+    "@trueinnovation/heps-core": "0.10.0-preview.1"
   },
   "overrides": {
-    "@heps/core": "$@heps/core",
     "websocket-driver": "^0.8.2",
     "tinypool": "^2.1.2",
     "serialize-javascript": "^7.1.3",
@@ -33,5 +30,6 @@
     "sockjs": {
       "uuid": "^11.1.1"
     }
-  }
+  },
+  "license": "Apache-2.0"
 }

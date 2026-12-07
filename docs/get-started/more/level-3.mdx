@@ -27,8 +27,8 @@ to `my-shop`.
 
 :::tip What you can run today
 Creating the project works now. The file changes of this level are **checked** (the downloadable result passes the
-prototype checker). `npm run check` and `npm run dev` (live preview) run inside your project once the prototype tools
-are connected ([Installation](/get-started/installation)); the preview shows HUB components and Commerce data as
+preview engine). `npm run check` and `npm run dev` (live preview) run inside your project (Python 3.9 or later,
+[Before you start](/get-started/installation)); the preview shows HUB components and Commerce data as
 labelled stand-ins. Compare your files with the download if something differs.
 :::
 
@@ -116,9 +116,9 @@ Add scroll padding in the theme so focus is never hidden behind the bar:
 Check with long translated labels, 200 % zoom and the keyboard: price, compare price, size, action and delivery must
 stay visible. [Accessibility](/design/accessibility).
 
-:::info Prototype
+:::info Preview
 The files of this step pass the check; seeing the bar move needs the runtime preview, which follows in a later
-prototype step. The Luma reference rendering above shows the result.
+preview step. The Luma reference rendering above shows the result.
 :::
 
 ### 4. A VIP page and a sale page
@@ -130,7 +130,7 @@ prototype step. The Luma reference rendering above shows the result.
 Your package **offers** the templates. The merchant assigns `product-detail-vip` to the VIP audience in Experience
 Setup; the HUB picks it for VIP visitors. `eligibility` only declares where a template may be used.
 
-:::info Prototype
+:::info Preview
 The assignment in Experience Setup and the selection per visitor happen in the HUB; they cannot be tried offline.
 :::
 [Audience and category experiences](/develop/audiences-and-categories).
@@ -162,8 +162,8 @@ npm run build      # runs check first, writes dist/<id>-<version>.zip
 
 Upload the ZIP in the HUB Marketplace. [Check, build and deliver](/develop/check-build-deliver).
 
-:::info Prototype
-`npm run build` and the Marketplace installation follow in a later prototype step (installation is shown as a
+:::info Preview
+`npm run build` and the Marketplace installation follow in a later preview step (installation is shown as a
 labelled simulation).
 :::
 
@@ -178,8 +178,8 @@ templates that merchants can assign.
 npm run check
 ```
 
-:::info Prototype
-`npm run check` needs the prototype tools ([Installation](/get-started/installation)); the result and the Luma reference project
+:::info Preview
+`npm run check` needs Python 3.9 or later ([Before you start](/get-started/installation)); the result and the Luma reference project
 below are checked (0 errors).
 :::
 
@@ -198,7 +198,7 @@ below are checked (0 errors).
 
 - The project after this level: [download `my-shop-level-3.zip`](pathname:///downloads/my-shop-level-3.zip) (checked, 0 errors).
 - The Luma reference storefront: [download `luma-reference.zip`](pathname:///downloads/luma-reference.zip) (checked, 0 errors).
-  Luma already uses the decided part names `listing.controls` and the gallery parts `main`/`thumbs`; the prototype
+  Luma already uses the decided part names `listing.controls` and the gallery parts `main`/`thumbs`; the preview
   checker still knows the earlier names, so Luma is checked with a name mapping for exactly these names.
 
 ## Next step

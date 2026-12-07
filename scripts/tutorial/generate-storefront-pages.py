@@ -5,13 +5,13 @@ import json, sys
 from pathlib import Path
 OUT = Path(sys.argv[1])
 P = "../../_generated/storefront"
-CHECK = "✓ heps check — 0 errors, 0 warnings (… ms)  [prototype checker]"
+CHECK = "✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]"
 STEPS = [
  dict(n=1, slug="01-create-project", title="Create the project", who="Developer", time="5 min",
   goal="A storefront skeleton with a live preview: header, navigation, footer and a home page.",
   start="An empty folder and the setup from [Before you start](/get-started/installation).",
   tools="`heps create project` creates the project and installs its tools. `npm run dev` starts the live preview, `npm run check` checks every file.",
-  cmds=[("Terminal 2", "mkdir -p ~/heps-acceptance && cd ~/heps-acceptance\nnpx --yes --offline --package ~/.heps-prototype/heps-cli-0.9.0.tgz \\\n  --package ~/.heps-prototype/heps-core-0.9.0.tgz --package ~/.heps-prototype/heps-starters-0.9.0.tgz \\\n  heps create project my-storefront --template storefront-packages\ncd my-storefront\ncode .", "It creates the project and installs the tools into it; this takes a few seconds. The output names the *Full Storefront Starter*: the skeleton is its prototype template. A line *Update available (simulated …)* is part of the prototype — ignore it."),
+  cmds=[("Terminal 2", "mkdir -p ~/heps-acceptance && cd ~/heps-acceptance\nnpx @trueinnovation/heps-cli@preview create project my-storefront --template storefront-packages\ncd my-storefront\ncode .", "npx downloads the tools from npm (answer `y` if it asks *Ok to proceed?*), creates the project and installs the tools into it; this takes up to a minute. The output names the *Full Storefront Starter*: the skeleton is one of its templates."),
         ("Terminal 1", "cd ~/heps-acceptance/my-storefront\nnpm run dev", "Leave it running. Open the address it prints.")],
   files=[], intro_files="""The command created a **skeleton** — only what every storefront needs and keeps. You will add to these files; you never have to delete or rename one.
 
@@ -35,7 +35,7 @@ my-storefront/
 ```""",
   check_term=CHECK, check_cmd="npm run check",
   see="At `http://localhost:4321`: the page list shows **home**. It has the header (*my-storefront*, the navigation, *Cart 0*), the story teaser and the footer — all unstyled.",
-  wrong=[("`E_PROTOTYPE_TOOLS`", "the variable is missing in this terminal — [Before you start](/get-started/installation)"), ("`port 4321 is in use`", "another preview is still running — stop it, or use `npm run dev -- --port 4322` and open that address"), ("`command not found: code`", "open the folder in VS Code via *File › Open Folder*")]),
+  wrong=[("`E_ENGINE_SETUP`", "Python 3.9 or later is missing or not on the PATH — [Before you start](/get-started/installation)"), ("`port 4321 is in use`", "another preview is still running — stop it, or use `npm run dev -- --port 4322` and open that address"), ("`command not found: code`", "open the folder in VS Code via *File › Open Folder*")]),
  dict(n=2, slug="02-brand", title="Create your brand", who="Designer", time="15 min",
   goal="Your brand — colours, fonts, spacing — in its own package `my.design`.",
   start="Step 1 done.",
@@ -143,7 +143,7 @@ my-storefront/
   cmds=[("Terminal 2", "npm run build", "")],
   files=[],
   check_cmd2="unzip -l dist/my.storefront-0.1.0.bundle.zip",
-  check_term="  my.design                0.1.0    dist/my.design-0.1.0.zip\n  my.layouts               0.1.0    dist/my.layouts-0.1.0.zip\n  my.reviews               0.1.0    dist/my.reviews-0.1.0.zip\n  my.storefront            0.1.0    dist/my.storefront-0.1.0.zip\n  bundle                   dist/my.storefront-0.1.0.bundle.zip\n  lock                              heps.lock\n✓ heps build — 0 errors, 0 warnings (… ms)  [prototype build]\n  Deliver: upload the bundle in the HUB Marketplace (not part of the prototype).", check_cmd="npm run build",
+  check_term="  my.design                0.1.0    dist/my.design-0.1.0.zip\n  my.layouts               0.1.0    dist/my.layouts-0.1.0.zip\n  my.reviews               0.1.0    dist/my.reviews-0.1.0.zip\n  my.storefront            0.1.0    dist/my.storefront-0.1.0.zip\n  bundle                   dist/my.storefront-0.1.0.bundle.zip\n  lock                              heps.lock\n✓ heps build — 0 errors, 0 warnings (… ms)  [preview engine]\n  Deliver: upload the bundle in the HUB Marketplace.", check_cmd="npm run build",
   see_where="in the project folder", see="`dist/my.storefront-0.1.0.bundle.zip` — the file you upload in the HUB Marketplace — and `heps.lock` with the exact versions and content hashes.",
   wrong=[("`E_REQUIRES_UNRESOLVED` / `E_REQUIRES_VERSION`", "a package in `requires` is missing or has another version")],
   more=[("Check, build and deliver", "/develop/check-build-deliver")]),
@@ -165,7 +165,7 @@ The skeleton is **deliberately plain**: what you see at the end is entirely your
 
 Design values are **custom properties** (`--my-color-accent` …) on `:scope` — "the whole storefront". Everything that reads them follows: your story teaser's link already uses `--my-color-accent`.
 
-Your storefront now uses a second package, so it names it in **`requires`** — that is how a package declares what it is delivered with. You add every dependency yourself, deliberately. (The check warns when a layout or a component of another package is used without `requires`; for the brand's theme the prototype does not warn yet.)""",
+Your storefront now uses a second package, so it names it in **`requires`** — that is how a package declares what it is delivered with. You add every dependency yourself, deliberately. (The check warns when a layout or a component of another package is used without `requires`; for the brand's theme the preview does not warn yet.)""",
  changed=[("created `my.design` (`create package`)", "the brand, managed independently of the pages"),
           ("`styles/theme.css` — design values", "ink, accent, surface and line colours, radius, spacing and the display font instead of the neutral start values"),
           ("`styles/theme.css` — headings", "`h1`, `h2` in the display font — visible from step 5 (your banner's headline)"),
@@ -227,7 +227,7 @@ The command created an empty start — the comment that explains the parts, the 
 6: dict(
  why="""The category page is where customers browse. The **HUB delivers the function** — filters, product list, paging (*capabilities*). **You decide** where they sit and how they look.
 
-You add a second page the same way as the first: its layout to `my.layouts`, its composition and template to `my.storefront`, its stylesheet. The *sidebar* look of the filters and the price colour go into the **brand package**: every page and storefront using `my.design` can use them. `preset: compact` asks the HUB for its compact product card (the prototype stand-in looks the same).""",
+You add a second page the same way as the first: its layout to `my.layouts`, its composition and template to `my.storefront`, its stylesheet. The *sidebar* look of the filters and the price colour go into the **brand package**: every page and storefront using `my.design` can use them. `preset: compact` asks the HUB for its compact product card (the preview stand-in looks the same).""",
  changed=[("`layouts.yaml` — `category`", "the regions `intro`, `filters`, `listing`"),
           ("`page-intro` component", "the page heading *Jackets* with a short text"),
           ("`styles/variants/listing-controls.css` + `theme.yaml`", "the look *sidebar* of the HUB filters, declared in `my.design`"),
@@ -255,7 +255,7 @@ In the preview, gallery, variants and purchase box are **stand-ins with sample d
 8: dict(
  why="""After delivery, **editors** change texts and images in Studio — without a developer. You decide **what** they may change: per page region and component instance. Everything not released stays locked, so layout and brand stay intact.""",
  changed=[("`policies.yaml` (new)", "`promo`: title, text, image, link, show image, look; `story`: the same fields of the story teaser")],
- visual=None, nochange="**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **The prototype does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. Check by hand: every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`). `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.",
+ visual=None, nochange="**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **The preview does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. Check by hand: every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`). `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.",
  can=["release exactly the fields editors need", "protect everything else"]),
 9: dict(
  why="""The HUB installs **one file**. The build checks everything once more, resolves `requires` to exact versions and packs your storefront with the packages it needs. `heps.lock` records the versions and content hashes — the same input always gives the same bundle.""",
@@ -372,7 +372,7 @@ sidebar_position: 1
 is one page with the same parts: **Why** this step · **How** (commands and complete files) · **Result** (what changed and why, before/after in the browser) · **Verify** · **What you can do now**. Every file is
 shown complete; after every step `npm run check` reports `0 errors`.
 
-<Illustration src="/img/illustrations/storefront/tutorial/step-05-home.png" alt="The home page you will build" caption="Where you are going: the home page after step 5 (prototype preview, sample data)" source="tutorial" />
+<Illustration src="/img/illustrations/storefront/tutorial/step-05-home.png" alt="The home page you will build" caption="Where you are going: the home page after step 5 (preview, sample data)" source="tutorial" />
 
 **What you will have:** a storefront in four packages, like the [Luma reference](/architecture/packages):
 
@@ -387,12 +387,12 @@ my-storefront/packages/
 | Step | | Who | Time |
 |---|---|---|---|
 {rows}
-**Before step 1:** [Before you start](/get-started/installation) (Node.js, VS Code, the prototype archives and tools).
+**Before step 1:** [Before you start](/get-started/installation) (Node.js, Python, VS Code).
 
-:::info Prototype
-Everything here runs in the prototype. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
-Experience Setup and the Marketplace installation are not part of it. Two details of the component folders are prototype
-assumptions ([Project structure](/architecture/project-structure)). The prototype does not yet check every contract rule
+:::info Preview
+Everything here runs with the preview tools. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
+Experience Setup and the Marketplace installation are not part of it. Two details of the component folders are preview
+assumptions ([Project structure](/architecture/project-structure)). The preview does not yet check every contract rule
 (not the fields in dialogs and policies; `heps check` does not report elements outside the allowlist — the preview blocks
 them and shows the error) — the rules still apply.
 :::
@@ -414,7 +414,7 @@ last valid page stays visible), warnings as a yellow box at the bottom left. Fix
 
 | Message | Meaning | Fix |
 |---|---|---|
-| `E_PROTOTYPE_TOOLS` | the prototype tools are not connected in this terminal | `export HEPS_PROTOTYPE_TOOLS=…` ([Before you start](/get-started/installation)) |
+| `E_ENGINE_SETUP` | the preview engine found no Python 3.9 or later | install Python ([Before you start](/get-started/installation)) |
 | `E_YAML_SYNTAX` | the file cannot be read: indentation or a duplicate key | two spaces per level; one key only once |
 | `E_REF_UNRESOLVED` | a name or path points nowhere: layout, composition, stylesheet, style variant | check the spelling; paths are relative to the package and case-sensitive |
 | `E_CSS_SCOPE_ROOT` | `:root`, `html` or `body` in a stylesheet | use `:scope` |

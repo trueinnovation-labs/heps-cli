@@ -7,10 +7,10 @@ sidebar_position: 1
 
 ## Your day in four activities
 
-| Activity | Command | How often | In the prototype today |
+| Activity | Command | How often | In the preview today |
 |---|---|---|---|
-| start | `npx @heps/cli@latest create project my-shop` · inside the project `npx heps create component …` | once | `create project` ✓ · `create component` ✓ |
-| develop | `npm run dev` · `npm run check` · `npm run build` | constantly | `dev` and `check` ✓ with the prototype tools ([Installation](/get-started/installation)) · `build` ✓ |
+| start | `npx @trueinnovation/heps-cli@preview create project my-shop` · inside the project `npx heps create component …` | once | `create project` ✓ · `create component` ✓ |
+| develop | `npm run dev` · `npm run check` · `npm run build` | constantly | `dev`, `check` and `build` ✓ (Python 3.9 or later, [Before you start](/get-started/installation)) |
 | look up | `npx heps inspect` · `npx heps inspect com.plp.product-card --json` · [Component Explorer](/components) | daily | Component Explorer ✓ · `inspect` ✓ |
 | deliver | upload the ZIP in the HUB Marketplace · later `heps package install --dry-run --target dev` | per delivery | simulated |
 
@@ -44,8 +44,8 @@ The HUB stays authoritative: it re-validates on install and alone decides author
 The same commands, files and diagnostics for both. Agents read `heps --help --json`, use `--json` and `--dry-run`, and
 stop when the contract is silent. [Automation and non-interactive usage](/reference/automation).
 
-:::info Prototype
-`create`, `check`, `dev`, `build` and `inspect` work with the prototype tools ([Before you start](/get-started/installation));
+:::info Preview
+`create`, `check`, `dev`, `build` and `inspect` work (`check`, `dev` and `build` need Python 3.9 or later, [Before you start](/get-started/installation));
 the connected commands (`auth`, `package …`, `dev --target`) answer `E_NOT_AVAILABLE`. Delivery is the Marketplace upload
-(not part of the prototype).
+(not part of the preview).
 :::

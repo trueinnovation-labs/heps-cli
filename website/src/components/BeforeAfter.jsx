@@ -9,7 +9,7 @@ export default function BeforeAfter({ before, after, beforeLabel = "Before", aft
         <div><div className="prism-ba-label">{beforeLabel}</div><a href={useBaseUrl(before)} target="_blank" rel="noopener"><img src={useBaseUrl(before)} alt={`${beforeLabel}: ${caption ?? ""}`} loading="lazy" /></a></div>
         <div><div className="prism-ba-label prism-ba-after">{afterLabel}</div><a href={useBaseUrl(after)} target="_blank" rel="noopener"><img src={useBaseUrl(after)} alt={`${afterLabel}: ${caption ?? ""}`} loading="lazy" /></a></div>
       </div>
-      <figcaption>{caption ? <>{caption} · </> : null}<em>Screenshot · prototype preview of the tutorial project, sample data. HUB components are labelled stand-ins.</em></figcaption>
+      <figcaption>{caption ? <>{caption} · </> : null}<em>Screenshot · preview of the tutorial project, sample data. HUB components are labelled stand-ins.</em></figcaption>
     </figure>
   );
 }

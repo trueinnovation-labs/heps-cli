@@ -8,12 +8,12 @@ sidebar_position: 3
 `heps create project` asks at most three questions:
 
 ```text
-$ npx @heps/cli@latest create project
+$ npx @trueinnovation/heps-cli@preview create project
 ┌  Create a HEPS project
 │  HEPS CLI · Core · Prism · Starters (versions)
 ◇  Project name            my-shop
 ◇  Select a starter        ● Full Storefront Starter  ○ Experience Starter  ○ Blank Starter
-◇  Empty Storefront · @heps/starters x.y · compatible
+◇  Empty Storefront · @trueinnovation/heps-starters x.y · compatible
 └  my-shop is ready → cd my-shop · code . · npm run dev
 ```
 
@@ -25,7 +25,7 @@ $ npx @heps/cli@latest create project
 
 - **"Empty Storefront"** in the CLI output is the name of the Full Storefront Starter's template: all shop pages, with
   no predefined design. It is not a fourth starter. Its second template, **"Storefront skeleton in packages"**
-  (`--template storefront-packages`, prototype), is the start of the tutorial [Build your storefront](/get-started/storefront):
+  (`--template storefront-packages`), is the start of the tutorial [Build your storefront](/get-started/storefront):
   header, navigation, footer and a home page with the example component, in `packages/<id>/` plus a layout package —
   the project name's first hyphen becomes a dot (`my-storefront` → `my.storefront`), so the part before the dot is your
   CSS namespace. No theme and no other pages: you add them step by step ([Working with multiple packages](/develop/multiple-packages)).
@@ -36,7 +36,7 @@ $ npx @heps/cli@latest create project
 - If a newer compatible CLI or starter version exists, `create project` tells you; it never installs anything into an
   existing project.
 
-:::info Prototype
+:::info Preview
 The Experience Starter does not write a `theme.yaml` yet. Add one when your templates need shared styles
 ([Themes](/design/themes)).
 :::
@@ -44,9 +44,9 @@ The Experience Starter does not write a `theme.yaml` yet. Add one when your temp
 ## Without questions (CI and AI agents)
 
 ```bash
-npx @heps/cli@latest create project my-shop --starter full-storefront --yes --json
-npx @heps/cli@latest create project campaign --starter experience --pages experience-landing,home --yes --json
-npx @heps/cli@latest create --help --json        # starters, pages, options and error codes
+npx @trueinnovation/heps-cli@preview create project my-shop --starter full-storefront --yes --json
+npx @trueinnovation/heps-cli@preview create project campaign --starter experience --pages experience-landing,home --yes --json
+npx @trueinnovation/heps-cli@preview create --help --json        # starters, pages, options and error codes
 ```
 
 | Situation | Result |

@@ -26,7 +26,7 @@ Design tokens are **CSS custom properties** in your package namespace, set on `:
 
 - A theme may also set **published tokens** of HUB components and of packages it requires — the catalog lists them.
   That is how you change the inner look of a component part you cannot select (e.g. a link colour inside a rich-text
-  part). The prototype catalog does not list component tokens yet.
+  part). The preview catalog does not list component tokens yet.
 - A fallback in `var()` is not a cure for invalid values: an invalid value still makes the declaration invalid.
 - Tokens and inherited properties (colour, font) cross component boundaries — set them once, they reach everything.
 

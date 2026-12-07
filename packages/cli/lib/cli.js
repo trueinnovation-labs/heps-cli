@@ -1,5 +1,5 @@
-// PROTOTYPE. Command table. Only `create project` is built in this prototype;
-// the other commands answer honestly that they are not built yet.
+// PREVIEW. Command table. The commands that need a connected HUB (`auth`, `package …`, `dev --target`) are not built
+// in this preview and answer honestly that they are not built yet.
 import { parseArgs } from "node:util";
 import { createProject, CREATE_OPTIONS, STARTER_INFO } from "./create.js";
 import { EXIT, emitError } from "./out.js";
@@ -7,7 +7,7 @@ import { check, dev, build } from "./dev.js";
 import { createComponent, createPackage, inspect, COMPONENT_OPTIONS, PACKAGE_OPTIONS } from "./component.js";
 
 import { readFileSync } from "node:fs";
-const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;   // PROTOTYPE version
+const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;   // preview version (x.y.z-preview.N)
 const COMMANDS = {
   "create project": { summary: "Create a new HEPS Prism project", run: createProject, options: CREATE_OPTIONS },
   "create package": { summary: "Add a package to the project (packages/<id>/)", run: createPackage, options: PACKAGE_OPTIONS },
@@ -35,16 +35,16 @@ function helpJson(prefix) {
       starters: name === "create project" ? STARTER_INFO() : undefined,
     })),
     deferred: { commands: DEFERRED, until: "a later release" },
-    prototypeCodes: { E_NOT_AVAILABLE: "command not built in this prototype", E_CANCELLED: "npm install interrupted (exit 130)" },
+    prototypeCodes: { E_NOT_AVAILABLE: "command not built in this preview", E_CANCELLED: "npm install interrupted (exit 130)" },
     exitCodes: { 0: "ok", 1: "invalid package", 2: "usage / missing input", 3: "auth / permission", 4: "conflict / target exists", 5: "target unreachable", 6: "dependency install failed", 130: "cancelled" },
   };
 }
 
 function helpText(prefix) {
-  const lines = [`heps ${VERSION}  (prototype)`, "", "Usage: heps <command> [options]", ""];
+  const lines = [`heps ${VERSION}  (preview)`, "", "Usage: heps <command> [options]", ""];
   for (const [n, c] of Object.entries(COMMANDS)) {
     if (prefix && !n.startsWith(prefix)) continue;
-    lines.push(`  heps ${(n === "create project" ? n + " [<name>]" : n).padEnd(26)} ${c.summary}${c.run ? "" : "   (not built in this prototype yet)"}`);
+    lines.push(`  heps ${(n === "create project" ? n + " [<name>]" : n).padEnd(26)} ${c.summary}${c.run ? "" : "   (not built in this preview yet)"}`);
     if (c.options && prefix) for (const [k, o] of Object.entries(c.options)) lines.push(`      --${k.padEnd(12)} ${o.description}${o.default !== undefined ? ` (default: ${o.default})` : ""}`);
   }
   if (!prefix) lines.push("", `  Later: heps auth …, heps package …`);
@@ -63,9 +63,9 @@ export async function main(argv) {
   const wantsHelp = argv.includes("--help") || argv.includes("-h");
   const json = argv.includes("--json");
   if (argv.includes("--version")) {
-    const { version: core } = await import("@heps/core");
-    const { version: starters } = await import("@heps/starters");
-    if (json) console.log(JSON.stringify({ cli: VERSION, core, starters })); else console.log(`heps ${VERSION} · @heps/core ${core} · @heps/starters ${starters}`);
+    const { version: core } = await import("@trueinnovation/heps-core");
+    const { version: starters } = await import("@trueinnovation/heps-starters");
+    if (json) console.log(JSON.stringify({ cli: VERSION, core, starters })); else console.log(`heps ${VERSION} · @trueinnovation/heps-core ${core} · @trueinnovation/heps-starters ${starters}`);
     return EXIT.ok;
   }
   const key = [words.slice(0, 2).join(" "), words[0]].find((k) => k && COMMANDS[k]);
@@ -82,7 +82,7 @@ export async function main(argv) {
                : `unknown command "${words.join(" ")}". Run heps --help.`, EXIT.usage);
   }
   const cmd = COMMANDS[key];
-  if (!cmd.run) return emitError(json, "E_NOT_AVAILABLE", `heps ${key} is not built in this prototype yet.`, EXIT.usage);
+  if (!cmd.run) return emitError(json, "E_NOT_AVAILABLE", `heps ${key} is not built in this preview yet.`, EXIT.usage);
   const n = key.split(" ").length;
   const rest = argv.filter((_, i) => !wordIdx.slice(0, n).includes(i));   // remove exactly the command words
   let parsed;

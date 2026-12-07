@@ -62,13 +62,13 @@ component) with file, instance and field. It does not prove real prices, stock, 
 behaviour on a real storefront.
 :::
 
-:::info Prototype
-`check`, `dev` and `build` work in the prototype with the prototype tools ([Installation](/get-started/installation)):
+:::info Preview
+`check`, `dev` and `build` work in the preview (Python 3.9 or later, [Before you start](/get-started/installation)):
 `npm run build` checks first, resolves `requires`, writes one ZIP per package and one bundle to `dist/`, and `heps.lock`.
-The Marketplace installation is not part of the prototype. The CLI delivery commands (`heps auth`, `heps package …`) and the connected
+The Marketplace installation is not part of the preview. The CLI delivery commands (`heps auth`, `heps package …`) and the connected
 preview (`heps dev --target`) come later.
 
-The examples of this documentation are checked today with a prototype checker and their preview must show no error.
+The examples of this documentation are checked today with the preview engine and their preview must show no error.
 The checker checks the V1.2 file forms, CSS roles, isolation and stylesheet references — a green `check` is not full
 conformance: further authoring errors appear in the preview (see above), and the production validator adds the
 remaining rules; it still knows some earlier names (`listing.controls` and the gallery parts `main`/`thumbs` are

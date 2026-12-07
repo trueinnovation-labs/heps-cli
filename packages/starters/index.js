@@ -1,4 +1,4 @@
-// PROTOTYPE. Read-only access to the starter data of this package: starters, page building
+// PREVIEW. Read-only access to the starter data of this package: starters, page building
 // blocks and component development templates. The CLI assembles projects from it; nothing here runs inside a project.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";

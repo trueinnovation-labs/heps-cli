@@ -11,25 +11,15 @@ Set up your computer once. Every line has a command that shows whether the requi
 | You need | Check it | You should see |
 |---|---|---|
 | **Node.js 22 or later** (LTS) | `node --version` | `v22.…` or higher |
+| **Python 3.9 or later** — the preview engine behind `check`, `dev` and `build` runs on it | `python3 --version` (Windows: `py -3 --version`) | `Python 3.9.…` or higher |
 | **Visual Studio Code** | `code --version` | a version number (in VS Code: *Shell Command: Install 'code' command in PATH* if `code` is not found) |
-| **The prototype archives** — `heps-cli-0.9.0.tgz`, `heps-core-0.9.0.tgz`, `heps-starters-0.9.0.tgz`, provided by your team | `ls ~/.heps-prototype` | the three `.tgz` files |
-| **Python 3 with PyYAML** — used by the prototype tools behind `check`, `dev` and `build` | `python3 -c "import yaml; print('ok')"` | `ok` (if not: `python3 -m pip install pyyaml`) |
-| **The prototype tools folder** — provided by your team | `ls <prototype tools folder>/prism_dev.py` | the file path |
+
+Nothing else: the tools come from npm when you create the project (`npx @trueinnovation/heps-cli@preview create project …`),
+and everything the engine needs is inside them. If Python is missing, `check`, `dev` and `build` stop with
+`E_ENGINE_SETUP` and say how to install it (Windows: tick *Add python.exe to PATH* in the installer).
 
 You do **not** need a HUB, an account, the HUB source code or JavaScript knowledge. HTML and CSS are enough; YAML is
 learned on the way (indentation and `key: value`).
-
-## Connect the prototype tools in every terminal
-
-`check`, `dev` and `build` use prototype tools (the checker and the preview renderer) until the published tools follow. They find them through one variable. Set it **in every terminal you use** for the
-project (or add the line to your shell profile, e.g. `~/.zshrc`):
-
-```bash
-export HEPS_PROTOTYPE_TOOLS=<prototype tools folder>
-```
-
-**Check:** `echo $HEPS_PROTOTYPE_TOOLS` prints the folder. If a command later says `E_PROTOTYPE_TOOLS`, this variable is
-missing in that terminal.
 
 ## Two terminals
 
@@ -59,9 +49,9 @@ this off in `.vscode/settings.json`:
 
 The editor then checks only the YAML syntax. The Prism rules are checked by `npm run check` and the preview.
 
-:::info Prototype
-In production you install nothing but Node.js: `npx @heps/cli@latest create project` fetches the tools from npm, and
-`check`, `dev` and `build` need neither Python nor the variable above. The prototype tools exist only until then.
+:::info Preview
+The tools are published on npm under the dist-tag `preview` (`0.10.x`). Their check, preview and build run on a preview
+engine that needs Python; the production tools (from 1.0, `npx @trueinnovation/heps-cli@latest`) need only Node.js.
 :::
 
 **Next:** [Build your storefront](/get-started/storefront).

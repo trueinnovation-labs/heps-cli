@@ -46,14 +46,14 @@ diagnostic.
 | `checkout` | `CheckoutContext` | `routes`, `checkout` (opaque session) |
 | `experience-landing` | `HomeContext` | as `home` |
 
-Every context also has `routes` — `home`, `category`, `product`, `cart`, `account`, `signIn`, `search`, `filteredCategory` (URLs; the names after `product` are provisional in this version) — and `navigation`. **Prototype:** the offline preview knows `routes.home`, `routes.category` and `routes.product` (they point to your preview pages); the other route names show `E_BINDING_TYPE` in the preview until they are published.
+Every context also has `routes` — `home`, `category`, `product`, `cart`, `account`, `signIn`, `search`, `filteredCategory` (URLs; the names after `product` are provisional in this version) — and `navigation`. **Preview:** the offline preview knows `routes.home`, `routes.category` and `routes.product` (they point to your preview pages); the other route names show `E_BINDING_TYPE` in the preview until they are published.
 
 `Product`: `id`, `title`, `url`, `primaryImage` (`asset`, `alt`), `media` (at least one), `price` (`amount`, `currency`),
 `comparePrice?`, `colors`, `description`. Use `primaryImage` for one image; there is no index access such as `media[0]`.
 
 There is **no audience field** and **no category id** — audiences and categories are assigned in the HUB.
 
-:::info Prototype
-The prototype checker does not yet check expression paths against the context type; the production validator reports
+:::info Preview
+The preview engine does not yet check expression paths against the context type; the production validator reports
 them with `E_BINDING_TYPE`. Use only the fields above.
 :::

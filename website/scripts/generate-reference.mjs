@@ -1,13 +1,13 @@
 // Generates the Component Explorer (docs/components/, git-ignored) and the design-token data (docs/_generated/) at build
-// time — only from real files: the catalog of @heps/core, the component templates of @heps/starters, and the verified
+// time — only from real files: the catalog of @trueinnovation/heps-core, the component templates of @trueinnovation/heps-starters, and the verified
 // examples in docs/_examples (Luma reference + learning levels). No rendering, no second catalog, nothing invented.
 import { mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { catalog, surfaces } from "@heps/core/contract";
-import { version as coreVersion } from "@heps/core";
-import * as starters from "@heps/starters";
+import { catalog, surfaces } from "@trueinnovation/heps-core/contract";
+import { version as coreVersion } from "@trueinnovation/heps-core";
+import * as starters from "@trueinnovation/heps-starters";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, "..", "..", "docs");
@@ -25,7 +25,7 @@ const table = (head, rows) => rows.length
   : "_none listed_\n";
 const front = (o) => "---\n" + Object.entries(o).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join("\n") + "\n---\n\n";
 const write = (rel, text) => writeFileSync(join(out, rel), text);
-const startersRoot = dirname(fileURLToPath(import.meta.resolve("@heps/starters")));
+const startersRoot = dirname(fileURLToPath(import.meta.resolve("@trueinnovation/heps-starters")));
 
 // ---------- real usage and styling examples from the verified example files ----------
 const walk = (d, acc = []) => { if (!existsSync(d)) return acc; for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p, acc) : acc.push(p); } return acc; };
@@ -113,7 +113,7 @@ const ILLUS = {          // crops of the Luma reference rendering — only where
 };
 const illus = (id) => ILLUS[id] ? `<Illustration src="/img/illustrations/components/${id}.png" alt="${ILLUS[id]}" caption="${ILLUS[id]}" />\n\n` : "";
 const anatomy = (id, parts) => "The root and its public parts (a flat list of names — nesting inside the component is not published):\n\n```mermaid\nflowchart LR\n accTitle: Public parts of " + id + "\n accDescr: The root of " + id + " and its public parts: " + parts.join(", ") + "\n R[\"" + id + "<br/>(root)\"]\n" + parts.map((p, i) => ` R --> P${i}["${p}"]`).join("\n") + "\n```\n\n" + table(["Part", "Selector"], parts.map((p) => [code(p), code(`[data-prism-part~=\"${p}\"]`)]));
-const genNote = `:::note Generated\nGenerated from the catalog of \`@heps/core\` ${coreVersion} (contract ${catalog.contract}), the component templates of \`@heps/starters\` ${starters.version} and the verified examples of this documentation. Illustrations are labelled and are not live renderings.\n:::\n\n`;
+const genNote = `:::note Generated\nGenerated from the catalog of \`@trueinnovation/heps-core\` ${coreVersion} (contract ${catalog.contract}), the component templates of \`@trueinnovation/heps-starters\` ${starters.version} and the verified examples of this documentation. Illustrations are labelled and are not live renderings.\n:::\n\n`;
 const protoNote = `:::info Catalog status\nThe catalog lists what is decided for each entry. Where parts, inputs or tokens are marked "not yet published", they follow with the next contract text; nothing on this page is invented to fill the gap. The interactive preview follows with the integrated prototype.\n:::\n`;
 
 const items = [];

@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased — HEPS Prism prototype 0.9.x
+## Unreleased — HEPS Prism preview 0.10.0-preview.1
+- Distribution: the tools are published on npm as `@trueinnovation/heps-cli` (binary `heps`), `@trueinnovation/heps-starters`
+  and `@trueinnovation/heps-core` under the dist-tag `preview` — `npx @trueinnovation/heps-cli@preview create project <name>`.
+  No local archives, no environment variables: `check`, `dev` and `build` call `@trueinnovation/heps-core/engine` (preview
+  engine on Python 3.9 or later; a missing Python is reported as `E_ENGINE_SETUP`). The update notice reads the real
+  dist-tags of the registry.
+- Licence: Apache License 2.0 (was MIT); `LICENSE` and `NOTICE` in every package. Dependencies (`@clack/prompts`) are installed from npm, not bundled.
+- CI: every pull request runs `npm run verify` and an install test on Linux, macOS and Windows; releases go through the tag-triggered
+  publish workflows with npm Trusted Publishing (no access tokens).
+- Removed: `prototype:link`, `prototype:pack`, `HEPS_PROTOTYPE_HOME`, `HEPS_PROTOTYPE_TOOLS`, `HEPS_PRISM_CHECKER`.
+
+## HEPS Prism prototype 0.9.x
 - Contract `prism/1.2` alignment of the examples, starters and component templates (prepared; published with contract version 1.2):
   stylesheets are always a list (`styles: [path]`); one type vocabulary (`Boolean`, `Color`, …) and one enum form (`enum`);
   editor dialogs live in one `dialogs.yaml` per package (no `dialog:` in a component); parts come from the view (no `parts:`

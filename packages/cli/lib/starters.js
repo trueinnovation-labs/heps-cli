@@ -1,16 +1,16 @@
-// PROTOTYPE — assembles a project from the data of @heps/starters.
+// PREVIEW — assembles a project from the data of @trueinnovation/heps-starters.
 // Starters decide the INITIAL CONTENT only; every written file is an ordinary, editable file of ONE Prism package in the
 // accepted format: one file per concern, explicit references, stylesheets by direct path,
 // tokens on :scope, package-namespaced custom properties (R2). No v2 constructs.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import * as S from "@heps/starters";
-import { catalog } from "@heps/core/contract";
+import * as S from "@trueinnovation/heps-starters";
+import { catalog } from "@trueinnovation/heps-core/contract";
 
 export const SURFACE_ORDER = ["experience-landing", "home", "category", "product-detail", "cart", "checkout", "search"];
 export const pageLabel = (s) => S.page(s).label;
 export const starterList = () => S.starters().sort((a, b) => a.order - b.order);
-export const startersInfo = () => ({ package: "@heps/starters", version: S.version, contract: S.contract });
+export const startersInfo = () => ({ package: "@trueinnovation/heps-starters", version: S.version, contract: S.contract });
 
 // ---------------------------------------------------------------- a tiny YAML writer (block style, readable output)
 const q = (s) => (typeof s === "string" && (/^[=*&!%@`#|>?:,\[\]{}-]|: | #|^\s|\s$|^(true|false|null|yes|no|~)$|^[0-9.]+$/i.test(s) || s === "") ? JSON.stringify(s) : String(s));
@@ -47,7 +47,7 @@ export function componentFile(text, from, name) {
   return text.replace(new RegExp(`^${from}:`, "m"), `${name}:`).replaceAll(`styles: [styles/${from}.css]`, `styles: [components/${name}/${name}.css]`);
 }
 
-export function generateProject({ name, starter, template, pages, lang, contract, archives, versions }) {
+export function generateProject({ name, starter, template, pages, lang, contract, versions }) {
   // "Storefront in packages": the package lives in packages/<vendor>.storefront; project files stay at the root.
   // A package id is always <namespace>.<name> (my-storefront → my.storefront, shop → shop.storefront).
   const packed = template.layout === "packages";
@@ -65,28 +65,23 @@ export function generateProject({ name, starter, template, pages, lang, contract
     name, private: true, type: "module",
     scripts: { dev: "heps dev", check: "heps check", build: "heps build" },
     devDependencies: {
-      // PROTOTYPE: local archives (RM-5). In production only "@heps/cli": "^1.x" from the npm registry; it depends on
-      // "@heps/core" and "@heps/starters", which npm resolves itself; the lockfile pins all three.
-      "@heps/cli": `file:${archives.cli}`,
-      "@heps/core": `file:${archives.core}`,
-      "@heps/starters": `file:${archives.starters}`,
+      // only the CLI, from the npm registry; it depends on @trueinnovation/heps-core and @trueinnovation/heps-starters,
+      // which npm resolves itself; the lockfile pins all three
+      "@trueinnovation/heps-cli": `^${versions.cli}`,
     },
-    // PROTOTYPE-only: packages that need @heps/core or @heps/starters use the project's own archive, so npm never asks a
-    // registry for them. Updating = `npm install -D <new archive>`; the other packages stay unchanged.
-    overrides: { "@heps/core": "$@heps/core", "@heps/starters": "$@heps/starters" },
     engines: { node: ">=22" },
   }, null, 2) + "\n";
 
-  f["package.yaml"] = comment(`The package manifest. A project starts with one package; larger projects add packages in packages/<id>/.\nIts id is also the namespace of your CSS custom properties (--${ns}-…).\nCreated from: ${starter.label} · ${template.label} (@heps/starters ${versions.starters}).`)
+  f["package.yaml"] = comment(`The package manifest. A project starts with one package; larger projects add packages in packages/<id>/.\nIts id is also the namespace of your CSS custom properties (--${ns}-…).\nCreated from: ${starter.label} · ${template.label} (@trueinnovation/heps-starters ${versions.starters}).`)
     + yaml({ id: pkgId, version: "0.1.0", contract, ...(template.shell ? { defaultShell: "shell" } : {}) })
     + (skeleton ? `\n# The packages this one uses. Add each one deliberately when your pages start using it.\nrequires:\n  - { id: ${lpid}, version: "^0.1" }\n` : "\nrequires: []\n")
     + "\n# Your components: one folder each, listed here explicitly (the only place a component file is registered).\ncomponents:\n  - components/story-teaser/component.yaml\n";
   if (lang !== "en") f["locales.yaml"] = `# Default storefront language. Labels stay English plain text; translations are keyed by the English text.\ndefault: ${lang}\n`;
 
   if (!skeleton) for (const [rel, text] of Object.entries(readTree(join(starter.dir, "files")))) f[rel] = sub(text);
-  if (template.examples) for (const [rel, text] of Object.entries(readTree(S.examplesDir()))) f[`examples/${rel}`] = text;   // one shared copy in @heps/starters
+  if (template.examples) for (const [rel, text] of Object.entries(readTree(S.examplesDir()))) f[`examples/${rel}`] = text;   // one shared copy in @trueinnovation/heps-starters
 
-  // the common example component — a component development template of @heps/starters
+  // the common example component — a component development template of @trueinnovation/heps-starters
   // One folder per component, listed explicitly in package.yaml; the editor dialog is an entry of dialogs.yaml.
   const ct = S.componentTemplate("story-teaser");
   f["components/story-teaser/component.yaml"] = componentFile(ct["component.yaml"], "story-teaser", "story-teaser");
@@ -121,7 +116,7 @@ export function generateProject({ name, starter, template, pages, lang, contract
     }
     const layoutsText = "# Layouts: region trees only — no widths, no columns. Name the regions; CSS arranges them.\n" + yaml(layouts) + "\n";
     if (skeleton) {
-      f[`@layouts/package.yaml`] = comment(`Package ${lpid} — the page structures (layouts) of your storefront, shared by all pages and by other\nstorefronts or campaigns. Created with the storefront skeleton (@heps/starters ${versions.starters}).`)
+      f[`@layouts/package.yaml`] = comment(`Package ${lpid} — the page structures (layouts) of your storefront, shared by all pages and by other\nstorefronts or campaigns. Created with the storefront skeleton (@trueinnovation/heps-starters ${versions.starters}).`)
         + yaml({ id: lpid, version: "0.1.0", contract }) + "\nrequires: []\n";
       f[`@layouts/layouts.yaml`] = layoutsText;
     } else f["layouts.yaml"] = layoutsText;
@@ -189,7 +184,7 @@ ${starter.id === "experience" ? "\n## Header and footer\nAn experience uses the 
 ## Language
 The default storefront language is **${lang}**${lang === "en" ? " (no `locales.yaml` needed)" : " (`locales.yaml`)"}. To change it later, ${lang === "en" ? "add a `locales.yaml` with `default: de` (or another language)" : "edit `default:` in `locales.yaml`"}. Labels stay English plain text.
 
-## Prototype note
-Created by the **HEPS Prism prototype** (\`@heps/cli ${versions.cli}\`, \`@heps/core ${versions.core}\`, \`@heps/starters ${versions.starters}\`). The packages come from local archives instead of the npm registry; \`@heps/core\` and \`@heps/starters\` are listed directly and pinned by \`overrides\` only because there is no registry in the prototype. Everything else is a real npm project.
+## Preview note
+Created with the **HEPS Prism preview** (\`@trueinnovation/heps-cli ${versions.cli}\`, \`@trueinnovation/heps-core ${versions.core}\`, \`@trueinnovation/heps-starters ${versions.starters}\`) from the npm registry. \`check\`, \`dev\` and \`build\` use the preview engine of \`@trueinnovation/heps-core\`, which needs Python 3.9 or later.
 `;
 }

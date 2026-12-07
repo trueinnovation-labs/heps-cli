@@ -14,8 +14,8 @@ explains it; where the two ever differ, the contract wins and the documentation 
 |---|---|---|
 | Specification | the rules in text: package, templates and shells, layout and responsive geometry, components and data, styling and assets, editor policies, validation and diagnostics | explained on this website; the consolidated text of the target version is not published yet |
 | Schemas | the machine-readable form of every project file (`package.yaml`, `layouts.yaml`, `component.yaml`, …) | not yet — see below |
-| Catalog | the core components, Commerce capabilities, their parts and their status | yes — `.heps/catalog.json` in every project and download, and the [Component Explorer](/components); inside `@heps/core` once the tools are published |
-| Surfaces and context types | the page types and the data each one receives | yes — [Surfaces and templates](/architecture/surfaces-and-templates) and [Expressions and context](/reference/expressions-and-context); inside `@heps/core` once the tools are published |
+| Catalog | the core components, Commerce capabilities, their parts and their status | yes — `.heps/catalog.json` in every project and download, and the [Component Explorer](/components); inside `@trueinnovation/heps-core` once the tools are published |
+| Surfaces and context types | the page types and the data each one receives | yes — [Surfaces and templates](/architecture/surfaces-and-templates) and [Expressions and context](/reference/expressions-and-context); inside `@trueinnovation/heps-core` once the tools are published |
 | Diagnostics | the error codes the checks report | yes — [Diagnostics](/reference/diagnostics) |
 
 ## Which version this documentation describes
@@ -27,7 +27,7 @@ placement, inputs with `examples`, style variants declared by their owner.
 The consolidated text and the JSON Schemas of this version are published together, as one baseline. Until then:
 
 - the file formats are described on [Package and file definitions](/reference/files) and [YAML schemas](/reference/yaml);
-- the examples of this documentation are checked with the prototype checker and preview without errors — this
+- the examples of this documentation are checked with the preview engine and preview without errors — this
   covers the file forms, CSS roles, isolation and references, not every rule of the contract
   ([Check, build and deliver](/develop/check-build-deliver));
 - editor completion from schemas follows with them ([VS Code](/develop/vscode)).
