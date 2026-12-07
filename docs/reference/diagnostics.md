@@ -5,10 +5,10 @@ sidebar_position: 6
 
 # Diagnostics
 
-Every diagnostic names its **code and location** (file and path, or file, instance and field). The production validator
-adds expected, actual and a repair hint and reports every rule in the terminal, in the preview and with `--json`. In the
-prototype, some rules are reported by `heps check` (terminal and `--json`) and others only in the `heps dev` preview —
-see [Where the prototype reports each code](#where-the-prototype-reports-each-code).
+Every diagnostic names its **code and location** (file and path, or file, instance and field). **Prototype:** some
+rules are reported by `heps check` (terminal and `--json`), others only in the `heps dev` preview, and some not yet —
+see [Where the prototype reports each code](#where-the-prototype-reports-each-code). The production validator will report every rule with
+expected, actual and a repair hint, also in `--json`.
 
 | Code | Typical cause | Fix |
 |---|---|---|
