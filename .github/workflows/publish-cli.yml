@@ -4,8 +4,10 @@
 # publisher (this repository + this workflow file + environment `npm-publish`) is configured on npmjs.com after the
 # first, manual publish by the owner, with "Allow npm dist-tag" enabled. Until 1.0 only preview versions
 # (x.y.z-preview.N) are published, to the dist-tag `preview`; any other version stops the workflow. The npm registry keeps a
-# `latest` tag on every package that cannot be removed: until 1.0 it points to the same version as `preview` (set and
-# checked below), so an install without a tag and every version range resolve to the newest preview. The full validation (`npm run verify`) must pass first,
+# `latest` tag on every package (removing it was refused with HTTP 400): until 1.0 it points to the same version as
+# `preview` (set and checked below), so an install without a tag and every preview range (^x.y.z-preview.N) resolve to the
+# newest preview. Push one release tag at a time. A re-run of a published version skips the publish and only repairs the
+# dist-tags. The full validation (`npm run verify`) must pass first,
 # and every dependency of the package must already be on the registry (publish starters before the CLI).
 # Actions are pinned to commit SHAs (the tag in the comment).
 name: publish-cli
@@ -49,16 +51,23 @@ jobs:
         run: npm run verify
         env:
           HEPS_PRIVATE_TERMS: ${{ secrets.HEPS_PRIVATE_TERMS }}
-      - name: Publish
+      - name: Publish (skipped if this version is already on the registry — a re-run then only repairs the dist-tags)
         working-directory: packages/cli
-        run: npm publish --access public --tag preview
+        run: |
+          if npm view "@trueinnovation/heps-cli@$VERSION" version --prefer-online >/dev/null 2>&1; then
+            echo "@trueinnovation/heps-cli@$VERSION is already published — skipping publish"
+          else
+            npm publish --access public --tag preview
+          fi
       - name: latest follows preview (until 1.0)
-        run: npm dist-tag add "@trueinnovation/heps-cli@$VERSION" latest
+        run: |
+          npm dist-tag add "@trueinnovation/heps-cli@$VERSION" preview
+          npm dist-tag add "@trueinnovation/heps-cli@$VERSION" latest
       - name: preview and latest both name this version
         run: |
           for i in 1 2 3 4 5 6; do
             t=$(npm view @trueinnovation/heps-cli dist-tags --json --prefer-online 2>/dev/null || echo '{}')
-            node -e 'const t=JSON.parse(process.argv[1]), v=process.argv[2]; process.exit(t.preview === v && t.latest === v ? 0 : 1)' "$t" "$VERSION" && { echo "dist-tags ok: $t"; exit 0; }
+            node -e 'let t = {}; try { t = JSON.parse(process.argv[1]); } catch {} process.exit(t.preview === process.argv[2] && t.latest === process.argv[2] ? 0 : 1)' "$t" "$VERSION" && { echo "dist-tags ok: $t"; exit 0; }
             sleep 10
           done
           echo "dist-tags do not both name $VERSION: $t"; exit 1
