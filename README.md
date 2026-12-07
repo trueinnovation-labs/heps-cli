@@ -47,7 +47,7 @@ The full log is written to `.verify/verify.log`. CI runs the same command on eve
 `.github/workflows/publish-cli.yml` and `publish-starters.yml`, triggered by a tag `heps-cli-v<version>` or
 `heps-starters-v<version>` that matches the package version. They authenticate with npm Trusted Publishing (GitHub
 OIDC); no access token is stored anywhere. Until 1.0 only preview versions (`x.y.z-preview.N`) are published, to the
-dist-tag `preview`. npm keeps a `latest` tag on every package that cannot be removed; until 1.0 it points to the same
+dist-tag `preview`. npm keeps a `latest` tag on every package (removing it was refused with HTTP 400); until 1.0 it points to the same
 version as `preview` — each workflow sets it and fails unless both tags name the published version. Publish the starters
 before the CLI, and push one release tag at a time (a tag pushed too soon can cancel a waiting run). If only the tag step
 fails, re-run the workflow: an already published version is skipped only if its integrity (sha512) equals this build, and then
