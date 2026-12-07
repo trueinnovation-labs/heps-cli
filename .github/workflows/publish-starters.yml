@@ -6,8 +6,8 @@
 # (x.y.z-preview.N) are published, to the dist-tag `preview`; any other version stops the workflow. The npm registry keeps a
 # `latest` tag on every package (removing it was refused with HTTP 400): until 1.0 it points to the same version as
 # `preview` (set and checked below), so an install without a tag and every preview range (^x.y.z-preview.N) resolve to the
-# newest preview. Push one release tag at a time. A re-run of a published version skips the publish and only repairs the
-# dist-tags. The full validation (`npm run verify`) must pass first,
+# newest preview. Push one release tag at a time. A re-run of a published version only repairs the dist-tags, and only if
+# the published integrity equals this build. The full validation (`npm run verify`) must pass first,
 # and every dependency of the package must already be on the registry (publish starters before the CLI).
 # Actions are pinned to commit SHAs (the tag in the comment).
 name: publish-starters
@@ -51,11 +51,16 @@ jobs:
         run: npm run verify
         env:
           HEPS_PRIVATE_TERMS: ${{ secrets.HEPS_PRIVATE_TERMS }}
-      - name: Publish (skipped if this version is already on the registry — a re-run then only repairs the dist-tags)
+      - name: Publish (an already published version is only accepted if its integrity equals this build — then the run only repairs the dist-tags)
         working-directory: packages/starters
         run: |
           if npm view "@trueinnovation/heps-starters@$VERSION" version --prefer-online >/dev/null 2>&1; then
-            echo "@trueinnovation/heps-starters@$VERSION is already published — skipping publish"
+            built=$(npm pack --dry-run --json 2>/dev/null | node -e 'let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => console.log(JSON.parse(s)[0].integrity))')
+            published=$(npm view "@trueinnovation/heps-starters@$VERSION" dist.integrity --prefer-online)
+            if [ -z "$built" ] || [ "$built" != "$published" ]; then
+              echo "@trueinnovation/heps-starters@$VERSION is already published with different content (published $published, this build $built) — dist-tags are not changed"; exit 1
+            fi
+            echo "@trueinnovation/heps-starters@$VERSION is already published with identical content ($published) — skipping publish, repairing dist-tags"
           else
             npm publish --access public --tag preview
           fi

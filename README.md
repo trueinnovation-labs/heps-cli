@@ -50,7 +50,8 @@ OIDC); no access token is stored anywhere. Until 1.0 only preview versions (`x.y
 dist-tag `preview`. npm keeps a `latest` tag on every package that cannot be removed; until 1.0 it points to the same
 version as `preview` — each workflow sets it and fails unless both tags name the published version. Publish the starters
 before the CLI, and push one release tag at a time (a tag pushed too soon can cancel a waiting run). If only the tag step
-fails, re-run the workflow: an already published version is skipped and the tags are repaired.
+fails, re-run the workflow: an already published version is skipped only if its integrity (sha512) equals this build, and then
+the tags are repaired — otherwise the run fails without changing the tags.
 
 Setup of each package on npmjs.com (Settings): trusted publisher "GitHub Actions" with organisation `trueinnovation-labs`,
 repository `heps-cli`, workflow `publish-cli.yml` or `publish-starters.yml`, environment `npm-publish`; enable
