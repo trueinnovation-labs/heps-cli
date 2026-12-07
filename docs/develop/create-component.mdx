@@ -86,6 +86,32 @@ its own `inputs`, `settings`, `preset` and `styleVariant`. Inside a view, `input
 page; a missing required input, an undeclared style variant or an unknown preset is shown as an error. A component
 must not include itself (directly or through others).
 
+**Allowed HTML in a view:** elements `a`, `article`, `aside`, `blockquote`, `br`, `button`, `caption`, `col`, `colgroup`, `dd`, `del`, `details`, `div`, `dl`, `dt`, `em`, `fieldset`, `figcaption`, `figure`, `footer`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `header`, `hr`, `img`, `input`, `label`, `legend`, `li`, `main`, `nav`, `ol`, `option`, `p`, `picture`, `section`, `select`, `small`, `source`, `span`, `strong`, `sub`, `summary`, `sup`, `table`, `tbody`, `td`, `textarea`, `tfoot`, `th`, `thead`, `time`, `tr`, `ul`, `video`. Attributes `alt`, `autocomplete`, `checked`, `cite`, `class`, `colspan`, `controls`, `data-prism-part`, `datetime`, `decoding`, `dir`, `disabled`, `for`, `headers`, `height`, `href`, `id`, `lang`, `loading`, `muted`, `name`, `open`, `playsinline`, `popover`, `popovertarget`, `popovertargetaction`, `poster`, `role`, `rowspan`, `scope`, `selected`, `sizes`, `span`, `src`, `srcset`, `tabindex`, `title`, `type`, `value`, `width`, `aria-*`, and `data-*` only when bound to an input or setting (`data-prism-*` and `data-heps-*` are reserved; `data-prism-part` marks parts). `style` is a map of custom properties only (`style: { --my-gap: =settings.gap }`); inline events (`on…`) are never allowed; links and sources use `https:`, `mailto:`, `tel:` or a relative URL. The preview blocks anything else and shows the error; `heps check` does not report it yet (Diagnostics).
+
+**Presets** are named sets of setting values; a placement or a view chooses one with `preset:`; settings written next
+to it override single values:
+
+```yaml
+  settings:
+    showLink: { type: Boolean, default: true, label: Show link }
+  presets:
+    quiet: { showLink: false }
+```
+
+**Slots** let a placement put one of the accepted components into your view. Declare the slot and mark where it goes;
+the slot's element carries the slot's part names:
+
+```yaml
+  slots:
+    extra: { accepts: [acme.reviews:rating] }
+  view:
+    element: article
+    children:
+      - slot: extra
+```
+
+A placement fills it with `anatomy: { slots: { extra: { component: acme.reviews:rating, inputs: { mode: summary } } } }`.
+
 **Expressions** — values starting with `=`. There are exactly eight constructs: path, `formatMoney`, `t`, `asset`,
 `==`/`!=` against a literal, `and`, `not`, presence test ([full list](/reference/expressions-and-context)).
 
@@ -99,7 +125,7 @@ must not include itself (directly or through others).
 <CodeBlock language="yaml" title="components/newsletter-teaser/component.yaml">{nlYaml}</CodeBlock>
 <CodeBlock language="css" title="styles/newsletter-teaser.css">{nlCss}</CodeBlock>
 
-Then place it in a composition (`- { id: newsletter, component: newsletter-teaser }`), group its fields in
+Then place it in a composition and set its required inputs — a page never uses the `examples` (`- { id: newsletter, component: newsletter-teaser, inputs: { title: "Stay in the loop", text: "…", link: /newsletter, linkLabel: "Sign up" } }`), group its fields in
 [its entry in `dialogs.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
 
 ## Images

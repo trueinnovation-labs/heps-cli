@@ -19,6 +19,18 @@ npm run docs:dev         # builds the site and serves it at http://localhost:300
 
 `npm run docs:watch` starts the live-reload server instead (search works only in the built site).
 
+## Prototype archives for developers
+
+`@heps/cli` and `@heps/starters` live in this repository; `@heps/core` comes with the prototype setup of the HEPS team.
+With `heps-core-0.9.0.tgz` in `HEPS_PROTOTYPE_HOME` (default `~/.heps-prototype`), pack the other two from this repository:
+
+```bash
+npm run prototype:pack   # writes heps-cli-0.9.0.tgz and heps-starters-0.9.0.tgz next to the core archive
+```
+
+These three archives are the ones *Before you start* and *Build your storefront* use. `npm run verify` packs them into a
+temporary folder, creates a project exactly like step 1 and runs `npm run check` in it.
+
 ## Validate everything
 
 Prerequisites: the steps above (`npm run prototype:link`, `npm install`), Python 3, and the prototype checker folder

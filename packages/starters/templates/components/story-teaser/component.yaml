@@ -4,7 +4,7 @@
 #   settings      options that change the behaviour (schema = the only source of defaults, types, labels)
 #   styleVariants looks that editors may choose; their CSS lives in this component's stylesheet
 #   view          the HTML structure; data-prism-part marks the public parts others may style
-#   examples      per input: sample values for the preview only — never saved as content
+#   examples      per input: sample values for the isolated component preview only — never on a page, never saved
 story-teaser:
   styles: [styles/story-teaser.css]
   styleVariants:

@@ -44,7 +44,7 @@ yet; "not yet" rules are part of the production validator.
 | `E_DUPLICATE_ID` | a component id twice in a package | an insertion id twice |
 | `E_INPUT_MISSING` | — | a required input not set |
 | `E_BINDING_TYPE` | — (a typo in a view path is the warning `W_BINDING_UNKNOWN`) | an expression outside the closed list, an unknown path, a removed root |
-| `E_PRESET_UNKNOWN` | a placement preset | a preset in a view or on a listing card |
+| `E_PRESET_UNKNOWN` | a core component's preset inside a view | a preset of your own component (placement or view) and of the listing card; a core component's preset on a page placement: not yet |
 | `E_BREAKPOINT_UNKNOWN` | not yet | not yet |
 | `E_AREA_INVALID` | reserved — no rule uses it | — |
 | `E_REGION_MISSING` | — (warning `W_REGION_UNKNOWN`) | the region's instances shown in an error box |

@@ -1,5 +1,5 @@
 # page-intro — your own component, started empty. Build it up step by step:
-#   inputs    content that editors fill in (typed); `examples` are sample values for the preview only
+#   inputs    content that editors fill in (typed); `examples` are sample values for the isolated component preview only (never a page)
 #   settings  options with a default
 #   view      your HTML as a YAML tree; data-prism-part marks the public parts others may style
 #   styles    this component's stylesheet (page-intro.css in this folder)

@@ -5,6 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, cpSync, realpathSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { packPrototype } from "./prototype-pack.mjs";
 import { homedir, tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { createRequire } from "node:module";
@@ -65,9 +66,10 @@ const check = (dir) => {
 // (missing or unknown input, unsupported expression, unknown reference …). The examples must render without any.
 const preview = (dir) => {
   const out = mkdtempSync(join(tmpdir(), "heps-preview-"));
-  run("python3", [join(toolsDir, "prism_dev.py"), "render", dir, out]);
+  const rr = run("python3", [join(toolsDir, "prism_dev.py"), "render", dir, out]);
   const pages = existsSync(join(out, "p")) ? readdirSync(join(out, "p")) : [];
   const shown = [];
+  if (rr.status !== 0 || !pages.length) shown.push(`render failed or produced no page (exit ${rr.status}, ${pages.length} pages)`);
   for (const pg of pages) {
     const f = join(out, "p", pg, "index.html");
     if (!existsSync(f)) continue;
@@ -113,6 +115,23 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     step("examples: Build your storefront (9 steps, 4 packages) — every step checks clean and previews without errors, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
       `${r.packages} packages, ${r.errors} errors, ${r.warnings} warnings; build ${br?.ok ? "ok" : "failed"}: ${(br?.packages ?? []).length} package artifacts, ${(br?.bundles ?? []).length} bundle, heps.lock`);
   } catch (e) { step("examples: own storefront", false, String(e.message)); }
+}
+// the documented install path (Before you start + step 1): archives packed from this repository, the project created
+// with npx --offline exactly like step 1 and installed, then `npm run check` inside it
+{
+  const ih = mkdtempSync(join(tmpdir(), "heps-home-")); const iw = mkdtempSync(join(tmpdir(), "heps-install-")); const cache = mkdtempSync(join(tmpdir(), "heps-npm-"));
+  try {
+    cpSync(join(home, "heps-core-0.9.0.tgz"), join(ih, "heps-core-0.9.0.tgz"));
+    packPrototype(ih, true);
+    const env = { ...process.env, HEPS_PROTOTYPE_HOME: ih, HEPS_PROTOTYPE_TOOLS: toolsDir, npm_config_cache: cache };
+    const a = (f) => join(ih, f);
+    const cr = run("npx", ["--yes", "--offline", "--package", a("heps-cli-0.9.0.tgz"), "--package", a("heps-core-0.9.0.tgz"), "--package", a("heps-starters-0.9.0.tgz"),
+      "heps", "create", "project", "my-storefront", "--template", "storefront-packages", "--yes"], { cwd: iw, env });
+    const ck = cr.status === 0 ? run("npm", ["run", "check"], { cwd: join(iw, "my-storefront"), env }) : { status: -1 };
+    step("install path: archives packed from this repository, project created and installed offline as in step 1, `npm run check` passes",
+      cr.status === 0 && ck.status === 0, cr.status !== 0 ? "create failed — see .verify/verify.log" : ck.status !== 0 ? "npm run check failed — see .verify/verify.log" : "create + install + check ok");
+  } catch (e) { step("install path", false, String(e.message)); }
+  finally { for (const d of [ih, iw, cache]) rmSync(d, { recursive: true, force: true }); }
 }
 const lp = mkdtempSync(join(tmpdir(), "heps-luma-")); cpSync(join(ex, "luma"), join(lp, "packages"), { recursive: true });
 mkdirSync(join(lp, ".heps"), { recursive: true }); if (existsSync(join(P, ".heps", "catalog.json"))) cpSync(join(P, ".heps", "catalog.json"), join(lp, ".heps", "catalog.json"));

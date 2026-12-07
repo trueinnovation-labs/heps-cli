@@ -12,6 +12,7 @@
   },
   "scripts": {
     "prototype:link": "node scripts/prototype-link.mjs",
+    "prototype:pack": "node scripts/prototype-pack.mjs",
     "docs:dev": "npm run build -w website && npm run serve -w website",
     "docs:watch": "npm run start -w website",
     "docs:build": "npm run build -w website",

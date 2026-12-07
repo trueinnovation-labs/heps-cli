@@ -62,7 +62,7 @@ my-storefront/
  dict(n=4, slug="04-home", title="Design the home page", who="Developer and designer", time="20 min",
   goal="The home page: a full-width hero with your texts, below it the story teaser in a centred column.",
   start="Steps 1–3 done.",
-  tools="A page = **template** (names the parts) + **layout** (its regions) + **composition** (what is placed in each region) + **stylesheet** (how the regions are arranged). `npx heps inspect exp.home.hero` lists the hero's inputs and parts (it still shows the older inputs `primaryCta…`/`secondaryCta…` next to the decided `actions` — use `actions`).",
+  tools="A page = **template** (names the parts) + **layout** (its regions) + **composition** (what is placed in each region) + **stylesheet** (how the regions are arranged). `npx heps inspect exp.home.hero` lists the hero's inputs and parts.",
   cmds=[],
   files=[("edit", "packages/my.layouts/layouts.yaml", "the home page gets a second region: `hero`, above `content`"),
          ("edit", "packages/my.design/styles/theme.css", "the look of the HUB hero: title in the display font, the button in your accent colour"),
@@ -76,7 +76,7 @@ my-storefront/
  dict(n=5, slug="05-own-component", title="Build your own component", who="Developer", time="20 min",
   goal="A promo banner, built by you, on the home page: image, headline, text, link, one setting, one look, an editor dialog.",
   start="Steps 1–4 done.",
-  tools="`heps create component` with the **empty** start creates the component folder. The view is your HTML as a YAML tree; `data-prism-part` marks the parts others may style; `examples` are preview values only.",
+  tools="`heps create component` with the **empty** start creates the component folder. The view is your HTML as a YAML tree; `data-prism-part` marks the parts others may style; `examples` fill only the isolated component preview, never a page.",
   cmds=[("Terminal 2", "npx heps create component promo-banner --package my.storefront", "Choose **Empty component — start from scratch**. It creates `components/promo-banner/` and lists it in `package.yaml`; its editor dialog goes into `dialogs.yaml` in this step.")],
   files=[("create", "packages/my.storefront/assets/promo.svg", "the banner's picture — any image; this one is a simple SVG"),
          ("edit", "packages/my.storefront/assets.yaml", "the picture gets the id `promo`"),
@@ -393,7 +393,8 @@ my-storefront/packages/
 Everything here runs in the prototype. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
 Experience Setup and the Marketplace installation are not part of it. Two details of the component folders are prototype
 assumptions ([Project structure](/architecture/project-structure)). The prototype does not yet check every contract rule
-(not the fields in dialogs and policies, not the element allowlist in views) — the rules still apply.
+(not the fields in dialogs and policies; `heps check` does not report elements outside the allowlist — the preview blocks
+them and shows the error) — the rules still apply.
 :::
 
 **Downloads:** [the project after step 1](pathname:///downloads/my-storefront-start.zip) ·

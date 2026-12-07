@@ -40,7 +40,8 @@ my-storefront/packages/
 Everything here runs in the prototype. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
 Experience Setup and the Marketplace installation are not part of it. Two details of the component folders are prototype
 assumptions ([Project structure](/architecture/project-structure)). The prototype does not yet check every contract rule
-(not the fields in dialogs and policies, not the element allowlist in views) — the rules still apply.
+(not the fields in dialogs and policies; `heps check` does not report elements outside the allowlist — the preview blocks
+them and shows the error) — the rules still apply.
 :::
 
 **Downloads:** [the project after step 1](pathname:///downloads/my-storefront-start.zip) ·

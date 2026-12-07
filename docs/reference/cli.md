@@ -48,6 +48,6 @@ never a default target. No secrets in output.
 | 130 | cancelled |
 
 :::info Prototype
-Built: `heps create project`. The others answer `E_NOT_AVAILABLE` (exit 2). Connected commands come later; until then
-packages are installed through the Marketplace upload.
+Built: `create`, `check`, `dev`, `build` and `inspect` (with the prototype tools). The connected commands (`auth`,
+`package …`, `dev --target`) answer `E_NOT_AVAILABLE` (exit 2); until then packages are installed through the Marketplace upload.
 :::
