@@ -11,7 +11,7 @@ STEPS = [
   goal="A storefront skeleton with a live preview: header, navigation, footer and a home page.",
   start="An empty folder and the setup from [Before you start](/get-started/installation).",
   tools="`heps create project` creates the project and installs its tools. `npm run dev` starts the live preview, `npm run check` checks every file.",
-  cmds=[("Terminal 2", "mkdir -p ~/heps-acceptance && cd ~/heps-acceptance\nnpx @trueinnovation/heps-cli@preview create project my-storefront --template storefront-packages\ncd my-storefront\ncode .", "npx downloads the tools from npm (answer `y` if it asks *Ok to proceed?*), creates the project and installs the tools into it; this takes up to a minute. The output names the *Full Storefront Starter*: the skeleton is one of its templates."),
+  cmds=[("Terminal 2", "mkdir -p ~/heps-acceptance && cd ~/heps-acceptance\nnpx @trueinnovation/heps-cli@preview create project my-storefront --template storefront-packages\ncd my-storefront\ncode .", "npx downloads the tools from npm (answer `y` if it asks *Ok to proceed?*), creates the project and installs the tools into it; this takes up to a minute. The output names the *Full Storefront Starter*: the skeleton is its *Empty storefront*."),
         ("Terminal 1", "cd ~/heps-acceptance/my-storefront\nnpm run dev", "Leave it running. Open the address it prints.")],
   files=[], intro_files="""The command created a **skeleton** — only what every storefront needs and keeps. You will add to these files; you never have to delete or rename one.
 

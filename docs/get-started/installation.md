@@ -50,7 +50,7 @@ this off in `.vscode/settings.json`:
 The editor then checks only the YAML syntax. The Prism rules are checked by `npm run check` and the preview.
 
 :::info Preview
-The tools are published on npm under the dist-tag `preview` (`0.10.x`). Their check, preview and build run on a preview
+The tools are published on npm under the dist-tag `preview` (CLI and starters `0.11.x`, core `0.10.x`). Their check, preview and build run on a preview
 engine that needs Python; the production tools (from 1.0, `npx @trueinnovation/heps-cli@latest`) need only Node.js.
 :::
 

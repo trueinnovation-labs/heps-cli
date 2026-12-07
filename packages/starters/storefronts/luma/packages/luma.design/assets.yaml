@@ -1,0 +1,21 @@
+# Package-owned decorative assets of the design package: the Open Sans web font (Apache License 2.0).
+font-open-sans-300:
+  file: assets/fonts/opensans-300.woff2
+  type: font/woff2
+  source: package
+  purpose: Open Sans Light
+font-open-sans-400:
+  file: assets/fonts/opensans-400.woff2
+  type: font/woff2
+  source: package
+  purpose: Open Sans Regular
+font-open-sans-600:
+  file: assets/fonts/opensans-600.woff2
+  type: font/woff2
+  source: package
+  purpose: Open Sans Semibold
+font-open-sans-700:
+  file: assets/fonts/opensans-700.woff2
+  type: font/woff2
+  source: package
+  purpose: Open Sans Bold

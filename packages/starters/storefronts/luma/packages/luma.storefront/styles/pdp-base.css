@@ -1,0 +1,21 @@
+/* Luma product page: gallery left (about 55 %), title, rating and buy box right; details, reviews and related products below. */
+[data-prism-region="pdp"] {
+  grid-template-columns: [full-start] minmax(var(--luma-gutter), 1fr) [content-start gallery-start] minmax(0, 690px) [gallery-end] 40px [side-start] minmax(0, 510px) [side-end content-end] minmax(var(--luma-gutter), 1fr) [full-end];
+  grid-template-rows: auto auto 1fr auto auto auto; row-gap: 20px;
+}
+[data-prism-region="gallery"] { grid-column: gallery; grid-row: 1 / 4; display: block; }
+[data-prism-region="info"]    { grid-column: side; grid-row: 1; display: grid; gap: 10px; }
+[data-prism-region="buybox"]  { grid-column: side; grid-row: 2; display: block; padding-top: 20px; border-top: 1px solid var(--luma-color-line); }
+[data-prism-region="details"], [data-prism-region="reviews"], [data-prism-region="recommendations"] { grid-column: content; display: block; }
+[data-prism-region="details"] { margin-top: 30px; padding: 30px; border: 1px solid #d1d1d1; }
+[data-prism-component="luma.storefront:luma-product-info"] [data-prism-part~="title"] { margin: 0; font: 300 40px/44px var(--luma-font-body); }
+[data-prism-component="product.gallery"] { width: 100%; }
+[data-prism-component="product.gallery"] [data-prism-part~="main"] { width: 100%; }
+[data-prism-instance="recommendations"] > [data-prism-part~="title"] { margin: 0 0 20px; font: 300 26px/32px var(--luma-font-body); }
+[data-prism-instance="recommendations"] [data-prism-part~="items"] { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 700px) {
+  [data-prism-region="pdp"] { grid-template-columns: [full-start] var(--luma-gutter) [content-start gallery-start side-start] minmax(0, 1fr) [content-end gallery-end side-end] var(--luma-gutter) [full-end]; grid-template-rows: none; }
+  [data-prism-region] { grid-row: auto; }
+  [data-prism-region="gallery"] { grid-row: 2; }
+  [data-prism-instance="recommendations"] [data-prism-part~="items"] { grid-template-columns: repeat(2, 1fr); }
+}

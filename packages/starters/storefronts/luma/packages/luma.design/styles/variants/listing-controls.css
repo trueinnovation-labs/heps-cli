@@ -1,0 +1,12 @@
+:scope[data-prism-style~="bar"] { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; padding-block: 1rem; border-block: 1px solid var(--luma-color-line); }
+:scope[data-prism-style~="bar"] [data-prism-part~="group"] { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; margin: 0; padding: 0; align-items: center; }
+:scope[data-prism-style~="bar"] [data-prism-part~="legend"] { float: left; margin-inline-end: .5rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
+:scope[data-prism-style~="bar"] [data-prism-part~="option"] { padding: .2rem .7rem; border: 1px solid var(--luma-color-line); border-radius: 999px; font-size: .9rem; }
+:scope[data-prism-style~="bar"] [data-prism-part~="option"][data-checked] { background: var(--luma-color-ink); color: #fff; border-color: var(--luma-color-ink); }
+:scope[data-prism-style~="bar"] [data-prism-part~="sort"] { margin-inline-start: auto; }
+:scope[data-prism-style~="sidebar"] { display: grid; gap: 0; align-content: start; }
+:scope[data-prism-style~="sidebar"]::before { content: "Shopping Options"; padding: 0 10px 12px; font: 600 14px/20px var(--luma-font-body); border-bottom: 1px solid #cccccc; }
+:scope[data-prism-style~="sidebar"] [data-prism-part~="group"] { display: grid; gap: 6px; margin: 0; padding: 10px 10px 12px; border: 0; border-bottom: 1px solid #cccccc; }
+:scope[data-prism-style~="sidebar"] [data-prism-part~="legend"] { float: left; width: 100%; padding: 0 0 4px; font: 600 14px/20px var(--luma-font-body); text-transform: uppercase; }
+:scope[data-prism-style~="sidebar"] [data-prism-part~="option"] { font-size: 14px; color: var(--luma-color-link); }
+:scope[data-prism-style~="sidebar"] [data-prism-part~="sort"] { display: flex; gap: 8px; align-items: center; margin-top: 20px; padding: 0 10px; font-size: 13px; }

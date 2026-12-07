@@ -5,7 +5,7 @@ sidebar_position: 3
 
 # Create a package
 
-`heps create project` creates one package. Its manifest:
+Every project has at least one package (the Starter storefront starts with four, the other templates with one or two). A package's manifest:
 
 ```yaml
 # package.yaml

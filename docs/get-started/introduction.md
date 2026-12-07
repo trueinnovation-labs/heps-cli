@@ -66,13 +66,13 @@ of the current test phase behave differently, a **Preview** note says so, right 
 | Phase | What exists | Status |
 |---|---|---|
 | Decided | the package model, file formats, CSS rules, field rules, versioning — what this documentation describes | decided |
-| Preview (0.10.x) | `heps create`, `check`, `dev`, `build` and `inspect`, the starters, this website — published on npm under the dist-tag `preview`; check, preview and build run on the preview engine (Python) | usable now |
+| Preview (0.11.x, core 0.10.x) | `heps create`, `check`, `dev`, `build` and `inspect`, the starters, this website — published on npm under the dist-tag `preview`; check, preview and build run on the preview engine (Python) | usable now |
 | Next preview steps | the interactive component preview | next step |
 | Production | the production validator and renderer (no Python), the complete catalog, CLI delivery, versions from 1.0 under the dist-tag `latest` | later |
 
 | Version you will see | Example | Meaning |
 |---|---|---|
-| tool versions | `@trueinnovation/heps-cli 0.10.0-preview.1`, `@trueinnovation/heps-core 0.10.0-preview.1`, `@trueinnovation/heps-starters 0.10.0-preview.1` | the preview tools (`npx @trueinnovation/heps-cli@preview`); production tools start at 1.0 |
+| tool versions | `@trueinnovation/heps-cli 0.11.0-preview.0`, `@trueinnovation/heps-core 0.10.0-preview.2`, `@trueinnovation/heps-starters 0.11.0-preview.0` | the preview tools (`npx @trueinnovation/heps-cli@preview`); production tools start at 1.0 |
 | contract version | `contract: prism/1.2` in `package.yaml` | the rules your files follow; independent of all other versions |
 | package version | `version: 0.1.0` (my-shop), `1.1.0` (Luma) | your own package's version (semver) |
 | HUB release | e.g. `2026.12` | the platform's release; independent of your package |

@@ -70,9 +70,9 @@ jobs:
           npm dist-tag add "@trueinnovation/heps-cli@$VERSION" latest
       - name: preview and latest both name this version
         run: |
-          for i in 1 2 3 4 5 6; do
+          for i in $(seq 1 30); do        # npm makes a new version visible with a delay of several minutes
             t=$(npm view @trueinnovation/heps-cli dist-tags --json --prefer-online 2>/dev/null || echo '{}')
             node -e 'let t = {}; try { t = JSON.parse(process.argv[1]); } catch {} process.exit(t.preview === process.argv[2] && t.latest === process.argv[2] ? 0 : 1)' "$t" "$VERSION" && { echo "dist-tags ok: $t"; exit 0; }
-            sleep 10
+            sleep 30
           done
           echo "dist-tags do not both name $VERSION: $t"; exit 1

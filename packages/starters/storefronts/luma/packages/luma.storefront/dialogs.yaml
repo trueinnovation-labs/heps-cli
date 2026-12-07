@@ -1,0 +1,11 @@
+# Editor dialogs of this package's components (optional; without an entry Studio derives the dialog).
+luma-block:
+  groups:
+    - label: Content
+      fields: [image, imageAlt, eyebrow, title, text]
+    - label: Link
+      fields:
+        - linkLabel: { help: "Short call to action, e.g. Shop New Yoga" }
+        - link
+    - label: Design
+      fields: [styleVariant]
