@@ -20,6 +20,8 @@ npm run dev
 
 The preselected answers create the **Starter storefront** — a ready-made shop design (home, category and product
 pages). The starters and their options: `docs/get-started/more/choose-starter.md`.
+The Starter storefront's one source is `packages/starters/storefronts/luma/`; `docs/_examples/luma/` is frozen
+documentation material (see `docs/_examples/README.md`).
 
 ## Run the documentation website locally
 
