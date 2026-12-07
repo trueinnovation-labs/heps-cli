@@ -1,0 +1,101 @@
+shell:
+  announcement:
+    - id: topbar
+      component: luma-topbar
+      inputs:
+        welcome: "Standard-Willkommensnachricht!"
+        links:
+          - { label: "Anmelden", href: "/customer/account/login/" }
+          - { label: "oder Ein Konto erstellen", href: "/customer/account/create/" }
+  header:
+    - { id: header, component: shell.header }
+    - { id: search, component: search.entry }
+  footer:
+    - id: footer-links
+      component: luma-footer-links
+      inputs:
+        columns:
+          - links:
+              - { label: "About us", href: "/about-us" }
+              - { label: "Customer Service", href: "/customer-service" }
+          - links:
+              - { label: "Datenschutz und Cookie-Richtlinien", href: "/privacy-policy-cookie-restriction-mode" }
+              - { label: "Suchbegriffe", href: "/search/term/popular/" }
+              - { label: "Erweiterte Suche", href: "/catalogsearch/advanced/" }
+              - { label: "Bestellungen und Rücksendungen", href: "/sales/guest/form/" }
+              - { label: "Kontaktieren Sie uns", href: "/contact/" }
+        newsletterPlaceholder: "E-Mail-Adresse eingeben"
+        newsletterAction: "Abonnieren"
+        copyright: "Copyright © 2013-gegenwärtig Magento, Inc. Alle Rechte vorbehalten."
+    - { id: footer, component: shell.footer }
+
+pdp:
+  gallery:
+    - { id: gallery, capability: product.gallery }
+  info:
+    - { id: info, component: luma-product-info, inputs: { product: =context.product } }
+    - { id: rating-summary, component: acme.reviews:rating, inputs: { mode: summary } }
+  buybox:
+    - { id: variants, capability: product.variants }
+    - { id: buybox, capability: product.purchase }
+  details:
+    - { id: details, capability: product.details }
+  reviews:
+    - { id: reviews, component: acme.reviews:rating, inputs: { mode: full } }
+  recommendations:
+    - { id: recommendations, component: luma-product-rail, inputs: { title: "Related Products", products: =context.relatedProducts } }
+
+home:
+  hero:
+    - id: hero
+      component: luma-block
+      styleVariant: hero
+      inputs:
+        image: home-main
+        imageAlt: "Woman meditating on the beach in an orange yoga shirt"
+        eyebrow: "New Luma Yoga Collection"
+        title: "Get fit and look fab in new seasonal styles"
+        link: =context.routes.category
+        linkLabel: "Shop New Yoga"
+  teasers:
+    - id: tile-pants
+      component: luma-block
+      styleVariant: text-top
+      inputs: { image: home-pants, imageAlt: "Man in a navy hoodie and khaki pants on the beach", title: "20% OFF", text: "Luma pants when you shop today*", link: =context.routes.category, linkLabel: "Shop Pants" }
+    - id: tile-tees
+      component: luma-block
+      styleVariant: color
+      inputs: { image: home-t-shirts, imageAlt: "Four Luma tees and tanks", title: "Even more ways to mix and match", text: "Buy 3 Luma tees get a 4th free", link: =context.routes.category, linkLabel: "Shop Tees" }
+    - id: tile-erin
+      component: luma-block
+      styleVariant: color
+      inputs: { image: home-erin, imageAlt: "Erin Renny with a yoga mat", title: "Take it from Erin", text: "Luma founder Erin Renny shares her favorites!", link: =context.routes.category, linkLabel: "Shop Erin Recommends" }
+    - id: tile-performance
+      component: luma-block
+      styleVariant: boxed
+      inputs: { image: home-performance, imageAlt: "Athlete in a turquoise sports bra", title: "Science meets performance", text: "Wicking to raingear, Luma covers you", link: =context.routes.category, linkLabel: "Shop Performance" }
+    - id: tile-eco
+      component: luma-block
+      styleVariant: boxed
+      inputs: { image: home-eco, imageAlt: "Hikers in a forest", title: "Twice around, twice as nice", text: "Find conscientious, comfy clothing in our eco-friendly collection", link: =context.routes.category, linkLabel: "Shop Eco-Friendly" }
+  content:
+    - id: hot-sellers-heading
+      component: luma-section-heading
+      inputs: { title: "Hot Sellers", text: "Here is what`s trending on Luma right now" }
+    - id: hot-sellers
+      component: luma-product-rail
+      inputs: { title: "", products: =context.selectedProducts }
+
+category-women:
+  intro:
+    - { id: intro, component: luma-category-intro, inputs: { title: =context.category.title } }
+  filters:
+    - { id: filters, capability: listing.controls, styleVariant: sidebar }
+  listing:
+    - id: listing
+      capability: listing.items
+      inputs:
+        session: =context.listing
+        card: { component: com.plp.product-card }
+        columns: { default: 3, tablet: 3, mobile: 2 }
+    - { id: pagination, capability: listing.pagination }

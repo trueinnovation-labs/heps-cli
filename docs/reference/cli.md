@@ -20,7 +20,7 @@ The documentation writes `heps <command>` for short; type `npx heps <command>` i
 
 | Command | Purpose | Local / connected | Important options | Preview today |
 |---|---|---|---|---|
-| `heps create project [<name>]` | a new project from a starter | local | `--starter`, `--pages`, `--yes`, `--json` | ✓ |
+| `heps create project [<name>]` | a new project from a starter | local | `--starter`, `--template`, `--pages`, `--yes`, `--json` | ✓ |
 | `heps create package <id>` | a new package in `packages/<id>/` (projects in the packages form) | local | `--content empty\|design\|layouts\|components`, `--yes`, `--json` | ✓ |
 | `heps create component <name>` | a new component in the project | local | `--from <template>` (default `empty`), `--yes`, `--no-dialog`, `--json` | ✓ |
 | `heps dev` | preview with live reload and continuous check | local; later `--target <env>` = connected draft preview, read-only, never production by default | `--port` | ✓ (Python 3.9+), preview `http://localhost:4321` |

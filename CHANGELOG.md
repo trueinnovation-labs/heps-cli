@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased — HEPS Prism preview 0.10.0-preview.1
+## Unreleased — @trueinnovation/heps-cli and @trueinnovation/heps-starters 0.10.0-preview.2
+- Full Storefront Starter: the preselected answer of "How would you like to start?" is the **Starter storefront** — a
+  ready-made shop design in the style of the Magento Luma demo store (home, category and product pages; four packages
+  `luma.design`, `luma.layouts`, `luma.storefront`, `acme.reviews`; sample images under OSL-3.0, Open Sans under
+  Apache-2.0, listed with checksums in `ASSET-LICENSES.json`; no Luma logo). `--yes` creates it as well.
+- The second answer, **Empty storefront**, is the former "Storefront skeleton in packages" (`--template
+  storefront-packages`, the tutorial start). The former "Empty Storefront" stays available with
+  `--template empty-storefront` (the learning levels start there).
+- Starter dialog: "How would you like to start?" with two short choices; no version numbers or package internals in the
+  questions.
+- `npm run verify`: the Starter storefront checks, previews and builds; the dialog order and preselection; every shipped
+  asset has a cleared licence entry with a matching checksum.
+- Publish workflows: the dist-tag check waits up to 15 minutes (npm makes new versions visible with a delay).
+
+## HEPS Prism preview 0.10.0-preview.1
 - Distribution: the tools are published on npm as `@trueinnovation/heps-cli` (binary `heps`), `@trueinnovation/heps-starters`
   and `@trueinnovation/heps-core` under the dist-tag `preview` — `npx @trueinnovation/heps-cli@preview create project <name>`.
   No local archives, no environment variables: `check`, `dev` and `build` call `@trueinnovation/heps-core/engine` (preview

@@ -1,0 +1,165 @@
+luma-category-intro:
+  inputs: { title: String, text: { type: String, required: false } }
+  view: { element: div, children: [ { element: h1, attrs: { data-prism-part: title }, children: [ { text: =input.title } ] }, { if: =input.text, then: [ { element: p, attrs: { data-prism-part: text }, children: [ { text: =input.text } ] } ] } ] }
+
+luma-product-info:
+  inputs: { product: Product }
+  view: { element: div, children: [ { element: h1, attrs: { data-prism-part: title }, children: [ { text: =input.product.title } ] } ] }
+
+luma-product-rail:
+  styles: [styles/luma-product-rail.css]
+  inputs:
+    title: String
+    products: { type: list, items: Product }
+  view:
+    element: section
+    children:
+      - element: h2
+        attrs: { data-prism-part: title }
+        children: [ { text: =input.title } ]
+      - element: ul
+        attrs: { data-prism-part: items }
+        children:
+          - each: =input.products
+            as: product
+            key: =product.id
+            body:
+              - element: li
+                attrs: { data-prism-part: item }
+                children:
+                  - component: com.plp.product-card
+                    inputs: { product: =product }
+
+luma-block:
+  styles: [styles/luma-block.css]
+  styleVariants:
+    - { id: hero,     label: "Hero: image with a framed text box on the right" }
+    - { id: text-top, label: "Text on the image, top left" }
+    - { id: color,    label: "Colour field, text on the right" }
+    - { id: boxed,    label: "Framed text box on the image" }
+  inputs:
+    image: Asset
+    imageAlt: String
+    eyebrow: String?
+    title: String
+    text: String?
+    link: URL
+    linkLabel: { type: String, maxLength: 40, label: Link label }
+  view:
+    element: article
+    attrs: { class: luma-block }
+    children:
+      - element: img
+        attrs: { src: =asset(input.image), alt: =input.imageAlt, data-prism-part: image }
+      - element: div
+        attrs: { data-prism-part: content }
+        children:
+          - if: =input.eyebrow
+            then:
+              - element: p
+                attrs: { data-prism-part: eyebrow }
+                children: [ { text: =input.eyebrow } ]
+          - element: h2
+            attrs: { data-prism-part: title }
+            children: [ { text: =input.title } ]
+          - if: =input.text
+            then:
+              - element: p
+                attrs: { data-prism-part: text }
+                children: [ { text: =input.text } ]
+          - element: a
+            attrs: { href: =input.link, data-prism-part: link }
+            children: [ { text: =input.linkLabel } ]
+
+luma-section-heading:
+  styles: [styles/luma-section-heading.css]
+  inputs:
+    title: String
+    text: String?
+  view:
+    element: header
+    attrs: { class: luma-section-heading }
+    children:
+      - element: h2
+        attrs: { data-prism-part: title }
+        children: [ { text: =input.title } ]
+      - if: =input.text
+        then:
+          - element: p
+            attrs: { data-prism-part: text }
+            children: [ { text: =input.text } ]
+
+luma-topbar:
+  styles: [styles/luma-topbar.css]
+  inputs:
+    welcome: String
+    links: { type: list, items: { type: object, fields: { label: String, href: URL } } }
+  view:
+    element: div
+    attrs: { class: luma-topbar }
+    children:
+      - element: p
+        attrs: { data-prism-part: welcome }
+        children: [ { text: =input.welcome } ]
+      - element: ul
+        attrs: { data-prism-part: links }
+        children:
+          - each: =input.links
+            as: item
+            key: =item.href
+            body:
+              - element: li
+                children:
+                  - element: a
+                    attrs: { href: =item.href, data-prism-part: link }
+                    children: [ { text: =item.label } ]
+
+luma-footer-links:
+  styles: [styles/luma-footer-links.css]
+  inputs:
+    columns:
+      type: list
+      items: { type: object, fields: { links: { type: list, items: { type: object, fields: { label: String, href: URL } } } } }
+    newsletterPlaceholder: String
+    newsletterAction: String
+    copyright: String
+  view:
+    element: div
+    attrs: { class: luma-footer-links }
+    children:
+      - element: div
+        attrs: { data-prism-part: columns }
+        children:
+          - each: =input.columns
+            as: column
+            key: =each.index
+            body:
+              - element: ul
+                attrs: { data-prism-part: column }
+                children:
+                  - each: =column.links
+                    as: item
+                    key: =item.href
+                    body:
+                      - element: li
+                        children:
+                          - element: a
+                            attrs: { href: =item.href, data-prism-part: link }
+                            children: [ { text: =item.label } ]
+      - element: div
+        attrs: { data-prism-part: newsletter }
+        children:
+          - element: label
+            attrs: { data-prism-part: newsletter-field }
+            children:
+              - element: span
+                attrs: { data-prism-part: newsletter-label }
+                children: [ { text: =input.newsletterPlaceholder } ]
+              - element: input
+                attrs: { type: email, name: email, autocomplete: email, data-prism-part: newsletter-input }
+          - element: button
+            attrs: { type: button, data-prism-part: newsletter-action }
+            children: [ { text: =input.newsletterAction } ]
+      - element: p
+        attrs: { data-prism-part: copyright }
+        children: [ { text: =input.copyright } ]

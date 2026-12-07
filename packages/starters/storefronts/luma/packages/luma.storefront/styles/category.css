@@ -1,0 +1,17 @@
+/* Luma category page: title, filters in a 25 % sidebar, product grid in three columns. */
+:scope { --luma-sidebar: 25%; }
+[data-prism-region="sidebar-listing"] {
+  grid-template-columns: [full-start] minmax(var(--luma-gutter), 1fr) [content-start side-start] minmax(0, 330px) [side-end] 0 [list-start] minmax(0, 910px) [list-end content-end] minmax(var(--luma-gutter), 1fr) [full-end];
+  grid-template-rows: auto 1fr; row-gap: 25px;
+}
+[data-prism-region="intro"]   { grid-column: content; grid-row: 1; display: block; }
+[data-prism-region="filters"] { grid-column: side; grid-row: 2; display: block; padding-inline-end: 40px; }
+[data-prism-region="listing"] { grid-column: list; grid-row: 2; display: block; }
+[data-prism-component="luma.storefront:luma-category-intro"] [data-prism-part~="title"] { margin: 20px 0 0; font: 300 40px/44px var(--luma-font-body); }
+[data-prism-component="listing.items"] [data-prism-part~="grid"] { gap: 40px 20px; }
+[data-prism-component="listing.items"] [data-prism-part~="item"] { padding: 0; border: 0; }
+@media (max-width: 700px) {
+  [data-prism-region="sidebar-listing"] { grid-template-columns: [full-start] var(--luma-gutter) [content-start side-start list-start] minmax(0, 1fr) [content-end side-end list-end] var(--luma-gutter) [full-end]; grid-template-rows: auto auto 1fr; }
+  [data-prism-region="listing"] { grid-row: 3; }
+  [data-prism-region="filters"] { padding: 0; }
+}

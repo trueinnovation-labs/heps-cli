@@ -11,6 +11,15 @@ export const contract = pkg.hepsContract.produces;
 export const starters = () => readdirSync(join(root, "starters")).sort().map((d) => ({ dir: join(root, "starters", d), ...json(`starters/${d}/starter.json`) }));
 export const page = (surface) => json(`pages/${surface}.json`);
 export const examplesDir = () => join(root, "templates", "examples");
+/** A ready-made storefront (`storefronts/<id>/`): every file as a Buffer (images and fonts are binary), keyed by its
+ *  path relative to the storefront folder. The CLI writes them unchanged into the new project. */
+export const storefront = (id) => {
+  const dir = join(root, "storefronts", id);
+  const files = {};
+  const walk = (rel) => { for (const f of readdirSync(join(dir, rel))) { const r = rel ? `${rel}/${f}` : f; statSync(join(dir, r)).isDirectory() ? walk(r) : (files[r] = readFileSync(join(dir, r))); } };
+  walk("");
+  return files;
+};
 /** Start contents for `heps create package` (one package format; the content is only a starting point, not a type). */
 export const PACKAGE_CONTENTS = { empty: "package.yaml only", design: "a theme: theme.yaml + styles/theme.css with design tokens", layouts: "layouts.yaml with one example layout", components: "ready for components — add them with heps create component" };
 export const packageTemplate = (content) => {

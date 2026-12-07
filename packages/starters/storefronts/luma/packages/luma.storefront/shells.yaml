@@ -1,0 +1,3 @@
+shell:
+  layout: luma.layouts:shell
+  composition: shell

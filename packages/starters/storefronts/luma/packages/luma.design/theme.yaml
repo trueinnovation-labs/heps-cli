@@ -1,0 +1,13 @@
+styles: [styles/theme.css]
+settings:
+  --luma-color-ink:    { type: Color, label: Text color }
+  --luma-color-accent: { type: Color, label: Accent color }
+breakpoints:
+  tablet: 1024
+  mobile: 700
+styleVariants:
+  listing.controls:
+    styles: [styles/variants/listing-controls.css]
+    variants:
+      - { id: bar,     label: "Horizontal bar" }
+      - { id: sidebar, label: "Sidebar" }

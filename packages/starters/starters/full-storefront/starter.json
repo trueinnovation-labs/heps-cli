@@ -2,12 +2,41 @@
   "id": "full-storefront",
   "order": 1,
   "label": "Full Storefront Starter",
-  "description": "Complete storefront with all shop pages, header, footer, navigation, search and Commerce components.",
+  "description": "A complete shop with header, navigation, footer and shop pages.",
   "templates": [
     {
+      "id": "starter-storefront",
+      "label": "Starter storefront",
+      "description": "A ready-made shop design: home, category and product pages.",
+      "source": "luma",
+      "pages": {
+        "include": [
+          "home",
+          "category",
+          "product-detail"
+        ]
+      },
+      "shell": true,
+      "default": true
+    },
+    {
+      "id": "storefront-packages",
+      "label": "Empty storefront",
+      "description": "Header, navigation, footer and a home page without a design. Build your own.",
+      "pages": {
+        "include": [
+          "home"
+        ]
+      },
+      "shell": true,
+      "examples": false,
+      "layout": "packages",
+      "skeleton": true
+    },
+    {
       "id": "empty-storefront",
-      "label": "Empty Storefront",
-      "description": "Full storefront structure without predefined design.",
+      "label": "Neutral storefront",
+      "description": "All shop pages with neutral values and no design (only with --template empty-storefront).",
       "pages": {
         "include": [
           "home",
@@ -19,21 +48,7 @@
       },
       "shell": true,
       "examples": true,
-      "default": true
-    },
-    {
-      "id": "storefront-packages",
-      "label": "Storefront skeleton in packages",
-      "description": "The starting point of the tutorial \"Build your storefront\": header, navigation, footer and a home page with one example component, in packages/<id>/ (my-storefront → my.storefront) plus a layout package <vendor>.layouts. No theme and no other pages yet — you add design, pages and components step by step.",
-      "pages": {
-        "include": [
-          "home"
-        ]
-      },
-      "shell": true,
-      "examples": false,
-      "layout": "packages",
-      "skeleton": true
+      "hidden": true
     }
   ]
 }

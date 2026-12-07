@@ -1,7 +1,8 @@
 // PREVIEW — `heps create project`.
 // Behaviour:
 //   questions: project name · starter (Full Storefront / Experience / Blank) · pages (Experience only — option A);
-//   a template question appears only when a starter offers more than one template; English by default, never asked;
+//   "How would you like to start?" appears only when a starter offers more than one template (Full Storefront: Starter
+//   storefront, preselected, or Empty storefront); English by default, never asked;
 //   answers first, then ONE write step; cancel in the dialog writes nothing; a failed/cancelled npm install leaves a usable
 //   project; no overwrite, no --force, no delete logic; the same files interactively and with --yes.
 import { existsSync, mkdirSync, readdirSync, renameSync, rmdirSync, writeFileSync } from "node:fs";
@@ -17,7 +18,7 @@ const CLI_VERSION = JSON.parse(readFileSync(new URL("../package.json", import.me
 const STARTERS = () => Object.fromEntries(starterList().map((s) => [s.id, s]));
 export const STARTER_INFO = () => starterList().map((s) => ({
   id: s.id, label: s.label, description: s.description,
-  templates: s.templates.map((t) => ({ id: t.id, label: t.label, description: t.description, pagesOffered: t.pages.offered ?? t.pages.include, pagesDefault: t.pages.defaults ?? t.pages.include, asksPages: !!t.pages.ask })),
+  templates: s.templates.map((t) => ({ id: t.id, label: t.label, description: t.description, default: !!t.default, inDialog: !t.hidden, pagesOffered: t.pages.offered ?? t.pages.include, pagesDefault: t.pages.defaults ?? t.pages.include, asksPages: !!t.pages.ask })),
 }));
 export const CREATE_OPTIONS = {
   starter: { type: "string", default: "full-storefront", values: ["full-storefront", "experience", "blank"], description: "starter: full-storefront | experience | blank" },
@@ -113,7 +114,7 @@ export async function createProject(values, positionals) {
   if (interactive) {
     const tq = now();
     p.intro(" Create a HEPS project ");
-    p.log.message(`HEPS CLI ${versions.cli}  ·  Core ${versions.core}  ·  Prism ${info.contract.replace("prism/", "")}  ·  Starters ${versions.starters}\n${paint("2", "preview · packages from the npm registry")}`);
+    p.log.message(paint("2", "HEPS Prism preview · tools from the npm registry"));
     const bail = () => { p.cancel("Cancelled — nothing was written."); return EXIT.cancelled; };
     if (name === undefined) {
       const suggested = isEmptyDir(cwd) ? slug(basename(cwd)) : "my-shop";
@@ -138,15 +139,18 @@ export async function createProject(values, positionals) {
       starterId = r;
     }
     let template = pickTemplate(ST[starterId]);
+    const askedTemplate = !template;
     if (!template) {                                    // only asked when a starter offers more than one template
+      const offered = ST[starterId].templates.filter((t) => !t.hidden);   // flag-only templates are not offered here
       const r = await p.select({
-        message: "Select a starter template",
-        options: ST[starterId].templates.map((t) => ({ value: t.id, label: `${t.label}  ${paint("2", "v" + versions.starters)}\n${paint("2", "│    " + t.description)}` })),
+        message: "How would you like to start?",
+        options: offered.map((t) => ({ value: t.id, label: `${t.label}\n${paint("2", "│    " + t.description)}` })),
+        initialValue: (offered.find((t) => t.default) ?? offered[0]).id,
       });
       if (p.isCancel(r)) return bail();
       templateId = r; template = pickTemplate(ST[starterId]);
     }
-    p.log.step(`${template.label}  ${paint("2", `· @trueinnovation/heps-starters ${versions.starters} · compatible with Core ${versions.core} (${info.contract})`)}`);
+    if (!askedTemplate && ST[starterId].templates.length > 1) p.log.step(template.label);   // chosen with --template
     if (!pages && template.pages.ask) {               // option A: the page selection of an Empty Experience
       const r = await p.multiselect({
         message: `${template.pages.message}  ${paint("2", "(space selects · a = all · enter confirms)")}`,

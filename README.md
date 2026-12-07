@@ -18,6 +18,9 @@ npm run check
 npm run dev
 ```
 
+The preselected answers create the **Starter storefront** — a ready-made shop design (home, category and product
+pages). The starters and their options: `docs/get-started/more/choose-starter.md`.
+
 ## Run the documentation website locally
 
 ```bash

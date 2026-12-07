@@ -1,0 +1,6 @@
+:scope { display: flex; justify-content: flex-end; gap: 10px; background: var(--luma-color-panel); color: #fff; font-size: 14px; line-height: 20px; padding: 10px max(20px, calc((100% - 1280px) / 2 + 20px)); }
+[data-prism-part~="welcome"] { margin: 0; }
+[data-prism-part~="links"] { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
+[data-prism-part~="link"] { color: #fff; text-decoration: none; }
+[data-prism-part~="link"]:hover { text-decoration: underline; color: #fff; }
+@media (max-width: 700px) { :scope { display: none; } }

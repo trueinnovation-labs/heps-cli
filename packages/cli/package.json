@@ -1,6 +1,6 @@
 {
   "name": "@trueinnovation/heps-cli",
-  "version": "0.10.0-preview.1",
+  "version": "0.10.0-preview.2",
   "description": "HEPS Prism command line (preview): create, check, preview and build HEPS Prism projects.",
   "type": "module",
   "bin": {
@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@trueinnovation/heps-core": "^0.10.0-preview.1",
-    "@trueinnovation/heps-starters": "^0.10.0-preview.1",
+    "@trueinnovation/heps-starters": "^0.10.0-preview.2",
     "@clack/prompts": "^0.9.1"
   },
   "license": "Apache-2.0",

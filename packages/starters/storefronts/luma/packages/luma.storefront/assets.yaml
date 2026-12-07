@@ -1,0 +1,41 @@
+home-main:
+  file: assets/home-main.jpg
+  type: image/jpeg
+  source: package
+  purpose: Home hero — New Luma Yoga Collection
+  defaultAlt: Woman meditating on the beach in an orange yoga shirt
+
+home-pants:
+  file: assets/home-pants.jpg
+  type: image/jpeg
+  source: package
+  purpose: Home tile — 20% off Luma pants
+  defaultAlt: Man in a navy hoodie and khaki pants on the beach
+
+home-t-shirts:
+  file: assets/home-t-shirts.png
+  type: image/png
+  source: package
+  purpose: Home tile — mix and match tees
+  defaultAlt: Four Luma tees and tanks in green, magenta, orange and blue
+
+home-erin:
+  file: assets/home-erin.jpg
+  type: image/jpeg
+  source: package
+  purpose: Home tile — Erin recommends
+  defaultAlt: Erin Renny with a yoga mat
+
+home-performance:
+  file: assets/home-performance.jpg
+  type: image/jpeg
+  source: package
+  purpose: Home tile — performance fabrics
+  defaultAlt: Athlete in a turquoise sports bra
+
+home-eco:
+  file: assets/home-eco.jpg
+  type: image/jpeg
+  source: package
+  purpose: Home tile — eco-friendly collection
+  defaultAlt: Hikers in a forest

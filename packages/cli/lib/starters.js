@@ -47,7 +47,34 @@ export function componentFile(text, from, name) {
   return text.replace(new RegExp(`^${from}:`, "m"), `${name}:`).replaceAll(`styles: [styles/${from}.css]`, `styles: [components/${name}/${name}.css]`);
 }
 
+/** Project files every template writes at the project root (the same for all starters). */
+function projectFiles(name, versions) {
+  return {
+    "package.json": JSON.stringify({
+      name, private: true, type: "module",
+      scripts: { dev: "heps dev", check: "heps check", build: "heps build" },
+      // only the CLI, from the npm registry; it depends on @trueinnovation/heps-core and @trueinnovation/heps-starters,
+      // which npm resolves itself; the lockfile pins all three
+      devDependencies: { "@trueinnovation/heps-cli": `^${versions.cli}` },
+      engines: { node: ">=22" },
+    }, null, 2) + "\n",
+    ".heps/catalog.json": JSON.stringify(catalog, null, 2) + "\n",
+    ".vscode/extensions.json": JSON.stringify({ recommendations: ["redhat.vscode-yaml"] }, null, 2) + "\n",
+    // no foreign schemas from SchemaStore (e.g. pnpm or Mason for "package.yaml") — they report false errors in valid HEPS files
+    ".vscode/settings.json": JSON.stringify({ "yaml.schemaStore.enable": false }, null, 2) + "\n",
+    ".gitignore": "node_modules/\ndist/\n",
+  };
+}
+
 export function generateProject({ name, starter, template, pages, lang, contract, versions }) {
+  // A ready-made storefront (template.source): its packages are written unchanged; only the project files are added.
+  if (template.source) {
+    const f = projectFiles(name, versions);
+    for (const [rel, buf] of Object.entries(S.storefront(template.source)))
+      f[rel] = rel === "README.md" ? buf.toString("utf8").replaceAll("__NAME__", name) : buf;
+    if (lang !== "en") f["packages/luma.storefront/locales.yaml"] = `# Default storefront language. Labels stay English plain text; translations are keyed by the English text.\ndefault: ${lang}\n`;
+    return Object.fromEntries(Object.entries(f).sort(([a], [b]) => a.localeCompare(b)));
+  }
   // "Storefront in packages": the package lives in packages/<vendor>.storefront; project files stay at the root.
   // A package id is always <namespace>.<name> (my-storefront → my.storefront, shop → shop.storefront).
   const packed = template.layout === "packages";
@@ -61,16 +88,7 @@ export function generateProject({ name, starter, template, pages, lang, contract
   const f = {};
   const sitePages = pages;   // already in the template's order
 
-  f["package.json"] = JSON.stringify({
-    name, private: true, type: "module",
-    scripts: { dev: "heps dev", check: "heps check", build: "heps build" },
-    devDependencies: {
-      // only the CLI, from the npm registry; it depends on @trueinnovation/heps-core and @trueinnovation/heps-starters,
-      // which npm resolves itself; the lockfile pins all three
-      "@trueinnovation/heps-cli": `^${versions.cli}`,
-    },
-    engines: { node: ">=22" },
-  }, null, 2) + "\n";
+  Object.assign(f, projectFiles(name, versions));
 
   f["package.yaml"] = comment(`The package manifest. A project starts with one package; larger projects add packages in packages/<id>/.\nIts id is also the namespace of your CSS custom properties (--${ns}-…).\nCreated from: ${starter.label} · ${template.label} (@trueinnovation/heps-starters ${versions.starters}).`)
     + yaml({ id: pkgId, version: "0.1.0", contract, ...(template.shell ? { defaultShell: "shell" } : {}) })
@@ -138,11 +156,6 @@ export function generateProject({ name, starter, template, pages, lang, contract
     }
   }
 
-  f[".heps/catalog.json"] = JSON.stringify(catalog, null, 2) + "\n";
-  f[".vscode/extensions.json"] = JSON.stringify({ recommendations: ["redhat.vscode-yaml"] }, null, 2) + "\n";
-  // no foreign schemas from SchemaStore (e.g. pnpm or Mason for "package.yaml") — they report false errors in valid HEPS files
-  f[".vscode/settings.json"] = JSON.stringify({ "yaml.schemaStore.enable": false }, null, 2) + "\n";
-  f[".gitignore"] = "node_modules/\ndist/\n";
   f["README.md"] = readme({ name, starter, template, pages: sitePages, lang, files: f, versions, ns, skeleton });
   if (packed) {                                     // project files stay at the root, the package moves to packages/<id>/
     const projectLevel = (k) => /^(package\.json|README\.md|\.gitignore)$|^(\.vscode|\.heps|examples)\//.test(k);

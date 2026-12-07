@@ -1,0 +1,12 @@
+rating:
+  styles: [styles/rating.css]
+  inputs:
+    mode: { type: String, enum: [summary, full] }
+  view:
+    element: section
+    children:
+      - { element: h3, attrs: { class: title, data-prism-part: title }, children: [ { text: "Customer reviews" } ] }
+      - { element: p, attrs: { class: stars, data-prism-part: stars }, children: [ { text: "★★★★½" } ] }
+      - { element: p, attrs: { class: count, data-prism-part: count }, children: [ { text: "128 reviews" } ] }
+      - if: =input.mode == "full"
+        then: [ { element: ul, attrs: { class: list } } ]

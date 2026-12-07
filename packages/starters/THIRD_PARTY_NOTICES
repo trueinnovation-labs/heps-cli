@@ -1,0 +1,15 @@
+Third-party material shipped in @trueinnovation/heps-starters
+
+The package is licensed under the Apache License 2.0, except the files listed here.
+
+1. storefronts/luma/packages/luma.storefront/assets/home-*.jpg, home-t-shirts.png
+   Magento 2 sample data, home page media — Open Software License 3.0 (OSL-3.0)
+   Source: https://github.com/magento/magento2-sample-data (pub/media/wysiwyg/home)
+   Licence text: storefronts/luma/LICENSE-OSL-3.0.txt
+
+2. storefronts/luma/packages/luma.design/assets/fonts/opensans-*.woff2
+   Open Sans (Steve Matteson, Ascender Corp.) — Apache License 2.0
+   Source: https://github.com/magento/magento2 (lib/web/fonts/opensans)
+
+No trademark rights are granted by these licences. The original Luma logo is not included.
+The full list of assets with checksums: storefronts/luma/ASSET-LICENSES.json

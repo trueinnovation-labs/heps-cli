@@ -4,6 +4,7 @@
 // archives of this repository → search queries → public-content check.
 // Full log: .verify/verify.log (contains local paths — keep it out of public places). Console: redacted summary.
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { appendFileSync, cpSync, realpathSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import * as engine from "@trueinnovation/heps-core/engine";
@@ -44,7 +45,7 @@ step("site build + link check", b.status === 0 && rawRoot.length === 0, b.status
 //     and checked after each level; then the negative example; then the Luma reference project.
 const ex = join(root, "docs", "_examples");
 const work = mkdtempSync(join(tmpdir(), "heps-verify-"));
-const c = run("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-shop", "--yes", "--no-install"], { cwd: work });
+const c = run("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-shop", "--template", "empty-storefront", "--yes", "--no-install"], { cwd: work });
 const P = join(work, "my-shop");
 const rd = (f) => readFileSync(f, "utf8");
 const walkAll = (d, acc = []) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walkAll(p, acc) : acc.push(p); } return acc; };
@@ -107,6 +108,46 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     step("examples: Build your storefront (9 steps, 4 packages) — every step checks clean and previews without errors, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
       `${r.packages} packages, ${r.errors} errors, ${r.warnings} warnings; build ${br?.ok ? "ok" : "failed"}: ${(br?.packages ?? []).length} package artifacts, ${(br?.bundles ?? []).length} bundle, heps.lock`);
   } catch (e) { step("examples: own storefront", false, String(e.message)); }
+}
+// the Starter storefront (Luma design): what `create project --yes` and the preselected dialog answer create — every page
+// checks clean, previews without a visible error and builds; the dialog offers exactly the decided options in the decided
+// order; every shipped asset has a licence entry with a matching checksum
+{
+  const lw = mkdtempSync(join(tmpdir(), "heps-luma-starter-"));
+  try {
+    const cr = run("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "luma-shop", "--yes", "--no-install"], { cwd: lw });
+    const LP = join(lw, "luma-shop");
+    if (cr.status !== 0 || !existsSync(join(LP, "packages", "luma.storefront", "templates.yaml"))) throw new Error("create project --yes did not create the Starter storefront");
+    const r = check(LP);
+    const v = preview(LP);
+    const br = engine.build(LP, join(LP, "dist")); log(`build ${LP}\n${JSON.stringify(br)}`);
+    step("starter storefront: `create project --yes` creates it; it checks clean, previews without a visible error and builds", r.errors === 0 && r.warnings === 0 && v.pages >= 3 && v.shown.length === 0 && br.ok === true,
+      `${r.packages} packages, ${r.errors} errors, ${r.warnings} warnings; preview: ${v.pages} pages, ${v.shown.length} visible errors; build ${br.ok ? "ok" : "failed"}`);
+  } catch (e) { step("starter storefront", false, String(e.message)); }
+  finally { rmSync(lw, { recursive: true, force: true }); }
+  try {
+    const h = JSON.parse(run("node", [join(root, "packages/cli/bin/heps.js"), "create", "--help", "--json"]).stdout);
+    const fs_ = h.commands.find((c) => c.name === "create project").starters.find((s) => s.id === "full-storefront");
+    const got = fs_.templates.map((t) => `${t.id}:${t.inDialog ? "dialog" : "flag"}${t.default ? ":default" : ""}`).join(" ");
+    const want = "starter-storefront:dialog:default storefront-packages:dialog empty-storefront:flag";
+    step("starter dialog: \"How would you like to start?\" offers Starter storefront (preselected) and Empty storefront, in this order", got === want, got);
+  } catch (e) { step("starter dialog", false, String(e.message)); }
+  try {
+    const sf = join(root, "packages", "starters", "storefronts", "luma");
+    const reg = JSON.parse(readFileSync(join(sf, "ASSET-LICENSES.json"), "utf8")).assets;
+    const byFile = new Map(reg.map((a) => [a.file, a]));
+    const shipped = walkAll(join(sf, "packages")).filter((f) => /[\\/]assets[\\/]/.test(f)).map((f) => relative(sf, f));
+    const bad = [];
+    for (const f of shipped) {
+      const a = byFile.get(f);
+      if (!a) { bad.push(`${f}: no licence entry`); continue; }
+      if (!["Apache-2.0", "OSL-3.0"].includes(a.license)) bad.push(`${f}: licence ${a.license} not cleared`);
+      if (createHash("sha256").update(readFileSync(join(sf, f))).digest("hex") !== a.sha256) bad.push(`${f}: checksum differs from the licence entry`);
+    }
+    for (const a of reg) if (!shipped.includes(a.file)) bad.push(`${a.file}: listed but not shipped`);
+    if (!existsSync(join(sf, "LICENSE-OSL-3.0.txt"))) bad.push("LICENSE-OSL-3.0.txt missing");
+    step("starter storefront assets: every shipped image and font has a cleared licence entry with a matching checksum", bad.length === 0, bad.length ? bad.join("; ") : `${shipped.length} assets (OSL-3.0 images, Apache-2.0 fonts)`);
+  } catch (e) { step("starter storefront assets", false, String(e.message)); }
 }
 // the documented install path: the CLI and the starters packed from this repository, @trueinnovation/heps-core from the
 // npm registry; the project is created with the packed CLI exactly like step 1, installed, then `npm run check` inside it

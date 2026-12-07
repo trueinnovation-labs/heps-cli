@@ -14,7 +14,7 @@ rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true 
 const zip = (cwd, name, dir) => { const r = spawnSync("zip", ["-qr", join(out, name), dir], { cwd }); if (r.status !== 0) throw new Error(`zip ${name} failed`); };
 
 const work = mkdtempSync(join(tmpdir(), "heps-export-"));
-const c = spawnSync("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-shop", "--yes", "--no-install"], { cwd: work, encoding: "utf8" });
+const c = spawnSync("node", [join(root, "packages/cli/bin/heps.js"), "create", "project", "my-shop", "--template", "empty-storefront", "--yes", "--no-install"], { cwd: work, encoding: "utf8" });
 if (c.status !== 0 || !existsSync(join(work, "my-shop", "templates.yaml"))) {
   console.error("✗ example downloads: project creation failed");
   process.exit(1);

@@ -1,0 +1,5 @@
+id: luma.layouts
+version: 2.0.0
+contract: prism/1.2
+requires:
+  - { id: luma.design, version: "^2.0" }

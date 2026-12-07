@@ -1,0 +1,26 @@
+/* Luma home: hero, then the five promo tiles in the original 3-column mosaic, then Hot Sellers. */
+[data-prism-region="hero"] > [data-prism-component] { height: 450px; }
+[data-prism-region="teasers"] {
+  grid-column: content; display: grid; gap: 15px 16px;
+  grid-template-columns: repeat(3, 1fr); grid-template-rows: 278px 373px 275px;
+  grid-template-areas: "pants tees tees" "pants erin perf" "eco eco perf";
+}
+[data-prism-instance="tile-pants"] { grid-area: pants; }
+[data-prism-instance="tile-tees"] { grid-area: tees; background: #ffde16; }
+[data-prism-instance="tile-erin"] { grid-area: erin; }
+[data-prism-instance="tile-performance"] { grid-area: perf; }
+[data-prism-instance="tile-eco"] { grid-area: eco; }
+[data-prism-instance="tile-tees"] [data-prism-part~="image"] { width: 64%; object-fit: contain; object-position: center; }
+[data-prism-instance="tile-tees"] [data-prism-part~="content"] { inset: 0 0 auto 64%; max-width: none; }
+[data-prism-instance="tile-erin"] [data-prism-part~="content"] { inset: 20px 20px auto auto; max-width: 52%; padding: 0; }
+[data-prism-instance="tile-eco"] [data-prism-part~="content"] { inset: 45px auto auto 200px; }
+@media (max-width: 700px) {
+  [data-prism-region="hero"] > [data-prism-component] { height: auto; }
+  [data-prism-region="teasers"] { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "pants" "tees" "erin" "perf" "eco"; }
+  [data-prism-region="teasers"] > [data-prism-component] { height: auto; }
+  [data-prism-instance] [data-prism-part~="content"] { inset: auto; }
+  [data-prism-instance="tile-tees"] [data-prism-part~="image"] { width: 100%; }
+}
+[data-prism-instance="hot-sellers"] > [data-prism-part~="title"] { display: none; }
+[data-prism-instance="hot-sellers"] [data-prism-part~="items"] { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 20px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 700px) { [data-prism-instance="hot-sellers"] [data-prism-part~="items"] { grid-template-columns: repeat(2, 1fr); } }

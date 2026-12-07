@@ -1,0 +1,44 @@
+/* One Luma content block: image + text. The whole block is the visual; the text sits on or next to the image. */
+:scope { position: relative; display: block; overflow: hidden; height: 100%; color: var(--luma-color-ink); }
+[data-prism-part~="image"] { display: block; width: 100%; height: 100%; object-fit: cover; background: none; }
+[data-prism-part~="content"] { position: absolute; inset: 0 auto auto 0; padding: 25px 30px; display: grid; gap: 10px; justify-items: start; max-width: 70%; }
+[data-prism-part~="eyebrow"] { margin: 0; font: 300 22px/31px var(--luma-font-body); }
+[data-prism-part~="title"] { margin: 0; font: 300 32px/38px var(--luma-font-body); }
+[data-prism-part~="text"] { margin: 0; font: 300 22px/31px var(--luma-font-body); }
+[data-prism-part~="link"] { margin-top: 10px; font: 400 16px/23px var(--luma-font-body); color: var(--luma-color-ink); text-decoration: none; }
+[data-prism-part~="link"]::after { content: " \203A"; }
+
+/* hero: framed, translucent white box on the right */
+:scope[data-prism-style~="hero"] [data-prism-part~="content"] { inset: 34px 34px auto auto; width: 424px; max-width: none; padding: 25px 35px 35px; background: rgb(255 255 255 / .9); gap: 15px; }
+:scope[data-prism-style~="hero"] [data-prism-part~="link"] { padding: 10px 15px; border: 1px solid var(--luma-color-accent); border-radius: 3px; background: var(--luma-color-accent); color: #fff; font: 700 14px/20px var(--luma-font-button); text-decoration: none; }
+:scope[data-prism-style~="hero"] [data-prism-part~="link"]::after { content: none; }
+
+/* text on the image, top left, with a big headline */
+:scope[data-prism-style~="text-top"] [data-prism-part~="content"] { padding: 30px; gap: 0; }
+:scope[data-prism-style~="text-top"] [data-prism-part~="title"] { font: 600 44px/53px "Helvetica Neue", Helvetica, Arial, sans-serif; }
+:scope[data-prism-style~="text-top"] [data-prism-part~="link"] { margin-top: 20px; }
+
+/* colour field: image left, text right (yellow tees tile) */
+:scope[data-prism-style~="color"] [data-prism-part~="content"] { inset: 0 0 auto auto; max-width: 38%; padding: 20px 30px; }
+:scope[data-prism-style~="color"] [data-prism-part~="title"] { font-size: 32px; line-height: 38px; }
+
+/* framed box on the image */
+:scope[data-prism-style~="boxed"] [data-prism-part~="content"] { inset: 20px auto auto 20px; max-width: calc(100% - 40px); padding: 15px 17px 20px; background: rgb(255 255 255 / .9); }
+
+/* tablet (theme breakpoint 1024 px): smaller type so the text keeps clear of the motif */
+@media (max-width: 1024px) {
+  [data-prism-part~="content"] { padding: 20px; gap: 6px; }
+  [data-prism-part~="title"] { font-size: 26px; line-height: 32px; }
+  [data-prism-part~="eyebrow"], [data-prism-part~="text"] { font-size: 17px; line-height: 24px; }
+  :scope[data-prism-style~="text-top"] [data-prism-part~="title"] { font-size: 34px; line-height: 40px; white-space: nowrap; }
+  :scope[data-prism-style~="hero"] [data-prism-part~="content"] { width: 380px; }
+}
+
+/* mobile: the image on top, the text below it (like the original on small screens) */
+@media (max-width: 700px) {
+  :scope { height: auto; display: grid; }
+  [data-prism-part~="image"] { height: 240px; }
+  [data-prism-part~="content"], :scope[data-prism-style] [data-prism-part~="content"] { position: static; inset: auto; width: auto; max-width: none; padding: 15px 0 0; background: none; }
+  [data-prism-part~="title"], :scope[data-prism-style] [data-prism-part~="title"] { font-size: 26px; line-height: 32px; }
+  [data-prism-part~="eyebrow"], [data-prism-part~="text"] { font-size: 18px; line-height: 26px; }
+}

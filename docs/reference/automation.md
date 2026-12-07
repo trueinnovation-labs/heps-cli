@@ -19,7 +19,7 @@ flowchart TD
 ```
 
 ```bash
-npx @trueinnovation/heps-cli@preview create project my-shop --starter full-storefront --yes --json   # no project yet: use npx
+npx @trueinnovation/heps-cli@preview create project my-shop --starter full-storefront --yes --json   # no project yet: use npx (Starter storefront)
 npx @trueinnovation/heps-cli@preview create --help --json   # starters, options, defaults, error codes — machine-readable
 npx heps check --json                       # inside the project; diagnostics with code, file, path (not yet in the preview)
 ```

@@ -1,0 +1,16 @@
+# What editors may change in Studio (only released fields are editable).
+home.hero:
+  fields:
+    hero: [image, imageAlt, eyebrow, title, text, link, linkLabel, styleVariant]
+home.teasers:
+  fields:
+    tile-pants: [image, imageAlt, title, text, link, linkLabel]
+    tile-tees: [image, imageAlt, title, text, link, linkLabel]
+    tile-erin: [image, imageAlt, title, text, link, linkLabel]
+    tile-performance: [image, imageAlt, title, text, link, linkLabel]
+    tile-eco: [image, imageAlt, title, text, link, linkLabel]
+category-women.listing:
+  fields:
+    listing: [columns]
+pdp.recommendations:
+  visibility: true
