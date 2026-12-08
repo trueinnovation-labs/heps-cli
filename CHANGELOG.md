@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased — @trueinnovation/heps-cli and @trueinnovation/heps-starters 0.11.0-preview.1
+## @trueinnovation/heps-cli 0.11.0-preview.2
+- Docs: new page *Develop with a developer HUB* — the manual sync of a project folder into a HUB running in developer
+  mode on the same computer (`npm run prism:sync -- <project folder>` in the HUB folder), Studio → Developer (test on
+  the home page, edit in Studio, preview, reset, delete), the sync messages and the current limits (home page only;
+  inputs that are lists of objects are skipped — in the Starter storefront the top bar and the footer links).
+  Workflow, *Check, build, deliver*, CLI reference, installation page and npm README point to it.
+- `heps create project` prints, after *Next steps*, the sync line for a developer HUB (text output only; the `--json`
+  result is unchanged). No new command.
+- `@trueinnovation/heps-starters` stays 0.11.0-preview.1, `@trueinnovation/heps-core` stays 0.10.0-preview.3.
+
+## @trueinnovation/heps-cli and @trueinnovation/heps-starters 0.11.0-preview.1
 - npm READMEs for both packages (the npm pages had none) and `homepage` on the developer site; no functional change.
 - Docs: new page *Install and create a project* (the packages, requirements, the create command with its questions, preview,
   check, build, update, troubleshooting, licences); tutorial step 1 explains why it starts from the Empty storefront; the

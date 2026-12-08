@@ -5,13 +5,14 @@ sidebar_position: 1
 
 # Development workflow
 
-## Your day in four activities
+## Your day in five activities
 
 | Activity | Command | How often | In the preview today |
 |---|---|---|---|
 | start | `npx @trueinnovation/heps-cli@preview create project my-shop` · inside the project `npx heps create component …` | once | `create project` ✓ · `create component` ✓ |
 | develop | `npm run dev` · `npm run check` · `npm run build` | constantly | `dev`, `check` and `build` ✓ (Python 3.9 or later, [Install and create a project](/get-started/installation)) |
 | look up | `npx heps inspect` · `npx heps inspect com.plp.product-card --json` · [Component Explorer](/components) | daily | Component Explorer ✓ · `inspect` ✓ |
+| try in a HUB | in the developer HUB's folder: `npm run prism:sync -- <project folder>` · Studio → Developer | whenever you want to see it in the HUB | ✓ manual sync, [Develop with a developer HUB](/develop/developer-hub) |
 | deliver | upload the ZIP in the HUB Marketplace · later `heps package install --dry-run --target dev` | per delivery | simulated |
 
 ## The loop
@@ -33,9 +34,9 @@ diagnostic names the file and the position, so the fix is local.
 
 ## Offline and connected
 
-| Offline — no HUB needed | Connected — an authorized HUB environment (later) |
-|---|---|
-| create, dev, check, build, inspect (with the pinned catalog) | `inspect --refresh`, `dev --target` (draft preview, read-only), `auth`, package lifecycle |
+| Offline — no HUB needed | Developer HUB — on your computer (preview) | Connected — an authorized HUB environment (later) |
+|---|---|---|
+| create, dev, check, build, inspect (with the pinned catalog) | manual sync of the project folder, run in the HUB folder ([Develop with a developer HUB](/develop/developer-hub)) | `inspect --refresh`, `dev --target` (draft preview, read-only), `auth`, package lifecycle |
 
 The HUB stays authoritative: it re-validates on install and alone decides authorization and what goes live.
 
@@ -46,6 +47,7 @@ stop when the contract is silent. [Automation and non-interactive usage](/refere
 
 :::info Preview
 `create`, `check`, `dev`, `build` and `inspect` work (`check`, `dev` and `build` need Python 3.9 or later, [Install and create a project](/get-started/installation));
-the connected commands (`auth`, `package …`, `dev --target`) answer `E_NOT_AVAILABLE`. Delivery is the Marketplace upload
-(not part of the preview).
+the connected commands (`auth`, `package …`, `dev --target`) answer `E_NOT_AVAILABLE`. A developer HUB on your computer
+syncs the project folder by hand ([Develop with a developer HUB](/develop/developer-hub)). Delivery is the Marketplace
+upload (not part of the preview).
 :::

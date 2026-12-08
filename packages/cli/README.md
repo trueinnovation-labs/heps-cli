@@ -10,6 +10,10 @@ npm run check    # validate every file
 npm run build    # package ZIPs and the bundle
 ```
 
+**Developer HUB:** to see the project in a HUB on your computer, run `npm run prism:sync -- <project folder>` in the
+HUB folder and open Studio → Developer
+([Develop with a developer HUB](https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub)).
+
 **Documentation:** <https://trueinnovation-labs.github.io/heps-cli/> — start with
 [Install and create a project](https://trueinnovation-labs.github.io/heps-cli/get-started/installation).
 

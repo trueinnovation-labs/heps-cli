@@ -72,7 +72,7 @@ of the current test phase behave differently, a **Preview** note says so, right 
 
 | Version you will see | Example | Meaning |
 |---|---|---|
-| tool versions | `@trueinnovation/heps-cli 0.11.0-preview.1`, `@trueinnovation/heps-core 0.10.0-preview.3`, `@trueinnovation/heps-starters 0.11.0-preview.1` | the preview tools (`npx @trueinnovation/heps-cli@preview`); production tools start at 1.0 |
+| tool versions | `@trueinnovation/heps-cli 0.11.0-preview.2`, `@trueinnovation/heps-core 0.10.0-preview.3`, `@trueinnovation/heps-starters 0.11.0-preview.1` | the preview tools (`npx @trueinnovation/heps-cli@preview`); production tools start at 1.0 |
 | contract version | `contract: prism/1.2` in `package.yaml` | the rules your files follow; independent of all other versions |
 | package version | `version: 0.1.0` (my-shop), `1.1.0` (Luma) | your own package's version (semver) |
 | HUB release | e.g. `2026.12` | the platform's release; independent of your package |

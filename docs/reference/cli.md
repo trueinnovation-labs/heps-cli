@@ -49,5 +49,6 @@ never a default target. No secrets in output.
 
 :::info Preview
 Built: `create`, `check`, `dev`, `build` and `inspect` (`check`, `dev` and `build` need Python 3.9 or later). The connected commands (`auth`,
-`package …`, `dev --target`) answer `E_NOT_AVAILABLE` (exit 2); until then packages are installed through the Marketplace upload.
+`package …`, `dev --target`) answer `E_NOT_AVAILABLE` (exit 2); until then packages are installed through the Marketplace upload. While you develop, a developer HUB syncs the project
+folder by hand — a command of the HUB, not of `heps` ([Develop with a developer HUB](/develop/developer-hub)).
 :::

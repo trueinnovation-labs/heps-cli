@@ -1,0 +1,109 @@
+---
+title: Develop with a developer HUB
+sidebar_label: Develop with a developer HUB
+sidebar_position: 14.5
+---
+
+# Develop with a developer HUB (preview)
+
+`npm run dev` shows your project offline, with sample data. A **developer HUB** shows the same project inside a real
+HUB: with Commerce products, Studio editing and the storefront. You sync the project by hand whenever you want to see
+the current state there. Nothing is uploaded and nothing is built: the HUB reads the files of your project folder.
+
+| | Offline preview (`npm run dev`) | Developer HUB (manual sync) |
+|---|---|---|
+| updates | on every save | when you run the sync |
+| data | sample data, labelled stand-ins | real products, images and HUB components |
+| editing | your files | your files **and** Studio (texts, images, products, order) |
+| needs | Node.js, Python | a HUB running in developer mode on the same computer |
+
+## Before you begin
+
+- **A project** created with `npx @trueinnovation/heps-cli@preview create project …` ([Install and create a
+  project](/get-started/installation)).
+- **A developer HUB:** a HUB in developer mode, running on the same computer as your project folder. Your HUB team sets
+  it up. Developer mode exists only for development: a HUB without it refuses every sync.
+
+## The loop
+
+```mermaid
+flowchart TD
+ accTitle: Diagram — Develop with a developer HUB
+ A[Edit YAML or CSS] --> B[npm run dev and npm run check]
+ B -->|diagnostic| A
+ B -->|clean| C[Sync: npm run prism:sync in the HUB folder]
+ C --> D[Studio → Developer: test on the home page, edit in Studio]
+ D --> A
+```
+
+1. **Develop offline** as usual: `npm run dev` and `npm run check` in your project.
+2. **Sync** — in a terminal in the **HUB folder** (not in your project):
+
+   ```bash
+   npm run prism:sync -- /path/to/luma-test
+   ```
+
+   The command prints one line per package and ends with the address of the Developer view, for example:
+
+   ```text
+   installed  acme.reviews 2.0.0-dev
+   installed  luma.design 2.0.0-dev
+   installed  luma.layouts 2.0.0-dev
+   installed  luma.storefront 2.0.0-dev  (pages: luma.storefront--home)
+     problem  component luma.storefront:luma-topbar skipped — input "links": a list of object is not supported yet (only a list of Product)
+     note     context.selectedProducts → no products (choose them in Studio)
+
+   Developer: http://localhost:3001/hub/studio/developer
+   ```
+
+   `installed` the first time, `updated` after that. The sync works package by package: if one package is refused, the
+   others are still synced, and the command ends with exit code 1. Every package carries the version of its `package.yaml` with
+   `-dev` (`2.0.0-dev`): a development version that each sync replaces.
+3. **Open Studio → Developer** (the address above). Your project is one card:
+   - **Test on home page** shows your home template on the storefront's home page. Only then does
+     **Edit in Studio** appear, where editors' tools work on your components: texts, images, products, order.
+   - **Preview** opens the storefront with your template, without changing the home page.
+   - **Pages** lists the pages the HUB shows; **Reset** puts the HUB's default home page back.
+   - **Components** link to Studio → Components.
+   - **Sync problems** (collapsed) lists what the last sync could not apply.
+4. **Change and sync again.** The next sync replaces your packages' files. What was edited in Studio stays — as long
+   as it still fits: if a change would break Studio content (for example a removed region that holds edited
+   components), the sync refuses that package and names the reason; that package stays unchanged.
+
+## Remove a project from the HUB
+
+**Delete** on the project card removes all packages of the project from the HUB — all or nothing. Your project folder
+is never touched; sync again to bring the project back.
+
+Delete is offered only when the project is not shown on the home page (**Reset the home page first**). It is refused,
+with the reason, while something outside the project still needs it: a package of another project that requires one of
+its packages, or one of its components used on another page.
+
+## Sync messages
+
+| Message | Meaning | Fix |
+|---|---|---|
+| `installed` / `updated` | the package is in the HUB | — |
+| `problem` | part of the package was not applied (for example a skipped component) | see *Current limits* |
+| `note` | a limit of the preview, nothing is wrong | — |
+| `refused … belongs to a release package` | a release package with this id exists in the HUB (installed or uninstalled); a sync never overwrites it | choose another package id |
+| `refused …` with a list of codes (for example `MISSING_BASE_PACKAGE`) | the package is not valid for the HUB, for example an extension whose base package is not in the project | fix the named files, run `npm run check`, sync again |
+| `refused … another installed package already provides this page type` | another package already provides this page | remove that package or use another HUB |
+| `refused … Studio changes or Experience overrides would break` | the change does not fit content edited in Studio | keep the region or slot, or undo those Studio changes first |
+| `this HUB is not in developer mode` | the HUB refuses syncs | ask your HUB team for a developer HUB |
+| `refused <package>: <status>` (other statuses) | the HUB could not check or apply the package | sync again; if it stays, ask your HUB team |
+
+## Current limits
+
+The developer HUB is a preview; `npm run check` checks more than the HUB applies today:
+
+- **Only the home page.** Category and product page templates are reported as a `note` and not synced.
+- **Inputs that are lists of objects** are not supported yet: the component is skipped (`problem`). In the Starter
+  storefront this skips the top bar and the footer links.
+- **Links and products** of your sample context (`context.routes`, `context.selectedProducts`) are chosen in Studio.
+- **Moving components** in Studio works within their region.
+- **No automatic sync** and no version history for development packages: run the sync after each change you want to
+  see; the previous state is not kept.
+- One developer per HUB: development packages are shared by everyone who uses that HUB.
+
+Release delivery stays the [Marketplace upload](/develop/check-build-deliver#deliver) of `npm run build`.
