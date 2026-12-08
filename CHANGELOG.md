@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — @trueinnovation/heps-cli and @trueinnovation/heps-starters 0.11.0-preview.0
+## Unreleased — @trueinnovation/heps-cli and @trueinnovation/heps-starters 0.11.0-preview.1
+- npm READMEs for both packages (the npm pages had none) and `homepage` on the developer site; no functional change.
+- Docs: new page *Install and create a project* (the packages, requirements, the create command with its questions, preview,
+  check, build, update, troubleshooting, licences); tutorial step 1 explains why it starts from the Empty storefront; the
+  site is built with `@trueinnovation/heps-core` 0.10.0-preview.3.
+- `npm run verify`: release documentation check (docs versions = package versions, npm READMEs, no retired dialog texts);
+  release checklist in this README.
+
+## @trueinnovation/heps-cli and @trueinnovation/heps-starters 0.11.0-preview.0
 - Full Storefront Starter: the preselected answer of "How would you like to start?" is the **Starter storefront** — a
   ready-made shop design in the style of the Magento Luma demo store (home, category and product pages; four packages
   `luma.design`, `luma.layouts`, `luma.storefront`, `acme.reviews`; sample images under OSL-3.0, Open Sans under

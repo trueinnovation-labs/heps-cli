@@ -43,7 +43,9 @@ npm run verify
 One command: prerequisites → site build with broken-link check → all documentation examples applied to a fresh
 project and checked with the engine of `@trueinnovation/heps-core` (0 errors; the negative example must be rejected) →
 install path (the CLI and the starters packed from this repository, the core from the registry, a project created and
-installed exactly like step 1, `npm run check` inside it) → search queries → public-content check.
+installed exactly like step 1, `npm run check` inside it) → Starter storefront, starter dialog and asset licences →
+release documentation (doc versions = package versions, npm READMEs, no retired dialog texts) → search queries →
+public-content check.
 The full log is written to `.verify/verify.log`. CI runs the same command on every pull request.
 
 ## Release
@@ -62,6 +64,24 @@ Setup of each package on npmjs.com (Settings): trusted publisher "GitHub Actions
 repository `heps-cli`, workflow `publish-cli.yml` or `publish-starters.yml`, environment `npm-publish`; enable
 **"Allow npm dist-tag"** (off by default — without it the `latest` step fails); Publishing access "Require two-factor
 authentication and disallow tokens". The first version of each package is published once by the owner.
+
+### Release checklist (every release)
+
+Before the tags:
+1. `npm run verify` passes — it also checks that the version references in the docs equal the package versions, that every
+   npm package carries a README linking the developer site, and that no page uses a retired dialog text.
+2. The npm READMEs (`packages/cli/README.md`, `packages/starters/README.md`) and this README describe the released state:
+   install command, starters, requirements, versions. They are short entry points; the developer site is the one full
+   documentation.
+3. Screenshots and dialog excerpts in the docs match the shipped behaviour (`docs/get-started/installation.md`,
+   `docs/get-started/more/choose-starter.md`).
+
+After the publish workflows are green:
+4. `npm view <package> dist-tags` — `preview` and `latest` name the new version; the npm pages show the new README.
+5. Public test in an empty folder: `npx @trueinnovation/heps-cli@preview create project <name>` with the dialog, then
+   `npm run dev`, `npm run check`, `npm run build`.
+6. Publish the documentation (below) and open the changed pages on the live site.
+7. GitHub repository description, homepage and topics still match.
 
 ## Publish the documentation (GitHub Pages)
 

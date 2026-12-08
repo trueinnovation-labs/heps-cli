@@ -40,14 +40,14 @@ footer and navigation. Both are the same package format ([Choose your starter](/
 | You are… | Your question | Start here |
 |---|---|---|
 | **Designer** | What can I design, and how does my design become a Prism project? | [Design foundations](/design/foundations) → [CSS styling guide](/design/css-styling-guide) |
-| **Developer** | How do I create, extend, check and deliver a project? | [Before you start](/get-started/installation) → [Build your storefront](/get-started/storefront) |
+| **Developer** | How do I create, extend, check and deliver a project? | [Install and create a project](/get-started/installation) → [Build your storefront](/get-started/storefront) |
 | **Project manager** | How is a customer project structured, delivered and accepted? | [Project lifecycle and roles](/get-started/project-lifecycle) |
 | **Architect** | Who owns what, which contracts and boundaries apply? | [How HEPS Prism works](/architecture/overview) |
 | **AI agent** | Where are the rules, examples, interfaces and checks? | [For AI agents](/get-started/for-ai-agents) |
 
 Everyone uses the same pages; there is no separate documentation per role.
 
-**Learn by building:** [Before you start](/get-started/installation), then [Build your storefront](/get-started/storefront) —
+**Learn by building:** [Install and create a project](/get-started/installation), then [Build your storefront](/get-started/storefront) —
 9 steps from an empty folder to a delivered bundle; you start from a skeleton and only add — the shop grows visibly with every step. Smaller tutorials on a
 single package: [Level 1](/get-started/more/level-1) · [Level 2](/get-started/more/level-2) · [Level 3](/get-started/more/level-3).
 **Luma** is a separate, complete reference storefront (a fictional sportswear shop in four packages) used for advanced
@@ -72,7 +72,7 @@ of the current test phase behave differently, a **Preview** note says so, right 
 
 | Version you will see | Example | Meaning |
 |---|---|---|
-| tool versions | `@trueinnovation/heps-cli 0.11.0-preview.0`, `@trueinnovation/heps-core 0.10.0-preview.2`, `@trueinnovation/heps-starters 0.11.0-preview.0` | the preview tools (`npx @trueinnovation/heps-cli@preview`); production tools start at 1.0 |
+| tool versions | `@trueinnovation/heps-cli 0.11.0-preview.1`, `@trueinnovation/heps-core 0.10.0-preview.3`, `@trueinnovation/heps-starters 0.11.0-preview.1` | the preview tools (`npx @trueinnovation/heps-cli@preview`); production tools start at 1.0 |
 | contract version | `contract: prism/1.2` in `package.yaml` | the rules your files follow; independent of all other versions |
 | package version | `version: 0.1.0` (my-shop), `1.1.0` (Luma) | your own package's version (semver) |
 | HUB release | e.g. `2026.12` | the platform's release; independent of your package |

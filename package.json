@@ -20,7 +20,7 @@
     "docs:deploy": "HEPS_SITE_URL=https://trueinnovation-labs.github.io HEPS_BASE_URL=/heps-cli/ USE_SSH=true npm run deploy -w website"
   },
   "dependencies": {
-    "@trueinnovation/heps-core": "0.10.0-preview.1"
+    "@trueinnovation/heps-core": "0.10.0-preview.3"
   },
   "overrides": {
     "websocket-driver": "^0.8.2",

@@ -149,6 +149,36 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     step("starter storefront assets: every shipped image and font has a cleared licence entry with a matching checksum", bad.length === 0, bad.length ? bad.join("; ") : `${shipped.length} assets (OSL-3.0 images, Apache-2.0 fonts)`);
   } catch (e) { step("starter storefront assets", false, String(e.message)); }
 }
+// release documentation: the published entry points describe the released state — version references in the docs equal
+// the package versions (core: the version this repository builds the site with), every published package carries an npm
+// README that links the developer site, and no page uses a retired dialog text
+{
+  try {
+    const ver = (p) => JSON.parse(readFileSync(join(root, p), "utf8")).version;
+    const want = { cli: ver("packages/cli/package.json"), starters: ver("packages/starters/package.json"), core: JSON.parse(readFileSync(join(root, "package.json"), "utf8")).dependencies["@trueinnovation/heps-core"] };
+    const bad = [];
+    for (const page of ["docs/get-started/introduction.md", "docs/get-started/installation.md"]) {
+      const t = readFileSync(join(root, page), "utf8");
+      for (const [k, v] of Object.entries(want)) {
+        const found = [...t.matchAll(new RegExp(`heps-${k}[^\\n]*?(\\d+\\.\\d+\\.\\d+-preview\\.\\d+)`, "g"))].map((m) => m[1]);   // first version after the name, same line
+        if (!found.length) bad.push(`${page}: no version of heps-${k}`);
+        for (const x of found) if (x !== v) bad.push(`${page}: heps-${k} ${x} (released: ${v})`);
+      }
+    }
+    for (const p of ["packages/cli", "packages/starters"]) {
+      const files = JSON.parse(run("npm", ["pack", "--dry-run", "--json"], { cwd: join(root, p) }).stdout)[0].files.map((f) => f.path);
+      if (!files.includes("README.md")) bad.push(`${p}: no README.md in the npm package`);
+      else if (!readFileSync(join(root, p, "README.md"), "utf8").includes("https://trueinnovation-labs.github.io/heps-cli/")) bad.push(`${p}/README.md: no link to the developer site`);
+    }
+    const retired = /Select a starter template|Storefront skeleton in packages|\bEmpty Storefront\b/;
+    for (const f of walkAll(join(root, "docs")).filter((f) => /\.(md|mdx)$/.test(f) && !f.includes("_generated"))) {
+      const m = readFileSync(f, "utf8").match(retired);
+      if (m) bad.push(`${relative(root, f)}: retired dialog text "${m[0]}"`);
+    }
+    step("release documentation: version references equal the packages, npm READMEs link the developer site, no retired dialog texts", bad.length === 0,
+      bad.length ? bad.slice(0, 8).join("; ") : `cli ${want.cli}, starters ${want.starters}, core ${want.core}`);
+  } catch (e) { step("release documentation", false, String(e.message)); }
+}
 // the documented install path: the CLI and the starters packed from this repository, @trueinnovation/heps-core from the
 // npm registry; the project is created with the packed CLI exactly like step 1, installed, then `npm run check` inside it
 {

@@ -74,7 +74,7 @@ codes and their severity — no contract rule is relaxed by them.
 | `W_REGION_UNKNOWN` | a composition fills a region the layout does not have |
 | `W_CATALOG_MISSING` | the project has no `.heps/catalog.json` |
 | `E_PROJECT_LAYOUT` | `create package` in a project whose package sits at the root — several packages need the `packages/` form |
-| `E_ENGINE_SETUP` | the preview engine found no Python 3.9 or later — the message says how to install it ([Before you start](/get-started/installation)) |
+| `E_ENGINE_SETUP` | the preview engine found no Python 3.9 or later — the message says how to install it ([Install and create a project](/get-started/installation)) |
 | `E_PROTOTYPE_TOOL` | the preview engine could not process the project (for example two packages with the same id) — the message names the cause |
 
 ## Typical mistakes (from the Luma reference test set)
