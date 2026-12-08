@@ -16,7 +16,7 @@ a project and records their exact versions in the project's `package-lock.json`.
 
 | Package | What it does | Version |
 |---|---|---|
-| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect` | `0.11.0-preview.1` |
+| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect` | `0.11.0-preview.2` |
 | [`@trueinnovation/heps-starters`](https://www.npmjs.com/package/@trueinnovation/heps-starters) | the starters a new project begins with, and the component templates | `0.11.0-preview.1` |
 | [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.3` |
 
@@ -85,7 +85,11 @@ Next steps
   cd luma-test
   code .
   npm run dev
+
+Developer HUB: in the HUB folder run  npm run prism:sync -- /path/to/luma-test
 ```
+
+The last line is for later: it is how a [developer HUB](/develop/developer-hub) picks up the project.
 
 ### 3. Open the live preview
 
@@ -183,4 +187,6 @@ before you go live.
   complete shop.
 - **Adapt the Starter storefront:** [Themes](/design/themes), [Create a component](/develop/create-component),
   [Create a template](/develop/create-template).
+- **See it in a HUB:** [Develop with a developer HUB](/develop/developer-hub) — sync the project into a HUB on your
+  computer and edit it in Studio.
 - **Automate:** [For AI agents](/get-started/for-ai-agents) and [Automation](/reference/automation).
