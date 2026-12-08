@@ -50,12 +50,9 @@ npx downloads the command line from npm — answer `y` if it asks *Ok to proceed
 
 ### 2. Answer the questions
 
-The name is prefilled from the command; press **Enter** to accept the preselected answers:
+The command names the project, so it asks two questions; press **Enter** to accept the preselected answers:
 
 ```text
-◆  Project name
-│  luma-test
-
 ◆  Select a starter
 │  ● Full Storefront Starter
 │    A complete shop with header, navigation, footer and shop pages.
@@ -115,8 +112,8 @@ npm run check    # validates every file — the same rules the HUB applies on in
 npm run build    # writes one ZIP per package and the bundle to dist/
 ```
 
-**You should see:** `✓ heps check — 0 errors, 0 warnings` and `✓ heps build — 0 errors, 0 warnings`, followed by the
-list of package ZIPs, the bundle and `heps.lock`.
+**You should see:** `✓ heps check — 0 errors, 0 warnings`; the build lists the package ZIPs, the bundle and `heps.lock`
+and ends with `✓ heps build — 0 errors, 0 warnings`.
 
 ## Work with two terminals
 

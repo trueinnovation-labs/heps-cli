@@ -43,7 +43,9 @@ npm run verify
 One command: prerequisites → site build with broken-link check → all documentation examples applied to a fresh
 project and checked with the engine of `@trueinnovation/heps-core` (0 errors; the negative example must be rejected) →
 install path (the CLI and the starters packed from this repository, the core from the registry, a project created and
-installed exactly like step 1, `npm run check` inside it) → search queries → public-content check.
+installed exactly like step 1, `npm run check` inside it) → Starter storefront, starter dialog and asset licences →
+release documentation (doc versions = package versions, npm READMEs, no retired dialog texts) → search queries →
+public-content check.
 The full log is written to `.verify/verify.log`. CI runs the same command on every pull request.
 
 ## Release
