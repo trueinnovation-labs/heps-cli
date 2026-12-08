@@ -47,5 +47,5 @@ approval.
 
 :::info Preview
 `heps check`, `heps dev`, `heps build`, `heps inspect` and `heps create component` work in the preview (`check`, `dev` and
-`build` need Python 3.9 or later, see [Before you start](/get-started/installation)). All accept `--json`.
+`build` need Python 3.9 or later, see [Install and create a project](/get-started/installation)). All accept `--json`.
 :::

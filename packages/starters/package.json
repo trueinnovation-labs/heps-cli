@@ -1,6 +1,6 @@
 {
   "name": "@trueinnovation/heps-starters",
-  "version": "0.11.0-preview.0",
+  "version": "0.11.0-preview.1",
   "description": "HEPS Prism starter templates and component templates (preview) for heps create.",
   "type": "module",
   "exports": {
@@ -32,5 +32,6 @@
   "publishConfig": {
     "access": "public",
     "tag": "preview"
-  }
+  },
+  "homepage": "https://trueinnovation-labs.github.io/heps-cli/"
 }

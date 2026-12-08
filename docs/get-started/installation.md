@@ -1,42 +1,137 @@
 ---
-title: Before you start
-sidebar_label: Before you start
+title: Install and create a project
+sidebar_label: Install and create a project
 sidebar_position: 2
 ---
 
-# Before you start
+# Install and create a project
 
-Set up your computer once. Every line has a command that shows whether the requirement is met.
+In about five minutes you create a complete HEPS Prism storefront on your computer, open its live preview, check it and
+build it. You need no HUB, no account and no HEPS source code.
+
+## The packages
+
+HEPS Prism comes as three npm packages. You install none of them by hand: the command line fetches them when you create
+a project and records their exact versions in the project's `package-lock.json`.
+
+| Package | What it does | Version |
+|---|---|---|
+| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect` | `0.11.0-preview.1` |
+| [`@trueinnovation/heps-starters`](https://www.npmjs.com/package/@trueinnovation/heps-starters) | the starters a new project begins with, and the component templates | `0.11.0-preview.1` |
+| [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.3` |
+
+All three are **previews** under the npm dist-tag `preview`; that is why every command names `@preview`.
+
+## Before you begin
+
+Each requirement has a command that shows whether it is met.
 
 | You need | Check it | You should see |
 |---|---|---|
 | **Node.js 22 or later** (LTS) | `node --version` | `v22.…` or higher |
 | **Python 3.9 or later** — the preview engine behind `check`, `dev` and `build` runs on it | `python3 --version` (Windows: `py -3 --version`) | `Python 3.9.…` or higher |
-| **Visual Studio Code** | `code --version` | a version number (in VS Code: *Shell Command: Install 'code' command in PATH* if `code` is not found) |
+| **Visual Studio Code** (recommended) | `code --version` | a version number (in VS Code: *Shell Command: Install 'code' command in PATH* if `code` is not found) |
 
-Nothing else: the tools come from npm when you create the project (`npx @trueinnovation/heps-cli@preview create project …`),
-and everything the engine needs is inside them. If Python is missing, `check`, `dev` and `build` stop with
-`E_ENGINE_SETUP` and say how to install it (Windows: tick *Add python.exe to PATH* in the installer).
+If Python is missing, `check`, `dev` and `build` stop with `E_ENGINE_SETUP` and say how to install it (Windows: tick
+*Add python.exe to PATH* in the installer). HTML and CSS are enough to work with HEPS Prism; YAML is learned on the way
+(indentation and `key: value`).
 
-You do **not** need a HUB, an account, the HUB source code or JavaScript knowledge. HTML and CSS are enough; YAML is
-learned on the way (indentation and `key: value`).
+## Create a project
 
-## Two terminals
+### 1. Run the create command
 
-The tutorial uses two terminals in the project folder:
+In an empty folder:
+
+```bash
+npx @trueinnovation/heps-cli@preview create project luma-test
+```
+
+npx downloads the command line from npm — answer `y` if it asks *Ok to proceed?*.
+
+### 2. Answer the questions
+
+The name is prefilled from the command; press **Enter** to accept the preselected answers:
+
+```text
+◆  Project name
+│  luma-test
+
+◆  Select a starter
+│  ● Full Storefront Starter
+│    A complete shop with header, navigation, footer and shop pages.
+│  ○ Experience Starter
+│    Campaigns, landing pages and promotions for an existing storefront.
+│  ○ Blank Starter
+│    Minimal package structure with one example component.
+
+◆  How would you like to start?
+│  ● Starter storefront
+│    A ready-made shop design: home, category and product pages.
+│  ○ Empty storefront
+│    Header, navigation, footer and a home page without a design. Build your own.
+```
+
+| Choice | You get | Use it when |
+|---|---|---|
+| **Starter storefront** (preselected) | a ready-made shop design in the style of the Magento Luma demo store: top bar, header with search and cart, navigation, home page with hero and promo tiles, a category page with filters and a product page — four packages | you want a working, styled shop to adapt |
+| **Empty storefront** | header, navigation, footer and a home page without a design | you design from scratch — the tutorial [Build your storefront](/get-started/storefront) starts here |
+| **Experience Starter** | campaign and landing pages for an existing storefront | campaigns, promotions, seasonal pages |
+| **Blank Starter** | one package with one example component | a single component or a small extension |
+
+All starters, their options and the command-line flags: [Choose your starter](/get-started/more/choose-starter).
+
+The command creates the project folder, installs the tools into it (about a minute) and ends with:
+
+```text
+└  luma-test is ready  ·  46 files  ·  Full Storefront Starter · Starter storefront (Home, Category, Product detail)
+Next steps
+  cd luma-test
+  code .
+  npm run dev
+```
+
+### 3. Open the live preview
+
+```bash
+cd luma-test
+npm run dev
+```
+
+Open the address it prints (`http://localhost:4321`). The page list shows **home**, **category** and **pdp**. The preview
+updates on every save; stop it with `Ctrl + C`.
+
+![The home page of the Starter storefront in the preview: top bar, header with search and cart, navigation, hero image and promo tiles](/img/illustrations/starter/starter-storefront-home.jpg)
+
+*Screenshot · the Starter storefront in the preview (`npm run dev`), created with the 0.11.x preview. Sample images:
+Magento 2 sample data, Open Software License 3.0. The header shows the project name; products below are preview
+sample data.*
+
+### 4. Check and build
+
+In a second terminal in the same folder:
+
+```bash
+npm run check    # validates every file — the same rules the HUB applies on install
+npm run build    # writes one ZIP per package and the bundle to dist/
+```
+
+**You should see:** `✓ heps check — 0 errors, 0 warnings` and `✓ heps build — 0 errors, 0 warnings`, followed by the
+list of package ZIPs, the bundle and `heps.lock`.
+
+## Work with two terminals
 
 | Terminal | Runs | Stop with |
 |---|---|---|
-| **1 · preview** | `npm run dev` — the live preview at `http://localhost:4321`, updated on every save | `Ctrl + C` |
+| **1 · preview** | `npm run dev` — the live preview, updated on every save | `Ctrl + C` |
 | **2 · commands** | everything else: `npx heps …`, `npm run check`, `npm run build` | — |
 
 If the preview stops, start it again with `npm run dev` in terminal 1.
 
-## VS Code: no false errors in YAML files
+## Set up VS Code
 
-The recommended YAML extension would otherwise fetch schemas of other tools from a public catalog (for example pnpm
-and Mason, both use the file name `package.yaml`) and mark valid HEPS files with false errors. The project switches
-this off in `.vscode/settings.json`:
+The project recommends the YAML extension (`.vscode/extensions.json`) — install it when VS Code asks. The project also
+switches off public schema catalogs in `.vscode/settings.json`, because other tools use the file name `package.yaml` and
+would mark valid HEPS files with false errors:
 
 ```json
 {
@@ -44,14 +139,51 @@ this off in `.vscode/settings.json`:
 }
 ```
 
-- **New projects** get this setting automatically from `heps create project`.
-- **Existing projects** created before: add the setting to `.vscode/settings.json` (create the file if it does not exist).
+New projects get this setting automatically. Projects created before: add it to `.vscode/settings.json`. The editor then
+checks the YAML syntax; the Prism rules are checked by `npm run check` and the preview.
 
-The editor then checks only the YAML syntax. The Prism rules are checked by `npm run check` and the preview.
+## What the preview shows — and what it does not
 
-:::info Preview
-The tools are published on npm under the dist-tag `preview` (CLI and starters `0.11.x`, core `0.10.x`). Their check, preview and build run on a preview
-engine that needs Python; the production tools (from 1.0, `npx @trueinnovation/heps-cli@latest`) need only Node.js.
-:::
+`npm run dev` is an offline preview. Your files, CSS and components are real; HUB components and Commerce data are
+labelled stand-ins:
 
-**Next:** [Build your storefront](/get-started/storefront).
+- products, prices, filters and the navigation are **sample data** — the navigation lists the pages of your project;
+- fonts that a stylesheet loads with `url()` are not served by the preview yet (the fallback font is shown);
+  `npm run build` packages them correctly;
+- cart and search pages have no page contract yet.
+
+## Update the tools
+
+Inside a project, `npm install` keeps the versions of its lockfile. To move to the newest preview:
+
+```bash
+npm install --save-dev @trueinnovation/heps-cli@preview
+```
+
+`heps create project` tells you when a newer compatible version exists; it never changes an existing project by itself.
+
+## Troubleshooting
+
+| Message | Fix |
+|---|---|
+| `E_ENGINE_SETUP` | install Python 3.9 or later (see *Before you begin*) and run the command again |
+| `E_TARGET_EXISTS` | the folder exists and is not empty — choose another name |
+| `E_INSTALL_FAILED` | the project is complete; run `npm install` inside it when you are online |
+| `port 4321 is in use` | stop the other preview, or run `npm run dev -- --port 4322` |
+
+All codes: [Diagnostics](/reference/diagnostics).
+
+## Licences
+
+The tools are licensed under the Apache License 2.0. The Starter storefront contains sample images from the Magento 2
+sample data under the Open Software License 3.0 and the Open Sans font under the Apache License 2.0; the project lists
+every file in `ASSET-LICENSES.json` and `THIRD_PARTY_NOTICES.md`. Replace the sample images and texts with your own
+before you go live.
+
+## Next steps
+
+- **Learn step by step:** [Build your storefront](/get-started/storefront) — nine steps from the Empty storefront to a
+  complete shop.
+- **Adapt the Starter storefront:** [Themes](/design/themes), [Create a component](/develop/create-component),
+  [Create a template](/develop/create-template).
+- **Automate:** [For AI agents](/get-started/for-ai-agents) and [Automation](/reference/automation).

@@ -9,10 +9,10 @@ CHECK = "✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]"
 STEPS = [
  dict(n=1, slug="01-create-project", title="Create the project", who="Developer", time="5 min",
   goal="A storefront skeleton with a live preview: header, navigation, footer and a home page.",
-  start="An empty folder and the setup from [Before you start](/get-started/installation).",
+  start="An empty folder and the setup from [Install and create a project](/get-started/installation).",
   tools="`heps create project` creates the project and installs its tools. `npm run dev` starts the live preview, `npm run check` checks every file.",
-  cmds=[("Terminal 2", "mkdir -p ~/heps-acceptance && cd ~/heps-acceptance\nnpx @trueinnovation/heps-cli@preview create project my-storefront --template storefront-packages\ncd my-storefront\ncode .", "npx downloads the tools from npm (answer `y` if it asks *Ok to proceed?*), creates the project and installs the tools into it; this takes up to a minute. The output names the *Full Storefront Starter*: the skeleton is its *Empty storefront*."),
-        ("Terminal 1", "cd ~/heps-acceptance/my-storefront\nnpm run dev", "Leave it running. Open the address it prints.")],
+  cmds=[("Terminal 2", "mkdir -p ~/heps-tutorial && cd ~/heps-tutorial\nnpx @trueinnovation/heps-cli@preview create project my-storefront --template storefront-packages\ncd my-storefront\ncode .", "This tutorial starts from the **Empty storefront**, not from the preselected *Starter storefront*: `--template storefront-packages` selects it directly. Without the option, answer the questions with *Full Storefront Starter* and then *Empty storefront*. npx downloads the tools from npm (answer `y` if it asks *Ok to proceed?*), creates the project and installs the tools into it; this takes up to a minute. Want a finished design instead? See [Install and create a project](/get-started/installation)."),
+        ("Terminal 1", "cd ~/heps-tutorial/my-storefront\nnpm run dev", "Leave it running. Open the address it prints.")],
   files=[], intro_files="""The command created a **skeleton** — only what every storefront needs and keeps. You will add to these files; you never have to delete or rename one.
 
 ```text
@@ -29,13 +29,13 @@ my-storefront/
       package.yaml
       layouts.yaml            the frame (header, main, footer) and the home page (one region: content)
   .heps/catalog.json          what the HUB offers (core components, Commerce capabilities)
-  .vscode/                    editor settings (see Before you start)
+  .vscode/                    editor settings (see Install and create a project)
   package.json                the tools
   README.md, .gitignore       a short project description; what git ignores (node_modules, dist)
 ```""",
   check_term=CHECK, check_cmd="npm run check",
   see="At `http://localhost:4321`: the page list shows **home**. It has the header (*my-storefront*, the navigation, *Cart 0*), the story teaser and the footer — all unstyled.",
-  wrong=[("`E_ENGINE_SETUP`", "Python 3.9 or later is missing or not on the PATH — [Before you start](/get-started/installation)"), ("`port 4321 is in use`", "another preview is still running — stop it, or use `npm run dev -- --port 4322` and open that address"), ("`command not found: code`", "open the folder in VS Code via *File › Open Folder*")]),
+  wrong=[("`E_ENGINE_SETUP`", "Python 3.9 or later is missing or not on the PATH — [Install and create a project](/get-started/installation)"), ("`port 4321 is in use`", "another preview is still running — stop it, or use `npm run dev -- --port 4322` and open that address"), ("`command not found: code`", "open the folder in VS Code via *File › Open Folder*")]),
  dict(n=2, slug="02-brand", title="Create your brand", who="Designer", time="15 min",
   goal="Your brand — colours, fonts, spacing — in its own package `my.design`.",
   start="Step 1 done.",
@@ -387,7 +387,7 @@ my-storefront/packages/
 | Step | | Who | Time |
 |---|---|---|---|
 {rows}
-**Before step 1:** [Before you start](/get-started/installation) (Node.js, Python, VS Code).
+**Before step 1:** [Install and create a project](/get-started/installation) (Node.js, Python, VS Code).
 
 :::info Preview
 Everything here runs with the preview tools. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
@@ -414,7 +414,7 @@ last valid page stays visible), warnings as a yellow box at the bottom left. Fix
 
 | Message | Meaning | Fix |
 |---|---|---|
-| `E_ENGINE_SETUP` | the preview engine found no Python 3.9 or later | install Python ([Before you start](/get-started/installation)) |
+| `E_ENGINE_SETUP` | the preview engine found no Python 3.9 or later | install Python ([Install and create a project](/get-started/installation)) |
 | `E_YAML_SYNTAX` | the file cannot be read: indentation or a duplicate key | two spaces per level; one key only once |
 | `E_REF_UNRESOLVED` | a name or path points nowhere: layout, composition, stylesheet, style variant | check the spelling; paths are relative to the package and case-sensitive |
 | `E_CSS_SCOPE_ROOT` | `:root`, `html` or `body` in a stylesheet | use `:scope` |
