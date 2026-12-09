@@ -8,3 +8,4 @@ docs/components/
 .DS_Store
 docs/_generated/
 website/static/downloads/
+/lib/
