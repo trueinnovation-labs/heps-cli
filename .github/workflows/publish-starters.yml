@@ -9,6 +9,7 @@
 # newest preview. Push one release tag at a time. A re-run of a published version only repairs the dist-tags, and only if
 # the published integrity equals this build. The full validation (`npm run verify`) must pass first,
 # and every dependency of the package must already be on the registry (publish starters before the CLI).
+# Only a tag on a commit that is already on main is published (checked first).
 # Actions are pinned to commit SHAs (the tag in the comment).
 name: publish-starters
 on:
@@ -26,6 +27,13 @@ jobs:
     environment: npm-publish
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0              # full history: the next step checks the tag commit against main
+          persist-credentials: false
+      - name: The tagged commit is on main
+        run: |
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "tag $GITHUB_REF_NAME points to $GITHUB_SHA, which is not on main — only commits merged into main are published"; exit 1; }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
