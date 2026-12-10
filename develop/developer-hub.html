@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Develop with a developer HUB | HEPS Prism</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Develop with a developer HUB | HEPS Prism"><meta data-rh="true" name="description" content="npm run dev shows your project offline, with sample data. A developer HUB shows the same project inside a real"><meta data-rh="true" property="og:description" content="npm run dev shows your project offline, with sample data. A developer HUB shows the same project inside a real"><link data-rh="true" rel="icon" href="/heps-cli/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub" hreflang="en"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Develop with a developer HUB","item":"https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub"}]}</script><link rel="stylesheet" href="/heps-cli/assets/css/styles.16314a99.css">
-<script src="/heps-cli/assets/js/runtime~main.8c759824.js" defer="defer"></script>
+<script src="/heps-cli/assets/js/runtime~main.1db354b9.js" defer="defer"></script>
 <script src="/heps-cli/assets/js/main.0f6d568c.js" defer="defer"></script>
 </head>
 <body>
@@ -68,9 +68,16 @@ others are still synced, and the command ends with exit code 1. Every package ca
 </ul>
 </li>
 <li class="">
-<p><strong>Change and sync again.</strong> The next sync replaces your packages&#x27; files. What was edited in Studio stays — as long
-as it still fits: if a change would break Studio content (for example a removed region that holds edited
-components), the sync refuses that package and names the reason; that package stays unchanged.</p>
+<p><strong>Change and sync again.</strong> The next sync replaces your packages&#x27; files. Studio keeps only the fields an editor
+actually changed: a text edited in Studio keeps the Studio value, every other field of the component shows your new
+YAML value after the sync. Pages published in Studio with a HUB from before this rule keep the Studio value for
+every field (they are kept as they are, not converted). A Studio editor that was already open during your sync
+cannot publish over your new values: its publish is refused with &quot;This page has changed since you opened the
+editor&quot;, nothing is written, and the editor&#x27;s input stays until it is reloaded. The same applies when another
+editor published the page in the meantime. If a change would break Studio content (for example a removed region
+that holds edited components), the sync refuses that package and names the reason; that package stays unchanged.
+Removing a component nobody edited or moved in Studio is accepted. On a page whose order was published in Studio
+with a HUB from before this rule, the removal is refused until the page is published in Studio again.</p>
 </li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_tleR" id="remove-a-project-from-the-hub">Remove a project from the HUB<a href="#remove-a-project-from-the-hub" class="hash-link" aria-label="Direct link to Remove a project from the HUB" title="Direct link to Remove a project from the HUB" translate="no">​</a></h2>
