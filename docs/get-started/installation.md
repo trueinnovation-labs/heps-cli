@@ -16,7 +16,7 @@ a project and records their exact versions in the project's `package-lock.json`.
 
 | Package | What it does | Version |
 |---|---|---|
-| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect` | `0.11.0-preview.2` |
+| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect`, `connect` and `sync` (developer HUB) | `0.11.0-preview.3` |
 | [`@trueinnovation/heps-starters`](https://www.npmjs.com/package/@trueinnovation/heps-starters) | the starters a new project begins with, and the component templates | `0.11.0-preview.1` |
 | [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.3` |
 
@@ -86,7 +86,7 @@ Next steps
   code .
   npm run dev
 
-Developer HUB: in the HUB folder run  npm run prism:sync -- /path/to/luma-test
+Developer HUB: heps connect <file>.heps-connection.json (from your HUB administrator), then heps sync
 ```
 
 The last line is for later: it is how a [developer HUB](/develop/developer-hub) picks up the project.

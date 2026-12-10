@@ -212,6 +212,13 @@ for (const f of walkAll(ex).filter((f) => /\.ya?ml$/.test(f))) for (const m of r
 step("examples: expression paths stay inside the public context", badPaths.length === 0, badPaths.length ? badPaths.join("; ") : "all =context.… paths are fields of the contract context types");
 rmSync(work, { recursive: true, force: true });
 
+// 3b · heps connect / heps sync against a stand-in HUB on 127.0.0.1 (messages, exit codes, what is stored and uploaded)
+{
+  const t = run("node", ["--test", join(root, "scripts/connect-sync.test.mjs")], { cwd: root });
+  const m = /# pass (\d+)[\s\S]*# fail (\d+)/.exec(t.stdout ?? "");
+  step("connect + sync: connection file, stored key, upload set, refusals and exit codes", t.status === 0, m ? `${m[1]} passed, ${m[2]} failed` : "see .verify/verify.log");
+}
+
 // 4 · search queries against the built local search index
 const queries = [
   ["story-teaser", "/components/templates/story-teaser"],

@@ -7,22 +7,51 @@ sidebar_position: 14.5
 # Develop with a developer HUB (preview)
 
 `npm run dev` shows your project offline, with sample data. A **developer HUB** shows the same project inside a real
-HUB: with Commerce products, Studio editing and the storefront. You sync the project by hand whenever you want to see
-the current state there. Nothing is uploaded and nothing is built: the HUB reads the files of your project folder.
+HUB: with Commerce products, Studio editing and the storefront. You connect your project once and then sync it by hand
+whenever you want to see the current state there. You need no HUB code: only your project and `heps`.
 
-| | Offline preview (`npm run dev`) | Developer HUB (manual sync) |
+| | Offline preview (`npm run dev`) | Developer HUB (`heps sync`) |
 |---|---|---|
-| updates | on every save | when you run the sync |
+| updates | on every save | when you run `heps sync` |
 | data | sample data, labelled stand-ins | real products, images and HUB components |
 | editing | your files | your files **and** Studio (texts, images, products, order) |
-| needs | Node.js, Python | a HUB running in developer mode on the same computer |
+| needs | Node.js, Python | a connection file from your HUB administrator |
 
 ## Before you begin
 
 - **A project** created with `npx @trueinnovation/heps-cli@preview create project …` ([Install and create a
   project](/get-started/installation)).
-- **A developer HUB:** a HUB in developer mode, running on the same computer as your project folder. Your HUB team sets
-  it up. Developer mode exists only for development: a HUB without it refuses every sync.
+- **A connection file** (`<name>.heps-connection.json`). Your HUB administrator creates it for you in the HUB
+  (Access → Users → your entry → Developer keys) and hands it over. It works **once, within 60 minutes**.
+- **A developer HUB:** a HUB in developer mode. In this preview it runs on the same computer as your project
+  (`http://localhost:3001`); `heps` accepts plain `http://` only for such a local HUB, every other HUB needs `https://`.
+  `heps` never follows a redirect to another address.
+
+## Connect your project (once)
+
+In your project folder:
+
+```bash
+npx heps connect ~/Downloads/luma-development.heps-connection.json
+```
+
+```text
+Target HUB: http://localhost:3001 (development)
+✓ Connected "Luma development" to http://localhost:3001 (development) as Dana Developer.
+  Developer access valid until 1/9/2027, 10:04 AM.
+  Connection saved in .heps/connection.json (no secret — safe to commit).
+  Your developer key is stored for you only in ~/Library/Application Support/heps/credentials.json.
+  The connection file … is used up; you can delete it.
+
+Next:  heps sync
+```
+
+- `heps connect` trades the one-time key in the file for your **developer key**. The developer key lasts at most 30
+  days and never longer than your HUB access; it is not renewed automatically — ask for a new connection file.
+- The developer key is stored **for you only** in your user configuration (`~/Library/Application Support/heps/` on
+  macOS, `%APPDATA%\heps\` on Windows, `~/.config/heps/` on Linux), readable only by your user. It is never written
+  into the project, never printed and never logged.
+- The project gets `.heps/connection.json` with the HUB address and the connection id — no secret.
 
 ## The loop
 
@@ -31,21 +60,23 @@ flowchart TD
  accTitle: Diagram — Develop with a developer HUB
  A[Edit YAML or CSS] --> B[npm run dev and npm run check]
  B -->|diagnostic| A
- B -->|clean| C[Sync: npm run prism:sync in the HUB folder]
+ B -->|clean| C[heps sync]
  C --> D[Studio → Developer: test on the home page, edit in Studio]
  D --> A
 ```
 
 1. **Develop offline** as usual: `npm run dev` and `npm run check` in your project.
-2. **Sync** — in a terminal in the **HUB folder** (not in your project):
+2. **Sync** — in your project folder:
 
    ```bash
-   npm run prism:sync -- /path/to/luma-test
+   npm run sync        # projects created with the current CLI; otherwise: npx heps sync
    ```
 
-   The command prints one line per package and ends with the address of the Developer view, for example:
+   `heps sync` shows the target HUB, uploads your `packages/` folder (without dot files and `node_modules`), and the
+   HUB validates and installs it. It prints one line per package and ends with the address of the Developer view:
 
    ```text
+   Target HUB: http://localhost:3001 (development)
    installed  acme.reviews 2.0.0-dev
    installed  luma.design 2.0.0-dev
    installed  luma.layouts 2.0.0-dev
@@ -53,12 +84,12 @@ flowchart TD
      problem  component luma.storefront:luma-topbar skipped — input "links": a list of object is not supported yet (only a list of Product)
      note     context.selectedProducts → no products (choose them in Studio)
 
-   Developer: http://localhost:3001/hub/studio/developer
+   38 files synced in 0.4 s.  Open: http://localhost:3001/hub/studio/developer
    ```
 
    `installed` the first time, `updated` after that. The sync works package by package: if one package is refused, the
-   others are still synced, and the command ends with exit code 1. Every package carries the version of its `package.yaml` with
-   `-dev` (`2.0.0-dev`): a development version that each sync replaces.
+   others are still synced, and the command ends with exit code 1. Every package carries the version of its
+   `package.yaml` with `-dev` (`2.0.0-dev`): a development version that each sync replaces.
 3. **Open Studio → Developer** (the address above). Your project is one card:
    - **Test on home page** shows your home template on the storefront's home page. Only then does
      **Edit in Studio** appear, where editors' tools work on your components: texts, images, products, order.
@@ -90,8 +121,17 @@ its packages, or one of its components used on another page.
 | `refused …` with a list of codes (for example `MISSING_BASE_PACKAGE`) | the package is not valid for the HUB, for example an extension whose base package is not in the project | fix the named files, run `npm run check`, sync again |
 | `refused … another installed package already provides this page type` | another package already provides this page | remove that package or use another HUB |
 | `refused … Studio changes or Experience overrides would break` | the change does not fit content edited in Studio | keep the region or slot, or undo those Studio changes first |
-| `this HUB is not in developer mode` | the HUB refuses syncs | ask your HUB team for a developer HUB |
-| `refused <package>: <status>` (other statuses) | the HUB could not check or apply the package | sync again; if it stays, ask your HUB team |
+| `E_INVALID Package validation failed` (exit 1) | the HUB could not read the project; the findings follow | fix the named files, sync again |
+| `E_NOT_CONNECTED Connect your project to a HUB first.` (exit 3) | no `.heps/connection.json`, or no developer key for it on this computer | `heps connect <file>` |
+| `E_ACCESS_EXPIRED Development access expired.` (exit 3) | the developer key (or the connection file) has expired | ask your HUB administrator for a new connection file |
+| `E_ACCESS_REVOKED Development access has been revoked.` (exit 3) | your HUB administrator revoked the key | ask your HUB administrator |
+| `E_AUTH …` (exit 3) | the HUB refused the key, the connection file was already used, or your HUB access is not active | ask your HUB administrator |
+| `E_SYNC_DISABLED Development synchronisation is disabled.` (exit 3) | the HUB is not in developer mode | ask your HUB team for a developer HUB |
+| `E_UNREACHABLE HUB is currently unreachable.` (exit 5) | the HUB does not answer | start the HUB or check the address in `.heps/connection.json` |
+| `E_TOO_LARGE` (exit 1) | the project is larger than 500 files or 10 MB in `packages/` | remove unused files |
+| `E_CREDENTIALS` (exit 2) | your stored credentials file cannot be read; `heps` does not overwrite it | move the file away, ask for a new connection file, connect again |
+| `E_HUB_ERROR` (exit 5) | the address answered with a redirect or not like a developer HUB | check the address with your HUB administrator |
+| `E_INSECURE_TARGET` (exit 2) | the HUB address is not `https://` (and not a HUB on this computer) | ask your HUB administrator for an `https://` connection |
 
 ## Current limits
 
@@ -105,5 +145,7 @@ The developer HUB is a preview; `npm run check` checks more than the HUB applies
 - **No automatic sync** and no version history for development packages: run the sync after each change you want to
   see; the previous state is not kept.
 - One developer per HUB: development packages are shared by everyone who uses that HUB.
+- **Size:** at most 500 files and 10 MB in `packages/`.
+- **One local HUB:** in this preview the developer HUB runs on your computer; shared developer HUBs come later.
 
 Release delivery stays the [Marketplace upload](/develop/check-build-deliver#deliver) of `npm run build`.
