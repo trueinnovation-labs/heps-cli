@@ -6,7 +6,7 @@
 //   - the connection — identifiers only, no secret — in the project: `.heps/connection.json`.
 // `heps sync` uploads the project's packages/ folder to that HUB, which validates and installs them as development
 // packages. No HUB repository is needed.
-import { chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { EXIT, emitError, paint } from "./out.js";
@@ -37,13 +37,23 @@ export function configDir() {
 }
 const credentialsFile = () => join(configDir(), "credentials.json");
 
+/** null = absent; "unreadable" = present but not a credentials file (never silently replaced: it may hold other keys). */
 function readCredentials() {
-  try { return JSON.parse(readFileSync(credentialsFile(), "utf8")); } catch { return { version: 1, connections: {} }; }
+  const file = credentialsFile();
+  if (!existsSync(file)) return null;
+  try {
+    if (lstatSync(file).isSymbolicLink()) return "unreadable";
+    const data = JSON.parse(readFileSync(file, "utf8"));
+    return data && typeof data === "object" && data.connections && typeof data.connections === "object" ? data : "unreadable";
+  } catch { return "unreadable"; }
 }
+/** Folder 0700, file 0600, written to a temporary file first and renamed into place (never a window with wider rights). */
 function writeCredentials(data) {
   mkdirSync(configDir(), { recursive: true, mode: 0o700 });
-  writeFileSync(credentialsFile(), `${JSON.stringify(data, null, 2)}\n`, { mode: 0o600 });
-  chmodSync(credentialsFile(), 0o600);   // also when the file already existed with wider permissions
+  chmodSync(configDir(), 0o700);
+  const tmp = join(configDir(), `.credentials.${process.pid}.tmp`);
+  writeFileSync(tmp, `${JSON.stringify(data, null, 2)}\n`, { mode: 0o600, flag: "wx" });
+  renameSync(tmp, credentialsFile());
 }
 
 // ─── target checks ────────────────────────────────────────────────────────────
@@ -73,7 +83,8 @@ function projectDir(json) {
 /** fetch with a clear "unreachable" outcome instead of a stack trace. */
 async function request(url, init) {
   try {
-    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
+    // Redirects are never followed: the project and the key go to the HUB address of the connection, nowhere else.
+    const res = await fetch(url, { ...init, redirect: "manual", signal: AbortSignal.timeout(60_000) });
     let body = null;
     try { body = await res.json(); } catch { /* not JSON */ }
     return { res, body };
@@ -86,6 +97,9 @@ async function request(url, init) {
 function refusal(json, res, body, hub) {
   const code = body?.error?.code;
   const extra = hub ? { hub } : {};
+  if (res.status >= 300 && res.status < 400) {
+    return emitError(json, "E_HUB_ERROR", "The HUB address answered with a redirect; heps does not follow redirects. Check the address in the connection.", EXIT.unreachable, extra);
+  }
   if (res.status === 404 && code === "sync-disabled") return emitError(json, "E_SYNC_DISABLED", MESSAGES.disabled, EXIT.auth, extra);
   if (code === "expired") return emitError(json, "E_ACCESS_EXPIRED", MESSAGES.expired, EXIT.auth, extra);
   if (code === "revoked") return emitError(json, "E_ACCESS_REVOKED", MESSAGES.revoked, EXIT.auth, extra);
@@ -132,9 +146,16 @@ export async function connect(values, positionals) {
   });
   if (!res) return emitError(json, "E_UNREACHABLE", MESSAGES.unreachable, EXIT.unreachable, { hub });
   if (!res.ok || !body?.ok) return refusal(json, res, body, hub);
+  if (typeof body.connectionId !== "string" || typeof body.developerKey?.key !== "string" || typeof body.developerKey?.expiresAt !== "string") {
+    return emitError(json, "E_HUB_ERROR", "The HUB answered in an unexpected form. Is this a developer HUB?", EXIT.unreachable, { hub });
+  }
 
   const hubInfo = { url: hub.url, environment: String(body.hub?.environment ?? hub.environment) };
-  const creds = readCredentials();
+  const existing = readCredentials();
+  if (existing === "unreadable") {
+    return emitError(json, "E_CREDENTIALS", `${credentialsFile()} is not readable as a heps credentials file; nothing was changed. Move it away and run heps connect again (the activation key is used — ask for a new connection file).`, EXIT.usage, { hub });
+  }
+  const creds = existing ?? { version: 1, connections: {} };
   creds.version = 1;
   creds.connections = { ...(creds.connections ?? {}), [body.connectionId]: {
     hub: hubInfo.url, name: body.name, key: body.developerKey.key, expiresAt: body.developerKey.expiresAt,
@@ -199,7 +220,9 @@ export async function sync(values) {
   const checked = checkHubUrl(conn?.hub?.url ?? "");
   if (!checked.ok) return emitError(json, "E_INSECURE_TARGET", checked.message, EXIT.usage);
   const hub = { url: checked.url, environment: String(conn.hub.environment ?? "unknown") };
-  const cred = readCredentials().connections?.[conn.connectionId];
+  const stored = readCredentials();
+  if (stored === "unreadable") return emitError(json, "E_CREDENTIALS", `${credentialsFile()} is not readable as a heps credentials file.`, EXIT.usage);
+  const cred = stored?.connections?.[conn.connectionId];
   if (!cred?.key || cred.hub !== hub.url) return emitError(json, "E_NOT_CONNECTED", MESSAGES.notConnected, EXIT.auth, { hub });
   if (!json) console.error(`Target HUB: ${target(hub)}`);
   if (Date.parse(cred.expiresAt) <= Date.now()) return emitError(json, "E_ACCESS_EXPIRED", MESSAGES.expired, EXIT.auth, { hub });
@@ -224,7 +247,7 @@ export async function sync(values) {
     }
     return EXIT.invalid;
   }
-  if (!res.ok || !body?.packages) return refusal(json, res, body, hub);
+  if (!res.ok || !Array.isArray(body?.packages)) return refusal(json, res, body, hub);
 
   const seconds = ((Date.now() - t0) / 1000).toFixed(1);
   if (json) {

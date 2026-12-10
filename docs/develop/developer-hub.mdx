@@ -24,7 +24,8 @@ whenever you want to see the current state there. You need no HUB code: only you
 - **A connection file** (`<name>.heps-connection.json`). Your HUB administrator creates it for you in the HUB
   (Access → Users → your entry → Developer keys) and hands it over. It works **once, within 60 minutes**.
 - **A developer HUB:** a HUB in developer mode. In this preview it runs on the same computer as your project
-  (`http://127.0.0.1:3001`); `heps` accepts plain `http://` only for such a local HUB, every other HUB needs `https://`.
+  (`http://localhost:3001`); `heps` accepts plain `http://` only for such a local HUB, every other HUB needs `https://`.
+  `heps` never follows a redirect to another address.
 
 ## Connect your project (once)
 
@@ -35,8 +36,8 @@ npx heps connect ~/Downloads/luma-development.heps-connection.json
 ```
 
 ```text
-Target HUB: http://127.0.0.1:3001 (development)
-✓ Connected "Luma development" to http://127.0.0.1:3001 (development) as Dana Developer.
+Target HUB: http://localhost:3001 (development)
+✓ Connected "Luma development" to http://localhost:3001 (development) as Dana Developer.
   Developer access valid until 1/9/2027, 10:04 AM.
   Connection saved in .heps/connection.json (no secret — safe to commit).
   Your developer key is stored for you only in ~/Library/Application Support/heps/credentials.json.
@@ -75,7 +76,7 @@ flowchart TD
    HUB validates and installs it. It prints one line per package and ends with the address of the Developer view:
 
    ```text
-   Target HUB: http://127.0.0.1:3001 (development)
+   Target HUB: http://localhost:3001 (development)
    installed  acme.reviews 2.0.0-dev
    installed  luma.design 2.0.0-dev
    installed  luma.layouts 2.0.0-dev
@@ -128,6 +129,8 @@ its packages, or one of its components used on another page.
 | `E_SYNC_DISABLED Development synchronisation is disabled.` (exit 3) | the HUB is not in developer mode | ask your HUB team for a developer HUB |
 | `E_UNREACHABLE HUB is currently unreachable.` (exit 5) | the HUB does not answer | start the HUB or check the address in `.heps/connection.json` |
 | `E_TOO_LARGE` (exit 1) | the project is larger than 500 files or 10 MB in `packages/` | remove unused files |
+| `E_CREDENTIALS` (exit 2) | your stored credentials file cannot be read; `heps` does not overwrite it | move the file away, ask for a new connection file, connect again |
+| `E_HUB_ERROR` (exit 5) | the address answered with a redirect or not like a developer HUB | check the address with your HUB administrator |
 | `E_INSECURE_TARGET` (exit 2) | the HUB address is not `https://` (and not a HUB on this computer) | ask your HUB administrator for an `https://` connection |
 
 ## Current limits

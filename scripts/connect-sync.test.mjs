@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -20,6 +20,8 @@ const server = createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
   const body = Buffer.concat(chunks);
   if (hub.mode === "disabled") return json(res, 404, { ok: false, error: { code: "sync-disabled", message: "x" } });
+  if (hub.mode === "redirect") { res.writeHead(307, { location: "http://127.0.0.1:9/elsewhere" }); return res.end(); }
+  if (hub.mode === "odd") return json(res, 200, { ok: true });
   if (req.url === "/api/hub/developer-connection/activate") {
     const input = JSON.parse(body.toString());
     if (input.token !== TOKEN) return json(res, 401, { ok: false, error: { code: "invalid", message: "The developer key is not valid for this HUB." } });
@@ -133,3 +135,34 @@ test("sync: project over the limit is refused before upload (exit 1)", async () 
   const code = await new Promise((r) => p.on("close", r));
   assert.equal(code, 1);
 });
+
+test("connect hardening: no redirects, unexpected answers and unreadable credentials are refused; wide rights are tightened", async () => {
+  const p2 = join(work, "p2"); cpSync(join(project, "packages"), join(p2, "packages"), { recursive: true });
+  const cfg = join(work, "cfg2");
+  const run = (...args) => new Promise((resolve) => {
+    const p = spawn(process.execPath, [CLI, ...args], { cwd: p2, env: { ...process.env, HEPS_CONFIG_DIR: cfg, NO_COLOR: "1" } });
+    let out = ""; p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (out += d));
+    p.on("close", (code) => resolve({ code, out }));
+  });
+  hub.activations = 0;
+  hub.mode = "redirect";
+  let r = await run("connect", connectionFile());
+  assert.equal(r.code, 5, r.out); assert.match(r.out, /does not follow redirects/);
+  hub.mode = "odd";
+  r = await run("connect", connectionFile());
+  assert.equal(r.code, 5, r.out); assert.match(r.out, /unexpected form/); assert.doesNotMatch(r.out, /\n\s+at /);
+  hub.mode = "ok";
+  mkdirSync(cfg, { recursive: true }); writeFileSync(join(cfg, "credentials.json"), "{ not json");
+  r = await run("connect", connectionFile());
+  assert.equal(r.code, 2, r.out); assert.match(r.out, /E_CREDENTIALS/);
+  assert.equal(readFileSync(join(cfg, "credentials.json"), "utf8"), "{ not json");   // never overwritten
+  writeFileSync(join(cfg, "credentials.json"), JSON.stringify({ version: 1, connections: { other: { hub: "x", key: "k" } } }));
+  chmodSync(join(cfg, "credentials.json"), 0o644); chmodSync(cfg, 0o755);
+  hub.activations = 0;
+  r = await run("connect", connectionFile());
+  assert.equal(r.code, 0, r.out);
+  assert.equal(statSync(join(cfg, "credentials.json")).mode & 0o777, 0o600);
+  assert.equal(statSync(cfg).mode & 0o777, 0o700);
+  assert.ok(JSON.parse(readFileSync(join(cfg, "credentials.json"), "utf8")).connections.other, "other connections are kept");
+});
+
