@@ -99,9 +99,13 @@ flowchart TD
    - **Pages** lists the pages the HUB shows; **Reset** puts the HUB's default home page back.
    - **Components** link to Studio → Components.
    - **Sync problems** (collapsed) lists what the last sync could not apply.
-4. **Change and sync again.** The next sync replaces your packages' files. What was edited in Studio stays — as long
-   as it still fits: if a change would break Studio content (for example a removed region that holds edited
-   components), the sync refuses that package and names the reason; that package stays unchanged.
+4. **Change and sync again.** The next sync replaces your packages' files. Studio keeps only the fields an editor
+   actually changed: a text edited in Studio keeps the Studio value, every other field of the component shows your new
+   YAML value after the sync. Two exceptions keep the Studio value for every field of a component: pages published in
+   Studio with a HUB from before this rule (they are kept as they are, not converted), and a Studio editor that was
+   already open during your sync and is published afterwards — reload the editor after a sync. If a change would break
+   Studio content (for example a removed region that holds edited components), the sync refuses that package and names
+   the reason; that package stays unchanged.
 
 ## Remove a project from the HUB
 
