@@ -107,6 +107,8 @@ flowchart TD
    editor", nothing is written, and the editor's input stays until it is reloaded. The same applies when another
    editor published the page in the meantime. If a change would break Studio content (for example a removed region
    that holds edited components), the sync refuses that package and names the reason; that package stays unchanged.
+   Removing a component nobody edited or moved in Studio is accepted. On a page whose order was published in Studio
+   with a HUB from before this rule, the removal is refused until the page is published in Studio again.
 
 ## Remove a project from the HUB
 
