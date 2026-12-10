@@ -20,7 +20,9 @@ whenever you want to see the current state there. You need no HUB code: only you
 ## Before you begin
 
 - **A project** created with `npx @trueinnovation/heps-cli@preview create project …` ([Install and create a
-  project](/get-started/installation)).
+  project](/get-started/installation)), with `@trueinnovation/heps-cli` **0.11.0-preview.3 or newer** —
+  `heps connect` and `heps sync` are new in that version. Check with `npx heps --version`; in an existing project run
+  `npm update @trueinnovation/heps-cli` first.
 - **A connection file** (`<name>.heps-connection.json`). Your HUB administrator creates it for you in the HUB
   (Access → Users → your entry → Developer keys) and hands it over. It works **once, within 60 minutes**.
 - **A developer HUB:** a HUB in developer mode. In this preview it runs on the same computer as your project
@@ -122,6 +124,7 @@ its packages, or one of its components used on another page.
 | `refused … another installed package already provides this page type` | another package already provides this page | remove that package or use another HUB |
 | `refused … Studio changes or Experience overrides would break` | the change does not fit content edited in Studio | keep the region or slot, or undo those Studio changes first |
 | `E_INVALID Package validation failed` (exit 1) | the HUB could not read the project; the findings follow | fix the named files, sync again |
+| `E_INPUT_INVALID unknown command "connect …"` (or `"sync"`) | the project still uses an older `heps-cli` | `npm update @trueinnovation/heps-cli`, then check `npx heps --version` |
 | `E_NOT_CONNECTED Connect your project to a HUB first.` (exit 3) | no `.heps/connection.json`, or no developer key for it on this computer | `heps connect <file>` |
 | `E_ACCESS_EXPIRED Development access expired.` (exit 3) | the developer key (or the connection file) has expired | ask your HUB administrator for a new connection file |
 | `E_ACCESS_REVOKED Development access has been revoked.` (exit 3) | your HUB administrator revoked the key | ask your HUB administrator |
