@@ -9,6 +9,7 @@
   disabled, unreachable, validation failed); at most 500 files / 10 MB.
 - *Develop with a developer HUB*, CLI reference, workflow, installation page, npm README and the hint after
   `heps create project` describe the new flow instead of the HUB-side sync command.
+- New projects get the npm script `sync` (`npm run sync`).
 - `npm run verify` runs the connect/sync tests against a stand-in HUB on 127.0.0.1.
 
 ## @trueinnovation/heps-cli 0.11.0-preview.2

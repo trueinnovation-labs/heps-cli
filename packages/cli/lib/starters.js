@@ -52,7 +52,7 @@ function projectFiles(name, versions) {
   return {
     "package.json": JSON.stringify({
       name, private: true, type: "module",
-      scripts: { dev: "heps dev", check: "heps check", build: "heps build" },
+      scripts: { dev: "heps dev", check: "heps check", build: "heps build", sync: "heps sync" },
       // only the CLI, from the npm registry; it depends on @trueinnovation/heps-core and @trueinnovation/heps-starters,
       // which npm resolves itself; the lockfile pins all three
       devDependencies: { "@trueinnovation/heps-cli": `^${versions.cli}` },

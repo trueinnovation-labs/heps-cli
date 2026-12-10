@@ -11,7 +11,7 @@ sidebar_position: 1
 |---|---|---|
 | before a project exists | `npx @trueinnovation/heps-cli@preview create project` | downloads the current CLI once and creates the project |
 | inside a project | `npx heps <command>` | runs the project's own CLI from `node_modules` (the version pinned in `package-lock.json`) |
-| inside a project, daily | `npm run dev` · `npm run check` · `npm run build` | npm scripts that call `heps dev`, `heps check`, `heps build` |
+| inside a project, daily | `npm run dev` · `npm run check` · `npm run build` · `npm run sync` | npm scripts that call `heps dev`, `heps check`, `heps build`, `heps sync` (projects created from now on; otherwise `npx heps sync`) |
 | CI and AI agents | any of the above with `--yes --json` | no questions, machine-readable output |
 
 The documentation writes `heps <command>` for short; type `npx heps <command>` inside a project.
