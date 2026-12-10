@@ -86,7 +86,7 @@ Next steps
   code .
   npm run dev
 
-Developer HUB: in the HUB folder run  npm run prism:sync -- /path/to/luma-test
+Developer HUB: heps connect <file>.heps-connection.json (from your HUB administrator), then heps sync
 ```
 
 The last line is for later: it is how a [developer HUB](/develop/developer-hub) picks up the project.

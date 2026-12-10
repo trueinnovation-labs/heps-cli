@@ -27,6 +27,8 @@ The documentation writes `heps <command>` for short; type `npx heps <command>` i
 | `heps check` | validation, offline and deterministic | local | `--json` | ✓ (Python 3.9+) |
 | `heps build` | the package artifacts, the bundle and `heps.lock` (runs `check` first) | local | `--out` (default `dist`) | ✓ (Python 3.9+) |
 | `heps inspect [<id>]` | components, parts, variants, tokens, settings from `.heps/catalog.json` | local; later `--refresh --target <env>` | `--json` | ✓ |
+| `heps connect <file>` | connect the project to a developer HUB with the connection file from your HUB administrator (once) | connected | `--json` | ✓ |
+| `heps sync` | upload `packages/` to the connected developer HUB; the HUB validates and installs the development packages | connected | `--json` | ✓ |
 | `heps auth login\|logout` | connect to an authorized HUB environment | connected (later) | `--target` | later |
 | `heps package install\|activate\|deactivate\|uninstall\|status` | lifecycle through the one HUB installer | connected (later) | `--target`, `--dry-run`, `--allow-live`, `--yes`, `--json` | later |
 
@@ -48,7 +50,7 @@ never a default target. No secrets in output.
 | 130 | cancelled |
 
 :::info Preview
-Built: `create`, `check`, `dev`, `build` and `inspect` (`check`, `dev` and `build` need Python 3.9 or later). The connected commands (`auth`,
-`package …`, `dev --target`) answer `E_NOT_AVAILABLE` (exit 2); until then packages are installed through the Marketplace upload. While you develop, a developer HUB syncs the project
-folder by hand — a command of the HUB, not of `heps` ([Develop with a developer HUB](/develop/developer-hub)).
+Built: `create`, `check`, `dev`, `build`, `inspect`, `connect` and `sync` (`check`, `dev` and `build` need Python 3.9 or later). The connected commands (`auth`,
+`package …`, `dev --target`) answer `E_NOT_AVAILABLE` (exit 2); until then packages are installed through the Marketplace upload. While you develop, `heps connect` and `heps sync`
+bring the project into a developer HUB ([Develop with a developer HUB](/develop/developer-hub)).
 :::

@@ -5,6 +5,7 @@ import { createProject, CREATE_OPTIONS, STARTER_INFO } from "./create.js";
 import { EXIT, emitError } from "./out.js";
 import { check, dev, build } from "./dev.js";
 import { createComponent, createPackage, inspect, COMPONENT_OPTIONS, PACKAGE_OPTIONS } from "./component.js";
+import { connect, sync, CONNECT_OPTIONS, SYNC_OPTIONS } from "./connect.js";
 
 import { readFileSync } from "node:fs";
 const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;   // preview version (x.y.z-preview.N)
@@ -16,10 +17,14 @@ const COMMANDS = {
   "check": { summary: "Validate the package", run: check, options: {} },
   "build": { summary: "Build the package ZIP", run: build, options: { out: { type: "string", description: "output folder (default dist)" } } },
   "inspect": { summary: "Look up core components and capabilities", run: inspect, options: {} },
+  "connect": { summary: "Connect the project to a HUB (connection file from your HUB administrator)", run: connect, options: CONNECT_OPTIONS },
+  "sync": { summary: "Upload the project's packages to the connected HUB as development packages", run: sync, options: SYNC_OPTIONS },
 };
 const DEFERRED = ["auth login", "auth logout", "package install", "package activate", "package deactivate", "package uninstall", "package status", "inspect --refresh", "dev --target"];
 const ERRORS = {
   "create project": ["E_INPUT_MISSING", "E_INPUT_INVALID", "E_TARGET_EXISTS", "E_CONTRACT_UNSUPPORTED", "E_INSTALL_FAILED", "E_CANCELLED"],
+  "connect": ["E_INPUT_MISSING", "E_INPUT_INVALID", "E_NO_PROJECT", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED"],
+  "sync": ["E_NO_PROJECT", "E_NOT_CONNECTED", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED", "E_TOO_LARGE", "E_INVALID", "E_CONFLICT"],
 };
 
 function helpJson(prefix) {
@@ -28,7 +33,7 @@ function helpJson(prefix) {
     tool: "heps", version: VERSION, prototype: true,
     commands: cmds.map(([name, c]) => ({
       name, summary: c.summary, available: !!c.run,
-      arguments: name === "create package" ? [{ name: "<id>", required: true, description: "package id, e.g. my.design (lowercase, dots allowed; the part before the first dot is the CSS namespace)" }] : name === "create project" ? [{ name: "<name>", required: false, description: "project name (lowercase letters, digits, hyphens) or `.` for the current empty folder; asked interactively, required without a terminal unless --yes in an empty folder" }] : undefined,
+      arguments: name === "connect" ? [{ name: "<file>", required: true, description: "the connection file (*.heps-connection.json) your HUB administrator gave you" }] : name === "create package" ? [{ name: "<id>", required: true, description: "package id, e.g. my.design (lowercase, dots allowed; the part before the first dot is the CSS namespace)" }] : name === "create project" ? [{ name: "<name>", required: false, description: "project name (lowercase letters, digits, hyphens) or `.` for the current empty folder; asked interactively, required without a terminal unless --yes in an empty folder" }] : undefined,
       options: c.options ? [...Object.entries(c.options).map(([k, o]) => ({ name: `--${k}`, type: o.type, default: o.default, description: o.description, values: o.values })),
         { name: "--json", type: "boolean", description: "machine-readable result on stdout; never asks questions" }] : undefined,
       errors: ERRORS[name],
@@ -44,7 +49,7 @@ function helpText(prefix) {
   const lines = [`heps ${VERSION}  (preview)`, "", "Usage: heps <command> [options]", ""];
   for (const [n, c] of Object.entries(COMMANDS)) {
     if (prefix && !n.startsWith(prefix)) continue;
-    lines.push(`  heps ${(n === "create project" ? n + " [<name>]" : n).padEnd(26)} ${c.summary}${c.run ? "" : "   (not built in this preview yet)"}`);
+    lines.push(`  heps ${(n === "create project" ? n + " [<name>]" : n === "connect" ? n + " <file>" : n).padEnd(26)} ${c.summary}${c.run ? "" : "   (not built in this preview yet)"}`);
     if (c.options && prefix) for (const [k, o] of Object.entries(c.options)) lines.push(`      --${k.padEnd(12)} ${o.description}${o.default !== undefined ? ` (default: ${o.default})` : ""}`);
   }
   if (!prefix) lines.push("", `  Later: heps auth …, heps package …`);

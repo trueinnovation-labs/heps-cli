@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+- New commands `heps connect <file>` and `heps sync`: connect a project once to a developer HUB with the connection
+  file from your HUB administrator, then upload `packages/` with `heps sync`; the HUB validates and installs the
+  development packages. No HUB code needed. The developer key is stored for your user only (user configuration,
+  file mode 600), never in the project; `.heps/connection.json` holds the HUB address and connection id only. HTTPS is
+  required except for a HUB on the same computer. Clear messages and exit codes (not connected, expired, revoked,
+  disabled, unreachable, validation failed); at most 500 files / 10 MB.
+- *Develop with a developer HUB*, CLI reference, workflow, installation page, npm README and the hint after
+  `heps create project` describe the new flow instead of the HUB-side sync command.
+- `npm run verify` runs the connect/sync tests against a stand-in HUB on 127.0.0.1.
+
 ## @trueinnovation/heps-cli 0.11.0-preview.2
 - Docs: new page *Develop with a developer HUB* — the manual sync of a project folder into a HUB running in developer
   mode on the same computer (`npm run prism:sync -- <project folder>` in the HUB folder), Studio → Developer (test on

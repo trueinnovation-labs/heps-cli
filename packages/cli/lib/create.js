@@ -213,9 +213,8 @@ export async function createProject(values, positionals) {
   else {
     const next = result.next.map((s) => `  ${s}`).join("\n");
     const upd = updates.length ? `\n\nUpdate available\n${updates.map((u) => `  ${u.package.padEnd(16)} ${u.from} → ${u.to}`).join("\n")}\n  ${paint("2", "Updates never change existing projects. A new starter version is the starting point for new projects.")}` : "";
-    // Text only (the JSON `next` is unchanged): how a developer HUB on this computer picks the project up — the sync is a
-    // command of the HUB, not of heps (docs: Develop with a developer HUB).
-    const hub = `\n\n${paint("2", `Developer HUB: in the HUB folder run  npm run prism:sync -- ${/\s/.test(result.path) ? `"${result.path}"` : result.path}`)}`;
+    // Text only (the JSON `next` is unchanged): how the project reaches a developer HUB (docs: Develop with a developer HUB).
+    const hub = `\n\n${paint("2", "Developer HUB: heps connect <file>.heps-connection.json (from your HUB administrator), then heps sync")}`;
     const lines = `${name} is ready  ·  ${result.files} files  ·  ${starter.label} · ${template.label}${pages.length ? ` (${pages.map(pageLabel).join(", ")})` : ""}  ·  ${((result.durationMs.total - result.durationMs.questions) / 1000).toFixed(1)} s tool time${result.durationMs.questions ? ` (+ ${(result.durationMs.questions / 1000).toFixed(0)} s your answers)` : ""}\n\nNext steps\n${next}${hub}${upd}`;
     if (interactive) p.outro(lines); else console.log(lines);
   }
