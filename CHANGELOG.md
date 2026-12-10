@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## @trueinnovation/heps-cli 0.11.0-preview.3
 - New commands `heps connect <file>` and `heps sync`: connect a project once to a developer HUB with the connection
   file from your HUB administrator, then upload `packages/` with `heps sync`; the HUB validates and installs the
   development packages. No HUB code needed. The developer key is stored for your user only (user configuration,
@@ -11,6 +11,7 @@
   `heps create project` describe the new flow instead of the HUB-side sync command.
 - New projects get the npm script `sync` (`npm run sync`).
 - `npm run verify` runs the connect/sync tests against a stand-in HUB on 127.0.0.1.
+- `@trueinnovation/heps-starters` stays 0.11.0-preview.1, `@trueinnovation/heps-core` stays 0.10.0-preview.3.
 
 ## @trueinnovation/heps-cli 0.11.0-preview.2
 - Docs: new page *Develop with a developer HUB* — the manual sync of a project folder into a HUB running in developer
