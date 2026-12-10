@@ -17,7 +17,7 @@
     "verify": "node scripts/verify.mjs",
     "heps": "node packages/cli/bin/heps.js",
     "docs:build:pages": "HEPS_SITE_URL=https://trueinnovation-labs.github.io HEPS_BASE_URL=/heps-cli/ npm run build -w website",
-    "docs:deploy": "HEPS_SITE_URL=https://trueinnovation-labs.github.io HEPS_BASE_URL=/heps-cli/ USE_SSH=true npm run deploy -w website"
+    "docs:deploy": "node scripts/docs-deploy.mjs"
   },
   "dependencies": {
     "@trueinnovation/heps-core": "0.10.0-preview.3"
