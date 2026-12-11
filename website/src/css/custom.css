@@ -114,7 +114,7 @@ figure.prism-figure figcaption { font-size: .82rem; color: var(--hub-muted-foreg
 .cx-status { font-size: .72rem; color: var(--hub-muted-foreground); border-top: 1px dashed var(--hub-border); padding-top: .3rem; }
 .cx-chips { flex-wrap: wrap; }
 
-/* Project preview (PROTOTYPE, PD-1): your own components through the local npm run dev */
+/* Project preview (PROTOTYPE): your own components through the local npm run dev */
 .pp-proto { border: 1px solid var(--hub-border); background: var(--ifm-color-warning-contrast-background); padding: .6rem .8rem; }
 .pp-error { color: var(--ifm-color-danger-dark); }
 .pp-grid { display: grid; grid-template-columns: minmax(16rem, 22rem) 1fr; gap: 1rem; align-items: start; }

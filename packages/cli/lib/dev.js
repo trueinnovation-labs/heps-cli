@@ -83,7 +83,7 @@ const LIVE = `(() => {
   es.addEventListener("status", (e) => show(JSON.parse(e.data)));
 })();`;
 
-// Interactive component preview (PROTOTYPE; #488 PD-1 developer website, #489 item 12 editor click-dummy). One engine
+// Interactive component preview (PROTOTYPE: the developer website preview and the editor click-dummy). One engine
 // render path (heps-core engine.component) and one description (engine.interface); nothing here renders by itself.
 // Reachable only on 127.0.0.1; the JSON description is shared with a local website (localhost / 127.0.0.1 origins only).
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
