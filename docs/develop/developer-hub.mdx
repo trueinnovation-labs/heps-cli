@@ -82,7 +82,7 @@ flowchart TD
    installed  acme.reviews 2.0.0-dev
    installed  luma.design 2.0.0-dev
    installed  luma.layouts 2.0.0-dev
-   installed  luma.storefront 2.0.0-dev  (pages: luma.storefront--home, luma.storefront--category--jackets-v2)
+   installed  luma.storefront 2.0.0-dev  (pages: luma.storefront--home, luma.storefront--category--category, luma.storefront--category--jackets-v2)
      problem  component luma.storefront:luma-topbar skipped — input "links": a list of object is not supported yet (only a list of Product)
      note     context.selectedProducts → no products (choose them in Studio)
      note     luma.storefront/compositions.yaml jackets-v2.filters.jackets-filters: listing.controls renders in region "listing" with the product list — …; region "filters" stays empty
@@ -128,8 +128,9 @@ Studio does not offer it. Assigning a design to a category page is done in Exper
 
 What the HUB shows of your template:
 
-- Your template's regions, its components and its CSS, the theme of your packages and their
-  [style variants](/design/style-variants) for `listing.controls`.
+- Your template's regions, its components and its CSS, the theme of your packages and its
+  [style variants](/design/style-variants) for the product list's components (`listing.controls`, `listing.items`,
+  `listing.pagination`, `com.plp.product-card`).
 - **The product list.** `listing.controls`, `listing.items` and `listing.pagination` are shown by the HUB's own
   product list, with their published parts: `group`, `legend`, `option` (a chosen filter has `data-checked`) and
   `sort`; `root`, `count`, `grid` and `item`; the pagination `root`; and in each item the product card
