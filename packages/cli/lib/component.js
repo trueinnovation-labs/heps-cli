@@ -13,6 +13,37 @@ const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const topKeys = (text) => new Set([...text.matchAll(/^([A-Za-z_][\w.:-]*)\s*:/gm)].map((m) => m[1]));
 const read = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
 
+// Adds `entry` ("  - components/<name>/component.yaml") under the one `components:` key of package.yaml — inline list
+// (`[]`, `[a, b]`, a trailing comment is kept), block list, or none yet. Returns null for any other form (e.g. a flow list
+// over several lines), so the caller can stop before writing anything instead of creating a second key.
+// splits the items of a one-line YAML flow list on commas outside quotes
+function splitFlowItems(text) {
+  const items = []; let cur = "", quote = "";
+  for (const ch of text) {
+    if (quote) { cur += ch; if (ch === quote) quote = ""; }
+    else if (ch === "'" || ch === '"') { cur += ch; quote = ch; }
+    else if (ch === ",") { items.push(cur); cur = ""; }
+    else cur += ch;
+  }
+  items.push(cur);
+  return items.map((s) => s.trim()).filter(Boolean);
+}
+
+export function addComponentEntry(pk, entry) {
+  const inline = /^components:[ \t]*\[([^\]\n]*)\]([ \t]*#.*)?$/m;
+  if (inline.test(pk)) {
+    return pk.replace(inline, (_, items, comment = "") => {
+      const listed = splitFlowItems(items);
+      return [`components:${comment}`, ...listed.map((s) => `  - ${s}`), entry].join("\n");
+    });
+  }
+  if (/^components:[ \t]*(#.*)?$/m.test(pk)) {
+    return pk.replace(/^(components:[ \t]*(?:#.*)?\n(?:[ \t]+-.*\n?)*)/m, (blk) => (blk.endsWith("\n") ? blk : blk + "\n") + entry + "\n");
+  }
+  if (/^components:/m.test(pk)) return null;
+  return pk + (pk.endsWith("\n") ? "" : "\n") + "\n# Your components: one folder each, listed here explicitly.\ncomponents:\n" + entry + "\n";
+}
+
 export const COMPONENT_OPTIONS = {
   from: { type: "string", description: "component template (default: empty — start from scratch)" },
   yes: { type: "boolean", description: "no questions: empty template (a template that brings a dialog adds it to dialogs.yaml)" },
@@ -78,6 +109,8 @@ export async function createComponent(values, positionals) {
   const sub = (text) => text.split("\n").map((l) => (from !== "empty" && /^\s*(#|\/\*|\*)/.test(l) ? l.replaceAll(from, name) : l)).join("\n")
     .replaceAll("__NAME__", name).replaceAll("__PACKAGE__", pid.split(".")[0]).replaceAll(`class: ${from}`, `class: ${name}`);
   const base = `components/${name}`;
+  const listed = addComponentEntry(read(join(dir, "package.yaml")), `  - ${base}/component.yaml`);
+  if (listed === null) return emitError(json, "E_INPUT_INVALID", `package.yaml: the \`components:\` list has a form this command cannot extend — write it as one line (\`components: [a, b]\`) or as a list of \`- path\` lines, then run it again. Nothing was written.`, EXIT.usage);
   const written = [];
   const add = (rel, text) => {
     const f = join(dir, rel); mkdirSync(dirname(f), { recursive: true });
@@ -102,13 +135,6 @@ export async function createComponent(values, positionals) {
     }
     if (blocks.length) written.push(["assets.yaml", `+ ${blocks.map((b) => b.split(":")[0].trim()).join(", ")}`]);
   }
-  const pk = read(join(dir, "package.yaml"));
-  const entry = `  - ${base}/component.yaml`;
-  const listed = /^components:[ \t]*\[[ \t]*\][ \t]*(#.*)?$/m.test(pk)
-    ? pk.replace(/^components:[ \t]*\[[ \t]*\][ \t]*(#.*)?$/m, `components:\n${entry}`)
-    : /^components:\s*$/m.test(pk)
-    ? pk.replace(/^(components:\s*\n(?:[ \t]+-.*\n?)*)/m, (blk) => (blk.endsWith("\n") ? blk : blk + "\n") + entry + "\n")
-    : pk + (pk.endsWith("\n") ? "" : "\n") + "\n# Your components: one folder each, listed here explicitly.\ncomponents:\n" + entry + "\n";
   writeFileSync(join(dir, "package.yaml"), listed); written.push(["package.yaml", `+ ${base}/component.yaml`]);
   const where = dir === cwd ? "" : `${dir.slice(cwd.length + 1)}/`;
   for (const w of written) w[0] = where + w[0];
