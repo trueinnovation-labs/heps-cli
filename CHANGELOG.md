@@ -1,5 +1,14 @@
 # Changelog
 
+## @trueinnovation/heps-cli 0.11.0-preview.4
+- Fix: `heps create component` adds the new component under the existing `components:` key of `package.yaml` when the
+  package lists its components on one line (`components: [components.yaml]`, as in the Luma reference project).
+  Before, it appended a second `components:` key and the next `heps check` failed with `E_YAML_SYNTAX`. A trailing
+  comment and quoted items are kept; a list form the command cannot extend (a flow list over several lines) is refused
+  with a message before anything is written.
+- `npm run verify` runs the new create-component tests; both node test steps report their pass/fail counts again.
+- `@trueinnovation/heps-starters` stays 0.11.0-preview.1, `@trueinnovation/heps-core` stays 0.10.0-preview.3.
+
 ## @trueinnovation/heps-cli 0.11.0-preview.3
 - New commands `heps connect <file>` and `heps sync`: connect a project once to a developer HUB with the connection
   file from your HUB administrator, then upload `packages/` with `heps sync`; the HUB validates and installs the
