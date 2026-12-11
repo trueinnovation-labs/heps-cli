@@ -65,6 +65,12 @@ repository `heps-cli`, workflow `publish-cli.yml` or `publish-starters.yml`, env
 **"Allow npm dist-tag"** (off by default — without it the `latest` step fails); Publishing access "Require two-factor
 authentication and disallow tokens". The first version of each package is published once by the owner.
 
+**Who creates the release tag.** The ruleset "Protect release tags" lets only the repository admin create
+`heps-cli-v*` / `heps-starters-v*` tags. The release owner (admin) creates the tag through the GitHub release form
+(Releases → Draft a new release, tag `heps-cli-v<version>` on the merged `main` commit) and approves the `npm-publish`
+environment run. Contributors and agents prepare the release (version, changelog, docs, green CI, merge) and never push
+release tags.
+
 ### Release checklist (every release)
 
 Before the tags:
