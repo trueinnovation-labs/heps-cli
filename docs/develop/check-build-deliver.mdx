@@ -23,7 +23,7 @@ All codes: [Diagnostics](/reference/diagnostics).
 ## Build
 
 ```bash
-npm run build          # runs check first; writes dist/<id>-<version>.zip
+npm run build          # runs check first; writes one ZIP per package and one bundle to dist/
 ```
 
 The ZIP contains your files, a manifest and your **public interface** (parts, variants, tokens, settings, input
@@ -51,7 +51,7 @@ error E_INTERFACE_BREAKING  components/teaser/component.yaml:12  public part 'ti
 
 ## Deliver
 
-Upload the ZIP in the HUB Marketplace. Installing never makes anything live — editors decide that in Studio.
+Upload the **bundle** of the package with your pages (`dist/<id>-<version>.bundle.zip`, e.g. `luma.storefront-2.0.0.bundle.zip`) in the HUB Marketplace. Installing never makes anything live — editors decide that in Studio.
 
 To try the project in a HUB while you develop, without building, connect it to a developer HUB and sync it by hand
 (`heps connect`, `heps sync`): [Develop with a developer HUB](/develop/developer-hub).

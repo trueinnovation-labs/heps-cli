@@ -67,7 +67,7 @@ of the current test phase behave differently, a **Preview** note says so, right 
 |---|---|---|
 | Decided | the package model, file formats, CSS rules, field rules, versioning — what this documentation describes | decided |
 | Preview (0.11.x, core 0.10.x) | `heps create`, `check`, `dev`, `build` and `inspect`, the starters, this website — published on npm under the dist-tag `preview`; check, preview and build run on the preview engine (Python) | usable now |
-| Next preview steps | the interactive component preview | next step |
+| Prototype (in the preview) | the interactive component preview on the local developer website and the editor view in `npm run dev` — working, labelled *prototype*: shown for trying out, not a production function | usable now |
 | Production | the production validator and renderer (no Python), the complete catalog, CLI delivery, versions from 1.0 under the dist-tag `latest` | later |
 
 | Version you will see | Example | Meaning |
