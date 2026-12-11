@@ -226,6 +226,13 @@ rmSync(work, { recursive: true, force: true });
   step("create component: package.yaml keeps one components key for inline, empty, block and missing lists", t.status === 0, m ? `${m[1]} passed, ${m[2]} failed` : "see .verify/verify.log");
 }
 
+// 3d · the interactive component preview of heps dev (interface, live component, editor view, local origins only)
+{
+  const t = run("node", ["--test", "--test-reporter=tap", join(root, "scripts/dev-preview.test.mjs")], { cwd: root });
+  const m = /# pass (\d+)[\s\S]*# fail (\d+)/.exec(t.stdout ?? "");
+  step("dev preview: interface, one component with chosen values, editor view, local origins only", t.status === 0, m ? `${m[1]} passed, ${m[2]} failed` : "see .verify/verify.log");
+}
+
 // 4 · search queries against the built local search index
 const queries = [
   ["story-teaser", "/components/templates/story-teaser"],

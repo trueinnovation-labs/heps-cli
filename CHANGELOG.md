@@ -1,5 +1,18 @@
 # Changelog
 
+## @trueinnovation/heps-cli 0.11.0-preview.5
+- **Interactive component preview (prototype).** While `npm run dev` runs, the Component Explorer on the local developer
+  website ("Preview your own components") previews one of your own components with the inputs, style variant and width
+  you choose; saving its YAML or CSS updates it.
+- **Editor view (prototype click-dummy)** at `http://localhost:4321/__heps/editor/`: per placement exactly the fields your
+  `policies.yaml` releases, arranged by the component's dialog; unreleased dialog fields read-only; nothing is saved.
+- `heps dev` answers these requests only on 127.0.0.1 with a local Host header and shares the description only with
+  pages from localhost / 127.0.0.1. Rendering stays in `@trueinnovation/heps-core` (now `^0.10.0-preview.4`).
+- The preview shows the documented sample catalogue (12 products incl. a long name, a product without image, a sale
+  price with a sold-out size, an out-of-stock product).
+- `npm run verify` runs the new preview tests.
+- `@trueinnovation/heps-starters` stays 0.11.0-preview.1.
+
 ## @trueinnovation/heps-cli 0.11.0-preview.4
 - Fix: `heps create component` adds the new component under the existing `components:` key of `package.yaml` when the
   package lists its components on one line (`components: [components.yaml]`, as in the Luma reference project).

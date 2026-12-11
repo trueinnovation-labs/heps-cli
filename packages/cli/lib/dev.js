@@ -83,11 +83,47 @@ const LIVE = `(() => {
   es.addEventListener("status", (e) => show(JSON.parse(e.data)));
 })();`;
 
+// Interactive component preview (PROTOTYPE: the developer website preview and the editor click-dummy). One engine
+// render path (heps-core engine.component) and one description (engine.interface); nothing here renders by itself.
+// Reachable only on 127.0.0.1; the JSON description is shared with a local website (localhost / 127.0.0.1 origins only).
+const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const EDITOR = readFileSync(new URL("./editor.html", import.meta.url), "utf8");
+let serve = null;                                          // { dir, out } of the running preview, set by dev()
+
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+function interactive(req, res, url) {
+  const isOwn = url === "/__heps/interface" || url.startsWith("/__heps/editor") || /\/live$/.test(url);
+  if (isOwn && !LOCAL_HOST.test(req.headers.host || "")) { res.writeHead(403); res.end(); return true; }   // no DNS rebinding
+  const origin = req.headers.origin;
+  const cors = origin && LOCAL_ORIGIN.test(origin) ? { "access-control-allow-origin": origin, vary: "origin" } : {};
+  const unsupported = typeof engine.component !== "function" || typeof engine.interface !== "function";
+  if (url === "/__heps/interface") {
+    const body = unsupported ? { ok: false, diagnostics: [], setup: { code: "E_ENGINE_SETUP", message: "the interactive preview needs @trueinnovation/heps-core 0.10.0-preview.4 or newer" } } : engine.interface(serve.dir);
+    res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store", ...cors }); res.end(JSON.stringify(body)); return true;
+  }
+  if (url === "/__heps/editor/" || url === "/__heps/editor") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); res.end(EDITOR); return true;
+  }
+  const m = /^\/c\/([^/]+)\/([^/]+)\/live$/.exec(url);
+  if (!m) return false;
+  let args = {};
+  try { args = JSON.parse(new URL(req.url, "http://x").searchParams.get("a") || "{}"); } catch { args = null; }
+  const r = unsupported ? { ok: false, diagnostics: [{ code: "E_ENGINE_SETUP", message: "the interactive preview needs @trueinnovation/heps-core 0.10.0-preview.4 or newer" }] }
+    : args === null ? { ok: false, diagnostics: [{ code: "E_INPUT_INVALID", message: "the preview arguments are not valid JSON" }] }
+    : engine.component(serve.dir, serve.out, `${m[1]}:${m[2]}`, args);
+  res.writeHead(r.ok ? 200 : 422, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
+  res.end(r.ok ? r.html : '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script src="/__heps/live.js" defer></script></head><body style="font:14px system-ui;margin:1rem">'
+    + (r.diagnostics || []).map((d) => `<p><code>${d.code}</code> ${String(d.message).replace(/</g, "&lt;")}</p>`).join("") + "</body></html>");
+  return true;
+}
+
 export async function dev(values) {
   const json = !!values.json;
   if (values.target) return emitError(json, "E_NOT_AVAILABLE", "heps dev --target (connected preview) comes in a later release.", EXIT.usage);
   const dir = project(json); if (!dir) return EXIT.usage;
   const out = mkdtempSync(join(tmpdir(), "heps-dev-"));
+  serve = { dir, out };
   const cleanup = () => { try { rmSync(out, { recursive: true, force: true }); } catch { /* ignore */ } process.exit(0); };
   process.on("SIGINT", cleanup); process.on("SIGTERM", cleanup);
   const clients = new Set();
@@ -126,6 +162,7 @@ export async function dev(values) {
     }
     if (url === "/__heps/status") { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(status)); return; }
     if (url === "/__heps/live.js") { res.writeHead(200, { "content-type": "text/javascript" }); res.end(LIVE); return; }
+    if (interactive(req, res, url)) return;
     let file = normalize(join(out, url));
     if (!file.startsWith(out)) { res.writeHead(403); res.end(); return; }
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
@@ -142,7 +179,8 @@ export async function dev(values) {
   await new Promise((ok, fail) => { server.once("error", fail); server.listen(port, "127.0.0.1", ok); }).catch((e) => {
     emitError(json, "E_PORT_IN_USE", `port ${port} is in use (${e.code}). Use --port <n>.`, EXIT.usage); rmSync(out, { recursive: true, force: true }); process.exit(EXIT.usage);
   });
-  console.log(`\n  Preview: ${paint("36", `http://localhost:${port}/`)}   (${kind()} engine — Ctrl+C to stop)\n`);
+  console.log(`\n  Preview: ${paint("36", `http://localhost:${port}/`)}   (${kind()} engine — Ctrl+C to stop)`);
+  console.log(`  Editor view (prototype click-dummy): ${paint("36", `http://localhost:${port}/__heps/editor/`)}\n`);
 
   let timer = null;
   watch(dir, { recursive: true }, (_, f) => {

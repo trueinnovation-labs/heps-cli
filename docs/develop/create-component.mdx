@@ -39,6 +39,15 @@ The preview engine does not yet check every rule of the contract (for example th
 those rules still apply and are checked by the HUB at install.
 :::
 
+## Try your component with other values (prototype)
+
+While `npm run dev` runs, open the [Component Explorer](/components) on the **local** developer website and use
+*Preview your own components*: choose one of your components, change its inputs, its style variant and the width
+(390 / 768 / 1280). Save the component's YAML or CSS file and the preview updates. Values you choose there are preview
+values only — a page never uses them; pages use the values in `compositions.yaml`. *Prototype:* the published website
+cannot reach your computer; run the website locally, or open `http://localhost:4321/c/<package>/<component>/` for the
+plain isolated preview.
+
 ## Anatomy of a component file
 
 <CodeBlock language="yaml" title="components/story-teaser/component.yaml (from the starter)">{storyYaml.replace('styles: [styles/story-teaser.css]', 'styles: [components/story-teaser/story-teaser.css]')}</CodeBlock>

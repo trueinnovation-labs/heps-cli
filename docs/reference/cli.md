@@ -23,7 +23,7 @@ The documentation writes `heps <command>` for short; type `npx heps <command>` i
 | `heps create project [<name>]` | a new project from a starter | local | `--starter`, `--template`, `--pages`, `--yes`, `--json` | ✓ |
 | `heps create package <id>` | a new package in `packages/<id>/` (projects in the packages form) | local | `--content empty\|design\|layouts\|components`, `--yes`, `--json` | ✓ |
 | `heps create component <name>` | a new component in the project | local | `--from <template>` (default `empty`), `--yes`, `--no-dialog`, `--json` | ✓ |
-| `heps dev` | preview with live reload and continuous check | local; later `--target <env>` = connected draft preview, read-only, never production by default | `--port` | ✓ (Python 3.9+), preview `http://localhost:4321` |
+| `heps dev` | preview with live reload and continuous check; the editor view of released fields at `/__heps/editor/` and the interactive component preview for the local developer website (prototype) | local; later `--target <env>` = connected draft preview, read-only, never production by default | `--port` | ✓ (Python 3.9+), preview `http://localhost:4321` |
 | `heps check` | validation, offline and deterministic | local | `--json` | ✓ (Python 3.9+) |
 | `heps build` | the package artifacts, the bundle and `heps.lock` (runs `check` first) | local | `--out` (default `dist`) | ✓ (Python 3.9+) |
 | `heps inspect [<id>]` | components, parts, variants, tokens, settings from `.heps/catalog.json` | local; later `--refresh --target <env>` | `--json` | ✓ |
