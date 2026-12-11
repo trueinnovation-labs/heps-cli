@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Develop with a developer HUB | HEPS Prism</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Develop with a developer HUB | HEPS Prism"><meta data-rh="true" name="description" content="npm run dev shows your project offline, with sample data. A developer HUB shows the same project inside a real"><meta data-rh="true" property="og:description" content="npm run dev shows your project offline, with sample data. A developer HUB shows the same project inside a real"><link data-rh="true" rel="icon" href="/heps-cli/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub" hreflang="en"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Develop with a developer HUB","item":"https://trueinnovation-labs.github.io/heps-cli/develop/developer-hub"}]}</script><link rel="stylesheet" href="/heps-cli/assets/css/styles.16314a99.css">
-<script src="/heps-cli/assets/js/runtime~main.b3ecf366.js" defer="defer"></script>
+<script src="/heps-cli/assets/js/runtime~main.4b413041.js" defer="defer"></script>
 <script src="/heps-cli/assets/js/main.0f6d568c.js" defer="defer"></script>
 </head>
 <body>
@@ -61,10 +61,9 @@ others are still synced, and the command ends with exit code 1. Every package ca
 <ul>
 <li class=""><strong>Test on home page</strong> shows your home template on the storefront&#x27;s home page. Only then does
 <strong>Edit in Studio</strong> appear, where editors&#x27; tools work on your components: texts, images, products, order.</li>
-<li class=""><strong>Page template</strong> (when the project has more than one): your home template or one of your category templates.
-For a category template, choose a <strong>Category</strong> of the shop.</li>
-<li class=""><strong>Preview</strong> opens the storefront with the chosen template, without changing any page.</li>
-<li class=""><strong>Pages</strong> lists the pages the HUB shows; <strong>Reset</strong> puts the HUB&#x27;s default home page back.</li>
+<li class=""><strong>Pages</strong> lists one row per template of your project: the home page and each category template, each with
+<strong>Preview</strong> (opens the storefront with that template, without changing any page) and <strong>Design</strong>.</li>
+<li class=""><strong>Reset</strong> (on the home page row, while your home template is active) puts the HUB&#x27;s default home page back.</li>
 <li class=""><strong>Components</strong> link to Studio → Components.</li>
 <li class=""><strong>Sync problems</strong> (collapsed) lists what the last sync could not apply.</li>
 </ul>
@@ -88,11 +87,13 @@ with a HUB from before this rule, the removal is refused until the page is publi
 Studio does not offer it. Assigning a design to a category page is done in Experience Setup.</p>
 <ol>
 <li class="">Sync. The sync line lists the page, for example <code>luma.storefront--category--jackets-v2</code>.</li>
-<li class="">In Studio → Developer choose the template under <strong>Page template</strong> and a category under <strong>Category</strong> (for example
-Men → Tops → Jackets).</li>
+<li class="">In Studio → Developer, the template&#x27;s row under <strong>Pages</strong> asks once for a category: <strong>Choose category</strong>, type a
+few letters (for example <code>jack</code>) and pick <em>Men / Tops / Jackets</em>. The row then shows <em>on: Men / Tops / Jackets</em>;
+<strong>Change</strong> picks another one. The choice is kept only in the address of the Developer page (bookmark it to keep
+it); each category template has its own.</li>
 <li class=""><strong>Preview</strong> opens that category with your template and the shop&#x27;s real products, images and prices. Filters,
-sorting and paging keep the preview; a product opens the real product page. Under <strong>Design</strong> you can try the
-page&#x27;s colours on the same preview.</li>
+sorting and paging keep the preview; a product opens the real product page. <strong>Design</strong> opens the colour
+inspector on the same page.</li>
 </ol>
 <p>What the HUB shows of your template:</p>
 <ul>
