@@ -56,12 +56,12 @@
   const refresh = () => { $("#preview").src = `/c/${place.ref.replace(":", "/")}/live?a=` + encodeURIComponent(JSON.stringify(values)); };
   const control = (name, editable) => {
     const c = comps[place.ref];
-    const id = `f-${name}`;
+    const id = `f-${esc(name)}`;
     if (name === "styleVariant" || name === "preset") {
       const list = name === "preset" ? c.presets : c.styleVariants;
       const cur = values[name] || "";
       const opts = ["", ...list].map((v) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(v || "(default)")}</option>`).join("");
-      return `<label for="${id}">${name === "preset" ? "Preset" : "Style variant"}</label><select id="${id}" data-f="${name}" ${editable ? "" : "disabled"}>${opts}</select>`;
+      return `<label for="${id}">${name === "preset" ? "Preset" : "Style variant"}</label><select id="${id}" data-f="${esc(name)}" ${editable ? "" : "disabled"}>${opts}</select>`;
     }
     if (name.includes(".")) return `<label>${esc(name)}</label><p class="hint">nested release — shown in Studio, not in this click-dummy</p>`;
     const isSetting = !(name in c.inputs) && name in c.settings;
@@ -72,11 +72,11 @@
     if (typeof v === "string" && v.startsWith("=") && !v.startsWith("==")) return `<label>${label}</label><p class="hint">from the HUB: <code>${esc(v)}</code> (not editable here)</p>`;
     const ro = editable ? "" : "disabled";
     let input;
-    if (/^Boolean$/i.test(d.type)) input = `<input type="checkbox" id="${id}" data-f="${name}" data-kind="bool" ${v === true ? "checked" : ""} ${ro} style="width:auto">`;
-    else if (Array.isArray(d.enum)) input = `<select id="${id}" data-f="${name}" ${ro}>${d.enum.map((e) => `<option ${e === v ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>`;
-    else if (/^(list|array|object)/.test(d.type) || Array.isArray(v) || (v && typeof v === "object")) input = `<textarea id="${id}" data-f="${name}" data-kind="json" ${ro}>${esc(JSON.stringify(v ?? [], null, 2))}</textarea>`;
-    else if (/^(Integer|Number)$/i.test(d.type)) input = `<input type="number" id="${id}" data-f="${name}" data-kind="number" value="${esc(v ?? "")}" ${ro}>`;
-    else input = `<input id="${id}" data-f="${name}" value="${esc(v ?? "")}" ${ro}>`;
+    if (/^Boolean$/i.test(d.type)) input = `<input type="checkbox" id="${id}" data-f="${esc(name)}" data-kind="bool" ${v === true ? "checked" : ""} ${ro} style="width:auto">`;
+    else if (Array.isArray(d.enum)) input = `<select id="${id}" data-f="${esc(name)}" ${ro}>${d.enum.map((e) => `<option ${e === v ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>`;
+    else if (/^(list|array|object)/.test(d.type) || Array.isArray(v) || (v && typeof v === "object")) input = `<textarea id="${id}" data-f="${esc(name)}" data-kind="json" ${ro}>${esc(JSON.stringify(v ?? [], null, 2))}</textarea>`;
+    else if (/^(Integer|Number)$/i.test(d.type)) input = `<input type="number" id="${id}" data-f="${esc(name)}" data-kind="number" value="${esc(v ?? "")}" ${ro}>`;
+    else input = `<input id="${id}" data-f="${esc(name)}" value="${esc(v ?? "")}" ${ro}>`;
     return `<label for="${id}">${label}${editable ? "" : " <small>(not released — read-only)</small>"}</label>${input}`;
   };
   const show = () => {
