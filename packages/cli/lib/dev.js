@@ -90,7 +90,11 @@ const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const EDITOR = readFileSync(new URL("./editor.html", import.meta.url), "utf8");
 let serve = null;                                          // { dir, out } of the running preview, set by dev()
 
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
+
 function interactive(req, res, url) {
+  const isOwn = url === "/__heps/interface" || url.startsWith("/__heps/editor") || /\/live$/.test(url);
+  if (isOwn && !LOCAL_HOST.test(req.headers.host || "")) { res.writeHead(403); res.end(); return true; }   // no DNS rebinding
   const origin = req.headers.origin;
   const cors = origin && LOCAL_ORIGIN.test(origin) ? { "access-control-allow-origin": origin, vary: "origin" } : {};
   const unsupported = typeof engine.component !== "function" || typeof engine.interface !== "function";

@@ -3,6 +3,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { request } from "node:http";
 import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -51,4 +52,12 @@ test("the editor view is served; the description is shared only with local pages
   assert.equal(local.headers.get("access-control-allow-origin"), "http://localhost:3000");
   const foreign = await fetch(base + "/__heps/interface", { headers: { origin: "https://example.com" } });
   assert.equal(foreign.headers.get("access-control-allow-origin"), null);
+});
+
+test("a request with a foreign Host header is refused (no DNS rebinding)", async () => {
+  const status = await new Promise((ok, fail) => {
+    const r = request({ host: "127.0.0.1", port: PORT, path: "/__heps/interface", headers: { host: "attacker.example" } }, (res) => { res.resume(); ok(res.statusCode); });
+    r.on("error", fail); r.end();
+  });
+  assert.equal(status, 403);
 });

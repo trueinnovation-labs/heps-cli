@@ -41,60 +41,77 @@
 <script>
 (async () => {
   const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const res = await fetch("/__heps/interface").then((r) => r.json()).catch(() => null);
   if (!res || !res.ok) {
-    $("#fields").innerHTML = "<p>" + ((res && (res.setup?.message || (res.diagnostics || []).map((d) => d.code + " " + d.message).join("<br>"))) || "the preview is not ready — fix the errors in the terminal") + "</p>";
+    $("#fields").textContent = (res && (res.setup?.message || (res.diagnostics || []).map((d) => d.code + " " + d.message).join(" · "))) || "the preview is not ready — fix the errors in the terminal";
     return;
   }
   const comps = Object.fromEntries(res.components.map((c) => [c.ref, c]));
-  const isReleased = (rel, name) => Array.isArray(rel) ? rel.includes(name) : !!(rel && rel.all && !(rel.except || []).includes(name));
-  const places = res.placements.filter((p) => Array.isArray(p.released) ? p.released.length : p.released && p.released.all);
+  // `released` is resolved by the engine (lists and the K11 short form) — Rule 14: only these are editable
+  const places = res.placements.filter((p) => p.released.length);
   if (!places.length) { $("#fields").innerHTML = "<p>No field is released by a policy (<code>policies.yaml</code>) — an editor could change nothing here.</p>"; return; }
-  $("#placement").innerHTML = places.map((p, i) => `<option value="${i}">${p.composition} · ${p.region} · ${p.instance} (${p.ref})</option>`).join("");
+  $("#placement").innerHTML = places.map((p, i) => `<option value="${i}">${esc(p.composition)} · ${esc(p.region)} · ${esc(p.instance)} (${esc(p.ref)})</option>`).join("");
   let place, values;
-  const url = () => `/c/${place.ref.replace(":", "/")}/live?a=` + encodeURIComponent(JSON.stringify(values));
-  const refresh = () => { $("#preview").src = url(); };
-  const field = (name) => {
+  const refresh = () => { $("#preview").src = `/c/${place.ref.replace(":", "/")}/live?a=` + encodeURIComponent(JSON.stringify(values)); };
+  const control = (name, editable) => {
     const c = comps[place.ref];
-    if (name === "styleVariant") {
-      const opts = ["", ...c.styleVariants].map((v) => `<option ${values.styleVariant === v ? "selected" : ""} value="${v}">${v || "(default)"}</option>`).join("");
-      return { html: `<label for="f-styleVariant">Style variant</label><select id="f-styleVariant" data-f="styleVariant">${opts}</select>` };
+    const id = `f-${name}`;
+    if (name === "styleVariant" || name === "preset") {
+      const list = name === "preset" ? c.presets : c.styleVariants;
+      const cur = values[name] || "";
+      const opts = ["", ...list].map((v) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(v || "(default)")}</option>`).join("");
+      return `<label for="${id}">${name === "preset" ? "Preset" : "Style variant"}</label><select id="${id}" data-f="${name}" ${editable ? "" : "disabled"}>${opts}</select>`;
     }
+    if (name.includes(".")) return `<label>${esc(name)}</label><p class="hint">nested release — shown in Studio, not in this click-dummy</p>`;
+    const isSetting = !(name in c.inputs) && name in c.settings;
     const d = c.inputs[name] || c.settings[name];
-    if (!d) return { html: `<p class="hint">Released field <code>${name}</code> is not declared by the component.</p>` };
-    const v = (values.inputs[name] ?? values.settings[name]);
-    const fromHub = typeof v === "string" && v.startsWith("=") && !v.startsWith("==");
-    const label = d.label || name;
-    if (fromHub) return { html: `<label>${label}</label><p class="hint">from the HUB: <code>${v}</code> (not editable here)</p>` };
-    const list = /^list|^array/.test(d.type) || Array.isArray(v);
-    const control = list ? `<textarea id="f-${name}" data-f="${name}">${JSON.stringify(v ?? [], null, 2).replace(/</g, "&lt;")}</textarea>`
-      : `<input id="f-${name}" data-f="${name}" value="${String(v ?? "").replace(/"/g, "&quot;")}">`;
-    return { html: `<label for="f-${name}">${label}</label>${control}` };
+    if (!d) return `<label>${esc(name)}</label><p class="hint">released, but not declared by the component</p>`;
+    const v = isSetting ? (values.settings[name] ?? d.default) : values.inputs[name];
+    const label = esc(d.label || name);
+    if (typeof v === "string" && v.startsWith("=") && !v.startsWith("==")) return `<label>${label}</label><p class="hint">from the HUB: <code>${esc(v)}</code> (not editable here)</p>`;
+    const ro = editable ? "" : "disabled";
+    let input;
+    if (/^Boolean$/i.test(d.type)) input = `<input type="checkbox" id="${id}" data-f="${name}" data-kind="bool" ${v === true ? "checked" : ""} ${ro} style="width:auto">`;
+    else if (Array.isArray(d.enum)) input = `<select id="${id}" data-f="${name}" ${ro}>${d.enum.map((e) => `<option ${e === v ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>`;
+    else if (/^(list|array|object)/.test(d.type) || Array.isArray(v) || (v && typeof v === "object")) input = `<textarea id="${id}" data-f="${name}" data-kind="json" ${ro}>${esc(JSON.stringify(v ?? [], null, 2))}</textarea>`;
+    else if (/^(Integer|Number)$/i.test(d.type)) input = `<input type="number" id="${id}" data-f="${name}" data-kind="number" value="${esc(v ?? "")}" ${ro}>`;
+    else input = `<input id="${id}" data-f="${name}" value="${esc(v ?? "")}" ${ro}>`;
+    return `<label for="${id}">${label}${editable ? "" : " <small>(not released — read-only)</small>"}</label>${input}`;
   };
   const show = () => {
     place = places[+$("#placement").value];
     const c = comps[place.ref];
-    values = { inputs: { ...place.inputs }, settings: {}, styleVariant: place.styleVariant || undefined };
+    values = { inputs: { ...place.inputs }, settings: { ...(place.settings || {}) }, preset: place.preset || undefined, styleVariant: place.styleVariant || undefined };
     $("#where").textContent = `${place.composition}.${place.region} · instance ${place.instance}`;
-    const released = Array.isArray(place.released) ? place.released : [...Object.keys(c.inputs), ...Object.keys(c.settings), "styleVariant"].filter((n) => isReleased(place.released, n));
-    const groups = (c.dialog && c.dialog.groups) || [{ label: "Fields", fields: released }];
+    const released = place.released;
+    // with a dialog: its arrangement; an unreleased field listed in the dialog stays read-only (spec 06).
+    // without a dialog: the released fields in declaration order (inputs, settings, preset, style variant)
+    const declared = [...Object.keys(c.inputs), ...Object.keys(c.settings), "preset", "styleVariant"];
+    const groups = c.dialog && Array.isArray(c.dialog.groups) ? c.dialog.groups
+      : [{ label: "Fields", fields: declared.filter((n) => released.includes(n)) }];
     const seen = new Set();
     let html = "";
     for (const g of groups) {
-      const names = (g.fields || []).map((f) => typeof f === "string" ? [f, null] : [Object.keys(f)[0], Object.values(f)[0]]).filter(([n]) => released.includes(n));
+      const names = (g.fields || []).map((f) => (typeof f === "string" ? [f, null] : [Object.keys(f)[0], Object.values(f)[0]]));
       if (!names.length) continue;
-      html += `<fieldset><legend>${g.label || ""}</legend>` + names.map(([n, opt]) => { seen.add(n); return field(n).html + (opt && opt.help ? `<p class="help">${opt.help}</p>` : ""); }).join("") + "</fieldset>";
+      html += `<fieldset><legend>${esc(g.label || "")}</legend>${g.help ? `<p class="help">${esc(g.help)}</p>` : ""}`
+        + names.map(([n, opt]) => { seen.add(n); return control(n, released.includes(n)) + (opt && opt.help ? `<p class="help">${esc(opt.help)}</p>` : ""); }).join("") + "</fieldset>";
     }
     const rest = released.filter((n) => !seen.has(n));
-    if (rest.length) html += `<fieldset><legend>More</legend>${rest.map((n) => field(n).html).join("")}</fieldset>`;
+    if (rest.length) html += `<fieldset><legend>More</legend>${rest.map((n) => control(n, true)).join("")}</fieldset>`;
     $("#fields").innerHTML = html;
     refresh();
   };
   $("#fields").addEventListener("input", (e) => {
-    const n = e.target.dataset.f; if (!n) return;
-    if (n === "styleVariant") values.styleVariant = e.target.value || undefined;
-    else if (e.target.tagName === "TEXTAREA") { try { values.inputs[n] = JSON.parse(e.target.value); e.target.setCustomValidity(""); } catch { e.target.setCustomValidity("not valid JSON"); e.target.reportValidity(); return; } }
-    else if (comps[place.ref].settings[n]) values.settings[n] = e.target.value; else values.inputs[n] = e.target.value;
+    const el = e.target, n = el.dataset.f; if (!n || el.disabled) return;
+    const c = comps[place.ref];
+    let v = el.value;
+    if (el.dataset.kind === "bool") v = el.checked;
+    else if (el.dataset.kind === "number") v = el.value === "" ? undefined : Number(el.value);
+    else if (el.dataset.kind === "json") { try { v = JSON.parse(el.value); el.setCustomValidity(""); } catch { el.setCustomValidity("not valid JSON"); el.reportValidity(); return; } }
+    if (n === "styleVariant" || n === "preset") values[n] = v || undefined;
+    else if (!(n in c.inputs) && n in c.settings) values.settings[n] = v; else values.inputs[n] = v;
     clearTimeout(window.__t); window.__t = setTimeout(refresh, 250);
   });
   $("#placement").addEventListener("change", show);

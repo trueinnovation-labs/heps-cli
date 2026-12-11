@@ -29,11 +29,8 @@ export default function ProjectPreview() {
   };
 
   const comp = useMemo(() => data?.components.find((c) => c.ref === ref), [data, ref]);
-  useEffect(() => {
-    if (!comp) return;
-    const inputs = Object.fromEntries(Object.entries(comp.inputs).map(([k, d]) => [k, (d.examples || [])[0] ?? ""]));
-    setValues({ inputs, settings: {}, styleVariant: "" });
-  }, [comp]);
+  // start from the component's own examples (rendered by the engine); only values changed here are sent
+  useEffect(() => { if (comp) setValues({ inputs: {}, settings: {}, styleVariant: "" }); }, [comp]);
   useEffect(() => {
     if (!comp) return;
     const t = setTimeout(() => {
@@ -76,8 +73,8 @@ export default function ProjectPreview() {
               const v = values.inputs[k];
               return (
                 <label key={`${comp.ref}-${k}`} className="pp-field">{d.label || k}{d.required ? " *" : ""} <small>{d.type}</small>
-                  {list ? <textarea defaultValue={JSON.stringify(v ?? [], null, 2)} onChange={(e) => setInput(k, e.target.value, true)} rows={5} />
-                    : <input defaultValue={v ?? ""} onChange={(e) => setInput(k, e.target.value, false)} />}
+                  {list ? <textarea defaultValue={JSON.stringify(v ?? (d.examples || [])[0] ?? [], null, 2)} onChange={(e) => setInput(k, e.target.value, true)} rows={5} />
+                    : <input defaultValue={v ?? (d.examples || [])[0] ?? ""} onChange={(e) => setInput(k, e.target.value, false)} />}
                 </label>
               );
             })}
