@@ -82,9 +82,10 @@ flowchart TD
    installed  acme.reviews 2.0.0-dev
    installed  luma.design 2.0.0-dev
    installed  luma.layouts 2.0.0-dev
-   installed  luma.storefront 2.0.0-dev  (pages: luma.storefront--home)
+   installed  luma.storefront 2.0.0-dev  (pages: luma.storefront--home, luma.storefront--category--category, luma.storefront--category--jackets-v2)
      problem  component luma.storefront:luma-topbar skipped — input "links": a list of object is not supported yet (only a list of Product)
      note     context.selectedProducts → no products (choose them in Studio)
+     note     luma.storefront/compositions.yaml jackets-v2.filters.jackets-filters: listing.controls renders in region "listing" with the product list — …; region "filters" stays empty
 
    38 files synced in 0.4 s.  Open: http://localhost:3001/hub/studio/developer
    ```
@@ -95,7 +96,9 @@ flowchart TD
 3. **Open Studio → Developer** (the address above). Your project is one card:
    - **Test on home page** shows your home template on the storefront's home page. Only then does
      **Edit in Studio** appear, where editors' tools work on your components: texts, images, products, order.
-   - **Preview** opens the storefront with your template, without changing the home page.
+   - **Page template** (when the project has more than one): your home template or one of your category templates.
+     For a category template, choose a **Category** of the shop.
+   - **Preview** opens the storefront with the chosen template, without changing any page.
    - **Pages** lists the pages the HUB shows; **Reset** puts the HUB's default home page back.
    - **Components** link to Studio → Components.
    - **Sync problems** (collapsed) lists what the last sync could not apply.
@@ -109,6 +112,38 @@ flowchart TD
    that holds edited components), the sync refuses that package and names the reason; that package stays unchanged.
    Removing a component nobody edited or moved in Studio is accepted. On a page whose order was published in Studio
    with a HUB from before this rule, the removal is refused until the page is published in Studio again.
+
+## Preview a category template
+
+Each `surface: category` template in `templates.yaml` becomes its own page in the HUB
+(`<package>--category--<template>`). It is a **preview only**: the HUB never shows it on a category page by itself, and
+Studio does not offer it. Assigning a design to a category page is done in Experience Setup.
+
+1. Sync. The sync line lists the page, for example `luma.storefront--category--jackets-v2`.
+2. In Studio → Developer choose the template under **Page template** and a category under **Category** (for example
+   Men → Tops → Jackets).
+3. **Preview** opens that category with your template and the shop's real products, images and prices. Filters,
+   sorting and paging keep the preview; a product opens the real product page. Under **Design** you can try the
+   page's colours on the same preview.
+
+What the HUB shows of your template:
+
+- Your template's regions, its components and its CSS, the theme of your packages and its
+  [style variants](/design/style-variants) for the product list's components (`listing.controls`, `listing.items`,
+  `listing.pagination`, `com.plp.product-card`).
+- **The product list.** `listing.controls`, `listing.items` and `listing.pagination` are shown by the HUB's own
+  product list, with their published parts: `group`, `legend`, `option` (a chosen filter has `data-checked`) and
+  `sort`; `root`, `count`, `grid` and `item`; the pagination `root`; and in each item the product card
+  `com.plp.product-card` with `image`, `title`, `prices`, `price`, `swatch` and `action`.
+- `styleVariant: bar` places the filters above the products, `sidebar` beside them. `columns.default` sets 2, 3 or 4
+  products per row; `tablet` and `mobile` 1 to 4.
+- The HUB's defaults for these parts are the weakest layer: your theme, variant and template CSS always win.
+
+:::caution Preview limit
+The HUB shows filters, products and paging **together, in the region of `listing.items`**. A separate region for
+`listing.controls` (for example `filters`) stays empty, and CSS for that region has no effect; the sync says so with a
+`note`. This is not yet the complete product-list contract. Style the product list through its parts.
+:::
 
 ## Remove a project from the HUB
 
@@ -147,7 +182,11 @@ its packages, or one of its components used on another page.
 
 The developer HUB is a preview; `npm run check` checks more than the HUB applies today:
 
-- **Only the home page.** Category and product page templates are reported as a `note` and not synced.
+- **Home page and category preview.** Product page templates are reported as a `note` and not synced. A category
+  template is a preview only (see above).
+- **Product list:** not shown yet are `insertion` and `more`, `comparePrice` (the list has one price per product), the
+  card preset `feature`, your own product cards and the wishlist heart. The card has no container for its swatches:
+  they follow the card's own layout. `=context.category.title` is not supported yet (that input stays empty).
 - **Inputs that are lists of objects** are not supported yet: the component is skipped (`problem`). In the Starter
   storefront this skips the top bar and the footer links.
 - **Links and products** of your sample context (`context.routes`, `context.selectedProducts`) are chosen in Studio.
