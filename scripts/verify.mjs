@@ -219,6 +219,13 @@ rmSync(work, { recursive: true, force: true });
   step("connect + sync: connection file, stored key, upload set, refusals and exit codes", t.status === 0, m ? `${m[1]} passed, ${m[2]} failed` : "see .verify/verify.log");
 }
 
+// 3c · heps create component registers the component under the one existing `components:` key (inline or block list)
+{
+  const t = run("node", ["--test", join(root, "scripts/create-component.test.mjs")], { cwd: root });
+  const m = /# pass (\d+)[\s\S]*# fail (\d+)/.exec(t.stdout ?? "");
+  step("create component: package.yaml keeps one components key for inline, empty, block and missing lists", t.status === 0, m ? `${m[1]} passed, ${m[2]} failed` : "see .verify/verify.log");
+}
+
 // 4 · search queries against the built local search index
 const queries = [
   ["story-teaser", "/components/templates/story-teaser"],

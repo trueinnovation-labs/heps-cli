@@ -104,8 +104,10 @@ export async function createComponent(values, positionals) {
   }
   const pk = read(join(dir, "package.yaml"));
   const entry = `  - ${base}/component.yaml`;
-  const listed = /^components:[ \t]*\[[ \t]*\][ \t]*(#.*)?$/m.test(pk)
-    ? pk.replace(/^components:[ \t]*\[[ \t]*\][ \t]*(#.*)?$/m, `components:\n${entry}`)
+  // `components:` may be an inline list (`[]`, `[components.yaml]`) or a block list; the entry joins the one existing key
+  const inline = /^components:[ \t]*\[([^\]\n]*)\][ \t]*(#.*)?$/m;
+  const listed = inline.test(pk)
+    ? pk.replace(inline, (_, items) => ["components:", ...items.split(",").map((s) => s.trim()).filter(Boolean).map((s) => `  - ${s}`), entry].join("\n"))
     : /^components:\s*$/m.test(pk)
     ? pk.replace(/^(components:\s*\n(?:[ \t]+-.*\n?)*)/m, (blk) => (blk.endsWith("\n") ? blk : blk + "\n") + entry + "\n")
     : pk + (pk.endsWith("\n") ? "" : "\n") + "\n# Your components: one folder each, listed here explicitly.\ncomponents:\n" + entry + "\n";
