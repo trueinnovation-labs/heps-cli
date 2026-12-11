@@ -47,7 +47,7 @@ role, so `:scope` means something different per file:
 |---|---|---|
 | theme (`styles/theme.css`) | the document root of the storefront | tokens and global defaults: `:scope { --my-shop-accent: #c2410c; font-family: … }` |
 | template (`styles/<page>.css`) | the root of the pages that use this template | page tokens and page-wide rules: `:scope { --luma-color-accent: #111; }` |
-| own component (`styles/<component>.css`) | the component's root element | the component's own layout: `:scope { display: grid; }` |
+| own component (`components/<name>/<name>.css`) | the component's root element | the component's own layout: `:scope { display: grid; }` |
 | variant file of a core component (`styles/variants/<id>.css`) | that component's root element | the variant: `:scope[data-prism-style~="dark"] { … }` |
 
 Never write `:root`, `html` or `body` — inside a scope they do not match your intention; use `:scope`.
