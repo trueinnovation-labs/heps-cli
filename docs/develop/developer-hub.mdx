@@ -96,10 +96,9 @@ flowchart TD
 3. **Open Studio → Developer** (the address above). Your project is one card:
    - **Test on home page** shows your home template on the storefront's home page. Only then does
      **Edit in Studio** appear, where editors' tools work on your components: texts, images, products, order.
-   - **Page template** (when the project has more than one): your home template or one of your category templates.
-     For a category template, choose a **Category** of the shop.
-   - **Preview** opens the storefront with the chosen template, without changing any page.
-   - **Pages** lists the pages the HUB shows; **Reset** puts the HUB's default home page back.
+   - **Pages** lists one row per template of your project: the home page and each category template, each with
+     **Preview** (opens the storefront with that template, without changing any page) and **Design**.
+   - **Reset** (on the home page row, while your home template is active) puts the HUB's default home page back.
    - **Components** link to Studio → Components.
    - **Sync problems** (collapsed) lists what the last sync could not apply.
 4. **Change and sync again.** The next sync replaces your packages' files. Studio keeps only the fields an editor
@@ -120,11 +119,13 @@ Each `surface: category` template in `templates.yaml` becomes its own page in th
 Studio does not offer it. Assigning a design to a category page is done in Experience Setup.
 
 1. Sync. The sync line lists the page, for example `luma.storefront--category--jackets-v2`.
-2. In Studio → Developer choose the template under **Page template** and a category under **Category** (for example
-   Men → Tops → Jackets).
+2. In Studio → Developer, the template's row under **Pages** asks once for a category: **Choose category**, type a
+   few letters (for example `jack`) and pick *Men / Tops / Jackets*. The row then shows *on: Men / Tops / Jackets*;
+   **Change** picks another one. The choice is kept only in the address of the Developer page (bookmark it to keep
+   it); each category template has its own.
 3. **Preview** opens that category with your template and the shop's real products, images and prices. Filters,
-   sorting and paging keep the preview; a product opens the real product page. Under **Design** you can try the
-   page's colours on the same preview.
+   sorting and paging keep the preview; a product opens the real product page. **Design** opens the colour
+   inspector on the same page.
 
 What the HUB shows of your template:
 
