@@ -16,7 +16,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@trueinnovation/heps-core": "^0.10.0-preview.1",
+    "@trueinnovation/heps-core": "^0.10.0-preview.4",
     "@trueinnovation/heps-starters": "^0.11.0-preview.1",
     "@clack/prompts": "^0.9.1"
   },

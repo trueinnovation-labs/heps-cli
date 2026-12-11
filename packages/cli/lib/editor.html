@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor view · prototype click-dummy</title>
+<style>
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #1f2328; display: grid; grid-template-columns: minmax(18rem, 26rem) 1fr; min-height: 100vh; }
+  aside { border-right: 1px solid #d0d7de; padding: 1rem; overflow: auto; }
+  main { display: grid; grid-template-rows: auto 1fr; }
+  .proto { background: #fff8c5; border: 1px solid #d4a72c; padding: .5rem .75rem; border-radius: 6px; font-size: 13px; }
+  label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+  input, select, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .35rem .5rem; border: 1px solid #8c959f; border-radius: 4px; }
+  textarea { min-height: 6rem; font-family: ui-monospace, monospace; font-size: 13px; }
+  fieldset { border: 1px solid #d0d7de; border-radius: 6px; margin: .8rem 0; padding: .4rem .8rem .8rem; }
+  legend { font-weight: 700; padding: 0 .3rem; }
+  .help, .hint { color: #57606a; font-size: 13px; margin: .1rem 0 0; }
+  .bar { padding: .5rem 1rem; border-bottom: 1px solid #d0d7de; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  .bar button[aria-pressed="true"] { background: #1f2328; color: #fff; }
+  .frame { display: grid; justify-items: center; background: #f6f8fa; padding: 1rem; overflow: auto; }
+  iframe { border: 1px solid #d0d7de; background: #fff; height: calc(100vh - 6rem); }
+</style>
+</head>
+<body>
+<aside>
+  <p class="proto" role="note"><strong>PROTOTYPE — editor click-dummy.</strong> Shows what an editor may change in Studio: only the fields a package
+    policy releases (<code>policies.yaml</code>), arranged by the component's dialog. Studio itself is not part of the prototype; changes here are
+    <strong>not saved</strong> and a page never uses them.</p>
+  <label for="placement">Placement</label>
+  <select id="placement"></select>
+  <p class="hint" id="where"></p>
+  <form id="fields" aria-label="Released fields"></form>
+</aside>
+<main>
+  <div class="bar" role="group" aria-label="Preview width">
+    <span>Width</span>
+    <button type="button" data-w="390">390</button><button type="button" data-w="768">768</button><button type="button" data-w="1280" aria-pressed="true">1280</button>
+  </div>
+  <div class="frame"><iframe id="preview" title="Component preview" width="1280"></iframe></div>
+</main>
+<script>
+(async () => {
+  const $ = (s) => document.querySelector(s);
+  const res = await fetch("/__heps/interface").then((r) => r.json()).catch(() => null);
+  if (!res || !res.ok) {
+    $("#fields").innerHTML = "<p>" + ((res && (res.setup?.message || (res.diagnostics || []).map((d) => d.code + " " + d.message).join("<br>"))) || "the preview is not ready — fix the errors in the terminal") + "</p>";
+    return;
+  }
+  const comps = Object.fromEntries(res.components.map((c) => [c.ref, c]));
+  const isReleased = (rel, name) => Array.isArray(rel) ? rel.includes(name) : !!(rel && rel.all && !(rel.except || []).includes(name));
+  const places = res.placements.filter((p) => Array.isArray(p.released) ? p.released.length : p.released && p.released.all);
+  if (!places.length) { $("#fields").innerHTML = "<p>No field is released by a policy (<code>policies.yaml</code>) — an editor could change nothing here.</p>"; return; }
+  $("#placement").innerHTML = places.map((p, i) => `<option value="${i}">${p.composition} · ${p.region} · ${p.instance} (${p.ref})</option>`).join("");
+  let place, values;
+  const url = () => `/c/${place.ref.replace(":", "/")}/live?a=` + encodeURIComponent(JSON.stringify(values));
+  const refresh = () => { $("#preview").src = url(); };
+  const field = (name) => {
+    const c = comps[place.ref];
+    if (name === "styleVariant") {
+      const opts = ["", ...c.styleVariants].map((v) => `<option ${values.styleVariant === v ? "selected" : ""} value="${v}">${v || "(default)"}</option>`).join("");
+      return { html: `<label for="f-styleVariant">Style variant</label><select id="f-styleVariant" data-f="styleVariant">${opts}</select>` };
+    }
+    const d = c.inputs[name] || c.settings[name];
+    if (!d) return { html: `<p class="hint">Released field <code>${name}</code> is not declared by the component.</p>` };
+    const v = (values.inputs[name] ?? values.settings[name]);
+    const fromHub = typeof v === "string" && v.startsWith("=") && !v.startsWith("==");
+    const label = d.label || name;
+    if (fromHub) return { html: `<label>${label}</label><p class="hint">from the HUB: <code>${v}</code> (not editable here)</p>` };
+    const list = /^list|^array/.test(d.type) || Array.isArray(v);
+    const control = list ? `<textarea id="f-${name}" data-f="${name}">${JSON.stringify(v ?? [], null, 2).replace(/</g, "&lt;")}</textarea>`
+      : `<input id="f-${name}" data-f="${name}" value="${String(v ?? "").replace(/"/g, "&quot;")}">`;
+    return { html: `<label for="f-${name}">${label}</label>${control}` };
+  };
+  const show = () => {
+    place = places[+$("#placement").value];
+    const c = comps[place.ref];
+    values = { inputs: { ...place.inputs }, settings: {}, styleVariant: place.styleVariant || undefined };
+    $("#where").textContent = `${place.composition}.${place.region} · instance ${place.instance}`;
+    const released = Array.isArray(place.released) ? place.released : [...Object.keys(c.inputs), ...Object.keys(c.settings), "styleVariant"].filter((n) => isReleased(place.released, n));
+    const groups = (c.dialog && c.dialog.groups) || [{ label: "Fields", fields: released }];
+    const seen = new Set();
+    let html = "";
+    for (const g of groups) {
+      const names = (g.fields || []).map((f) => typeof f === "string" ? [f, null] : [Object.keys(f)[0], Object.values(f)[0]]).filter(([n]) => released.includes(n));
+      if (!names.length) continue;
+      html += `<fieldset><legend>${g.label || ""}</legend>` + names.map(([n, opt]) => { seen.add(n); return field(n).html + (opt && opt.help ? `<p class="help">${opt.help}</p>` : ""); }).join("") + "</fieldset>";
+    }
+    const rest = released.filter((n) => !seen.has(n));
+    if (rest.length) html += `<fieldset><legend>More</legend>${rest.map((n) => field(n).html).join("")}</fieldset>`;
+    $("#fields").innerHTML = html;
+    refresh();
+  };
+  $("#fields").addEventListener("input", (e) => {
+    const n = e.target.dataset.f; if (!n) return;
+    if (n === "styleVariant") values.styleVariant = e.target.value || undefined;
+    else if (e.target.tagName === "TEXTAREA") { try { values.inputs[n] = JSON.parse(e.target.value); e.target.setCustomValidity(""); } catch { e.target.setCustomValidity("not valid JSON"); e.target.reportValidity(); return; } }
+    else if (comps[place.ref].settings[n]) values.settings[n] = e.target.value; else values.inputs[n] = e.target.value;
+    clearTimeout(window.__t); window.__t = setTimeout(refresh, 250);
+  });
+  $("#placement").addEventListener("change", show);
+  document.querySelectorAll("[data-w]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-w]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("#preview").width = b.dataset.w;
+  }));
+  show();
+})();
+</script>
+</body>
+</html>
