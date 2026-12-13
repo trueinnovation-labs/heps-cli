@@ -2,7 +2,7 @@ id: luma.storefront
 version: 1.1.0
 contract: prism/1.2
 defaultShell: shell
-components: [components.yaml]
+components: [components.yaml, components/luma-product-card/component.yaml]
 requires:
   - { id: luma.design, version: "^1.1" }
   - { id: luma.layouts, version: "^1.1" }

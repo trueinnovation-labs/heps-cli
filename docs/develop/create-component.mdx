@@ -8,6 +8,8 @@ import storyYaml from '!!raw-loader!../../packages/starters/templates/components
 import nlYaml from '!!raw-loader!../_examples/level-2/newsletter-teaser.component.yaml';
 import nlCss from '!!raw-loader!../_examples/level-2/newsletter-teaser.css';
 import assetsYaml from '!!raw-loader!../../packages/starters/templates/components/story-teaser/assets.yaml';
+import cardYaml from '!!raw-loader!../_examples/luma/luma.storefront/components/luma-product-card/component.yaml';
+import cardCss from '!!raw-loader!../_examples/luma/luma.storefront/styles/luma-product-card.css';
 
 # Create a component
 
@@ -71,7 +73,7 @@ plain isolated preview.
 | optional element | `if: =input.product.comparePrice != null` → `then:` |
 | repeated element | `each: =input.items`, `as`, `key`, `body` |
 | styling hook for others | `data-prism-part: price` |
-| buy button | a protected capability placed inside the view — you place it, the HUB runs it. Inside your own card: `capability: product.quickAdd` (decided; its parts and inputs are not published yet, see [Quick add](/components/capabilities/product.quickAdd)); on the product page: `product.purchase` |
+| buy button | a protected capability placed inside the view — you place it, the HUB runs it. On the product page: `product.purchase`. Inside your own card: **not yet** — [Quick add](/components/capabilities/product.quickAdd) (`product.quickAdd`) is decided, but its interface is not published, so it cannot be placed yet |
 | image | `src: =asset(input.image)` |
 
 **Repeating elements:** `each` loops over a list; inside the loop the current entry is available under the name you give with `as`, and `key` identifies each entry:
@@ -137,6 +139,33 @@ A placement fills it with `anatomy: { slots: { extra: { component: acme.reviews:
 Then place it in a composition and set its required inputs — a page never uses the `examples` (`- { id: newsletter, component: newsletter-teaser, inputs: { title: "Stay in the loop", text: "…", link: /newsletter, linkLabel: "Sign up" } }`), group its fields in
 [its entry in `dialogs.yaml`](/develop/editor-dialogs) and release them in [`policies.yaml`](/develop/policies).
 
+## A component with product data
+
+Prices, product images and names are Commerce data: never write them into the view. Declare a typed input, bind its
+fields, and the HUB fills it on the page. The product card of the Luma reference (`luma-reference.zip`):
+
+<CodeBlock language="yaml" title="luma.storefront/components/luma-product-card/component.yaml">{cardYaml}</CodeBlock>
+<CodeBlock language="css" title="luma.storefront/styles/luma-product-card.css">{cardCss}</CodeBlock>
+
+1. **Declare a typed input:** `product: Product`, or in the object notation `product: { type: Product, examples: […] }`.
+   `Product` has `id`, `title`, `url`, `primaryImage` (`asset`, `alt`), `media`, `price` (`amount`, `currency`),
+   `comparePrice?`, `colors` and `description` ([Expressions and context](/reference/expressions-and-context)).
+2. **Bind its fields:** the price with `=formatMoney(input.product.price)`; the compare price only
+   `if: =input.product.comparePrice != null`; the image with `=asset(input.product.primaryImage.asset)` and
+   `=input.product.primaryImage.alt` — there is no index access such as `media[0]`; name and link with
+   `=input.product.title` and `=input.product.url`.
+3. **Style it by parts:** `:scope` is the card's root; inner elements are selected by their parts
+   (`[data-prism-part~="price"]`) — [CSS styling guide](/design/css-styling-guide).
+4. **Preview it with product data:** the isolated preview (`http://localhost:4321/c/<package>/<component>/` and the
+   Component Explorer) uses the first `examples` value — give one complete `Product`, as the card above does. It is a
+   preview value only; a page never uses it. On a page the HUB supplies the product: place the card where products come
+   from, for example as the card of the category listing in `compositions.yaml`
+   (`capability: listing.items` with `inputs: { session: =context.listing, card: { component: luma-product-card } }`,
+   [Create a composition](/develop/create-composition)); the page preview fills it with labelled sample products.
+5. **Check it:** `npm run check` — a path that `Product` does not have is a binding error (`E_BINDING_TYPE`).
+6. **Buy button:** not yet inside your own card — see the buy-button row in [From HTML to the view](#from-html-to-the-view).
+   On the product page the purchase box `product.purchase` carries price and add to cart.
+
 ## Images
 
 Components refer to assets by id; `assets.yaml` maps the id to a file:
@@ -148,4 +177,4 @@ Components refer to assets by id; `assets.yaml` maps the id to a file:
 - Never put a part inside an unpublished wrapper — make the wrapper a part.
 - Published parts, variants, settings and input constraints are your **public interface**; removing or tightening them
   later is a breaking change ([Versioning](/reference/versioning)).
-- Need a buy button? Place the protected capability; never rebuild Commerce.
+- Need a buy button? Place the protected capability whose interface is published; never rebuild Commerce.
