@@ -112,7 +112,7 @@ sample data.*
 In a second terminal in the same folder:
 
 ```bash
-npm run check    # validates every file — the same rules the HUB applies on install
+npm run check    # validates every file with the core's check (the HUB's binding install check comes with the production validator)
 npm run build    # writes one ZIP per package and the bundle to dist/
 ```
 

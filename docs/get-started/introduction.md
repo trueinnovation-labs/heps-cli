@@ -95,6 +95,6 @@ documentation is corrected.
 | Who installs it? | An authorized operator in the HUB Marketplace. Installing never makes anything live — editors publish in Studio / Experience Setup. |
 | What can a merchant change later? | Only what the package releases in `policies.yaml` and `theme.yaml` ([Policies](/develop/policies)). |
 | What stays with the HUB and Commerce? | Prices, stock, cart, checkout, media controls, data — the package places and styles them, never rebuilds them ([Protected commerce](/architecture/protected-commerce)). |
-| How is validity ensured? | `npm run check` runs the same rules the HUB runs at install; the HUB validates again and refuses what fails ([Check, build and deliver](/develop/check-build-deliver)). |
+| How is validity ensured? | `npm run check` runs the core's check; in the preview the HUB does not repeat it at install yet — its binding install check, which refuses what fails, comes with the production validator on the same core ([Check, build and deliver](/develop/check-build-deliver)). |
 
 More: [Project lifecycle and roles](/get-started/project-lifecycle).
