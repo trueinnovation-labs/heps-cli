@@ -16,7 +16,7 @@ women-jackets:
   hero:
     - { id: hero, component: exp.home.hero, styleVariant: dark, inputs: { eyebrow: "Women · Jackets", title: "Layer up for the season", description: "Light shells, warm parkas and everything in between.", actions: [ { label: "Shop new arrivals", href: =context.routes.category, emphasis: primary } ] } }
   filters:
-    - { id: filters, capability: listing.controls, styleVariant: bar }
+    - { id: filters, capability: listing.controls, styleVariant: bar, inputs: { session: =context.listing } }
   listing:
     - id: listing
       capability: listing.items
@@ -32,7 +32,7 @@ men-jackets:
   intro:
     - { id: intro, component: luma-category-intro, inputs: { title: "Men's Jackets", text: "Technical shells and insulated jackets. Filter by fit, insulation and waterproof rating." } }
   filters:
-    - { id: filters, capability: listing.controls, styleVariant: sidebar }
+    - { id: filters, capability: listing.controls, styleVariant: sidebar, inputs: { session: =context.listing } }
   listing:
     - id: listing
       capability: listing.items
@@ -45,7 +45,7 @@ men-jackets:
 
 pdp:
   gallery:
-    - { id: gallery, capability: product.gallery }
+    - { id: gallery, capability: product.gallery, inputs: { session: =context.productSession } }
   info:
     - { id: info, component: luma-product-info, inputs: { product: =context.product } }
   buybox:

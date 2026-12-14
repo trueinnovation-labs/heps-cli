@@ -16,29 +16,47 @@
     "steps": [
       {
         "id": "contact",
-        "capability": "checkout.contact"
+        "capability": "checkout.contact",
+        "inputs": {
+          "session": "=context.checkout"
+        }
       },
       {
         "id": "delivery",
-        "capability": "checkout.delivery"
+        "capability": "checkout.delivery",
+        "inputs": {
+          "session": "=context.checkout"
+        }
       },
       {
         "id": "payment",
-        "capability": "checkout.payment"
+        "capability": "checkout.payment",
+        "inputs": {
+          "session": "=context.checkout"
+        }
       },
       {
         "id": "errors",
-        "capability": "checkout.errors"
+        "capability": "checkout.errors",
+        "inputs": {
+          "session": "=context.checkout"
+        }
       },
       {
         "id": "placeOrder",
-        "capability": "checkout.placeOrder"
+        "capability": "checkout.placeOrder",
+        "inputs": {
+          "session": "=context.checkout"
+        }
       }
     ],
     "summary": [
       {
         "id": "summary",
-        "capability": "checkout.summary"
+        "capability": "checkout.summary",
+        "inputs": {
+          "session": "=context.checkout"
+        }
       }
     ]
   }

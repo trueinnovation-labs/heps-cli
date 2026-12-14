@@ -19,7 +19,10 @@
     "gallery": [
       {
         "id": "gallery",
-        "capability": "product.gallery"
+        "capability": "product.gallery",
+        "inputs": {
+          "session": "=context.productSession"
+        }
       }
     ],
     "info": [
@@ -31,7 +34,10 @@
     "buybox": [
       {
         "id": "variants",
-        "capability": "product.variants"
+        "capability": "product.variants",
+        "inputs": {
+          "session": "=context.productSession"
+        }
       },
       {
         "id": "purchase",

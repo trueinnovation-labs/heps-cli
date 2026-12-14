@@ -9,6 +9,7 @@ category:
     - id: controls
       capability: listing.controls
       styleVariant: sidebar
+      inputs: { session: =context.listing }
   listing:
     - id: listing
       capability: listing.items
@@ -18,3 +19,4 @@ category:
         columns: { default: 3, tablet: 2, mobile: 1 }
     - id: pagination
       capability: listing.pagination
+      inputs: { session: =context.listing }
