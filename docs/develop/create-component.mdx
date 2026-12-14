@@ -73,7 +73,7 @@ plain isolated preview.
 | optional element | `if: =input.product.comparePrice != null` → `then:` |
 | repeated element | `each: =input.items`, `as`, `key`, `body` |
 | styling hook for others | `data-prism-part: price` |
-| buy button | a protected capability placed inside the view — you place it, the HUB runs it. On the product page: `product.purchase`. Inside your own card: **not yet** — [Quick add](/components/capabilities/product.quickAdd) (`product.quickAdd`) is decided, but its interface is not published, so it cannot be placed yet |
+| buy button | a protected capability placed inside the view — you place it, the HUB runs it. Inside your own component: `capability: product.quickAdd` with `inputs: { product: =input.product }` ([Quick add](/components/capabilities/product.quickAdd), see [A component with product data](#a-component-with-product-data)). On the product page: `product.purchase` |
 | image | `src: =asset(input.image)` |
 
 **Repeating elements:** `each` loops over a list; inside the loop the current entry is available under the name you give with `as`, and `key` identifies each entry:
@@ -163,7 +163,24 @@ fields, and the HUB fills it on the page. The product card of the Luma reference
    (`capability: listing.items` with `inputs: { session: =context.listing, card: { component: luma-product-card } }`,
    [Create a composition](/develop/create-composition)); the page preview fills it with labelled sample products.
 5. **Check it:** `npm run check` — a path that `Product` does not have is a binding error (`E_BINDING_TYPE`).
-6. **Buy button:** not yet inside your own card — see the buy-button row in [From HTML to the view](#from-html-to-the-view).
+6. **Buy button (quick add):** place the capability where the button belongs and hand it the same product —
+   `capability: product.quickAdd` with `inputs: { product: =input.product }`, as the card above does. Inside a loop,
+   pass the loop variable (`product: =product`). Its only input is `product` (a `Product`); the HUB adds exactly this
+   product to the cart with its own trusted implementation — or links to the product page when a size or colour must
+   be chosen first. You never write the button, the price logic or the cart call.
+   - **Styling:** the capability publishes one part, its root: `[data-prism-component="product.quickAdd"]` in your
+     component's stylesheet positions, sizes and frames it (margins, alignment, grid placement) and sets inherited
+     values such as colour and font. Its inside is protected and not stylable, and it publishes no states.
+   - **The core product card uses the same capability:** `component: com.plp.product-card` with
+     `settings: { quickAdd: true }` (or `preset: feature`) shows the same quick add, also as the card of
+     `listing.items` (`card: { component: com.plp.product-card, preset: feature }`).
+   - **Where it works:** on `home` and `category` pages (the surfaces the catalog lists for it). On another surface
+     `npm run check` reports `E_SURFACE_UNSUPPORTED`; a missing `product` is `E_INPUT_MISSING`, any other input
+     `E_UNKNOWN_FIELD`.
+   - **Local preview vs connected HUB:** the local preview shows a disabled stand-in button whose tooltip
+     marks it as simulated — it never adds anything to a cart. The real button and the add to cart run
+     only after `heps sync` in the connected HUB, on the storefront and in the Studio canvas alike.
+
    On the product page the purchase box `product.purchase` carries price and add to cart.
 
 ## Images

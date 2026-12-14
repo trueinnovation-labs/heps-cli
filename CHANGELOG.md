@@ -1,5 +1,17 @@
 # Changelog
 
+## @trueinnovation/heps-cli 0.11.0-preview.7
+- **Quick add inside your own components.** `capability: product.quickAdd` with `inputs: { product: =input.product }`
+  places the HUB's trusted add-to-cart in your own component's view; the core product card shows the same quick add with
+  `settings: { quickAdd: true }` or `preset: feature`. Its catalog entry (`@trueinnovation/heps-core` `^0.10.0-preview.6`)
+  publishes the input `product: Product`, the part `root` and the surfaces `home` and `category`: `heps check` reports
+  another surface as `E_SURFACE_UNSUPPORTED`, a missing `product` as `E_INPUT_MISSING` and the former `productId` as
+  `E_UNKNOWN_FIELD`. The local preview shows a disabled stand-in; the real button runs in the connected HUB.
+- Documentation: "A component with product data" explains the quick add (inputs, styling the root, the core card, local
+  preview vs connected HUB); the generated capability reference lists published inputs and supported surfaces; the
+  Luma reference card uses the quick add.
+- `@trueinnovation/heps-starters` stays 0.11.0-preview.2.
+
 ## @trueinnovation/heps-cli 0.11.0-preview.6 · @trueinnovation/heps-starters 0.11.0-preview.2
 - **Shared contract validation for capabilities (T-1).** `heps check` now reports, through the core's `engine.check()`
   (`@trueinnovation/heps-core` `^0.10.0-preview.5`), every capability occurrence — in compositions and in your own
