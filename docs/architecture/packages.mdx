@@ -84,7 +84,9 @@ flowchart LR
  PROJ --- CAT[(".heps/catalog.json")]
 ```
 
-- The HUB installer and the CLI use the **same** `@trueinnovation/heps-core` — one validator, no copy.
+- One validator, no copy: `check` runs the core's engine (`@trueinnovation/heps-core/engine`); the CLI adds no rule of its
+  own. **Preview:** the HUB does not run this check when it installs a package yet — the binding install check comes with
+  the production validator, which uses the same core.
 - Each tool package is versioned on its own and published on npm; updating one never changes your files.
 - The core's engine (`@trueinnovation/heps-core/engine`) is the one interface behind `check`, `dev` and `build`. **Preview:**
   a preview engine on Python 3.9+, shipped inside the core; from 1.0 the production implementation behind the same interface.

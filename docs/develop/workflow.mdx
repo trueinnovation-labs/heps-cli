@@ -38,7 +38,7 @@ diagnostic names the file and the position, so the fix is local.
 |---|---|---|
 | create, dev, check, build, inspect (with the pinned catalog) | manual sync of the project folder, run in the HUB folder ([Develop with a developer HUB](/develop/developer-hub)) | `inspect --refresh`, `dev --target` (draft preview, read-only), `auth`, package lifecycle |
 
-The HUB stays authoritative: it re-validates on install and alone decides authorization and what goes live.
+The HUB stays authoritative: it alone decides authorization and what goes live; its binding contract check at install comes with the production validator.
 
 ## Humans and AI agents
 
