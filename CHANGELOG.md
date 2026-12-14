@@ -1,5 +1,20 @@
 # Changelog
 
+## @trueinnovation/heps-cli 0.11.0-preview.6 · @trueinnovation/heps-starters 0.11.0-preview.2
+- **Shared contract validation for capabilities (T-1).** `heps check` now reports, through the core's `engine.check()`
+  (`@trueinnovation/heps-core` `^0.10.0-preview.5`), every capability occurrence — in compositions and in your own
+  components' views, placed or not — against the pinned catalog: an unknown capability is `E_REF_UNRESOLVED` (an error;
+  before, the warning `W_UNKNOWN_REFERENCE`), a capability on a surface its catalog entry does not support — or whose
+  interface is not published yet — is `E_SURFACE_UNSUPPORTED`, a missing required input is `E_INPUT_MISSING`, an input
+  the capability does not publish is `E_UNKNOWN_FIELD`. The CLI implements no rule of its own.
+- **Session inputs are required (contract prism/1.2).** The Luma starter, the Luma reference and the storefront tutorial
+  now pass them: `session: =context.listing` on `listing.controls` and `listing.pagination`,
+  `session: =context.productSession` on `product.gallery` and `product.variants`, and the Empty Storefront page templates
+  additionally `session: =context.checkout` on every `checkout.*` capability. A project created from an earlier
+  starter — including one created with heps-cli 0.11.0-preview.5 and heps-starters 0.11.0-preview.1 after core
+  0.10.0-preview.5 was published — reports `E_INPUT_MISSING` for these placements until you add the same lines.
+- `@trueinnovation/heps-starters` 0.11.0-preview.2: the corrected Luma starter and Empty Storefront page templates.
+
 ## @trueinnovation/heps-cli 0.11.0-preview.5
 - **Interactive component preview (prototype).** While `npm run dev` runs, the Component Explorer on the local developer
   website ("Preview your own components") previews one of your own components with the inputs, style variant and width

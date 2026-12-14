@@ -31,12 +31,12 @@ shell:
 
 pdp:
   gallery:
-    - { id: gallery, capability: product.gallery }
+    - { id: gallery, capability: product.gallery, inputs: { session: =context.productSession } }
   info:
     - { id: info, component: luma-product-info, inputs: { product: =context.product } }
     - { id: rating-summary, component: acme.reviews:rating, inputs: { mode: summary } }
   buybox:
-    - { id: variants, capability: product.variants }
+    - { id: variants, capability: product.variants, inputs: { session: =context.productSession } }
     - { id: buybox, capability: product.purchase }
   details:
     - { id: details, capability: product.details }
@@ -90,7 +90,7 @@ category-women:
   intro:
     - { id: intro, component: luma-category-intro, inputs: { title: =context.category.title } }
   filters:
-    - { id: filters, capability: listing.controls, styleVariant: sidebar }
+    - { id: filters, capability: listing.controls, styleVariant: sidebar, inputs: { session: =context.listing } }
   listing:
     - id: listing
       capability: listing.items
@@ -98,4 +98,4 @@ category-women:
         session: =context.listing
         card: { component: com.plp.product-card }
         columns: { default: 3, tablet: 3, mobile: 2 }
-    - { id: pagination, capability: listing.pagination }
+    - { id: pagination, capability: listing.pagination, inputs: { session: =context.listing } }

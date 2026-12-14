@@ -37,12 +37,12 @@ yet; "not yet" rules are part of the production validator.
 
 | Code | `heps check` | `heps dev` preview |
 |---|---|---|
-| `E_UNKNOWN_FIELD` | some (e.g. a `styles` map in `package.yaml`, an unpublished input of a core component in a view) | unknown input, setting or view key |
+| `E_UNKNOWN_FIELD` | some (e.g. a `styles` map in `package.yaml`, an unpublished input of a core component in a view, an input a capability does not publish) | unknown input, setting or view key |
 | `E_SCHEMA_INVALID` | `contract` other than `prism/1.2`, `styles` not a list | `each` without `as`/`key`/`body`, a shell composition filling `main` |
-| `E_REF_UNRESOLVED` | files, stylesheets, layouts, compositions, variants | unknown shell or shell composition, unknown component, component cycle, undeclared style variant |
-| `E_SURFACE_UNSUPPORTED` | not yet | not yet |
+| `E_REF_UNRESOLVED` | files, stylesheets, layouts, compositions, variants, a capability id that is not in the catalog (in a composition or a view) | unknown shell or shell composition, unknown component or capability, component cycle, undeclared style variant |
+| `E_SURFACE_UNSUPPORTED` | a capability placed — in a composition or in a component's view — on a surface its catalog entry does not support; a capability whose interface is not published yet supports no surface | the same capability occurrences, shown on the page |
 | `E_DUPLICATE_ID` | a component id twice in a package | an insertion id twice |
-| `E_INPUT_MISSING` | — | a required input not set |
+| `E_INPUT_MISSING` | a required input of a capability not set (e.g. `session: =context.listing` on `listing.controls`) | a required input not set |
 | `E_BINDING_TYPE` | — (a typo in a view path is the warning `W_BINDING_UNKNOWN`) | an expression outside the closed list, an unknown path, a removed root |
 | `E_PRESET_UNKNOWN` | a core component's preset inside a view | a preset of your own component (placement or view) and of the listing card; a core component's preset on a page placement: not yet |
 | `E_BREAKPOINT_UNKNOWN` | not yet | not yet |
@@ -68,7 +68,7 @@ codes and their severity — no contract rule is relaxed by them.
 |---|---|
 | `E_YAML_SYNTAX` | the YAML file cannot be read (indentation, a duplicate key) — with file and line |
 | `W_BINDING_UNKNOWN` | a view reads an input or setting that is not declared (typo?) |
-| `W_UNKNOWN_REFERENCE` | a composition places an id that is neither your component nor in the catalog, or `pkg:id` names a package or component that does not exist |
+| `W_UNKNOWN_REFERENCE` | a composition places a component id that is neither your component nor in the catalog, or `pkg:id` names a package or component that does not exist (an unknown capability is `E_REF_UNRESOLVED`) |
 | `W_REQUIRES_MISSING` | a page places a component of another package that is missing in `requires` |
 | `W_REGION_UNKNOWN` (shared layouts) | also checked against a layout of another package (`my.layouts:category`) |
 | `W_REGION_UNKNOWN` | a composition fills a region the layout does not have |

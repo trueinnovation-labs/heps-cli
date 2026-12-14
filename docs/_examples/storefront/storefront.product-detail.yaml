@@ -2,12 +2,14 @@ product-detail:
   gallery:
     - id: gallery
       capability: product.gallery
+      inputs: { session: =context.productSession }
   info:
     - id: info
       capability: product.details
   buybox:
     - id: variants
       capability: product.variants
+      inputs: { session: =context.productSession }
     - id: purchase
       capability: product.purchase
   reviews:

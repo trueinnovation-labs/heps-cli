@@ -16,7 +16,10 @@
     "controls": [
       {
         "id": "controls",
-        "capability": "listing.controls"
+        "capability": "listing.controls",
+        "inputs": {
+          "session": "=context.listing"
+        }
       }
     ],
     "listing": [
@@ -32,7 +35,10 @@
       },
       {
         "id": "pagination",
-        "capability": "listing.pagination"
+        "capability": "listing.pagination",
+        "inputs": {
+          "session": "=context.listing"
+        }
       }
     ]
   }
