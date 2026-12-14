@@ -39,8 +39,8 @@ yet; "not yet" rules are part of the production validator.
 |---|---|---|
 | `E_UNKNOWN_FIELD` | some (e.g. a `styles` map in `package.yaml`, an unpublished input of a core component in a view, an input a capability does not publish) | unknown input, setting or view key |
 | `E_SCHEMA_INVALID` | `contract` other than `prism/1.2`, `styles` not a list | `each` without `as`/`key`/`body`, a shell composition filling `main` |
-| `E_REF_UNRESOLVED` | files, stylesheets, layouts, compositions, variants, a capability id that is not in the catalog (in a composition or a view) | unknown shell or shell composition, unknown component, component cycle, undeclared style variant |
-| `E_SURFACE_UNSUPPORTED` | a capability placed — in a composition or in a component's view — on a surface its catalog entry does not support; a capability whose interface is not published yet supports no surface | not yet |
+| `E_REF_UNRESOLVED` | files, stylesheets, layouts, compositions, variants, a capability id that is not in the catalog (in a composition or a view) | unknown shell or shell composition, unknown component or capability, component cycle, undeclared style variant |
+| `E_SURFACE_UNSUPPORTED` | a capability placed — in a composition or in a component's view — on a surface its catalog entry does not support; a capability whose interface is not published yet supports no surface | the same capability occurrences, shown on the page |
 | `E_DUPLICATE_ID` | a component id twice in a package | an insertion id twice |
 | `E_INPUT_MISSING` | a required input of a capability not set (e.g. `session: =context.listing` on `listing.controls`) | a required input not set |
 | `E_BINDING_TYPE` | — (a typo in a view path is the warning `W_BINDING_UNKNOWN`) | an expression outside the closed list, an unknown path, a removed root |

@@ -11,7 +11,8 @@
   now pass them: `session: =context.listing` on `listing.controls` and `listing.pagination`,
   `session: =context.productSession` on `product.gallery` and `product.variants`, and the Empty Storefront page templates
   additionally `session: =context.checkout` on every `checkout.*` capability. A project created from an earlier
-  starter reports `E_INPUT_MISSING` for these placements until you add the same lines.
+  starter — including one created with heps-cli 0.11.0-preview.5 and heps-starters 0.11.0-preview.1 after core
+  0.10.0-preview.5 was published — reports `E_INPUT_MISSING` for these placements until you add the same lines.
 - `@trueinnovation/heps-starters` 0.11.0-preview.2: the corrected Luma starter and Empty Storefront page templates.
 
 ## @trueinnovation/heps-cli 0.11.0-preview.5
