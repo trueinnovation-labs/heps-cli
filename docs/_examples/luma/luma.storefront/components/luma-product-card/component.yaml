@@ -36,3 +36,5 @@ luma-product-card:
           - element: a
             attrs: { href: =input.product.url, data-prism-part: title }
             children: [ { text: =input.product.title } ]
+          - capability: product.quickAdd
+            inputs: { product: =input.product }

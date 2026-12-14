@@ -2,4 +2,5 @@
 .luma-card__body { display: grid; gap: 4px; }
 [data-prism-part~="image"] { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
 [data-prism-part~="price"] { font-weight: 700; color: var(--luma-color-accent); }
+[data-prism-component="product.quickAdd"] { justify-self: start; margin-top: 4px; }
 @media (max-width: 700px) { :scope { grid-template-columns: 1fr; } }

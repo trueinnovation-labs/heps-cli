@@ -65,7 +65,7 @@ function usageOf(id, key) {
   return hits.slice(0, 2);
 }
 function viewUsageOf(id) {            // a capability placed inside a component view (e.g. quick add in a teaser)
-  for (const f of exampleFiles.filter((f) => f.endsWith("components.yaml"))) {
+  for (const f of exampleFiles.filter((f) => f.endsWith("components.yaml") || f.endsWith("/component.yaml"))) {
     const lines = readFileSync(f, "utf8").split("\n");
     const i = lines.findIndex((l) => l.trim() === `- capability: ${id}`);
     if (i >= 0) { const ind = lines[i].search(/\S/); const block = [lines[i]]; for (let j = i + 1; j < lines.length && lines[j].search(/\S/) > ind; j++) block.push(lines[j]); return { file: rel(f), text: block.map((b) => b.slice(ind)).join("\n") }; }
@@ -121,7 +121,7 @@ const sectionUsage = (id, key) => { const u = usageOf(id, key); return u.length 
 const sectionStyling = (id, parts) => {
   const s = stylingOf(id);
   return (s.length ? "Real rules from the examples:\n\n" + s.map((h) => fence("css", h.text, sourceLabel(h.file))).join("\n") + "\n" : "")
-    + "All part selectors:\n\n" + fence("css", parts.map((p) => `[data-prism-component="${id}"] [data-prism-part~="${p}"] { }`).join("\n"), "copy into your theme or template stylesheet");
+    + "All part selectors:\n\n" + fence("css", parts.map((p) => p === "root" ? `[data-prism-component="${id}"] { }` : `[data-prism-component="${id}"] [data-prism-part~="${p}"] { }`).join("\n"), "copy into your theme or template stylesheet");
 };
 
 // ---------- catalog entries: Experience components, shell, interaction blocks, product card (components) ----------
@@ -154,10 +154,10 @@ for (const [id, c] of Object.entries(catalog.capabilities).sort(([a], [b]) => a.
   write(`capabilities/${id}.mdx`, front({ title: c.label ?? id, sidebar_label: c.label ?? id, description: OVERVIEW[id] ?? c.description ?? `Commerce capability ${id}` }) + `# ${c.label ?? id} · \`${id}\`\n\n` + genNote + (c.status ? statusBox(c.status) : "")
     + `## Overview\n\n${OVERVIEW[id] ?? c.description ? (OVERVIEW[id] ?? c.description) + " " : ""}A **Commerce capability**: the HUB and Commerce run it; you place it by name and style its public parts.\n\n` + illus(id)
     + `## Anatomy\n\n` + (parts.length ? anatomy(id, parts) : "Public parts are not yet published for this capability — they follow with the next contract text.\n") + "\n"
-    + `## Usage\n\n` + (/admission and implementation are decided later/.test(c.status?.implementation ?? "") ? "Not placeable yet: only its catalog entry is decided.\n" : /not yet published/.test(c.status?.interface ?? "") ? "Not placeable yet: its interface is not published — parts, inputs and states follow with the next contract text.\n" : viewUsageOf(id) ? "Used **inside a component view** in the checked examples (inputs provisional until the interface is published):\n\n" + fence("yaml", viewUsageOf(id).text, sourceLabel(viewUsageOf(id).file)) : sectionUsage(id, "capability")) + "\n"
+    + `## Usage\n\n` + (/admission and implementation are decided later/.test(c.status?.implementation ?? "") ? "Not placeable yet: only its catalog entry is decided.\n" : /not yet published/.test(c.status?.interface ?? "") ? "Not placeable yet: its interface is not published — parts, inputs and states follow with the next contract text.\n" : viewUsageOf(id) ? "Used **inside a component view** in the checked examples" + (c.inputs ? ":" : " (inputs provisional until the interface is published):") + "\n\n" + fence("yaml", viewUsageOf(id).text, sourceLabel(viewUsageOf(id).file)) : sectionUsage(id, "capability")) + "\n"
     + `## Styling\n\n` + (parts.length ? `Scope part selectors to the capability so they never reach parts of other components with the same name.${parts.length === 1 && parts[0] === "root" ? " This capability publishes only its **root**: you can position, size and frame it (margins, borders, background, grid placement) and set inherited values such as colour and font — its inner elements are not stylable." : ""}\n\n` + sectionStyling(id, parts) : "Until its parts are published, style only its root position and size from the surrounding component.\n") + "\n"
     + `## Variants\n\n` + table(["Variant", "Owner"], (c.variants ?? []).map((v) => [code(v), "HUB — place with `styleVariant`, never redeclare"])) + "\n"
-    + `## Reference\n\n` + table(["Property", "Value"], [["Owner", c.owner], ["Protected", c.protected === null ? "not decided yet" : c.protected ? "yes — placed and styled only; never replaced or rebuilt" : "no — Commerce-owned data and logic, but not marked protected in the catalog"], ["Required on", (c.requiredOn ?? []).length ? c.requiredOn.map(code).join(", ") : "—"], ["Parts", parts.length ? parts.map(code).join(", ") : "not yet published"], ["Inputs", "not yet published in the catalog" + (usageOf(id, "capability").length ? " — the example usage above shows inputs that work" : "")]])
+    + `## Reference\n\n` + table(["Property", "Value"], [["Owner", c.owner], ["Protected", c.protected === null ? "not decided yet" : c.protected ? "yes — placed and styled only; never replaced or rebuilt" : "no — Commerce-owned data and logic, but not marked protected in the catalog"], ["Required on", (c.requiredOn ?? []).length ? c.requiredOn.map(code).join(", ") : "—"], ["Parts", parts.length ? parts.map(code).join(", ") : "not yet published"], ["Supported surfaces", (c.surfaces ?? []).length ? c.surfaces.map(code).join(", ") : "none yet (its interface is not published)"], ["Inputs", c.inputs ? (Object.entries(c.inputs).map(([k, v]) => `${code(k)}: ${code(typeof v === "string" ? v : (v.type ?? "?") + (v.required === false ? "?" : ""))}`).join(", ") || "none") : "not yet published in the catalog" + (usageOf(id, "capability").length ? " — the example usage above shows inputs that work" : "")]])
     + `\n## Boundaries\n\nPrices, stock, cart, checkout and payment logic stay with the HUB and Commerce. Your CSS must never hide mandatory information or block controls. [Protected commerce](/architecture/protected-commerce)\n\n` + protoNote);
 }
 
