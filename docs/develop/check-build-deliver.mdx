@@ -72,8 +72,11 @@ The Marketplace installation is not part of the preview. The CLI delivery comman
 preview (`heps dev --target`) come later.
 
 The examples of this documentation are checked today with the preview engine and their preview must show no error.
-The checker checks the V1.2 file forms, CSS roles, isolation and stylesheet references — a green `check` is not full
-conformance: further authoring errors appear in the preview (see above), and the production validator adds the
+The checker checks the V1.2 file forms, CSS roles, isolation and stylesheet references, and every capability you place —
+in a composition or in a component's view, placed on a page or not — against the pinned catalog: an unknown capability,
+a surface the capability does not support (one whose interface is not published yet supports none), a missing required
+input such as the `session`, and an input the capability does not publish ([Diagnostics](/reference/diagnostics)). Input
+types are not checked yet. A green `check` is not full conformance: further authoring errors appear in the preview (see above), and the production validator adds the
 remaining rules; it still knows some earlier names (`listing.controls` and the gallery parts `main`/`thumbs` are
 checked through a name mapping), and it does **not** check `eligibility` conditions against the context type — a field
 that does not exist is not reported. Use only the fields listed in [Expressions and context](/reference/expressions-and-context).
