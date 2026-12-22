@@ -22,6 +22,8 @@ a project and records their exact versions in the project's `package-lock.json`.
 
 All three are **previews** under the npm dist-tag `preview`; that is why every command names `@preview`.
 
+Check the versions actually installed in your project with `npx heps --version --json`. These commands describe the published preview, not unpublished changes to the HUB or its core.
+
 ## Before you begin
 
 Each requirement has a command that shows whether it is met.
@@ -190,3 +192,14 @@ before you go live.
 - **See it in a HUB:** [Develop with a developer HUB](/develop/developer-hub) — sync the project into a HUB on your
   computer and edit it in Studio.
 - **Automate:** [For AI agents](/get-started/for-ai-agents) and [Automation](/reference/automation).
+
+## Development candidate
+
+A shared rendering implementation for own Prism component views has been tested across the HUB Storefront,
+Studio Canvas and an offline `heps dev` with a locally built core package. This is not yet the published npm
+preview. Core Commerce components in the offline preview remain labelled stand-ins; identical own-component
+markup (except host-dependent asset URLs) is not evidence that the full pages, data or purchase actions behave
+identically. The candidate still uses Python for `check`, `build` and interface extraction.
+
+The [build guide](/develop/check-build-deliver#development-candidate) distinguishes the candidate
+artifact format from the published preview format.

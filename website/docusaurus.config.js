@@ -41,7 +41,7 @@ export default {
     colorMode: { defaultMode: "light", respectPrefersColorScheme: true },
     announcementBar: {
       id: "prototype",
-      content: "Prototype documentation (HEPS Prism 0.9.x). The contract decides; where the prototype differs, a <b>Prototype</b> note says so.",
+      content: "HEPS Prism 1.2 — preview documentation. See the installation guide for published tool versions; Preview notes distinguish current behaviour from the target contract.",
       isCloseable: false,
     },
     navbar: {

@@ -31,3 +31,16 @@ flowchart TD
 ```
 
 [Create a layout](/develop/create-layout)
+
+## Layout editing in Studio — target workflow
+
+A layout remains the definition of regions; a composition places components in those regions. Where a package
+explicitly opts into Studio structure editing (`studioStructure`) and its policies permit it, the intended visual
+workflow uses the same structure for manual and AI-assisted editing. For example, a section below a hero may
+have one-third and two-thirds columns, or contain nested sections. A new template derived from a homepage is
+a package draft with its own identity, not an automatic overwrite of a shared template. It must follow the
+package lifecycle before assignment.
+
+This is the target Prism integration, not an available feature of the published CLI preview. The full Studio
+mapping, per-surface template selection, policy enforcement and nested layout editing require implementation
+and end-to-end verification.

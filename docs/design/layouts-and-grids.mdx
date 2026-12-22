@@ -44,7 +44,6 @@ The product layout has the regions `gallery`, `info` and `buybox` as siblings, s
   for 4, 3 and 2 columns), so the rows stay full at every breakpoint. `grid-auto-flow: dense` is not supported in
   product grids. (The Luma reference places its insertions after products 6 and 8 to demonstrate both a full-row band
   and a 2 × 2 tile; for a production grid prefer positions such as 12.)
-- Tables, anchors and labels: native HTML is allowed in views; `for`/`aria-controls` references are rewritten per
-  instance by the HUB so two instances never collide.
+- Tables, anchors and labels: native HTML is allowed in views. Per-instance ID/reference rewriting is a target contract requirement, not established by the current candidate: package-authored IDs are dropped by the HUB. Do not rely on rewritten `for` or `aria-controls` references until the feature has been verified.
 
 <Illustration src="/img/illustrations/luma-men-jackets-desktop.png" alt="Category with a sidebar and a two-column insertion" caption="Sidebar layout and a two-column insertion" />

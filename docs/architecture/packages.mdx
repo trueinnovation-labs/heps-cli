@@ -67,8 +67,7 @@ flowchart LR
 - Your own packages sit side by side in `packages/<id>/`; packages of other vendors as files
   (`<id>-<version>.zip`) in `vendor/`.
 - A `requires` entry resolves to your own package first, otherwise to a file in `vendor/`.
-- `heps.lock` records id, exact version, content hash and source path — the same lock gives the same result on every
-  machine.
+- `heps.lock` records id, exact version, content hash and source path for the resolved dependency set. Byte-identical ZIPs are not guaranteed by the published preview engine.
 - `heps build` writes one bundle with your package and the packages it needs. The HUB never downloads anything.
 
 ## The tools are packages too
@@ -84,10 +83,17 @@ flowchart LR
  PROJ --- CAT[(".heps/catalog.json")]
 ```
 
-- One validator, no copy: `check` runs the core's engine (`@trueinnovation/heps-core/engine`); the CLI adds no rule of its
+- Target: one validator, no copy; `check` runs the core's engine (`@trueinnovation/heps-core/engine`); the CLI adds no rule of its
   own. **Preview:** the HUB does not run this check when it installs a package yet — the binding install check comes with
   the production validator, which uses the same core.
 - Each tool package is versioned on its own and published on npm; updating one never changes your files.
 - The core's engine (`@trueinnovation/heps-core/engine`) is the one interface behind `check`, `dev` and `build`. **Preview:**
   a preview engine on Python 3.9+, shipped inside the core; from 1.0 the production implementation behind the same interface.
 - `.heps/catalog.json` is the pinned catalog of one HUB environment: the core components and capabilities you can use.
+
+## Development candidate
+
+The next core preview is being prepared. It validates intra-project dependencies in the HUB through the shared
+Prism validator (version ranges, cycles, duplicate entries and undeclared cross-package references). The CLI's
+published `check` still uses the preview engine; diagnostic parity is not yet demonstrated. For the new root
+bundle, manifest and lock format see [Development candidate — next core preview](/develop/check-build-deliver#development-candidate).

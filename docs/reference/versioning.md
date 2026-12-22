@@ -11,10 +11,9 @@ sidebar_position: 7
 |---|---|
 | internal markup only, parts unchanged | patch |
 | add a part, variant, token, setting or optional input | minor |
-| remove or rename a part/variant/token/setting; tighten an enum, format, step or length; make an input required | **major** |
+| remove or rename a part/variant/token/setting; tighten an enum, format, pattern, length or collection constraint; make an input required | **major** |
 
-The CLI compares with your previous build; the HUB refuses a non-major breaking update against the **installed**
-version and shows the change in the update plan. Versions are immutable.
+The target contract compares the public interface with a valid previous build and, on update, with the **installed** version. Released versions are immutable. The published preview does not yet detect every breaking interface change, and the HUB release-update path is not available with these tools. Treat the table as the rule, not a guarantee of automated enforcement. The specification mentions step constraints, but V1.2 has no field-schema key named `step`; do not add it.
 
 ## Three independent version axes
 

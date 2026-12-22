@@ -107,7 +107,7 @@ The build wraps each file by its role — you never write this yourself:
 
 | Your file | Generated wrap (simplified) | Reaches |
 |---|---|---|
-| theme | `@layer prism.theme { @scope (html) to (<foreign non-parts>) { … } }` | everything except private markup of other packages' components |
+| theme | scoped to templates that resolve the theme package, with foreign non-parts excluded | public theme scope, not private markup of other packages |
 | template | `@layer prism.template { @scope ([data-prism-template=…]) to (<foreign non-parts>) { … } }` | the pages of the templates that reference it |
 | own component | `@layer prism.component { @scope ([data-prism-component=X]) to (nested components) { … } }` | the component including its private markup |
 | variant file of a core/foreign component | `@layer prism.theme { @scope ([data-prism-component=X]) to (nested components, non-parts) { … } }` | published parts of X only |

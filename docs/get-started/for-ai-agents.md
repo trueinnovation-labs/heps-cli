@@ -14,13 +14,13 @@ what.
 | the contract version of a package | `contract:` in `package.yaml` ([Versioning](/reference/versioning)) |
 | the file definitions | [Package and file definitions](/reference/files), [YAML schemas](/reference/yaml), [The contract](/reference/contract) (what is public, what is open) |
 | available components and capabilities, with their parts | `.heps/catalog.json`, `heps inspect --json`, the [Component Explorer](/components) |
-| a component's public interface (parts, variants, settings, input constraints) | the catalog; for your own components the derived manifest of `heps build` |
+| a component's public interface (parts, variants, settings, input constraints) | the catalog; for your own components the component definitions and the manifest of `heps build` (the published preview does not derive the full V1.2 interface) |
 | supported expressions and context fields | [Expressions and public context](/reference/expressions-and-context) |
 | the CSS rules and selectors | [CSS reference](/reference/css), [CSS styling guide](/design/css-styling-guide) |
 | checked example projects | the downloads on [Level 1](/get-started/more/level-1), [Level 2](/get-started/more/level-2), [Level 3](/get-started/more/level-3) and the Luma reference |
 | package ownership boundaries | [Compositions and components](/architecture/compositions-and-components), [Protected commerce](/architecture/protected-commerce) |
 | commands and machine-readable output | [CLI commands](/reference/cli), [Automation](/reference/automation) |
-| diagnostics | [Diagnostics](/reference/diagnostics) — every rule has a code and a path |
+| diagnostics | [Diagnostics](/reference/diagnostics) — use the returned code and any available file and path |
 | interface compatibility | [Versioning](/reference/versioning) |
 
 ## Workflow
@@ -38,6 +38,7 @@ flowchart LR
 ```
 
 **Catalog inputs:** the input tables on component pages list the HUB's current field definitions (HUB field types).
+If the documentation route is not available to your agent, use the pinned local catalog and `npx heps inspect --json`. A component shown in the catalog is not necessarily placeable on every surface; unpublished capability interfaces are not usable.
 Use the Prism forms shown in the checked examples; where a page lists a decided difference (e.g. the hero's `actions`
 list), the Prism form applies.
 

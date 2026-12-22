@@ -104,3 +104,14 @@ Not reported by the preview engine, but **without effect at runtime** (the gener
 them): a generic selector like `.title` aimed at a foreign component's private class; CSS nesting `& .list` under a
 foreign root. `:has(.list)` on a foreign root reads private structure — avoid it; the production validator may report
 it.
+
+## Development candidate diagnostics
+
+These are not promised by the published core preview. See the
+[development candidate](/develop/check-build-deliver#development-candidate).
+
+| Code | Meaning in the candidate |
+|---|---|
+| `E_SCHEMA_INVALID` | build cannot identify exactly one root package, or a required vendor artifact integrity check fails |
+| `W_BASELINE_MISSING` | neither the current nor the historical comparison artifact is valid; compatibility could not be evaluated against a previous build |
+| `W_INTERFACE_NOT_EXPANDED` | a field uses an unexpanded fragment, including inside nested fields; the generated interface is incomplete and is not suitable for release installation |

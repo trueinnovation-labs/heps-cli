@@ -12,7 +12,7 @@ npm run check          # all errors, each with code, file and position
 npm run dev            # preview; errors also appear in the page; the last valid preview stays
 ```
 
-Every diagnostic has the same shape — **code, path, expected, actual, repair hint**:
+Diagnostics have a code and a message; the target shape also includes the precise path, expected and actual values and a repair hint. The published preview does not always include every detail:
 
 ```text
 error E_REF_UNRESOLVED  templates.yaml:my-landing.styles[0]  styles/Landing.css not found — paths are case-sensitive
@@ -26,8 +26,7 @@ All codes: [Diagnostics](/reference/diagnostics).
 npm run build          # runs check first; writes one ZIP per package and one bundle to dist/
 ```
 
-The ZIP contains your files, a manifest and your **public interface** (parts, variants, tokens, settings, input
-constraints).
+The target ZIP contains your files, a manifest and your **public interface** (parts, variants, slots, tokens, settings and input constraints). The published preview uses an earlier manifest shape and does not derive every field of that interface.
 
 ```mermaid
 flowchart LR
@@ -51,7 +50,7 @@ error E_INTERFACE_BREAKING  components/teaser/component.yaml:12  public part 'ti
 
 ## Deliver
 
-Upload the **bundle** of the package with your pages (`dist/<id>-<version>.bundle.zip`, e.g. `luma.storefront-2.0.0.bundle.zip`) in the HUB Marketplace. Installing never makes anything live — editors decide that in Studio.
+The published preview produces the **bundle** of the package with your pages (`dist/<id>-<version>.bundle.zip`, e.g. `luma.storefront-2.0.0.bundle.zip`). Inspect this artifact locally. Uploading and installing Prism release bundles in the HUB Marketplace is the target delivery workflow, not yet available in this preview. Installation never makes anything live: assignment and publishing are separate operations.
 
 To try the project in a HUB while you develop, without building, connect it to a developer HUB and sync it by hand
 (`heps connect`, `heps sync`): [Develop with a developer HUB](/develop/developer-hub).
@@ -81,3 +80,64 @@ remaining rules; it still knows some earlier names (`listing.controls` and the g
 checked through a name mapping), and it does **not** check `eligibility` conditions against the context type — a field
 that does not exist is not reported. Use only the fields listed in [Expressions and context](/reference/expressions-and-context).
 :::
+
+## Development candidate
+
+:::caution Not available in the published preview
+This section describes the implemented and tested development candidate, not an npm release or a production-ready
+HUB. Keep using the commands and artifact paths above with the published core `0.10.0-preview.6`. Check the
+installed engine with `npx heps --version --json` before following version-specific instructions. The candidate
+requires a separately released core and a matching HUB. Release installation and browser upload are not yet
+part of this candidate's demonstrated workflow.
+:::
+
+### Build output in the candidate
+
+The command remains `npx heps build` (or `npm run build`); the artifact layout changes:
+
+```text
+heps.lock
+dist/
+  my.storefront-0.1.0.zip          # single delivery file
+  packages/
+    my.design-0.1.0.zip
+    my.layouts-0.1.0.zip
+    my.reviews-0.1.0.zip
+    my.storefront-0.1.0.zip
+```
+
+The delivery ZIP contains `heps.lock` and the package ZIPs under `packages/`. The individual ZIPs on disk are
+build outputs for inspection and comparisons, not additional files an operator needs to deliver. The project must
+have exactly one unambiguous root package; a missing or ambiguous root stops the build with `E_SCHEMA_INVALID`.
+The lockfile is versioned (`lockfileVersion: 1`) and records resolved packages, versions, content hashes and
+resolved policies. A failed build leaves existing delivery files and the lockfile unchanged; an empty output
+directory can remain. Identical inputs produce byte-identical ZIPs in the tested candidate.
+
+The build includes the merged `components.yaml` and `dialogs.yaml` even when those files were the aggregate
+sources. It also retains `assets.yaml`. The output checksums in an earlier preview are not comparable with the
+candidate's checksums, because the artifact format has changed.
+
+### Manifest and compatibility
+
+The generated `prism-manifest.json` follows the V1.2 manifest schema: it uses `package` (not `id`), declares
+`provides`, records checksums for package files, and derives the public interface of owned components and tokens.
+The interface includes inputs, settings, parts, slots and style variants as specified by the schema. Presentation
+labels, examples and defaults are not field constraints; nested field definitions retain their constraints. The
+content hash is derived from canonical JSON for the file entries, with sorted keys and no extra whitespace.
+Do not edit the manifest or lockfile by hand.
+
+Vendor ZIPs must have the candidate manifest form and consistent file entries and hashes; unlisted files or
+invalid hashes stop the build. The build verifies integrity, not the complete installation contract. The HUB
+installation validator remains authoritative for full contract validation. This is not a second schema validator
+in the CLI.
+
+For interface comparison the candidate checks a valid individual ZIP in `dist/packages/` first and then an
+older per-package ZIP in `dist/`. If neither is valid it emits `W_BASELINE_MISSING`. A historical ZIP is only a
+comparison input, not a new release-installation artifact. The fallback is temporary.
+
+**Known limitations:** fragment expansion is not implemented. The build warns with
+`W_INTERFACE_NOT_EXPANDED` for direct or nested fragment use; a schema-valid manifest is not necessarily a
+complete public interface. Do not treat such an artifact as installable through the planned release installer.
+Compatibility of variants that extend foreign components also remains incomplete. The local development candidate
+is limited to trusted, self-authored packages on an exclusive localhost development environment; shared and
+production use are not released.

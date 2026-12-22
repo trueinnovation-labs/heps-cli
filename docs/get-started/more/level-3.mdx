@@ -66,7 +66,7 @@ surface) and its **stylesheet** (geometry and look).
 `experience-landing` is a surface for campaign and landing pages. It has the same data as the home page (routes,
 navigation, selected products); here you build it from layout, your own components and their inputs.
 
-**Explanation:** the layout has no widths — `[data-prism-region="main"]` becomes a grid with named lines in CSS. The
+**Explanation:** the layout has no widths — `[data-prism-region="content"]` becomes a grid with named lines in CSS. The
 `aside` region is `optional`: if it is empty, it disappears without a gap. The last rule targets **one instance**
 (`more`); instance CSS belongs in the template stylesheet of the package that owns the composition.
 [Create a template](/develop/create-template) · [Create a layout](/develop/create-layout) ·
@@ -117,8 +117,7 @@ Check with long translated labels, 200 % zoom and the keyboard: price, compare p
 stay visible. [Accessibility](/design/accessibility).
 
 :::info Preview
-The files of this step pass the check; seeing the bar move needs the runtime preview, which follows in a later
-preview step. The Luma reference rendering above shows the result.
+Run `npm run dev` and resize the local preview to inspect the layout and sticky CSS. The preview uses labelled Commerce stand-ins. Checking the files and inspecting the layout offline do not prove keyboard accessibility, sticky behaviour or the purchase action in the connected HUB. The illustration shows the intended Luma rendering.
 :::
 
 ### 4. A VIP page and a sale page
@@ -160,11 +159,10 @@ The Luma reference splits the storefront into four packages — design, layouts,
 npm run build      # runs check first, writes dist/<id>-<version>.zip
 ```
 
-Upload the ZIP in the HUB Marketplace. [Check, build and deliver](/develop/check-build-deliver).
+Inspect the bundle and the lockfile. [Check, build and deliver](/develop/check-build-deliver).
 
 :::info Preview
-`npm run build` and the Marketplace installation follow in a later preview step (installation is shown as a
-labelled simulation).
+`npm run build` works in the published preview and creates individual package ZIPs, the bundle and the lockfile. Marketplace installation of Prism release bundles is not available in this preview.
 :::
 
 ## Expected result
@@ -174,13 +172,14 @@ templates that merchants can assign.
 
 ## Verify
 
+Run this in the `my-shop` project, not in the Luma walkthrough.
+
 ```bash
 npm run check
 ```
 
 :::info Preview
-`npm run check` needs Python 3.9 or later ([Install and create a project](/get-started/installation)); the result and the Luma reference project
-below are checked (0 errors).
+`npm run check` needs Python 3.9 or later ([Install and create a project](/get-started/installation)); the downloadable result and the separate Luma reference project below were checked independently. To check Luma yourself, unpack its download, install its dependencies and run `npm run check` in that separate project.
 :::
 
 ## Common mistakes

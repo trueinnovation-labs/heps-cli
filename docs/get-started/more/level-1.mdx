@@ -59,8 +59,8 @@ cd my-shop && code .
 | Open | You see | Why it matters |
 |---|---|---|
 | `templates.yaml` | `home: { surface: home, layout: home, composition: home }` | a template ties a page type to its layout and composition |
-| `layouts.yaml` | `home:` with one region `main` | the regions of the page — no widths, geometry is CSS |
-| `compositions.yaml` | `home: main: - id: story …` | **what** sits in each region, in reading order |
+| `layouts.yaml` | `home:` with one region `content` | the regions of the page — no widths, geometry is CSS |
+| `compositions.yaml` | `home: content: - id: story …` | **what** sits in each region, in reading order |
 | `styles/theme.css` | your design tokens on `:scope` | the shared look of the whole shop |
 | `theme.yaml` | which stylesheets are global, which tokens editors may change, breakpoints | the theme's settings (used in Level 2) |
 | `components/story-teaser/` | the example component: `component.yaml` and its CSS (its dialog is in `dialogs.yaml`) | your own components, one folder each |
@@ -70,7 +70,7 @@ cd my-shop && code .
 ### 2. Put the HUB hero on the home page
 
 The hero is a **core component** of the HUB: you place it and style it, the HUB renders it. Add it at the top of
-`home → main` in `compositions.yaml` (indented under `main:`):
+`home → content` in `compositions.yaml` (indented under `content:`):
 
 <CodeBlock language="yaml" title="compositions.yaml — home.content, first item">{heroYaml}</CodeBlock>
 
@@ -83,17 +83,17 @@ The hero is a **core component** of the HUB: you place it and style it, the HUB 
 
 ### 3. Give the shop your brand
 
-Design values are **CSS custom properties** in your package namespace (`--my-shop-…`), set on `:scope`. The starter
+Design values are **CSS custom properties** in your package namespace (`--my-…` for the `my-shop` project (package `my.shop`)), set on `:scope`. The starter
 wrote neutral values:
 
-<CodeBlock language="css" title="styles/theme.css (as created for my-shop)">{themeCss.replaceAll('__PACKAGE__', 'my-shop')}</CodeBlock>
+<CodeBlock language="css" title="styles/theme.css (as created for my-shop)">{themeCss.replaceAll('__PACKAGE__', 'my')}</CodeBlock>
 
 Add your brand at the end of `styles/theme.css`:
 
 <CodeBlock language="css" title="styles/theme.css — add">{brandCss}</CodeBlock>
 
 **Explanation:** `:scope` (not `:root`) is the root of your stylesheet's reach. Everything that reads
-`var(--my-shop-color-accent)` now uses the new colour — your own components and your theme rules.
+`var(--my-color-accent)` now uses the new colour — your own components and your theme rules.
 [More on tokens](/design/design-tokens).
 
 ### 4. Style the hero through its public parts
@@ -126,9 +126,9 @@ this level (download below) has been checked with the preview engine: 0 errors.
 
 | Mistake | What happens | Fix |
 |---|---|---|
-| the hero item not indented under `main:` | the YAML is invalid or the hero lands in the wrong place | indent `- id: hero` by 4 spaces, like the story item |
+| the hero item not indented under `content:` | the YAML is invalid or the hero lands in the wrong place | indent `- id: hero` by 4 spaces, like the story item |
 | `:root { … }` instead of `:scope { … }` | `E_CSS_SCOPE` | use `:scope` |
-| `--accent` without your package id | `E_CSS_SCOPE` | `--my-shop-accent` |
+| `--accent` without your package namespace | `E_CSS_SCOPE` | `--my-accent` |
 | `[data-prism-component="exp.home.hero"] h1` | `E_CSS_SCOPE` — the hero's inner markup is private | select its parts: `[data-prism-part~="title"]` |
 
 ## Complete example
