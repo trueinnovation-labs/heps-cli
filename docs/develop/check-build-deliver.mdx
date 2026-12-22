@@ -87,8 +87,8 @@ that does not exist is not reported. Use only the fields listed in [Expressions 
 This section describes the implemented and tested development candidate, not an npm release or a production-ready
 HUB. Keep using the commands and artifact paths above with the published core `0.10.0-preview.6`. Check the
 installed engine with `npx heps --version --json` before following version-specific instructions. The candidate
-requires a separately released core and a matching HUB. Release installation and browser upload are not yet
-part of this candidate's demonstrated workflow.
+requires a separately released core and a matching HUB. The candidate HUB installs the delivery file through the
+Marketplace upload described below; this is a development candidate, not a released HUB function.
 :::
 
 ### Build output in the candidate
@@ -137,7 +137,34 @@ comparison input, not a new release-installation artifact. The fallback is tempo
 
 **Known limitations:** fragment expansion is not implemented. The build warns with
 `W_INTERFACE_NOT_EXPANDED` for direct or nested fragment use; a schema-valid manifest is not necessarily a
-complete public interface. Do not treat such an artifact as installable through the planned release installer.
+complete public interface. The candidate HUB refuses to install such an artifact.
 Compatibility of variants that extend foreign components also remains incomplete. The local development candidate
 is limited to trusted, self-authored packages on an exclusive localhost development environment; shared and
 production use are not released.
+
+### Installing the delivery file in the candidate HUB
+
+In a candidate developer HUB (Developer Mode, exclusive and bound to localhost) a member with the permission **Upload agency packages to the Marketplace** (`package.upload`)
+opens **Marketplace → My packages → Upload package** and drops or chooses the single delivery file
+`dist/<root>-<version>.zip` (at most 5 MB). Individual ZIPs from `dist/packages/` and folders are not accepted.
+
+1. **Upload and check.** The panel shows the upload progress, then "being checked". The HUB reads the archive
+   safely, checks lockfile, manifests, file entries and content hashes, and runs its one installation validator on
+   all packages together. Nothing is written in this step.
+2. **Plan.** The panel lists every package in dependency order, each marked *install* or *unchanged*. A file whose
+   packages are all installed already shows "nothing to do".
+3. **Install.** Only an explicit click on **Install** (it also needs **Install and uninstall packages**, `package.install`) writes the packages, all
+   in one step or none. If the file or the HUB changed after the plan was shown, the install is refused and you
+   upload again.
+4. **Installed, not active.** The live storefront is unchanged. Activate the design in Studio when you are ready.
+
+A refusal names the reason in the HUB language (German or English) and, where known, the package and the file;
+the diagnostic code is shown as secondary text. The candidate refuses, among others: an unsafe archive, an unknown
+file next to the delivery content (`README`, `LICENSE`, `CHANGELOG`, `__MACOSX/` and hidden files are ignored), a
+manifest in an older form, the same version with other content, a package still synced as a development package,
+unexpanded fragment uses, and **updates** of an installed package — release a new version only once updates are
+supported; the panel explains this and offers no update button.
+
+This workflow is not part of the published preview `0.10.0-preview.6`, it is not available on shared or production
+HUBs, and the remote CLI installation (`heps package install`) does not exist yet.
+
