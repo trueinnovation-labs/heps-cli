@@ -59,7 +59,7 @@ stylesheet: [`:scope` by file](/design/css-styling-guide#scope-by-file).
 
 ### 2. A second hero, different look, same region
 
-Add a second hero below the first one in `home → main` and choose the variant on the placement:
+Append a second hero after the story teaser in `home → content` and choose the variant on the placement:
 
 <CodeBlock language="yaml" title="compositions.yaml — home.content, add">{secondHero}</CodeBlock>
 
@@ -124,8 +124,8 @@ between their variants. [More: Policies](/develop/policies).
 
 ## Expected result
 
-Home: hero (your brand) · second hero (dark) · story teaser · newsletter teaser (inverted). Category: product cards
-with bold prices above the title. In Studio: the newsletter fields in three groups.
+Home: hero (your brand) · story teaser · second hero (dark) · newsletter teaser (inverted). Category: product cards
+with bold prices above the title. In the local editor prototype: the newsletter fields in three groups.
 
 ## Verify
 
@@ -135,7 +135,7 @@ npm run check
 
 :::info Preview
 `npm run check` needs Python 3.9 or later ([Install and create a project](/get-started/installation)); the result below is checked (0 errors).
-Studio, the dialog view and the release of fields are HUB functions and cannot be seen offline.
+Run `npm run dev` and open `http://localhost:4321/__heps/editor/` to try the local editor prototype. This is a preview of the field UI, not proof of HUB Studio policy enforcement or publishing.
 :::
 
 ## Common mistakes

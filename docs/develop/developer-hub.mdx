@@ -24,7 +24,7 @@ whenever you want to see the current state there. You need no HUB code: only you
   `heps connect` and `heps sync` are new in that version. Check with `npx heps --version`; in an existing project run
   `npm update @trueinnovation/heps-cli` first.
 - **A connection file** (`<name>.heps-connection.json`). Your HUB administrator creates it for you in the HUB
-  (Access → Users → your entry → Developer keys) and hands it over. It works **once, within 60 minutes**.
+  (Access → Users → your entry → Developer keys) and hands it over. Keep it private. On newer developer HUBs, one newly issued connection file can connect several projects for up to 365 days, bounded by the membership and organisation expiry. Older connection files can still be single-use and expire after 60 minutes; follow the administrator’s instructions.
 - **A developer HUB:** a HUB in developer mode. In this preview it runs on the same computer as your project
   (`http://localhost:3001`); `heps` accepts plain `http://` only for such a local HUB, every other HUB needs `https://`.
   `heps` never follows a redirect to another address.
@@ -43,13 +43,12 @@ Target HUB: http://localhost:3001 (development)
   Developer access valid until 1/9/2027, 10:04 AM.
   Connection saved in .heps/connection.json (no secret — safe to commit).
   Your developer key is stored for you only in ~/Library/Application Support/heps/credentials.json.
-  The connection file … is used up; you can delete it.
+  [Older CLIs may print: The connection file … is used up; you can delete it.]
 
 Next:  heps sync
 ```
 
-- `heps connect` trades the one-time key in the file for your **developer key**. The developer key lasts at most 30
-  days and never longer than your HUB access; it is not renewed automatically — ask for a new connection file.
+- `heps connect` exchanges the connection credential for your **developer key**. In newer developer HUBs the same newly issued connection file can be used in multiple projects; its validity and the resulting key are capped by the administrator’s access grant and membership/organisation expiry. The older 30-day key lifetime and single-use behaviour apply to legacy connections. Access is never renewed automatically. Revoking the shared developer key ends all connections using it. The published CLI can still display the older single-use message: do not infer the actual expiry or reuse policy from that message alone.
 - The developer key is stored **for you only** in your user configuration (`~/Library/Application Support/heps/` on
   macOS, `%APPDATA%\heps\` on Windows, `~/.config/heps/` on Linux), readable only by your user. It is never written
   into the project, never printed and never logged.
@@ -198,4 +197,13 @@ The developer HUB is a preview; `npm run check` checks more than the HUB applies
 - **Size:** at most 500 files and 10 MB in `packages/`.
 - **One local HUB:** in this preview the developer HUB runs on your computer; shared developer HUBs come later.
 
-Release delivery stays the [Marketplace upload](/develop/check-build-deliver#deliver) of `npm run build`.
+The planned release delivery is the [Marketplace upload](/develop/check-build-deliver#deliver) of the built bundle. It is not part of developer sync. Use only your own trusted development packages on an exclusive local HUB; do not expose this development environment through a proxy or use it for production or shared hosting.
+
+:::caution Development candidate and release boundary
+The common component interpreter and installation-mode package validator are present in the newer development
+candidate. The published CLI's local check and the HUB validator are not yet equivalent in coverage. Limit the
+candidate to trusted, self-authored packages on an exclusive local development HUB bound to localhost. Do not
+run development mode behind a proxy or in a production server. The remaining URL, content-security policy,
+media-origin and reserved-attribute checks must be verified before shared or production use. Developer sync is
+not release-bundle installation, and installation is not activation.
+:::

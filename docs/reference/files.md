@@ -24,3 +24,8 @@ sidebar_position: 2
 
 **Generated, never written by you:** the manifest and public interface (at build), the `@layer`/`@scope` wraps, the
 `prism-*` classes, `heps.lock`.
+
+In the development candidate, the generated `prism-manifest.json` conforms to the unchanged V1.2 manifest schema
+(with the documented fragment-expansion limitation), and `heps.lock` carries a format version. See
+[Manifest and compatibility](/develop/check-build-deliver#manifest-and-compatibility). The published preview
+uses the earlier output formats.

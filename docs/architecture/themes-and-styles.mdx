@@ -25,10 +25,10 @@ You write **plain CSS**. The build wraps each file by its role — you never wri
 
 | Your file's role | Generated wrap (simplified) | Reaches |
 |---|---|---|
-| theme | `@layer prism.theme { @scope (html) to (<foreign non-parts>) { … } }` | everything except private markup of other packages' components |
-| template | `@layer prism.template { @scope ([data-prism-template=…]) to (<foreign non-parts>) { … } }` | the pages of the templates that reference the file |
+| theme | scoped to templates that resolve the theme package, with foreign non-parts excluded | public theme scope, not private markup of other packages |
+| template | scoped to the owning package and template identity, with foreign non-parts excluded | the pages of the templates that reference the file |
 | own component | `@layer prism.component { @scope ([data-prism-component=X]) to (nested components) { … } }` | your component, including its private markup |
-| variant of a core/foreign component | `@layer prism.theme { @scope ([data-prism-component=X]) to (nested components, non-parts) { … } }` | published parts of X only |
+| variant of a core/foreign component | scoped to X inside templates that resolve the theme, with nested components and non-parts excluded | published parts of X only |
 
 <Illustration src="/img/illustrations/css-isolation.svg" source="diagram" alt="Cascade layers core < component < theme < template; a template rule stops at a foreign component's private markup but reaches its published parts" caption="Generated layers and the structural boundary" />
 
@@ -42,3 +42,13 @@ You write **plain CSS**. The build wraps each file by its role — you never wri
   defect); they are not hooks.
 
 Where exactly your CSS goes, with examples: [CSS styling guide](/design/css-styling-guide).
+
+## Scope in the development candidate
+
+The generated theme scope is tied to the theme packages actually resolved for the template; template scopes
+include both package identity and template identity. Theme variants of core components follow the same theme
+scope. Inactive stylesheets may remain in the document after client-side navigation; they must no longer affect
+the active template. This was tested with computed styles on Chromium, Firefox and WebKit, including cross-package
+slots and nesting, duplicate template IDs across packages, and navigation back to the original page. These
+tests establish the measured cases, not complete browser isolation or full commerce functionality. This candidate
+is not yet the published npm preview.
