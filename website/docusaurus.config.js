@@ -53,9 +53,15 @@ export default {
         { type: "docSidebar", sidebarId: "develop", label: "Develop", position: "left" },
         { type: "docSidebar", sidebarId: "components", label: "Components", position: "left" },
         { type: "docSidebar", sidebarId: "reference", label: "Reference", position: "left" },
+        // GitHub repository (icon only; the label is for screen readers and the tooltip)
+        { href: "https://github.com/trueinnovation-labs/heps-cli", position: "right", className: "header-github-link", "aria-label": "GitHub repository", title: "GitHub repository" },
       ],
     },
-    footer: { style: "light", copyright: "HEPS Prism · prototype documentation" },
+    footer: {
+      style: "light",
+      links: [{ items: [{ label: "GitHub repository", href: "https://github.com/trueinnovation-labs/heps-cli" }] }],
+      copyright: "HEPS Prism · prototype documentation",
+    },
     prism: { theme: prismThemes.github, darkTheme: prismThemes.dracula, additionalLanguages: ["bash", "yaml", "json"] },
     mermaid: { theme: { light: "neutral", dark: "dark" } },
     docs: { sidebar: { hideable: true } },
