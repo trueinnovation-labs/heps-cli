@@ -1,0 +1,11 @@
+hero:
+  groups:
+    - label: Content
+      fields: [title, description]
+    - label: Call to action
+      help: The link shown below the headline.
+      fields: [cta]
+    - label: Video
+      fields: [video, playback.autoplay, playback.muted, playback.loop, playback.controls, playback.playsInline]
+    - label: Design
+      fields: [buttonLabel, layout, tone]

@@ -1,0 +1,18 @@
+hero:
+  styles: [styles/hero.css]
+  inputs:
+    title: { fragment: headline, label: Title }
+    buttonLabel: { type: String, maxLength: 40, label: Button text, required: false }
+    description: { type: Text, required: false, label: Description }
+    cta: { fragment: cta, label: Call to action }
+    video: { fragment: hub.video, label: Video, required: false }
+    layout: { type: String, enum: [image-left, image-right], label: Layout, required: false }
+  settings:
+    playback: { fragment: hub.playback, label: Playback }
+    tone: { type: String, enum: [light, dark], default: light, label: Tone }
+  view:
+    element: section
+    attrs: { class: hero, data-prism-part: root }
+    children:
+      - { element: h2, attrs: { class: title, data-prism-part: title }, children: [ { text: =input.title } ] }
+      - { element: a, attrs: { class: cta, data-prism-part: cta, href: =input.cta.href }, children: [ { text: =input.cta.label } ] }

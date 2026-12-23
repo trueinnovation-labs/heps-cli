@@ -114,4 +114,4 @@ These are not promised by the published core preview. See the
 |---|---|
 | `E_SCHEMA_INVALID` | build cannot identify exactly one root package, or a required vendor artifact integrity check fails |
 | `W_BASELINE_MISSING` | neither the current nor the historical comparison artifact is valid; compatibility could not be evaluated against a previous build |
-| `W_INTERFACE_NOT_EXPANDED` | a field uses an unexpanded fragment, including inside nested fields; the generated interface is incomplete and is not suitable for release installation |
+| `W_INTERFACE_NOT_EXPANDED` | published preview core only: a field uses a fragment the preview cannot expand; the interface is incomplete and the HUB refuses such a package. The candidate expands fragments and no longer emits it |

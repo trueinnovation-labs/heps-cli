@@ -1,0 +1,10 @@
+# Reusable field definitions of this package.
+# `fields:` = a group (the field that uses it becomes an object); `field:` = one field.
+cta:
+  kind: inputs
+  fields:
+    label: { type: String, maxLength: 40, label: Link text }
+    href: { type: URL, label: Link }
+headline:
+  kind: inputs
+  field: { type: String, maxLength: 80, label: Headline }
