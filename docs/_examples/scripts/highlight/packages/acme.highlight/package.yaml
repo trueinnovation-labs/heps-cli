@@ -1,6 +1,0 @@
-# JS-01 S1 fixture (synthetic data only): a component with a declared local ES module and a relative import.
-id: acme.highlight
-version: "0.1.0"
-contract: prism/1.2
-requires: []
-components: [components.yaml]

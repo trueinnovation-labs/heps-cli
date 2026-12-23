@@ -196,6 +196,8 @@ The developer HUB is a preview; `npm run check` checks more than the HUB applies
 - One developer per HUB: development packages are shared by everyone who uses that HUB.
 - **Size:** at most 500 files and 10 MB in `packages/`.
 - **One local HUB:** in this preview the developer HUB runs on your computer; shared developer HUBs come later.
+- **Component JavaScript** syncs only to a HUB with component scripts enabled, and runs on the storefront only after
+  approval; the Studio editor never runs it ([Component JavaScript](/develop/component-scripts)).
 
 The planned release delivery is the [Marketplace upload](/develop/check-build-deliver#deliver) of the built bundle. It is not part of developer sync. Use only your own trusted development packages on an exclusive local HUB; do not expose this development environment through a proxy or use it for production or shared hosting.
 

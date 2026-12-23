@@ -189,6 +189,11 @@ Components refer to assets by id; `assets.yaml` maps the id to a file:
 
 <CodeBlock language="yaml" title="assets.yaml (from the starter)">{assetsYaml}</CodeBlock>
 
+## Behaviour with JavaScript
+
+A component can add an optional browser module for behaviour the view and CSS cannot express (a slider, a colour
+picker). The component must work without it. See [Component JavaScript](/develop/component-scripts).
+
 ## Rules
 
 - Never put a part inside an unpublished wrapper — make the wrapper a part.

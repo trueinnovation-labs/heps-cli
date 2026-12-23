@@ -159,6 +159,10 @@ opens **Marketplace → My packages → Upload package** and drops or chooses th
    upload again.
 4. **Installed, not active.** The live storefront is unchanged. Activate the design in Studio when you are ready.
 
+A package with [component JavaScript](/develop/component-scripts) installs only in a HUB with component scripts enabled
+(otherwise `E_ALLOWLIST … component scripts are not enabled in this HUB`). Its scripts run on the storefront only after
+**Approve scripts** in the package details; a new version or changed bytes need a new approval.
+
 A refusal names the reason in the HUB language (German or English) and, where known, the package and the file;
 the diagnostic code is shown as secondary text. The candidate refuses, among others: an unsafe archive, an unknown
 file next to the delivery content (`README`, `LICENSE`, `CHANGELOG`, `__MACOSX/` and hidden files are ignored), a

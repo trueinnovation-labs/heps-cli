@@ -1,8 +1,0 @@
-js01-home:
-  surface: home
-  layout: page
-  composition: js01-home
-js01-second:
-  surface: category
-  layout: page
-  composition: js01-second

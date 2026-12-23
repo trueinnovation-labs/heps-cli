@@ -1,0 +1,8 @@
+js01-home:
+  main:
+    - id: alpine-highlight
+      component: product-highlight
+      inputs: { title: Alpine jacket, group: alpine-highlight-colour, c1: "#1f6feb", c2: "#2da44e", c3: "#bf8700" }
+    - id: coral-highlight
+      component: product-highlight
+      inputs: { title: Coral jacket, group: coral-highlight-colour, c1: "#cf222e", c2: "#8250df", c3: "#e16f24" }
