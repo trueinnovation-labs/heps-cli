@@ -1,32 +1,33 @@
 ---
 title: Add JavaScript to a component
 sidebar_label: Component JavaScript
-sidebar_position: 4.5
+slug: /develop/component-scripts
+sidebar_position: 4
 ---
 
-import hlPackage from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/package.yaml';
-import hlComponents from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/components.yaml';
-import hlCss from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/styles/product-highlight.css';
-import hlScript from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/scripts/product-highlight.js';
-import hlLib from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/scripts/lib/format.js';
-import hlCompositions from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/compositions.yaml';
-import hlTemplates from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/templates.yaml';
-import hlLayouts from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/layouts.yaml';
-import hlShells from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/shells.yaml';
-import slCompositions from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/compositions.yaml';
-import slComponents from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/components.yaml';
-import slCss from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/styles/slider.css';
-import slScript from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/scripts/slider.js';
-import slProvenance from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/scripts/vendor/embla-carousel/PROVENANCE';
+import hlPackage from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/package.yaml';
+import hlComponents from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/components.yaml';
+import hlCss from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/styles/product-highlight.css';
+import hlScript from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/scripts/product-highlight.js';
+import hlLib from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/scripts/lib/format.js';
+import hlCompositions from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/compositions.yaml';
+import hlTemplates from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/templates.yaml';
+import hlLayouts from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/layouts.yaml';
+import hlShells from '!!raw-loader!../../_examples/javascript/highlight/packages/acme.highlight/shells.yaml';
+import slCompositions from '!!raw-loader!../../_examples/javascript/slider/packages/acme.slider/compositions.yaml';
+import slComponents from '!!raw-loader!../../_examples/javascript/slider/packages/acme.slider/components.yaml';
+import slCss from '!!raw-loader!../../_examples/javascript/slider/packages/acme.slider/styles/slider.css';
+import slScript from '!!raw-loader!../../_examples/javascript/slider/packages/acme.slider/scripts/slider.js';
+import slProvenance from '!!raw-loader!../../_examples/javascript/slider/packages/acme.slider/scripts/vendor/embla-carousel/PROVENANCE';
 import CodeBlock from '@theme/CodeBlock';
 
 # Add JavaScript to a component
 
 :::info Availability
-Component JavaScript needs a developer kit and a HUB with JavaScript support: `heps check`, `heps dev --scripts` and
-`heps build` from the next preview release of `@trueinnovation/heps-core` / `@trueinnovation/heps-cli`, and a HUB where
-an administrator has enabled component scripts. The current published preview (`heps-core 0.10.0-preview.6`) reports
-`scripts` as an unknown field. Check your versions with `npx heps --version`.
+Component JavaScript needs a developer kit and a HUB with JavaScript support. `@trueinnovation/heps-core`
+0.10.0-preview.7 checks and builds component scripts; the local script preview `heps dev --scripts` comes with the next
+preview release of `@trueinnovation/heps-cli`. On the HUB an administrator must enable component scripts. Check your
+versions with `npx heps --version`.
 :::
 
 Prism renders a component from its declared view, inputs, settings and styles. JavaScript is an **optional browser
@@ -105,7 +106,9 @@ in `package.yaml` stays as it is.
 
 ### Place two instances
 
-Add both to a region your layout defines. Give every placement its own radio group name. In a composition of another
+Add both to a region your layout defines. Give every placement its own radio group name (the HUB also scopes radio
+`name`s and every `id` per instance; the offline preview does not yet). In your module, find elements through the
+component root and `data-prism-part`, never through `document.getElementById`: ids are rewritten per instance. In a composition of another
 package, place it as `acme.highlight:product-highlight` and add `acme.highlight` to that package's `requires`.
 
 <CodeBlock language="yaml" title="compositions.yaml">{hlCompositions}</CodeBlock>

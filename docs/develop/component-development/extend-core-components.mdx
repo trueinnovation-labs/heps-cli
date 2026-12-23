@@ -1,0 +1,160 @@
+---
+title: Extend core components
+sidebar_label: Extend core components
+slug: /develop/extend-core-components
+sidebar_position: 2
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import heroCss from '!!raw-loader!../../_examples/level-1/hero-parts.css';
+import heroVariants from '!!raw-loader!../../_examples/level-2/theme-style-variants.yaml';
+import ctaYaml from '!!raw-loader!../../_examples/core-components/my-cta.component.yaml';
+import ctaCss from '!!raw-loader!../../_examples/core-components/my-cta.css';
+import heroSlot from '!!raw-loader!../../_examples/core-components/hero-action-slot.yaml';
+import categoryHero from '!!raw-loader!../../_examples/core-components/category-hero.yaml';
+import headerYaml from '!!raw-loader!../../_examples/core-components/campaign-header.component.yaml';
+import headerPlacement from '!!raw-loader!../../_examples/core-components/campaign-header.yaml';
+import sizeHelp from '!!raw-loader!../../_examples/core-components/size-help.component.yaml';
+import sizeHelpPlacements from '!!raw-loader!../../_examples/core-components/size-help.yaml';
+
+# Extend core components
+
+Core components belong to the HUB. You can place and combine them with your own components, change their published
+presentation and replace their declared slots — without copying the component or changing the HUB.
+
+This is **composition by reference**, not inheritance or a global override. You use the public component ID and what
+its catalog entry publishes: inputs, parts, style variants, presets, settings and slots. The core component stays the
+owner of its function (links, media controls, Commerce behaviour). Its internal markup is private and may change in
+any update.
+
+## Choose the smallest change
+
+| Goal | Use |
+| --- | --- |
+| Change brand colours, spacing or typography | Published tokens and theme CSS ([Component CSS](/develop/component-css)) |
+| Offer a different look | A declared [style variant](/design/style-variants) |
+| Style one element of a core component | Its published parts |
+| Choose an existing option | A published preset or setting |
+| Replace a declared part of it | One of your components in a published slot |
+| Build a different presentation with protected Commerce functions | Your own component that places the published capability |
+
+Look up IDs, inputs, parts, variants and slots in the [Component Explorer](/components). A catalog entry is a
+published contract; whether a core component is already available on a HUB page is stated below.
+
+:::info Availability on the HUB
+The hero (`exp.home.hero`) is the first core component the HUB renders on Prism pages and inside your own views. Other
+core components show "not released for Prism pages yet" on the HUB; the offline preview shows them as labelled
+stand-ins. The offline preview of action slots and instance-scoped ids (sections 3 and 5) and the `npm run check`
+diagnostic for a reference without a target need `@trueinnovation/heps-core` 0.10.0-preview.7 or later (`npx heps
+--version`); the HUB also checks them at installation.
+:::
+
+## 1. Place a core component
+
+Add the hero to a region of a composition. Use its published inputs: the buttons are one `actions` list
+(`label`, `href`, `emphasis: primary | secondary`, at least one entry, no maximum):
+
+<CodeBlock language="yaml" title="compositions.yaml — add to home.content">{heroSlot}</CodeBlock>
+
+The `anatomy` block replaces the primary button with your component `my-cta` — you create it in section 3; leave the
+block out until then. The component ID names the core implementation; the placement `id` names this occurrence. Another occurrence has its
+own `id` and values. The four former button fields (`primaryCtaLabel` …) are replaced by `actions`: on the HUB a
+placement that still sets them gets `E_UNKNOWN_FIELD … replaced by "actions"` and `E_INPUT_MISSING actions`.
+
+**Links come from routes.** `=context.routes.home` is the home page. `=context.routes.category` has a target only on a
+category page, where it is that page's category:
+
+<CodeBlock language="yaml" title="compositions.yaml — add to category.controls">{categoryHero}</CodeBlock>
+
+On the home page there is no category context: the HUB leaves such a button out and reports "no category context on
+the home surface". Do not write host paths into a package; on the home page link to a route that exists there
+(`=context.routes.home`).
+
+## 2. Change its appearance
+
+Style the published parts from your theme stylesheet. `~=` matches one name of a part's token list, so
+`action-primary` selects every primary button:
+
+<CodeBlock language="css" title="styles/theme.css">{heroCss}</CodeBlock>
+
+For a second look, declare a variant in your theme and choose it with `styleVariant`:
+
+<CodeBlock language="yaml" title="theme.yaml">{heroVariants}</CodeBlock>
+
+The HUB's own hero styles are the lowest Prism layer, so your theme, variant and template CSS always win. Never target
+private classes, generated ids or the internal DOM.
+
+## 3. Replace its buttons with your own component
+
+If CSS is not enough, fill a slot. Create a component with exactly the inputs the hero's action slots pass — `label`
+and `href`:
+
+<CodeBlock language="yaml" title="components/my-cta/component.yaml">{ctaYaml}</CodeBlock>
+
+<CodeBlock language="css" title="components/my-cta/my-cta.css">{ctaCss}</CodeBlock>
+
+The placement in section 1 fills `action-primary` by reference — `anatomy: slots: action-primary: { component: my-cta }`.
+The result:
+
+- every primary button is your component, with that button's own `label` and `href`; the secondary button keeps the
+  hero's rendering;
+- `action` replaces every button; when both are filled, the role-specific fill wins; there is no replacement by
+  position;
+- your component's root element becomes the part `action action-primary`, so the hero's part CSS still applies to it;
+  its inside belongs to your component;
+- set no `inputs` on the fill (the HUB refuses them with `E_UNKNOWN_FIELD`); a fill that requires other inputs is
+  refused with `E_INPUT_MISSING`; a capability cannot fill these slots.
+
+## 4. Use a core component inside your own view
+
+A view places a core component by reference instead of copying its markup. Your component passes its own inputs on:
+
+<CodeBlock language="yaml" title="components/campaign-header/component.yaml">{headerYaml}</CodeBlock>
+
+<CodeBlock language="yaml" title="compositions.yaml — add to home.content">{headerPlacement}</CodeBlock>
+
+The same works for the product card (`component: com.plp.product-card` with a published preset and settings) — never
+supply prices, stock or cart logic yourself.
+
+## 5. Repeat native controls safely
+
+Write `id` and the references to it as usual — `label for`, `popovertarget`, `headers`, the `aria-*` references and
+`href="#…"`:
+
+<CodeBlock language="yaml" title="components/size-help/component.yaml">{sizeHelp}</CodeBlock>
+
+<CodeBlock language="yaml" title="compositions.yaml — two placements in home.content">{sizeHelpPlacements}</CodeBlock>
+
+The HUB never emits your `id` as written: it scopes every id per instance (inside `each`, per item) and rewrites the
+references the same way, so each "Size guide" button opens its own popover and each label belongs to its own select.
+`name` on radio buttons and `details` is scoped per instance too. A reference without a target in its component is not
+emitted and is reported as `E_REF_UNRESOLVED`. Address elements in CSS and JavaScript through `data-prism-part`, never
+through `#id`.
+
+## 6. Check and deliver
+
+```bash
+npm run check
+npm run dev
+npm run build
+```
+
+The offline preview shows labelled stand-ins for core components and is not proof of real HUB delivery. Deliver the
+package ([Check, build and deliver](/develop/check-build-deliver), [Develop with a developer HUB](/develop/developer-hub))
+and check on the HUB page: the hero renders, every button links to its route, only the selected role is replaced, two
+placements stay independent, and your CSS does not reach other placements.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| "not released for Prism pages yet" | That core component is in the catalog but not yet available on HUB pages; use the hero or an own component. |
+| A button is missing on the home page | `=context.routes.category` has no target there; use a route that exists on the page. |
+| `E_UNKNOWN_FIELD` on a slot fill | Remove the fill's `inputs`; it receives `label` and `href` from each button. |
+| `E_INPUT_MISSING` for `actions` | Give the hero at least one action `{label, href, emphasis}`. |
+| `E_REF_UNRESOLVED` on `for` / `popovertarget` | Add the element with that `id` to the same component view. |
+| CSS does not apply | Use the registered stylesheet and published parts with `~=`; never private classes. |
+
+For the complete contract of each core component see the [Component Explorer](/components); for what an editor may
+change on a placement see [Editor dialogs](/develop/editor-dialogs) and [Policies](/develop/policies); for browser
+behaviour of your own components see [Component JavaScript](/develop/component-scripts).

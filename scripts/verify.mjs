@@ -73,7 +73,7 @@ const preview = (dir) => {
   return { pages: pages.length, shown };
 };
 if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
-  for (const level of ["level-1", "level-2", "level-3"]) {
+  for (const level of ["level-1", "level-2", "level-3", "core-components"]) {   // core-components: Extend core components (on the level-3 state)
     try {
       applyLevelTo(ex, level, P);
       const r = check(P);
@@ -302,7 +302,7 @@ for (const pkg of ["packages/cli", "packages/starters"]) {
 }
 const findings = [];
 for (const f of files) {
-  if (!existsSync(f) || f.endsWith("package-lock.json") || f.includes("/.verify/") || f.endsWith("scripts/verify.mjs")) continue;
+  if (!existsSync(f) || statSync(f).isDirectory() || f.endsWith("package-lock.json") || f.includes("/.verify/") || f.endsWith("scripts/verify.mjs")) continue;
   if (/\.(png|jpe?g|gif|webp|ico|woff2?|ttf|zip|tgz)$/i.test(f)) continue;   // binary files: no text to scan
   const text = readFileSync(f, "utf8");
   for (const [name, re] of patterns) {

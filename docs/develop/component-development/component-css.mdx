@@ -1,20 +1,21 @@
 ---
 title: Style a component with CSS
 sidebar_label: Component CSS
-sidebar_position: 4.25
+slug: /develop/component-css
+sidebar_position: 3
 ---
 
 import CodeBlock from '@theme/CodeBlock';
-import nlYaml from '!!raw-loader!../_examples/level-2/newsletter-teaser.component.yaml';
-import nlCss from '!!raw-loader!../_examples/level-2/newsletter-teaser.css';
-import nlPlacement from '!!raw-loader!../_examples/level-2/home-newsletter.yaml';
-import brandCss from '!!raw-loader!../_examples/level-1/theme-brand.css';
-import heroCss from '!!raw-loader!../_examples/level-1/hero-parts.css';
-import heroVariants from '!!raw-loader!../_examples/level-2/theme-style-variants.yaml';
-import heroVariantCss from '!!raw-loader!../_examples/level-2/exp-home-hero.css';
-import storyCss from '!!raw-loader!../../packages/starters/templates/components/story-teaser/story-teaser.css';
-import landingCss from '!!raw-loader!../_examples/luma/luma.storefront/styles/landing.css';
-import listingCss from '!!raw-loader!../_examples/luma/luma.storefront/styles/men-jackets.css';
+import nlYaml from '!!raw-loader!../../_examples/level-2/newsletter-teaser.component.yaml';
+import nlCss from '!!raw-loader!../../_examples/level-2/newsletter-teaser.css';
+import nlPlacement from '!!raw-loader!../../_examples/level-2/home-newsletter.yaml';
+import brandCss from '!!raw-loader!../../_examples/level-1/theme-brand.css';
+import heroCss from '!!raw-loader!../../_examples/level-1/hero-parts.css';
+import heroVariants from '!!raw-loader!../../_examples/level-2/theme-style-variants.yaml';
+import heroVariantCss from '!!raw-loader!../../_examples/level-2/exp-home-hero.css';
+import storyCss from '!!raw-loader!../../../packages/starters/templates/components/story-teaser/story-teaser.css';
+import landingCss from '!!raw-loader!../../_examples/luma/luma.storefront/styles/landing.css';
+import listingCss from '!!raw-loader!../../_examples/luma/luma.storefront/styles/men-jackets.css';
 
 # Style a component with CSS
 
@@ -261,6 +262,15 @@ The [CSS styling guide](/design/css-styling-guide) explains all role-specific re
 | Native layout, media queries, focus and HTML/ARIA state | Using JavaScript just to set appearance |
 | Tokens, variants or the correct CSS layer | `!important`, handwritten `@scope` or `@layer` |
 | Style and position protected capabilities through allowed interfaces | Hiding required prices, purchase actions or media controls |
+| `data-prism-part` and owned classes to address an element | `#id` selectors: the HUB scopes every `id` per instance (see below) |
+
+**ids are per instance.** You may write `id` and the references to it (`label for`, `popovertarget`, `headers`,
+`aria-labelledby`, `aria-describedby`, `aria-controls` … and `href="#…"`) as usual. The HUB never emits your `id`
+verbatim: it prefixes it per instance (inside `each`, per item), and rewrites the references the same way, so two
+copies of a component never collide and every label, popover or table header points into its own copy. A reference
+without a target in its component is not emitted and is reported as `E_REF_UNRESOLVED` when the package is installed.
+`name` on radio buttons and `details` is scoped per instance too, so groups keep working. Select elements in CSS
+through `data-prism-part` or your own classes, never through `#id`.
 
 Keep private markup private. CSS cannot replace protected Commerce functions.
 See [Accessibility](/design/accessibility) and the [CSS styling guide](/design/css-styling-guide) for the binding rules.

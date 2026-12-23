@@ -1,0 +1,13 @@
+my-cta:
+  styles: [components/my-cta/my-cta.css]
+  inputs:
+    label: { type: String, maxLength: 40, label: Label }
+    href: { type: URL, label: Link }
+  view:
+    element: a
+    attrs: { href: =input.href, class: my-cta }
+    children:
+      - text: =input.label
+      - element: span
+        attrs: { data-prism-part: icon, aria-hidden: "true" }
+        children: [ { text: "→" } ]

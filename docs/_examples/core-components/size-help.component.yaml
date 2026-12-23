@@ -1,0 +1,22 @@
+size-help:
+  inputs:
+    label: { type: String, maxLength: 40, label: Label }
+  view:
+    element: div
+    attrs: { class: size-help }
+    children:
+      - element: label
+        attrs: { for: size }
+        children: [ { text: =input.label } ]
+      - element: select
+        attrs: { id: size, name: size }
+        children:
+          - { element: option, attrs: { value: s }, children: [ { text: S } ] }
+          - { element: option, attrs: { value: m }, children: [ { text: M } ] }
+          - { element: option, attrs: { value: l }, children: [ { text: L } ] }
+      - element: button
+        attrs: { type: button, popovertarget: size-guide, data-prism-part: help }
+        children: [ { text: "Size guide" } ]
+      - element: div
+        attrs: { id: size-guide, popover: auto, data-prism-part: guide }
+        children: [ { text: "Measure your chest at the widest point." } ]

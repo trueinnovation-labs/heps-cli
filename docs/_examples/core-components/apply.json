@@ -1,0 +1,13 @@
+[
+  { "op": "run", "args": ["create", "component", "my-cta", "--yes"] },
+  { "op": "put", "file": "components/my-cta/component.yaml", "from": "my-cta.component.yaml" },
+  { "op": "put", "file": "components/my-cta/my-cta.css", "from": "my-cta.css" },
+  { "op": "append", "file": "compositions.yaml", "into": "home.content", "from": "hero-action-slot.yaml" },
+  { "op": "insertAfter", "file": "compositions.yaml", "anchor": "category:\n  controls:\n", "from": "category-hero.yaml", "indent": 4 },
+  { "op": "run", "args": ["create", "component", "size-help", "--yes"] },
+  { "op": "put", "file": "components/size-help/component.yaml", "from": "size-help.component.yaml" },
+  { "op": "append", "file": "compositions.yaml", "into": "home.content", "from": "size-help.yaml" },
+  { "op": "run", "args": ["create", "component", "campaign-header", "--yes"] },
+  { "op": "put", "file": "components/campaign-header/component.yaml", "from": "campaign-header.component.yaml" },
+  { "op": "append", "file": "compositions.yaml", "into": "home.content", "from": "campaign-header.yaml" }
+]

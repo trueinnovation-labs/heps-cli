@@ -1,0 +1,11 @@
+- id: hero-summer
+  component: exp.home.hero
+  inputs:
+    eyebrow: "Summer"
+    title: "Made for movement"
+    actions:
+      - { label: "Shop the collection", href: =context.routes.home, emphasis: primary }
+      - { label: "Our story", href: =context.routes.home, emphasis: secondary }
+  anatomy:
+    slots:
+      action-primary: { component: my-cta }

@@ -1,2 +1,2 @@
-:scope[data-prism-style~="dark"] [data-prism-part~="title"] { color: #fff; }
+:scope[data-prism-style~="dark"] [data-prism-part~="title"], :scope[data-prism-style~="dark"] [data-prism-part~="eyebrow"] { color: #fff; }
 :scope[data-prism-style~="dark"] [data-prism-part~="content"] { background: var(--my-color-ink, #222); }

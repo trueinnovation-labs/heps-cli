@@ -91,7 +91,7 @@ home:
         imageUrl: hero-running
       anatomy:
         slots:
-          action-primary: { component: luma-cta, inputs: { label: "Shop gear", href: =context.routes.category } }
+          action-primary: { component: luma-cta }   # receives each primary action's label and href
   teasers:
     - id: teaser-autumn
       component: story-teaser
