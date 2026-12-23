@@ -84,10 +84,9 @@ that does not exist is not reported. Use only the fields listed in [Expressions 
 ## Development candidate
 
 :::caution Not available in the published preview
-This section describes the implemented and tested development candidate, not an npm release or a production-ready
-HUB. Keep using the commands and artifact paths above with the published core `0.10.0-preview.6`. Check the
-installed engine with `npx heps --version --json` before following version-specific instructions. The candidate
-requires a separately released core and a matching HUB. The candidate HUB installs the delivery file through the
+The engine side of this section is released: `@trueinnovation/heps-core` 0.10.0-preview.7 builds the delivery file
+described here. The HUB side is a development candidate, not a production-ready HUB. Check the installed engine with
+`npx heps --version --json` before following version-specific instructions. The workflow needs a matching HUB. The candidate HUB installs the delivery file through the
 Marketplace upload described below; this is a development candidate, not a released HUB function.
 :::
 
@@ -174,6 +173,6 @@ supported; the panel explains this and offers no update button.
 In the candidate HUB a package that brings only its own components and no page or template of its own is listed as a
 **Component package**, with its included components; Studio › Components shows each component's package.
 
-This workflow is not part of the published preview `0.10.0-preview.6`, it is not available on shared or production
+The HUB side of this workflow is a development candidate; it is not available on shared or production
 HUBs, and the remote CLI installation (`heps package install`) does not exist yet.
 

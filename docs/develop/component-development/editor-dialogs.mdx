@@ -112,8 +112,7 @@ settings:
 Run `heps check` to see these diagnostics with file and position before you build.
 
 :::info Published preview and development candidate
-The published preview core (`@trueinnovation/heps-core` 0.10.0-preview.6) checks these files but does **not** expand
-fragments yet. The expansion, the object settings and the Studio behaviour described in sections 2 and 5 are part of
-the HUB development candidate and arrive with the next heps-core release. Until then, a package that uses fragments
-cannot be installed in a HUB; packages without fragments are not affected.
+From `@trueinnovation/heps-core` 0.10.0-preview.7 on, the core checks these files and expands fragments at `check` and
+`build`. The Studio behaviour described in sections 2 and 5 needs a HUB of the matching version; packages without
+fragments are not affected.
 :::

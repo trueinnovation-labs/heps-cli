@@ -333,6 +333,5 @@ releases every field except the listed ones; a member in `except` keeps the obje
 
 ## Availability
 
-The **published preview core** (`@trueinnovation/heps-core` 0.10.0-preview.6) checks all files on this page but does
-not expand fragments yet. Fragment expansion, object settings, member conditions and the Studio behaviour described
-here come with the next heps-core release; until then a package that uses fragments cannot be installed in a HUB.
+From `@trueinnovation/heps-core` 0.10.0-preview.7 on, the core checks all files on this page and expands fragments.
+Object settings, member conditions and the Studio behaviour described here need a HUB of the matching version.

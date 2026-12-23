@@ -24,10 +24,10 @@ import CodeBlock from '@theme/CodeBlock';
 # Add JavaScript to a component
 
 :::info Availability
-Component JavaScript needs a developer kit and a HUB with JavaScript support: `heps check`, `heps dev --scripts` and
-`heps build` from the next preview release of `@trueinnovation/heps-core` / `@trueinnovation/heps-cli`, and a HUB where
-an administrator has enabled component scripts. The current published preview (`heps-core 0.10.0-preview.6`) reports
-`scripts` as an unknown field. Check your versions with `npx heps --version`.
+Component JavaScript needs a developer kit and a HUB with JavaScript support. `@trueinnovation/heps-core`
+0.10.0-preview.7 checks and builds component scripts; the local script preview `heps dev --scripts` comes with the next
+preview release of `@trueinnovation/heps-cli`. On the HUB an administrator must enable component scripts. Check your
+versions with `npx heps --version`.
 :::
 
 Prism renders a component from its declared view, inputs, settings and styles. JavaScript is an **optional browser

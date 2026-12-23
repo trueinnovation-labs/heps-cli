@@ -20,7 +20,7 @@
     "docs:deploy": "node scripts/docs-deploy.mjs"
   },
   "dependencies": {
-    "@trueinnovation/heps-core": "0.10.0-preview.6"
+    "@trueinnovation/heps-core": "0.10.0-preview.7"
   },
   "overrides": {
     "websocket-driver": "^0.8.2",
