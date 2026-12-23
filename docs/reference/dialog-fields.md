@@ -11,12 +11,14 @@ The complete reference for the fields of a component (`components.yaml` `inputs`
 
 Two questions are kept apart on this page:
 
-- **Contract:** what the field schema allows. `heps check` and the HUB install reject everything else.
+- **Contract:** what the field schema allows. Field definitions outside the schema are rejected by `heps check` and
+  the HUB install; the published preview core does not yet report every value rule (see [URL policy](#url-policy)).
 - **Studio:** which editor control the HUB offers today, and which rules it enforces on save.
 
 ## Field notation
 
-A field is written as a short form or as an object. The two forms mean the same.
+A field is written as a short form or as an object; for inputs the two forms mean the same. **Settings** are always
+written in the object form (with `label` and `default`); a short form like `tone: String` is rejected for a setting.
 
 | Short form | Object form | Meaning |
 |---|---|---|
@@ -29,8 +31,8 @@ A field is written as a short form or as an object. The two forms mean the same.
 - **Inputs** are content. They are required unless marked optional, and they have no default.
 - **Settings** are presentation. They always have a `default` (an object setting takes its members' defaults) and
   never `required`.
-- **Field names** start with a letter and contain letters, digits and `_`. A name is unique within a component across
-  inputs and settings.
+- **Field names** start with a letter and contain letters, digits and `_`. Do not use the same name for an input and a
+  setting of one component.
 
 ## Field types
 
@@ -53,7 +55,7 @@ A field is written as a short form or as an object. The two forms mean the same.
 | `CategoryRef` | a category reference | not offered yet |
 | `ContentRef` | a CMS content reference | not offered yet |
 | `ComponentRef` | another component `{ component, preset?, settings? }` with its own fields | not offered yet |
-| `Product` | a product, resolved by the HUB | product picker |
+| `Product` | a product, resolved by the HUB | product picker (one product field per component) |
 | `Category` | a category, resolved by the HUB | not offered yet |
 | `Media` | a media object | not offered yet |
 | `Money` | an amount with currency | not offered yet |
@@ -61,7 +63,7 @@ A field is written as a short form or as an object. The two forms mean the same.
 | `ListingSession` | the listing context of a category page (bound by the HUB) | not editable |
 | `ProductSession` | the product context of a product page (bound by the HUB) | not editable |
 | `CheckoutSession` | the checkout context (bound by the HUB) | not editable |
-| `list` | a list; `items` describes one entry | product list (`list` of `Product`); other lists are not offered yet |
+| `list` | a list; `items` describes one entry | product list (`list` of `Product`, one product field per component); other lists are not offered yet |
 | `object` | a group; `fields` describes the members | one control per member, labelled "object · member" |
 
 ### Settings
@@ -69,7 +71,7 @@ A field is written as a short form or as an object. The two forms mean the same.
 | Type | Value | Studio control |
 |---|---|---|
 | `String` | text, usually with `enum` | selection (with `enum`), else text field |
-| `Integer`, `Number` | number | number field |
+| `Integer`, `Number` | number | number field (a numeric `enum` is not offered yet) |
 | `Boolean` | true / false | Yes / No |
 | `Color` | colour value | not offered yet |
 | `Length` | a CSS length | not offered yet |
@@ -85,12 +87,15 @@ One policy for every `URL` value and every URL attribute: accepted are `https:`,
 relative links (`/sale`, `#top`); rejected are `javascript:` in any spelling, `data:`, `http:`, protocol-relative
 `//host` and `/\host`, and links to other sites without `https:`.
 
+The HUB install enforces this policy. The published preview `heps check` does **not** report URL-policy violations,
+disallowed elements or attributes yet; `heps dev` blocks them and shows a red error in the preview.
+
 ### Rich text
 
 `RichText` is restricted HTML: the elements `p strong em a ul ol li br` and `href` on `a`. Everything else (`div`,
 headings, `style`/`class`/`id`/`data-*`, `target`/`rel`, scripts, SVG, comments, empty or nested links) is rejected with
-a position, never silently cleaned — at install and again when an editor saves. Long editorial content belongs in a
-`ContentRef`.
+a position, never silently cleaned. This is the contract rule; the HUB editor does not offer `RichText` fields yet,
+and the published preview `heps check` does not check rich text yet. Long editorial content belongs in a `ContentRef`.
 
 ## Parameters
 
@@ -124,7 +129,8 @@ title: { type: String, label: Title }
 | Data type | `true` / `false` |
 | Default | `true` |
 | Use | inputs only (settings always have a default) |
-| Behaviour | a missing required input is `E_INPUT_MISSING`; in Studio a component with an empty required field is not published |
+| Behaviour | a missing required input is `E_INPUT_MISSING` |
+| Studio | enforced for asset, number, Yes/No, selection and product fields: a changed component with such an empty field is not published; text and link fields may be left empty (only their presence counts); product lists are never required |
 
 ### requiredIf
 
@@ -132,6 +138,7 @@ title: { type: String, label: Title }
 |---|---|
 | Data type | a [condition](#conditions) |
 | Use | inputs, together with `required: true`; inside an object it names a sibling member |
+| Studio | not enforced in the editor yet (checked by the contract for package-authored values) |
 | Behaviour | the field is required only while the condition holds |
 
 ### default
@@ -160,7 +167,8 @@ tone: { type: String, enum: [light, dark], default: light, label: Tone }
 |---|---|
 | Data type | a list of unique strings or numbers |
 | Use | `String`, `Integer`, `Number`, and `list` items |
-| Behaviour | the only allowed values; Studio shows a selection; there is no `type: enum` |
+| Behaviour | the only allowed values; there is no `type: enum` |
+| Studio | string values only, shown as a selection; a numeric `enum` is not offered yet (the component is then not offered in Studio) |
 
 ```yaml
 autoplay: { type: String, enum: [off, muted], default: off, label: Autoplay }
@@ -173,8 +181,8 @@ autoplay: { type: String, enum: [off, muted], default: off, label: Autoplay }
 | Data type | a non-negative integer (`0`, `40`, `500` …) |
 | Invalid | `-1`, `null`, `.inf`, decimals |
 | Default | none: **without `maxLength` there is no declared length limit** |
-| Use | `String`, `Text` |
-| Studio | `maxLength` on a `String` is shown while typing (*… must be at most 40 characters (46/40)*) and enforced on publish; nothing is cut off |
+| Use | `String`, `Text` (contract) |
+| Studio | `maxLength` on a `String` is shown while typing (*… must be at most 40 characters (46/40)*) and enforced on publish; nothing is cut off. `minLength`, and `maxLength` on `Text`, are not enforced in the editor yet |
 
 ```yaml
 buttonLabel: { type: String, maxLength: 40, label: Button text }
@@ -242,6 +250,14 @@ cta:
 | Use | members of an object (directly or from a fragment); not on top-level fields and not on a one-field fragment |
 | Behaviour | the member is shown only while the condition holds; visibility never changes validity |
 
+## What Studio enforces today
+
+Studio enforces on save and publish: `maxLength` on `String` (inputs and settings), `maxItems` on product lists,
+`required` for asset, number, Yes/No, selection and product fields, and `enum` through the selection. It does **not**
+enforce yet: `minLength`, `maxLength` on `Text`, `pattern`, `format`, `minimum`, `maximum`, `multipleOf`, `minItems`,
+`uniqueItems` and a top-level `requiredIf`. These rules are part of the contract and describe the allowed values; do not
+rely on Studio to reject an editor's value for them yet.
+
 ## Conditions
 
 `visibleIf` and `requiredIf` use one condition shape: `field` plus exactly one operator.
@@ -302,10 +318,10 @@ Keyed by component id. An arrangement only groups and explains; it never changes
 | `groups` | the list of groups (at least one) |
 | `groups[].label` | the group's title (required) |
 | `groups[].help` | a help text under the title |
-| `groups[].fields` | field references in order: a field name, a whole object (`cta`), a member (`cta.label`, `playback.autoplay`), `preset` or `styleVariant` |
+| `groups[].fields` | field references in order: a field name, a whole object (`cta`), a member (`cta.label`, `playback.autoplay`) or `styleVariant`; `preset` is allowed by the contract but not offered by the HUB editor yet (the component is then not offered in Studio) |
 | `{ <field>: { help } }` | a field reference with its own help text |
 | `{ <field>: { visibleIf } }` | shows the field only while the [condition](#conditions) holds |
-| `{ <field>: { widget } }` | a named editor control — not offered by the HUB editor yet (reported when the component is offered in Studio) |
+| `{ <field>: { widget } }` | a named editor control — not offered by the HUB editor yet (the component is then not offered in Studio) |
 
 A field that is not referenced appears after the groups. An unknown field is reported.
 

@@ -5,7 +5,7 @@ hero:
     buttonLabel: { type: String, maxLength: 40, label: Button text, required: false }
     description: { type: Text, required: false, label: Description }
     cta: { fragment: cta, label: Call to action }
-    video: { fragment: hub.video, label: Video, required: false }
+    video: { fragment: hub.video, label: Hero video, required: false }
     layout: { type: String, enum: [image-left, image-right], label: Layout, required: false }
   settings:
     playback: { fragment: hub.playback, label: Playback }

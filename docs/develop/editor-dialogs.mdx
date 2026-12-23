@@ -79,8 +79,9 @@ releases everything else.
 - **Limits are shown while typing.** When *Link text* exceeds its 40 characters, the canvas shows
   *Call to action · Link text must be at most 40 characters (46/40)*. Nothing is cut off.
 - **Invalid values are never saved or published.** A component that this change adds or edits must pass its own field
-  rules: a value over its `maxLength`, an empty required field such as a missing video asset, a value outside its
-  `enum`. Studio refuses such a publish with the reason, and Experience Setup refuses such a save the same way. The live
+  rules: a value over its `maxLength`, an empty required asset, number, Yes/No or selection field (text and link
+  fields may stay empty), a value outside its `enum`. Which rules Studio enforces today is listed in the
+  [reference](/reference/dialog-fields#what-studio-enforces-today). Studio refuses such a publish with the reason, and Experience Setup refuses such a save the same way. The live
   page keeps its last valid state, and components you did not change are not checked again.
 - **Incomplete components are refused, not hidden.** Earlier, a component with an empty required field could be
   published; Studio marked it "Configuration incomplete" and the storefront left it out. Now that publish is refused
