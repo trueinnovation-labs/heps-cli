@@ -1,0 +1,6 @@
+page:
+  children:
+    - { id: main }
+shell:
+  children:
+    - { id: main }

@@ -1,0 +1,144 @@
+---
+title: Component scripts (JavaScript)
+sidebar_label: Component scripts (JavaScript)
+sidebar_position: 4.5
+---
+
+import hlComponents from '!!raw-loader!../_examples/scripts/highlight/packages/acme.highlight/components.yaml';
+import hlScript from '!!raw-loader!../_examples/scripts/highlight/packages/acme.highlight/scripts/product-highlight.js';
+import hlLib from '!!raw-loader!../_examples/scripts/highlight/packages/acme.highlight/scripts/lib/format.js';
+import slComponents from '!!raw-loader!../_examples/scripts/slider/packages/acme.slider/components.yaml';
+import slScript from '!!raw-loader!../_examples/scripts/slider/packages/acme.slider/scripts/slider.js';
+import slProvenance from '!!raw-loader!../_examples/scripts/slider/packages/acme.slider/scripts/vendor/embla-carousel/PROVENANCE';
+import CodeBlock from '@theme/CodeBlock';
+
+# Component scripts (JavaScript)
+
+A component can bring **one small browser module** that enhances its own markup — a carousel, a colour picker, a
+counter. The component stays a declarative Prism component: its view is HTML, its look is CSS, and it must be usable
+**without** JavaScript. The script only adds behaviour on top.
+
+Component scripts are **off by default**. They run only where a HUB has enabled them and an authorised person has
+approved the exact version of your package. They never run in the Studio editor, previews, the Console, the cart,
+the checkout, the account or the login.
+
+## Declare the script
+
+Add `scripts` to the component, next to `styles`. One entry: the module that exports `init`.
+
+<CodeBlock language="yaml" title="components.yaml">{hlComponents}</CodeBlock>
+
+The module exports **one default function** `init(root, { signal })`:
+
+- `root` is the component's root element (the element with `data-prism-component`). Read per-instance values from
+  the markup — attributes your view sets from inputs (`data-*`, `value`, `name`), never from global state.
+- `signal` is an `AbortSignal`. It aborts when the component leaves the page. Pass it to every `addEventListener` and
+  check it after every `await`.
+- Optionally return a **cleanup** function: release timers, observers and library instances there.
+
+<CodeBlock language="js" title="scripts/product-highlight.js">{hlScript}</CodeBlock>
+
+Your own helpers are **static relative imports** inside `scripts/`:
+
+<CodeBlock language="js" title="scripts/lib/format.js">{hlLib}</CodeBlock>
+
+## A third-party library
+
+Ship the library **unchanged** as an ES module under `scripts/vendor/<library>/`, with its licence file and a
+`PROVENANCE` file (name, version, source URL, SHA-256 of the file). Import it relatively. Nothing is loaded from a CDN.
+
+<CodeBlock language="yaml" title="components.yaml (slider)">{slComponents}</CodeBlock>
+
+<CodeBlock language="js" title="scripts/slider.js">{slScript}</CodeBlock>
+
+<CodeBlock title="scripts/vendor/embla-carousel/PROVENANCE">{slProvenance}</CodeBlock>
+
+The library follows **the same rules** as your own code. A library that uses, for example, `fetch` or `import()` is
+refused — there is no exception list. `embla-carousel` 8.6.0 (MIT, no dependencies) passes.
+
+## What a script may not do
+
+`heps check` and the HUB validate every module with the same rules (one validator). These are refused with
+`E_ALLOWLIST`:
+
+| Refused | Why |
+|---|---|
+| `import()`, remote or bare imports (`import x from "lib"`, `https://…`) | only static relative imports of `.js` files inside `scripts/` |
+| `eval`, `Function` / `new Function`, `.constructor(…)`, string timers (`setTimeout("…")`) | no code generation |
+| `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon` | no network from component code |
+| `document.cookie`, `localStorage`, `sessionStorage`, `indexedDB` | no cookies or storage |
+| `window.top` / `parent` / `opener`, `postMessage` | no other browsing contexts |
+| `innerHTML` / `outerHTML` / `insertAdjacentHTML`, `on…=` handlers, `setAttribute("on…")`, `document.write` | no HTML strings, no inline handlers |
+| `Worker`, `SharedWorker`, `serviceWorker`, `importScripts` | no workers |
+| any `.js`/`.mjs`/`.ts`/`.wasm` file that no component declares | only the declared script graph is part of a package |
+
+A name you declare yourself (a parameter, a `const`, an import) is local **only in its own scope**: a parameter
+called `fetch` inside one function does not make `fetch(…)` legal elsewhere in the module.
+
+These checks are **defence in depth**. The boundary that holds even against code the checks cannot see is the
+storefront itself: the script runs on the public storefront host only, under a Content Security Policy that allows
+no `eval` and connections to the storefront's own origin only, and it never reaches the HUB's privileged hosts.
+
+Size: above **100 KB** per component (script and imports) `heps check` warns with `W_SCRIPT_SIZE`. It is advice,
+not an error.
+
+## Develop and check
+
+```bash
+npm run check                 # the one validator: declarations, imports, the rules above, size advice
+npx heps dev --scripts        # the local preview runs your scripts (off without the flag)
+npm run build                 # packs only the declared graph; library bytes are part of the content hash
+```
+
+Without `--scripts` the preview shows the components **without** JavaScript (as the storefront does until approval) and
+tells you that scripts are declared. With it, the preview runs them in its own local origin, under the same rules.
+
+## Deliver to a HUB and approve
+
+1. **Upload or sync as usual.** A HUB accepts packages with scripts only when it has enabled them
+   (`HUB_PACKAGE_SCRIPTS=enabled` and its storefront, secure and control hosts configured). Otherwise the install says
+   `E_ALLOWLIST component scripts are not enabled in this HUB`.
+2. **The storefront shows your components without JavaScript** until the scripts are approved.
+3. **Marketplace → the package → Details → Component scripts.** The dialog shows the scripts hash, the files (including
+   the vendor licence and provenance) and, for a release, the content hash. A person with the package-install right
+   chooses **Approve scripts**. From the next page load on, the storefront runs them.
+4. **New bytes or a new version need a new approval.** Change one byte of your script or library, build and deliver
+   again: the hash changes and the storefront shows the components without JavaScript until the new version is approved.
+5. **Revoke scripts** stops the delivery at once: a newly loaded page has no script. A page that a visitor already has
+   open keeps the code it loaded until it is reloaded — code that already ran cannot be taken back.
+6. **Uninstalling the package removes the approval.** A reinstall is not approved automatically.
+
+## How it runs on the storefront
+
+- The HUB renders your component exactly as without scripts — no extra element, wrapper or attribute. Your CSS
+  selectors match the same markup.
+- Every component instance is initialised **once**: two instances on a page are independent; a component nested in
+  another one or placed in a slot gets its own `init`.
+- On a page change in the storefront (client navigation), components that leave are cleaned up (`signal` aborts, your
+  cleanup runs); components on the new page are initialised. Back and forward work the same way. When the page content
+  of an instance changes (a Studio publish), it is cleaned up and initialised again with the new markup.
+- If `init` throws, that one instance gets `data-prism-js="error"` and the error goes to the browser console. The
+  component stays visible without its behaviour; everything else keeps working.
+- Where it runs: storefront home, category pages, product pages and landing pages. Never on the cart, checkout,
+  account or login pages, never in the Studio editor or a preview.
+
+## Known limits
+
+- A script can do everything the storefront page itself can do for the visitor, for example log the visitor out. It
+  cannot read the checkout, account or payment pages (other host) or the HUB Console.
+- The static checks cannot see arbitrary dynamic property access; the storefront host and its policy are the boundary
+  (see above).
+- A page already open in a browser keeps the code it loaded after a revocation until it is reloaded.
+- The editor preview in Studio shows components without JavaScript; use `heps dev --scripts` to see the behaviour.
+
+## Golden flow (check it once end to end)
+
+With a HUB that has scripts enabled and the slider placed on a page (Studio, published):
+
+1. `npm run check` is green on the slider.
+2. `npx heps dev --scripts`: the slider scrolls, in two independent instances.
+3. `npm run build`: note the content hash.
+4. Upload the package in the Marketplace: the storefront shows the slider **without** JavaScript.
+5. **Approve scripts** (the hash is shown): after a reload the slider scrolls on the storefront. Navigate to another
+   page and back: it still works, without double reactions.
+6. Change one byte of the library, build and deliver again: the slider is without JavaScript until the new approval.

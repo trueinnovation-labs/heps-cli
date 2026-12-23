@@ -1,0 +1,27 @@
+slider:
+  styles: [styles/slider.css]
+  scripts: [scripts/slider.js]
+  inputs:
+    title: { type: String, label: Title }
+    s1: { type: String, label: Slide 1 }
+    s2: { type: String, label: Slide 2 }
+    s3: { type: String, label: Slide 3 }
+  view:
+    element: section
+    attrs: { class: slider, data-prism-part: root }
+    children:
+      - { element: h3, attrs: { class: title, data-prism-part: title }, children: [ { text: =input.title } ] }
+      - element: div
+        attrs: { class: viewport, data-prism-part: viewport }
+        children:
+          - element: div
+            attrs: { class: track, data-prism-part: track }
+            children:
+              - { element: div, attrs: { class: slide, data-prism-part: slide }, children: [ { text: =input.s1 } ] }
+              - { element: div, attrs: { class: slide, data-prism-part: slide }, children: [ { text: =input.s2 } ] }
+              - { element: div, attrs: { class: slide, data-prism-part: slide }, children: [ { text: =input.s3 } ] }
+      - element: div
+        attrs: { class: controls, data-prism-part: controls }
+        children:
+          - { element: button, attrs: { type: button, class: prev, data-prism-part: prev }, children: [ { text: Previous } ] }
+          - { element: button, attrs: { type: button, class: next, data-prism-part: next }, children: [ { text: Next } ] }
