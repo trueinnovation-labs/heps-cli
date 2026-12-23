@@ -6,3 +6,5 @@ js01-home:
     - id: coral-highlight
       component: product-highlight
       inputs: { title: Coral jacket, group: coral-highlight-colour, c1: "#cf222e", c2: "#8250df", c3: "#e16f24" }
+
+shell: {}

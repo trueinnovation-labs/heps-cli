@@ -1,0 +1,4 @@
+slider-home:
+  surface: home
+  layout: page
+  composition: slider-home

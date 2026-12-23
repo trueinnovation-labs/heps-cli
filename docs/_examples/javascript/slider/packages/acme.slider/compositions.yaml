@@ -1,0 +1,6 @@
+slider-home:
+  main:
+    - { id: slider-1, component: slider, inputs: { title: "Slider 1", s1: "One", s2: "Two", s3: "Three" } }
+    - { id: slider-2, component: slider, inputs: { title: "Slider 2", s1: "Uno", s2: "Dos", s3: "Tres" } }
+
+shell: {}

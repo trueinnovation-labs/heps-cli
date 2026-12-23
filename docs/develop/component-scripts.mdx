@@ -10,6 +10,10 @@ import hlCss from '!!raw-loader!../_examples/javascript/highlight/packages/acme.
 import hlScript from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/scripts/product-highlight.js';
 import hlLib from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/scripts/lib/format.js';
 import hlCompositions from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/compositions.yaml';
+import hlTemplates from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/templates.yaml';
+import hlLayouts from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/layouts.yaml';
+import hlShells from '!!raw-loader!../_examples/javascript/highlight/packages/acme.highlight/shells.yaml';
+import slCompositions from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/compositions.yaml';
 import slComponents from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/components.yaml';
 import slCss from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/styles/slider.css';
 import slScript from '!!raw-loader!../_examples/javascript/slider/packages/acme.slider/scripts/slider.js';
@@ -58,8 +62,10 @@ editor inputs; the script only updates the local presentation. Two copies on one
 packages/acme.highlight/
   package.yaml
   components.yaml
-  compositions.yaml          # or an existing composition
-  templates.yaml, layouts.yaml
+  compositions.yaml          # the page (or an existing composition)
+  templates.yaml             # a home template for the example page
+  layouts.yaml               # the page and shell layouts
+  shells.yaml                # the shell (header/footer frame)
   styles/
     product-highlight.css
   scripts/
@@ -103,6 +109,15 @@ Add both to a region your layout defines. Give every placement its own radio gro
 package, place it as `acme.highlight:product-highlight` and add `acme.highlight` to that package's `requires`.
 
 <CodeBlock language="yaml" title="compositions.yaml">{hlCompositions}</CodeBlock>
+
+The page around it is the usual template, layout and shell (see [Create a template](/develop/create-template) and
+[Create a layout](/develop/create-layout)):
+
+<CodeBlock language="yaml" title="templates.yaml">{hlTemplates}</CodeBlock>
+
+<CodeBlock language="yaml" title="layouts.yaml">{hlLayouts}</CodeBlock>
+
+<CodeBlock language="yaml" title="shells.yaml">{hlShells}</CodeBlock>
 
 ## 2. Run and check it locally
 
@@ -169,12 +184,14 @@ You may ship a browser-ready ES module of a library inside your package:
    `PROVENANCE` note (name, version, source URL, SHA-256 of the files). Do not copy `node_modules`.
 3. Import it with a relative `.js` path — never an npm package name or a CDN URL.
 4. In `init`, create the library instance on your own DOM and destroy it in the cleanup.
-5. Run `heps check`, try two instances, then `heps build`. Changing one byte of the library changes the package hash —
-   the HUB then needs a new approval.
+5. Run `heps check`, try two instances, then `heps build`. Changing one byte of the library changes the **scripts hash**
+   (it covers every file under `scripts/`, licence and provenance included) — the HUB then needs a new approval.
 
 ```text
 packages/acme.slider/
+  package.yaml
   components.yaml
+  compositions.yaml, templates.yaml, layouts.yaml, shells.yaml   # a page with two sliders
   styles/slider.css
   scripts/
     slider.js
@@ -192,7 +209,11 @@ packages/acme.slider/
 
 <CodeBlock title="scripts/vendor/embla-carousel/PROVENANCE">{slProvenance}</CodeBlock>
 
-The view and CSS provide viewport, track, slides and buttons. Without JavaScript the first slide is shown. The library
+<CodeBlock language="yaml" title="compositions.yaml (two sliders)">{slCompositions}</CodeBlock>
+
+The view and CSS provide viewport, track, slides and buttons. **Without JavaScript** the viewport scrolls natively and
+every slide is reachable; the buttons are hidden. The script marks the root with `data-enhanced`, and the CSS then
+switches to the carousel and shows the buttons — the pattern for any enhancement: the base works, the script adds. The library
 follows **the same rules** as your own code; there is no exception list. `embla-carousel` 8.6.0 (MIT, no dependencies)
 passes them.
 
@@ -226,9 +247,14 @@ On a HUB with component scripts enabled:
    package: a design that uses components of two packages with scripts needs both approved.
 4. **Check the storefront.** On a newly loaded storefront page the scripts run. Without approval the component stays
    declarative.
-5. **Change and approve again.** After a script or library change, check, build and deliver the new version; the old
-   approval does not apply to the new hash. In a developer HUB a sync replaces the development version; an installed
-   release is not updated by uploading a new delivery file (updates are not supported yet).
+5. **Change and approve again.** The approval names the declared version and the scripts hash; after any script or
+   library change it no longer applies.
+   - **Developer HUB (sync):** sync again — the development version is replaced; approve the new hash.
+   - **Release (upload):** a delivery file with the same version but other content is refused (`E_DUPLICATE_ID … a
+     version is immutable; release a new version`), and a new version is not installed over an installed one (updates
+     of installed packages are not supported yet). So: raise `version` in `package.yaml`, build, **uninstall** the old
+     release in the Marketplace (not possible while its design is live or its components are in use), upload the new
+     delivery file, install, approve again.
 
 **Revoke scripts** in the same place stops the delivery at once: a newly loaded page runs without them. A page a visitor
 already has open keeps the code it loaded until it is reloaded — code that already ran cannot be taken back.
@@ -241,7 +267,7 @@ Uninstalling the package removes the approval; a reinstall is not approved autom
 | Item | Rule |
 |---|---|
 | `scripts` | Optional component property; if present, **exactly one** entry. Omit it for a declarative component. |
-| Entry path | Package-relative, inside `scripts/`, ends in `.js`; case-sensitive. |
+| Entry path | Package-relative, inside `scripts/`, ends in `.js`; case-sensitive; no `.` or `..` segments, no `\`, `%`, spaces or `:`. |
 | Module | Browser ES module with `export default function init(root, { signal })` (sync or async); optional cleanup. |
 | Imports | Static relative imports of `.js` files; the complete graph stays inside `scripts/`. |
 | `scripts/lib/` | Your own shared modules — same rules. |
@@ -264,9 +290,9 @@ scripts: [https://cdn.example.com/widget.js]  # refused: remote
 
 ### APIs and security boundaries
 
-| Allowed where it fits | Refused in package scripts |
+| Allowed where it fits | Refused in package scripts (*rule* = your responsibility, not checked by `heps check`) |
 |---|---|
-| `root.querySelector()` and other queries inside your instance | Reaching into the Console, Studio, other components or protected pages |
+| `root.querySelector()` and other queries inside your instance | *Rule:* reaching into other components or the rest of the page; the Console, Studio and protected pages are on other hosts anyway |
 | `addEventListener()` with the supplied `signal` | Inline handlers: assigning `on…`, `setAttribute("on…")` |
 | `textContent`, class and style changes on your elements | `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write` |
 | Static relative imports inside `scripts/` | npm package names, remote imports, dynamic `import()`, `import.meta` |
@@ -274,9 +300,9 @@ scripts: [https://cdn.example.com/widget.js]  # refused: remote
 | In-memory state inside `init` | `document.cookie`, `localStorage`, `sessionStorage`, `indexedDB` |
 | Browser interaction with your component | `Worker`, `SharedWorker`, service workers, `importScripts`, `window.top` / `parent` / `opener`, `postMessage` |
 | Data the view already renders | `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, direct HUB or Commerce APIs |
-| Declarative platform capabilities | Your own pricing, cart, account, authentication, payment or other privileged logic |
+| Declarative platform capabilities | *Rule:* your own pricing, cart, account, authentication, payment or other privileged logic |
 
-Every executable file that no component declares (`.js`, `.mjs`, `.cjs`, `.ts`, `.tsx`, `.jsx`, `.wasm`) is refused. A name
+Every executable file that no component declares (`.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, `.cts`, `.tsx`, `.jsx`, `.wasm`) is refused. A name
 you declare yourself (a parameter, a `const`, an import) is local only in its own scope — a parameter called `fetch` in one
 function does not make `fetch(…)` legal elsewhere in the module.
 
@@ -296,6 +322,7 @@ rule with obfuscation.
 | `heps check`, `heps build` | Never |
 | Upload, sync, install on the HUB | Never |
 | Storefront home, category, product and landing pages | Only with scripts enabled in the HUB, a matching approval and the component placed |
+| Product cards and hosted slots (for example inside Hot Sellers), CMS and magazine pages | Never in this stage — the component renders without its script |
 | HUB Console, Studio editor, previews | Never |
 | Cart, checkout, payment, account, login, register | Never |
 
@@ -308,6 +335,10 @@ approved storefront.
 |---|---|
 | `heps check` reports `E_UNKNOWN_FIELD` for `scripts` | Your installed `heps-core` does not support component scripts yet — see *Availability* above. |
 | `E_ALLOWLIST … import "…" is not allowed` | Use a relative `.js` path inside `scripts/`; no npm names, no URLs, no `import()`. |
+| `E_ALLOWLIST … the entry needs export default function init(root, { signal })` | The entry module must have a default-exported function. |
+| `E_REF_UNRESOLVED … script … not found` / `import "…" — … not found` | The entry path in `scripts`, or a relative import, points to a file that does not exist (paths are case-sensitive). |
+| `E_ALLOWLIST … is not allowed under scripts/` | Only `.js` modules — and `LICENSE`/`PROVENANCE` inside `scripts/vendor/<library>/` — may live under `scripts/`. |
+| `E_ALLOWLIST … syntax error in the ES module` / `not valid UTF-8 text` | The module does not parse as a browser ES module, or is not UTF-8. |
 | `E_ALLOWLIST … is executable code that no component declares` | A `.js`/`.ts`/… file is not reachable from a declared entry. Import it or remove it. |
 | `E_ALLOWLIST … needs the library's LICENSE file` / `PROVENANCE` | Add both to `scripts/vendor/<library>/`. |
 | `E_ALLOWLIST … network access (fetch) is not allowed` (or another API) | The module — or a library — uses a refused API. Remove it or pick another library. |
@@ -315,7 +346,7 @@ approved storefront.
 | `E_ALLOWLIST … component scripts are not enabled in this HUB` on upload or sync | The HUB has no script support enabled. Ask its administrator. |
 | No script in the local preview | Start `heps dev --scripts` and open a page or component that declares a script. |
 | Visible in Studio, but no JavaScript | Expected: Studio never runs package JavaScript. |
-| Visible on the storefront, but no JavaScript | Is the package approved (Details → Component scripts)? Is it the current version? Is the page a home, category, product or landing page? Reload; check the browser console and network for `/heps-scripts/…`. |
+| Visible on the storefront, but no JavaScript | Is the package approved (Details → Component scripts)? Is it the current version? Is the page a home, category, product or landing page — and the component not inside a product card or hosted slot? Reload; check the browser console and network for `/heps-scripts/…`. |
 | A newly built version runs without JavaScript | Its hash changed — approve the new version. |
 | Works after a reload, not after navigating | Move the setup into `init`, register listeners with `{ signal }`, clean up. |
 | One instance changes the other | Scope queries and state to `root`; use unique radio group names; no module-level state. |
