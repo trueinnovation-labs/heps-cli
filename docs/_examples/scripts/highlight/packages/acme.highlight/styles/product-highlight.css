@@ -1,0 +1,4 @@
+:scope { display: block; padding: 1rem; border: 1px solid #ccc; border-radius: .5rem; margin: 0 0 1rem; max-width: 28rem; }
+.swatch { height: 4rem; border-radius: .25rem; background: var(--ph-color, #d0d0d0); margin: .5rem 0; }
+.options { border: 0; padding: 0; display: flex; gap: 1rem; }
+.selected { font-size: .9rem; }

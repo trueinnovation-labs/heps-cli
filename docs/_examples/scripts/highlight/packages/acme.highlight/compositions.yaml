@@ -1,0 +1,11 @@
+js01-home:
+  main:
+    - { id: a, component: product-highlight, inputs: { title: "Instance A — Alpine", group: a, c1: "#1f6feb", c2: "#2da44e", c3: "#bf8700" } }
+    - { id: b, component: product-highlight, inputs: { title: "Instance B — Coral", group: b, c1: "#cf222e", c2: "#8250df", c3: "#e16f24" } }
+    - { id: err, component: product-highlight, inputs: { title: "Instance E — controlled error", group: e, c1: "#000000", c2: "#555555", c3: "#999999", mode: fail } }
+js01-second:
+  main:
+    - { id: b, component: product-highlight, inputs: { title: "Instance B — changed config (slow init)", group: b2, c1: "#0a3069", c2: "#116329", c3: "#953800", delay: "300" } }
+    - { id: c, component: product-highlight, inputs: { title: "Instance C — second page", group: c, c1: "#6639ba", c2: "#1b7c83", c3: "#a40e26" } }
+
+shell: {}

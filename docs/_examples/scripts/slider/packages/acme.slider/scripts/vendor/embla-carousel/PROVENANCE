@@ -1,0 +1,5 @@
+name: embla-carousel
+version: 8.6.0
+license: MIT (LICENSE from https://github.com/davidjerleke/embla-carousel tag v8.6.0)
+source: https://registry.npmjs.org/embla-carousel/-/embla-carousel-8.6.0.tgz (package/esm/embla-carousel.esm.js, unchanged)
+sha256: embla-carousel.esm.js 07a80a91c1834772c8435fc4a234ba6f811daa7ade991903a8a75885d603e077

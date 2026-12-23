@@ -20,7 +20,7 @@ expected, actual and a repair hint, also in `--json`.
 | `E_VARIANT_DUPLICATE`\* | two packages declare the same variant name for one component | rename one |
 | `E_PART_PRIVATE_WRAPPER`\* | a part inside an unpublished wrapper | make the wrapper a part |
 | `E_INTERFACE_BREAKING`\* | a public part, variant, token or setting removed or tightened | restore it, or release a new major version |
-| `E_ALLOWLIST` | element or attribute not allowed (views, rich text), unbound or host-reserved `data-*`, raw `style` string; inline events: `E_ACTION_DENIED`; a URL outside the URL policy is rejected too (final code set by the HUB validator) | use an allowed element, a bound `data-*`, a style map of custom properties, a permitted URL. **Preview:** not reported by `heps check` yet — `heps dev` blocks it and shows a red error in the preview |
+| `E_ALLOWLIST` | element or attribute not allowed (views, rich text), unbound or host-reserved `data-*`, raw `style` string; a [component script](/develop/component-scripts) that breaks a script rule, executable code no component declares, a vendored library without LICENSE/PROVENANCE, or scripts in a HUB that has not enabled them; inline events: `E_ACTION_DENIED`; a URL outside the URL policy is rejected too (final code set by the HUB validator) | use an allowed element, a bound `data-*`, a style map of custom properties, a permitted URL. **Preview:** not reported by `heps check` yet — `heps dev` blocks it and shows a red error in the preview |
 | `E_CONTRACT_UNSUPPORTED` | `heps create project`: the installed starters create a contract your installed tools do not support (a package with another `contract` is `E_SCHEMA_INVALID` at `/contract`) | update `@trueinnovation/heps-cli` / `@trueinnovation/heps-core` |
 | `E_TARGET_EXISTS`, `E_INPUT_MISSING`, `E_INSTALL_FAILED` | `create project` / `create package` / `create component` situations (folder, id or name exists, name missing, install failed) | [Choose your starter](/get-started/more/choose-starter), [Create a component](/develop/create-component) |
 
@@ -68,6 +68,7 @@ codes and their severity — no contract rule is relaxed by them.
 |---|---|
 | `E_YAML_SYNTAX` | the YAML file cannot be read (indentation, a duplicate key) — with file and line |
 | `W_BINDING_UNKNOWN` | a view reads an input or setting that is not declared (typo?) |
+| `W_SCRIPT_SIZE` | a component's script and its imports are above the 100 KB guideline — advice, not an error ([component scripts](/develop/component-scripts)) |
 | `W_UNKNOWN_REFERENCE` | a composition places a component id that is neither your component nor in the catalog, or `pkg:id` names a package or component that does not exist (an unknown capability is `E_REF_UNRESOLVED`) |
 | `W_REQUIRES_MISSING` | a page places a component of another package that is missing in `requires` |
 | `W_REGION_UNKNOWN` (shared layouts) | also checked against a layout of another package (`my.layouts:category`) |
