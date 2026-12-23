@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Check, build and deliver | HEPS Prism</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Check, build and deliver | HEPS Prism"><meta data-rh="true" name="description" content="Check"><meta data-rh="true" property="og:description" content="Check"><link data-rh="true" rel="icon" href="/heps-cli/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver" hreflang="en"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Check, build and deliver","item":"https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"}]}</script><link rel="stylesheet" href="/heps-cli/assets/css/styles.4f10db93.css">
-<script src="/heps-cli/assets/js/runtime~main.b290550a.js" defer="defer"></script>
-<script src="/heps-cli/assets/js/main.9471800e.js" defer="defer"></script>
+<script src="/heps-cli/assets/js/runtime~main.44e126e4.js" defer="defer"></script>
+<script src="/heps-cli/assets/js/main.052d1275.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -77,10 +77,11 @@ in the CLI.</p>
 <p>For interface comparison the candidate checks a valid individual ZIP in <code>dist/packages/</code> first and then an
 older per-package ZIP in <code>dist/</code>. If neither is valid it emits <code>W_BASELINE_MISSING</code>. A historical ZIP is only a
 comparison input, not a new release-installation artifact. The fallback is temporary.</p>
-<p><strong>Known limitations:</strong> fragment expansion is not implemented. The build warns with
-<code>W_INTERFACE_NOT_EXPANDED</code> for direct or nested fragment use; a schema-valid manifest is not necessarily a
-complete public interface. The candidate HUB refuses to install such an artifact.
-Compatibility of variants that extend foreign components also remains incomplete. The local development candidate
+<p><strong>Fragments:</strong> the candidate expands every fragment use (also nested in lists and objects) when it checks and builds;
+the manifest carries the expanded fields, and the candidate HUB expands the delivered sources again at install and
+refuses the package if they do not match (<a class="" href="/heps-cli/develop/editor-dialogs#2-reuse-fields-with-fragments">Editor dialogs</a>).
+The published preview core does not expand fragments yet.
+<strong>Known limitations:</strong> compatibility of variants that extend foreign components also remains incomplete. The local development candidate
 is limited to trusted, self-authored packages on an exclusive localhost development environment; shared and
 production use are not released.</p>
 <h3 class="anchor anchorTargetStickyNavbar_tleR" id="installing-the-delivery-file-in-the-candidate-hub">Installing the delivery file in the candidate HUB<a href="#installing-the-delivery-file-in-the-candidate-hub" class="hash-link" aria-label="Direct link to Installing the delivery file in the candidate HUB" title="Direct link to Installing the delivery file in the candidate HUB" translate="no">​</a></h3>
