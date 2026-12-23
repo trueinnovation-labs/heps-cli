@@ -1,0 +1,309 @@
+---
+title: Style a component with CSS
+sidebar_label: Component CSS
+sidebar_position: 4.25
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import nlYaml from '!!raw-loader!../_examples/level-2/newsletter-teaser.component.yaml';
+import nlCss from '!!raw-loader!../_examples/level-2/newsletter-teaser.css';
+import nlPlacement from '!!raw-loader!../_examples/level-2/home-newsletter.yaml';
+import brandCss from '!!raw-loader!../_examples/level-1/theme-brand.css';
+import heroCss from '!!raw-loader!../_examples/level-1/hero-parts.css';
+import heroVariants from '!!raw-loader!../_examples/level-2/theme-style-variants.yaml';
+import heroVariantCss from '!!raw-loader!../_examples/level-2/exp-home-hero.css';
+import storyCss from '!!raw-loader!../../packages/starters/templates/components/story-teaser/story-teaser.css';
+import landingCss from '!!raw-loader!../_examples/luma/luma.storefront/styles/landing.css';
+import listingCss from '!!raw-loader!../_examples/luma/luma.storefront/styles/men-jackets.css';
+
+# Style a component with CSS
+
+Use the CSS you already know: Grid, Flexbox, custom properties, media queries and native selectors.
+Prism adds a well-defined styling boundary and cascade so that your component can live alongside components
+from other packages and the HUB. You do not need a CSS framework, a preprocessor or JavaScript for styling.
+
+This page walks through an actual component, a shared brand, a style variant and page-specific styling.
+For the complete rules and diagnostic codes, see the [CSS styling guide](/design/css-styling-guide).
+
+## Choose the right tool
+
+| I want to… | Use |
+|---|---|
+| Style my own component, including its responsive layout | Its component CSS |
+| Change brand colours, typography or shared spacing | [Theme and design tokens](/design/design-tokens) |
+| Give the same component different looks | [Style variants](/design/style-variants) |
+| Change a page layout or one placement | The template CSS |
+| Change the appearance of an existing HUB or vendor component | Its published parts and tokens |
+| Give an editor a content or behaviour option | Inputs, settings, [editor dialogs](/develop/editor-dialogs) and policies |
+| Add browser behaviour that CSS and the view cannot express | [Component JavaScript](/develop/component-scripts) |
+
+## 1. Add CSS to your first component
+
+Start with the single-package learning starter (`--template empty-storefront`: all shop pages in one package with neutral design values), the same starter the executable learning examples use. It is not the multi-package *Empty storefront* choice of `create project`.
+If you already have a project, work in that project instead. See [installation](/get-started/installation) for the prerequisites.
+
+```bash
+npx @trueinnovation/heps-cli@preview create project my-shop --template empty-storefront --yes
+cd my-shop
+```
+
+The examples in sections 1–3 use the package namespace `my`. Check the actual ID in `package.yaml`: the namespace is
+its part before the first dot (or the whole ID if there is no dot). Adapt the `--my-…` token names consistently if your
+package uses a different namespace. In the [four-package storefront tutorial](/get-started/storefront), the components
+belong to `my.storefront` and the shared theme to `my.design`.
+
+From the project directory:
+
+```bash
+npx heps create component newsletter-teaser --yes
+```
+
+The command creates the component directory, registers its YAML file under `components` in
+`package.yaml` and creates its stylesheet. In a multiple-package project, select the owning package
+with `--package <package-id>`. Work inside that package; stylesheet paths are relative to its root.
+
+```text
+package.yaml
+theme.yaml
+compositions.yaml
+styles/
+  theme.css
+components/
+  newsletter-teaser/
+    component.yaml
+    newsletter-teaser.css
+```
+
+### Declare the stylesheet and styling hooks
+
+Replace the generated component declaration with this newsletter teaser.
+Its `styles` entry points directly at an existing file in the same package.
+The view contains ordinary HTML elements written as YAML. The `data-prism-part` attributes publish stable
+styling hooks for the title, text and action; the rest of the component's markup can stay private.
+
+<CodeBlock language="yaml" title="components/newsletter-teaser/component.yaml">{nlYaml}</CodeBlock>
+
+### Write the CSS
+
+Replace the generated stylesheet with the following file. The examples on this page include the same
+source files used by the documentation's executable examples.
+
+<CodeBlock language="css" title="components/newsletter-teaser/newsletter-teaser.css">{nlCss}</CodeBlock>
+
+What happens:
+
+- `:scope` is this component's root, not the document. Its grid, padding and background belong to this component.
+- `[data-prism-part~="title"]` selects the named part. Use the token-list operator `~=` for parts and variants:
+  an element can publish more than one name.
+- `var(--my-space, 1.5rem)` reads a shared design value with a fallback. The component still works without the theme token.
+- `:focus-visible` preserves a visible keyboard focus indicator. Native hover, focus and other CSS states work as usual.
+- The last two rules apply only when the `inverted` variant is chosen. They do not change another placement of the teaser.
+
+### Preview it on a page
+
+Add this list item to the existing home composition's `content` region (under `home.content` in the
+learning starter). Do not replace the rest of the composition.
+
+<CodeBlock language="yaml" title="compositions.yaml — add to home.content">{nlPlacement}</CodeBlock>
+
+```bash
+npm run check
+npm run dev
+```
+
+Open the preview address printed in the terminal and select Home. You should see the heading, text and action
+on a dark panel. Delete just `styleVariant: inverted` from the placement to see the light default look.
+Add the same component again with a distinct placement ID to try the two looks side by side.
+Keep the IDs stable after editors start saving content for them.
+
+The component's `examples` are for the isolated component preview; a composed page uses the placement's inputs.
+Use [Editor dialogs](/develop/editor-dialogs) and [Policies](/develop/policies) to make the appropriate values and
+variant editable in Studio.
+
+## 2. Share a brand with design tokens
+
+A theme supplies the defaults for all the pages resolving that theme. Append these rules to its registered
+stylesheet in the example project:
+
+<CodeBlock language="css" title="styles/theme.css — shared brand values">{brandCss}</CodeBlock>
+
+The required namespace comes from the actual package ID (for example `my.storefront` uses `--my-…`).
+Define tokens in the theme, read them in components using `var()` and keep useful component fallbacks.
+Do not declare or overwrite the host's read-only `--hub-*` or `--prism-*` variables.
+
+To let a merchant change an existing token, list its type and label under `settings` in `theme.yaml`.
+Keep the default in CSS; do not create a second default in YAML. See
+[Design tokens](/design/design-tokens) and [Themes](/design/themes) for the exact contract, examples and font-delivery limitations.
+
+For editor-driven, instance-specific styling values, declare a typed setting and bind it to a namespaced custom
+property in the view's `style` map. Only custom properties are permitted in this map, not arbitrary inline CSS.
+The stylesheet reads that property using `var()`. See [Create a component](/develop/create-component) for the
+view attribute contract. Use a named variant instead when the editor should select a complete look.
+
+### Style an existing HUB component
+
+Use the published component ID and parts from its [Component reference](/components).
+For example, the learning storefront also places the HUB hero on Home. Add these rules to its theme stylesheet:
+
+<CodeBlock language="css" title="styles/theme.css — style the published parts of the HUB hero">{heroCss}</CodeBlock>
+
+The theme styles the hero's published eyebrow, title and primary action. It does not own the hero's internal HTML
+or the behaviour of its actions. The same rule applies to another package's component: use its published parts
+and tokens, not private classes or nested markup. Own-component CSS belongs in that component's owning package.
+
+## 3. Use a variant instead of copying a component
+
+A component can expose several looks without duplicating markup, inputs or dialogs.
+In the newsletter example, `styleVariants` declares `inverted` and the stylesheet's
+`:scope[data-prism-style~="inverted"]` rule implements that look.
+
+For a **HUB or foreign component**, the theme declares the variant and references a dedicated stylesheet instead:
+
+<CodeBlock language="yaml" title="theme.yaml — declare a dark variant for the HUB hero">{heroVariants}</CodeBlock>
+
+<CodeBlock language="css" title="styles/variants/exp-home-hero.css">{heroVariantCss}</CodeBlock>
+
+The variant file is scoped to the hero and reaches its published parts only.
+Choose `styleVariant: dark` on a hero placement. Other placements retain their chosen look.
+For the full steps, including releasing variants to Studio and handling variant ownership, see
+[Style variants](/design/style-variants).
+
+## 4. Build a responsive component
+
+Use ordinary CSS layout features rather than JavaScript or separate mobile components.
+The included Story teaser starter demonstrates a single-column mobile layout, an image and text side by side
+from 700px, and a compact alternative.
+
+Create it with the existing template (in a package that does not already contain the chosen component name):
+
+```bash
+npx heps create component trail-story --from story-teaser
+```
+
+<CodeBlock language="css" title="Story teaser starter stylesheet (example namespace: my)">{storyCss.replaceAll('__PACKAGE__', 'my')}</CodeBlock>
+
+Test at narrow and wide viewport widths, with long text and different image proportions. Use Grid or Flexbox for
+layout, `aspect-ratio` and `object-fit` for media, and `@media` for viewport-dependent changes. Native container
+queries are also allowed; use the [CSS reference](/reference/css) for the supported author constructs.
+Theme breakpoint settings used by the HUB's columns inputs are described in [Themes](/design/themes);
+your native media queries are ordinary CSS.
+
+## 5. Style a page, region or one instance
+
+Put page-specific geometry in a template stylesheet referenced by that template's `styles` list.
+The Luma landing page uses its template file to set region spacing and adapt exactly one Story placement:
+
+<CodeBlock language="css" title="luma.storefront/styles/landing.css">{landingCss}</CodeBlock>
+
+This is an example from the complete Luma reference, not a file to copy unchanged into the newsletter project.
+The region and instance IDs must match the layout and composition; the instance must belong to the same package
+as the composition. Named grid lines (such as `wide`) come from that layout.
+
+On a product listing, a template can also size an insertion between products using the host's column count:
+
+<CodeBlock language="css" title="luma.storefront/styles/men-jackets.css">{listingCss}</CodeBlock>
+
+A rule such as `grid-column: span min(2, var(--prism-cols))` adapts to the number of columns the listing actually has.
+Do not rebuild the listing or write changes to that host variable.
+See [Create a template](/develop/create-template) and [Create a composition](/develop/create-composition).
+
+## 6. Understand the CSS contract
+
+### Styling hooks and their meaning
+
+Inspect the rendered HTML in browser DevTools. These are native attribute selectors, not a new CSS language.
+
+| Construct | What it targets | Typical use |
+|---|---|---|
+| `:scope` | Root of the stylesheet's generated scope | Component root, template page, theme root |
+| `[data-prism-component="exp.home.hero"]` | Component type | Theme or template styling of a published interface |
+| `[data-prism-part~="title"]` | A published styling part | Typography, spacing and colour |
+| `[data-prism-style~="inverted"]` | Active named variant | In the owning variant stylesheet |
+| `[data-prism-region="page"]` | Layout region | Page geometry |
+| `[data-prism-instance="story"]` | One placement, not every copy of a type | Template CSS of the package owning the composition |
+| `[data-prism-insertion="fit-guide"]` | One insertion in a product listing | Template CSS |
+| `var(--my-color-accent, #c2410c)` | A namespaced token with a fallback | Reusable design values |
+
+Use `=` for an exact attribute value and `~=` for a named token within a space-separated attribute.
+You write `data-prism-part` on your published parts in the view; Prism emits the other host-controlled hooks
+from the declared components, variants, layout and placements. The generated `data-prism-template` identifies the template scope root; it is not an author hook.
+Do not rely on generated `prism-*` classes.
+
+### Cascade and ownership
+
+The build generates the CSS scopes and cascade layers. From the lowest to highest layer:
+
+```text
+core  →  component  →  theme  →  template
+```
+
+For normal declarations, a later layer takes precedence within its allowed reach, even over more specific
+selectors in an earlier layer. Within a layer, normal CSS specificity and cascade ordering apply.
+A template may adapt its own package's markup; foreign component internals remain private.
+Colour, font and custom properties can inherit across component boundaries deliberately.
+This is a styling boundary, not a security sandbox. The browser target of the CSS contract is Baseline 2026;
+check the target browsers in your delivery project.
+
+The native `@scope` and `@layer` wrappers are generated: **do not write them yourself**.
+There is no authoring directive called `@prism` or `@data` in the documented Prism 1.2 CSS contract.
+Prism hooks are attributes such as `data-prism-part`; select them with standard CSS.
+The [CSS styling guide](/design/css-styling-guide) explains all role-specific reach and restrictions, and the
+[CSS reference](/reference/css) lists the supported constructs and file roles.
+
+### Allowed patterns and boundaries
+
+| Prefer | Avoid / not allowed by the contract |
+|---|---|
+| `:scope` for the scoped root | `:root`, `html`, `body` |
+| Owned classes inside your own component; published parts for foreign components | Foreign private selectors or generated `prism-*` classes |
+| List separate local stylesheets in `styles` | `@import`, `@charset`, `@namespace` |
+| Namespaced custom properties, keyframe names, font-family definitions and `@property` names | Un-namespaced global definitions; writes to reserved host tokens |
+| Native layout, media queries, focus and HTML/ARIA state | Using JavaScript just to set appearance |
+| Tokens, variants or the correct CSS layer | `!important`, handwritten `@scope` or `@layer` |
+| Style and position protected capabilities through allowed interfaces | Hiding required prices, purchase actions or media controls |
+
+Keep private markup private. CSS cannot replace protected Commerce functions.
+See [Accessibility](/design/accessibility) and the [CSS styling guide](/design/css-styling-guide) for the binding rules.
+
+## 7. Check, preview and deliver
+
+From the same project root:
+
+```bash
+npm run check
+npm run dev
+npm run build
+```
+
+Run `check` and `build` in a second terminal if the preview is already running. The check reports validation diagnostics;
+the preview shows the local result, and the build produces the deliverable in `dist/`.
+The published preview does not implement every production contract check. HUB installation validates the contract
+again; locally simulated Commerce controls and sample data are not a production test.
+
+Use [Check, build and deliver](/develop/check-build-deliver) for the delivery workflow and
+[Develop with a developer HUB](/develop/developer-hub) for testing on a connected HUB.
+
+### Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| No style at all | Is the exact, case-sensitive package-relative path listed in the correct `styles` field? |
+| `E_REF_UNRESOLVED` | Check the stylesheet path, component, variant or other referenced name. |
+| `E_CSS_SCOPE` or a more specific preview CSS diagnostic | Check document-root selectors, namespace, forbidden constructs, role and foreign markup. |
+| A declaration is overridden | Inspect DevTools cascade layers, selector specificity, inherited values and the actual scope. |
+| Both copies look the same | Check the declared variant, selected placement and token-list selector. |
+| A foreign component's private element is unchanged | Use the published part or token instead; do not bypass the boundary. |
+
+See [Diagnostics](/reference/diagnostics) for current codes and the distinction between preview and production.
+
+### Before handing the package over
+
+- The component has a stylesheet in its owning package, declared by direct path.
+- Shared design values are namespaced; component defaults still work when a theme token is absent.
+- All chosen variants and multiple instances work independently.
+- Check responsive widths (for example 390, 768 and 1280px), long content, keyboard navigation, focus and contrast.
+- Check that styles do not leak into unrelated components or pages and do not hide protected functions.
+- Run the check and build, resolve errors, review warnings and verify the installed result in the HUB.
+
+When the view and CSS are working, add browser behaviour only if you need it:
+[Add JavaScript to a component](/develop/component-scripts).
