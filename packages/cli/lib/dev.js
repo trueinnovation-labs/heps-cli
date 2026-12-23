@@ -134,7 +134,7 @@ export async function dev(values) {
     if (busy) { again = true; return; }
     busy = true;
     const t0 = Date.now();
-    status = engine.render(dir, out);
+    status = engine.render(dir, out, { scripts: values.scripts === true });   // component scripts only after the explicit opt-in
     if (status.setup) { setupError(json, status); rmSync(out, { recursive: true, force: true }); process.exit(EXIT.usage); }
     const ms = Date.now() - t0;
     if (status.ok) {

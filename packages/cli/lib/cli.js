@@ -13,7 +13,7 @@ const COMMANDS = {
   "create project": { summary: "Create a new HEPS Prism project", run: createProject, options: CREATE_OPTIONS },
   "create package": { summary: "Add a package to the project (packages/<id>/)", run: createPackage, options: PACKAGE_OPTIONS },
   "create component": { summary: "Create a component inside the project", run: createComponent, options: COMPONENT_OPTIONS },
-  "dev": { summary: "Preview with live reload", run: dev, options: { port: { type: "string", description: "port of the local preview (default 4321)" }, target: { type: "string", description: "connected preview — later release" } } },
+  "dev": { summary: "Preview with live reload", run: dev, options: { port: { type: "string", description: "port of the local preview (default 4321)" }, scripts: { type: "boolean", description: "run the declared component scripts in the local preview (off by default)" }, target: { type: "string", description: "connected preview — later release" } } },
   "check": { summary: "Validate the package", run: check, options: {} },
   "build": { summary: "Build the package ZIP", run: build, options: { out: { type: "string", description: "output folder (default dist)" } } },
   "inspect": { summary: "Look up core components and capabilities", run: inspect, options: {} },
