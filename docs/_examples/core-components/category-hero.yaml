@@ -1,0 +1,6 @@
+- id: category-hero
+  component: exp.home.hero
+  inputs:
+    title: "Jackets for every season"
+    actions:
+      - { label: "See all jackets", href: =context.routes.category, emphasis: primary }

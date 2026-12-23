@@ -105,7 +105,9 @@ in `package.yaml` stays as it is.
 
 ### Place two instances
 
-Add both to a region your layout defines. Give every placement its own radio group name. In a composition of another
+Add both to a region your layout defines. Give every placement its own radio group name (the HUB also scopes radio
+`name`s and every `id` per instance; the offline preview does not yet). In your module, find elements through the
+component root and `data-prism-part`, never through `document.getElementById`: ids are rewritten per instance. In a composition of another
 package, place it as `acme.highlight:product-highlight` and add `acme.highlight` to that package's `requires`.
 
 <CodeBlock language="yaml" title="compositions.yaml">{hlCompositions}</CodeBlock>

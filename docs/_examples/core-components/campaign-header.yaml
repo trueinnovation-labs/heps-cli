@@ -1,0 +1,1 @@
+- { id: campaign-header, component: campaign-header, inputs: { title: "Winter is coming", link: =context.routes.home } }

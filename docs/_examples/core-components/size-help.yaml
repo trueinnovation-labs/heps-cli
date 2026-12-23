@@ -1,0 +1,2 @@
+- { id: size-help-jackets, component: size-help, inputs: { label: "Jacket size" } }
+- { id: size-help-pants, component: size-help, inputs: { label: "Pants size" } }

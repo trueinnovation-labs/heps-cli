@@ -13,7 +13,7 @@ expected, actual and a repair hint, also in `--json`.
 | Code | Typical cause | Fix |
 |---|---|---|
 | `E_SCHEMA_INVALID` / `E_UNKNOWN_FIELD` | wrong type / unknown field (e.g. a leftover `styles:` map in `package.yaml`) | compare with the example; check spelling |
-| `E_REF_UNRESOLVED` | missing file, layout, composition, fragment, variant or instance; wrong letter case; a path leaving the package | fix the path or name |
+| `E_REF_UNRESOLVED` | missing file, layout, composition, fragment, variant or instance; wrong letter case; a path leaving the package; on the HUB also an IDREF (`for`, `popovertarget`, `aria-*` …) or `href="#…"` without an element with that `id` in the same component view | fix the path or name; add the `id` |
 | `E_BINDING_TYPE` | an expression outside the eight constructs, a wrong type, or a field outside the surface's context type | [Expressions](/reference/expressions-and-context) |
 | `E_CSS_SCOPE` | CSS reaches foreign private markup, breaks a CSS rule, or an instance selector outside the owning template sheet | style public parts; use `:scope`; namespace |
 | `E_CSS_VARIANT_LOCATION`\* | variant selector in theme/template CSS | move it to the variant's stylesheet |

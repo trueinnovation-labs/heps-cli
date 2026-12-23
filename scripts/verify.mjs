@@ -73,7 +73,7 @@ const preview = (dir) => {
   return { pages: pages.length, shown };
 };
 if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
-  for (const level of ["level-1", "level-2", "level-3"]) {
+  for (const level of ["level-1", "level-2", "level-3", "core-components"]) {   // core-components: Extend core components (on the level-3 state)
     try {
       applyLevelTo(ex, level, P);
       const r = check(P);

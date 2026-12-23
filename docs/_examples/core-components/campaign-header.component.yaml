@@ -1,0 +1,14 @@
+campaign-header:
+  inputs:
+    title: { type: String, maxLength: 60, label: Title }
+    link: { type: URL, label: Link }
+  view:
+    element: section
+    attrs: { class: campaign-header }
+    children:
+      - component: exp.home.hero
+        styleVariant: dark
+        inputs:
+          title: =input.title
+          actions:
+            - { label: "Discover", href: =input.link, emphasis: primary }
