@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Level 1 — Your first experience | HEPS Prism</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://trueinnovation-labs.github.io/heps-cli/get-started/more/level-1"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Level 1 — Your first experience | HEPS Prism"><meta data-rh="true" name="description" content="Beginner · about 30 minutes. You create my-shop, give it your brand and put a styled hero on the home page."><meta data-rh="true" property="og:description" content="Beginner · about 30 minutes. You create my-shop, give it your brand and put a styled hero on the home page."><link data-rh="true" rel="icon" href="/heps-cli/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://trueinnovation-labs.github.io/heps-cli/get-started/more/level-1"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/get-started/more/level-1" hreflang="en"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/get-started/more/level-1" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Level 1 · Your first experience","item":"https://trueinnovation-labs.github.io/heps-cli/get-started/more/level-1"}]}</script><link rel="stylesheet" href="/heps-cli/assets/css/styles.bc075eb3.css">
-<script src="/heps-cli/assets/js/runtime~main.3d0281a5.js" defer="defer"></script>
-<script src="/heps-cli/assets/js/main.467bdbc4.js" defer="defer"></script>
+<script src="/heps-cli/assets/js/runtime~main.8d5929d2.js" defer="defer"></script>
+<script src="/heps-cli/assets/js/main.784521ac.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -47,6 +47,12 @@ The downloads contain the files of the project and a <code>package.json</code> w
 <li class=""><code>id: hero</code> is the <strong>instance id</strong>. Keep it stable — saved editor values are keyed by composition and instance.</li>
 <li class=""><code>inputs</code> are the content. <code>=context.routes.category</code> is an <strong>expression</strong>: the URL of the category page, provided by
 the HUB.</li>
+</ul>
+<div class="theme-admonition theme-admonition-note admonition_WCGJ alert alert--secondary"><div class="admonitionHeading_GCBg"><span class="admonitionIcon_L39b"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span><code>routes.category</code> on a HUB home page</div><div class="admonitionContent_pbrs"><p>The home page has no category context yet, so on the HUB <code>=context.routes.category</code> has no target there: the HUB
+leaves such a button out and reports &quot;no category context on the home surface&quot;. The offline preview links it to your
+project&#x27;s category page; on a category page the route is that page&#x27;s category. The target on the home page is not yet
+defined by the contract — this example keeps the route until it is.</p></div></div>
+<ul>
 <li class="">The order of the list is the reading order on the page. Move the <code>story</code> item above the hero and the story comes
 first — that is all a re-order takes.</li>
 </ul>
