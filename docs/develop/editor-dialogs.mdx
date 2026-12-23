@@ -78,9 +78,13 @@ releases everything else.
 - **Object members** appear as separate fields labelled "object · member", for example *Call to action · Link text*.
 - **Limits are shown while typing.** When *Link text* exceeds its 40 characters, the canvas shows
   *Call to action · Link text must be at most 40 characters (46/40)*. Nothing is cut off.
-- **Invalid values are never published.** Publishing a component whose changed fields break a rule — a value over its
-  `maxLength`, an empty required field such as a missing video asset, a value outside its `enum` — is refused with the reason, and the live page keeps
-  its last valid state. The same rule applies when the change comes from Experience Setup or bypasses the editor.
+- **Invalid values are never saved or published.** A component that this change adds or edits must pass its own field
+  rules: a value over its `maxLength`, an empty required field such as a missing video asset, a value outside its
+  `enum`. Studio refuses such a publish with the reason, and Experience Setup refuses such a save the same way. The live
+  page keeps its last valid state, and components you did not change are not checked again.
+- **Incomplete components are refused, not hidden.** Earlier, a component with an empty required field could be
+  published; Studio marked it "Configuration incomplete" and the storefront left it out. Now that publish is refused
+  with the missing field named. While editing, incomplete input stays possible.
 - **Yes/No settings show their real value**, for example *Loop: No* for the default `loop: false`.
 
 ## 6. Valid and invalid declarations
