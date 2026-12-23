@@ -37,6 +37,13 @@ template — for example `product: ProductRef?` and a slot `extra`:
 
 <CodeBlock language="yaml" title="luma.storefront/compositions.yaml">{lumaComp}</CodeBlock>
 
+:::note `routes.category` on a HUB home page
+The home page has no category context yet, so on the HUB `=context.routes.category` has no target there: the HUB
+leaves such a button out and reports "no category context on the home surface". The offline preview links it to your
+project's category page; on a category page the route is that page's category. The target on the home page is not yet
+defined by the contract — this example keeps the route until it is.
+:::
+
 ## Common mistakes
 
 | Mistake | Result |

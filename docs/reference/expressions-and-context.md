@@ -48,6 +48,13 @@ diagnostic.
 
 Every context also has `routes` — `home`, `category`, `product`, `cart`, `account`, `signIn`, `search`, `filteredCategory` (URLs; the names after `product` are provisional in this version) — and `navigation`. **Preview:** the offline preview knows `routes.home`, `routes.category` and `routes.product` (they point to your preview pages); the other route names show `E_BINDING_TYPE` in the preview until they are published.
 
+:::note `routes.category` on a HUB home page
+The home page has no category context yet, so on the HUB `=context.routes.category` has no target there: the HUB
+leaves such a button out and reports "no category context on the home surface". The offline preview links it to your
+project's category page; on a category page the route is that page's category. The target on the home page is not yet
+defined by the contract — this example keeps the route until it is.
+:::
+
 `Product`: `id`, `title`, `url`, `primaryImage` (`asset`, `alt`), `media` (at least one), `price` (`amount`, `currency`),
 `comparePrice?`, `colors`, `description`. Use `primaryImage` for one image; there is no index access such as `media[0]`.
 
