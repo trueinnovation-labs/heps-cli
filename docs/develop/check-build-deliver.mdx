@@ -135,10 +135,11 @@ For interface comparison the candidate checks a valid individual ZIP in `dist/pa
 older per-package ZIP in `dist/`. If neither is valid it emits `W_BASELINE_MISSING`. A historical ZIP is only a
 comparison input, not a new release-installation artifact. The fallback is temporary.
 
-**Known limitations:** fragment expansion is not implemented. The build warns with
-`W_INTERFACE_NOT_EXPANDED` for direct or nested fragment use; a schema-valid manifest is not necessarily a
-complete public interface. The candidate HUB refuses to install such an artifact.
-Compatibility of variants that extend foreign components also remains incomplete. The local development candidate
+**Fragments:** the candidate expands every fragment use (also nested in lists and objects) when it checks and builds;
+the manifest carries the expanded fields, and the candidate HUB expands the delivered sources again at install and
+refuses the package if they do not match ([Editor dialogs](/develop/editor-dialogs#2-reuse-fields-with-fragments)).
+The published preview core does not expand fragments yet.
+**Known limitations:** compatibility of variants that extend foreign components also remains incomplete. The local development candidate
 is limited to trusted, self-authored packages on an exclusive localhost development environment; shared and
 production use are not released.
 

@@ -16,7 +16,7 @@ sidebar_position: 2
 | `components/<name>/component.yaml` | `<component id>: { styles, styleVariants?, inputs, settings?, presets?, slots?, view }` — listed in `package.yaml` `components:`; its dialog is in `dialogs.yaml` | [Create a component](/develop/create-component) |
 | `dialogs.yaml` | `<component id>: { groups: [ { label, fields } ] }` | [Editor dialogs](/develop/editor-dialogs) |
 | `policies.yaml` | `<composition>.<region>: { fields: { <instance id>: [fields] } }` | [Policies](/develop/policies) |
-| `fragments.yaml` | `fragments: { <id>: { field \| fields } }` | [Editor dialogs](/develop/editor-dialogs#reuse-fields-with-fragments) |
+| `fragments.yaml` | `<id>: { kind: inputs \| settings, field \| fields }` | [Editor dialogs](/develop/editor-dialogs#2-reuse-fields-with-fragments), [reference](/reference/dialog-fields) |
 | `assets.yaml` | `<asset id>: { file, type, defaultAlt }` | [Create a component](/develop/create-component#images) |
 | `locales.yaml` | `default`, translations keyed by the English text | [Language and defaults](/reference/glossary#language-and-defaults) |
 | `heps.lock` | generated — never edited by hand | [Multiple packages](/develop/multiple-packages) |

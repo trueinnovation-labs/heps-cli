@@ -3,84 +3,116 @@ title: Editor dialogs
 sidebar_position: 10
 ---
 
-import dialogYaml from '!!raw-loader!../../packages/starters/templates/components/story-teaser/dialog.yaml';
+import fragmentsYaml from '!!raw-loader!../_examples/dialogs/packages/acme.dialogs/fragments.yaml';
+import componentsYaml from '!!raw-loader!../_examples/dialogs/packages/acme.dialogs/components.yaml';
+import dialogsYaml from '!!raw-loader!../_examples/dialogs/packages/acme.dialogs/dialogs.yaml';
 
 # Editor dialogs
 
-What merchants see in Studio and Experience Setup comes from your component's fields.
+What editors see in HUB Studio and Experience Setup is generated from your component's fields. You never program a
+dialog and never maintain a field twice: you declare the fields once, and the HUB builds the editor from them.
 
-1. **Declare the fields** — the `inputs` and `settings` of the component. Each has a type and optional constraints.
-2. **Preview values** — `examples` fill the isolated component preview only (never a page); content comes from editors. An image is an `Asset`
-   (`asset://…` in content), a list is a `list` field.
-3. **Group the fields** in the package's `dialogs.yaml`, under the component id (optional — without an entry Studio derives a dialog):
+| File | Owns |
+|---|---|
+| `components.yaml` | the component's **fields** — `inputs` (content) and `settings` (presentation, always with a default) — with their types and rules |
+| `fragments.yaml` | **reusable field definitions** your components include (and the HUB's `hub.video` / `hub.playback`) |
+| `dialogs.yaml` | the **arrangement** — groups, order, help texts, conditional visibility; never fields, rules or defaults |
+| `policies.yaml` | **which fields an editor may change** at a placement ([Policies](/develop/policies)) |
+| HUB Studio | the generated dialog: one control per field, the rules enforced on save |
 
-<CodeBlock language="yaml" title="dialogs.yaml — the story-teaser entry (from the starter)">{dialogYaml}</CodeBlock>
+Every field type and parameter is listed in the [dialog field reference](/reference/dialog-fields).
 
-   Exactly one dialog applies per instance: your package's arrangement, else the component owner's, else the derived
-   one — never merged. You may arrange core components' dialogs the same way. An arrangement only groups, orders and
-   adds help or `visibleIf`; it never changes fields, rules or defaults.
-   - an unknown field in an arrangement is reported at install;
-   - placement fields (`styleVariant`, `preset`) can be listed like other fields;
-   - a listed field that is not released stays read-only;
-   - new fields of a core component appear under "More".
-4. **Release the fields** in [`policies.yaml`](/develop/policies).
-5. **What the editor sees:** the released fields, values from the package marked "from package", and the actions
-   replace and reset. On a package update field ids stay stable; a locked field takes the new package value.
+The example on this page is a complete, checked package (`docs/_examples/dialogs`): a hero with a headline, a
+multi-line description, a call to action, a video and playback settings.
 
-## Field notation
+## 1. Declare the fields
 
-One notation for inputs and settings. The short form `title: String` (required) or `image: Asset?` (optional) means the same as the object form `{ type: String }` / `{ type: Asset, required: false }`:
+<CodeBlock language="yaml" title="components.yaml — the hero">{componentsYaml}</CodeBlock>
+
+- **One-line and multi-line text:** `String` is one line, `Text` several lines. Line breaks in a `Text` value are kept
+  when it is saved and loaded again.
+- **Length limits are yours to declare.** `buttonLabel` allows at most 40 characters (`maxLength: 40`). A field without
+  `maxLength` (here `description`) has **no** declared limit — the HUB adds none.
+- **Required or optional:** an input is required unless it says `required: false` (or the short form `String?`).
+- **Choices:** `enum` lists the allowed values; Studio shows them as a selection. A setting always has a `default`.
+
+## 2. Reuse fields with fragments
+
+<CodeBlock language="yaml" title="fragments.yaml">{fragmentsYaml}</CodeBlock>
+
+- A fragment with **`fields:`** is a group: the field that uses it becomes an **object** with those members
+  (`cta` → `cta.label`, `cta.href`). A fragment with **`field:`** defines **one** field (`headline` gives `title` its
+  type and its 80-character limit).
+- Every fragment states its **`kind`**: `inputs` fragments are content and carry no defaults; `settings` fragments are
+  presentation and carry defaults. An inputs fragment cannot be used in `settings`, and the reverse.
+- **Use** a fragment at a field: `cta: { fragment: cta, label: Call to action }`. The use sets the label shown to the
+  editor and whether the field is required (`required: false`). A settings group needs a `label` at the use.
+- **The HUB's fragments** `hub.video` (inputs: the video `asset` and an optional `poster` image) and `hub.playback`
+  (settings: `autoplay` `off`/`muted`, `muted`, `loop`, `controls`, `playsInline`) are used like your own ones.
+- Fragments may include other fragments of the same package or `hub.*` ones. A cycle, an unknown fragment, a fragment
+  of another package or an expansion larger than 256 fields per component is rejected, naming the include chain
+  (file and position). A fragment cannot be narrowed — if a field needs a different rule, write the field.
+- `heps build` delivers the **expanded** fields in the package manifest; the HUB expands the delivered sources again
+  at install and refuses the package if they do not match. Nothing is expanded at runtime.
+
+## 3. Arrange the dialog
+
+<CodeBlock language="yaml" title="dialogs.yaml — the hero's arrangement">{dialogsYaml}</CodeBlock>
+
+- A group has a `label`, optional `help` and its `fields` in order.
+- Name a whole object (`cta`) to place all its members in their declared order, or one member (`playback.autoplay`).
+- Fields you do not list appear after the groups. An unknown field is reported.
+- Exactly one arrangement applies per placement: your package's, else the component owner's, else the derived one —
+  never merged.
+
+## 4. Release the fields
+
+An editor can only change what [`policies.yaml`](/develop/policies) releases at a placement. A release names a field
+(`title`), a whole object (`cta`) or one member (`cta.label`); the short form `{ all: true, except: [cta.label] }`
+releases everything else.
+
+## 5. What happens in Studio
+
+- **Each field gets the existing control** for its type: text, multi-line text, link, number, Yes/No, a selection, the
+  asset picker (images only for `Asset<image>`, videos only for `Asset<video>`), the product picker.
+- **Object members** appear as separate fields labelled "object · member", for example *Call to action · Link text*.
+- **Limits are shown while typing.** When *Link text* exceeds its 40 characters, the canvas shows
+  *Call to action · Link text must be at most 40 characters (46/40)*. Nothing is cut off.
+- **Invalid values are never saved or published.** A component that this change adds or edits must pass its own field
+  rules: a value over its `maxLength`, an empty required asset, number, Yes/No or selection field (text and link
+  fields may stay empty), a value outside its `enum`. Which rules Studio enforces today is listed in the
+  [reference](/reference/dialog-fields#what-studio-enforces-today). Studio refuses such a publish with the reason, and Experience Setup refuses such a save the same way. The live
+  page keeps its last valid state, and components you did not change are not checked again.
+- **Incomplete components are refused, not hidden.** Earlier, a component with an empty required field could be
+  published; Studio marked it "Configuration incomplete" and the storefront left it out. Now that publish is refused
+  with the missing field named. While editing, incomplete input stays possible.
+- **Yes/No settings show their real value**, for example *Loop: No* for the default `loop: false`.
+
+## 6. Valid and invalid declarations
 
 ```yaml
 inputs:
-  title:    { type: String, maxLength: 80, examples: ["Trail stories"] }
-  startsAt: { type: String, format: date-time }            # with offset: 2026-12-01T10:00:00+01:00
-  price:    { type: Number, minimum: 0, multipleOf: 0.01 } # 19.99 valid, 19.995 invalid
-  tags:     { type: list, items: { type: String, enum: [new, sale] }, uniqueItems: true }
-  link:     { type: URL }
-  body:     { type: RichText }
+  buttonLabel: { type: String, maxLength: 40, label: Button text }   # valid: at most 40 characters
+  headline:    { type: String, label: Headline }                     # valid: no declared limit
+  description: { type: Text, label: Description }                    # valid: several lines, no declared limit
+  code:        { type: String, maxLength: 0, label: Code }           # valid, but no character is allowed
 ```
-
-- **Types** are written with a capital letter (`String`, `Text`, `Integer`, `Number`, `Boolean`, `Color`, `URL`, `RichText`, `Asset`, `Product` …); `list` (with `items`) and `object` (with `fields`) build lists and groups. Settings additionally know `Length` and `ResponsiveColumns` and always have a `default`.
-- **Allowed keywords:** `type`, `enum`, `items`, `minItems`, `maxItems`, `uniqueItems`, `minimum`, `maximum`,
-  `multipleOf`, `minLength`, `maxLength`, `pattern` (short), `format` (`date`, `date-time`). Nothing else; no code.
-- **Groups and lists:** a dialog groups fields under labels; a repeating field is a `list` whose `items` describe one
-  entry; editors add and remove entries within `minItems`/`maxItems`.
-- **URLs:** one policy everywhere — accepted `https:`, `mailto:`, `tel:` and same-site relative (`/sale`, `#top`);
-  rejected `javascript:` in any spelling, `data:`, `http:`, protocol-relative `//host` and `/\host`, and links to other sites without `https:`.
-- **Rich text is restricted HTML:** `p strong em a ul ol li br` and `href` on `a`. Everything else (`div`, headings,
-  `style`/`class`/`id`/`data-*`, `target`/`rel`, scripts, SVG, comments, empty or nested links) is rejected with a
-  position, never silently cleaned — when the HUB installs the package and again when an editor saves. For long CMS
-  articles use a content reference instead.
-- **Preview engine today:** `heps check` does **not** report unsafe URLs, disallowed elements or attributes yet.
-  `heps dev` blocks them — disallowed elements (e.g. `script`, `iframe`), inline events (`on…`), unbound or reserved
-  `data-*`, raw `style` strings and URLs outside the policy, in your components, nested components, slots and values
-  bound from compositions — and shows a red error in the preview instead.
-  Rich text is shown escaped.
-- **Video:** `autoplay` is `off` or `muted`.
-
-## Reuse fields with fragments
-
-`fragments.yaml` holds reusable field definitions: a fragment with `field:` defines **one** field, a fragment with
-`fields:` a **group** of fields; components include them where needed. The HUB provides `hub.video` and `hub.playback`.
 
 ```yaml
-fragments:
-  link: { fields: { label: { type: String }, href: { type: URL } } }
-  cta:  { fields: { link: { fragment: link }, emphasis: { type: String, enum: [primary, secondary] } } }
+inputs:
+  a: { type: String, maxLength: -1 }       # rejected: maxLength must be a non-negative integer
+  b: { type: String, maxLength: .inf }     # rejected: not an integer
+  c: { type: String, maxLength: null }     # rejected: not an integer
+  d: { fragment: missing }                 # rejected: E_REF_UNRESOLVED (unknown fragment)
+settings:
+  e: { fragment: cta, label: CTA }         # rejected: cta is an inputs fragment
 ```
 
-Includes may nest; a cycle, an unknown fragment or an oversized expansion is rejected, naming the include chain. A
-fragment cannot be narrowed — if a field needs a different rule, write the field.
+Run `heps check` to see these diagnostics with file and position before you build.
 
-:::info Preview
-The files on this page follow the decided contract (`prism/1.2`). The preview `check` covers their presence and YAML syntax; the dialog and fragment rules (an unknown or undeclared field, a widget that does not fit the type, a field named twice, an unknown fragment) are checked by the production validator, not yet by the preview — the preview does not expand fragments. The local editor prototype at `http://localhost:4321/__heps/editor/` previews the field UI; it is not HUB Studio and does not prove runtime enforcement.
+:::info Published preview and development candidate
+The published preview core (`@trueinnovation/heps-core` 0.10.0-preview.6) checks these files but does **not** expand
+fragments yet. The expansion, the object settings and the Studio behaviour described in sections 2 and 5 are part of
+the HUB development candidate and arrive with the next heps-core release. Until then, a package that uses fragments
+cannot be installed in a HUB; packages without fragments are not affected.
 :::
-
-## See what an editor sees (prototype)
-
-While `npm run dev` runs, open **`http://localhost:4321/__heps/editor/`**. For every placement in your compositions
-it shows exactly the fields your `policies.yaml` releases, arranged by the component's dialog (groups, labels, help),
-and previews the component with the values you type. Values bound to the HUB (`=context…`) are shown, not editable.
-Nothing is saved — Studio itself is not part of the prototype. A placement without released fields does not appear:
-an editor could not change anything there.

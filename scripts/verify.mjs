@@ -205,6 +205,13 @@ const l = check(lp);
 const lv = preview(lp);
 step("examples: Luma reference project (4 packages) passes the engine check and its preview shows no error", l.errors === 0 && l.warnings === 0 && lv.shown.length === 0,
   `${l.packages} packages, ${l.errors} errors, ${l.warnings} warnings; preview: ${lv.pages} pages, ${lv.shown.length} visible errors${lv.shown.length ? " — " + lv.shown.slice(0, 3).join("; ") : ""}`);
+// The dialog reference example (Editor dialogs, Dialog fields and parameters): fragments, objects, hub.* fragments and
+// a dialog arrangement; it passes the engine check without errors or warnings.
+{
+  const dx = check(join(ex, "dialogs"));
+  step("examples: dialog reference example (fragments, objects, hub.video / hub.playback, dialogs.yaml) passes the engine check", dx.errors === 0 && dx.warnings === 0,
+    `${dx.errors} errors, ${dx.warnings} warnings${dx.out ? " — " + dx.out.split("\n").slice(0, 3).join("; ") : ""}`);
+}
 // Expression paths in the examples must stay inside the public context (the engine does not check them).
 const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout)$/;
 const badPaths = [];
