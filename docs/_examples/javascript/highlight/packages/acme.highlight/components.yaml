@@ -7,11 +7,9 @@ product-highlight:
     c1: { type: String, label: Colour 1 }
     c2: { type: String, label: Colour 2 }
     c3: { type: String, label: Colour 3 }
-    mode: { type: String, required: false, label: Test mode }
-    delay: { type: String, required: false, label: Test init delay (ms) }
   view:
     element: section
-    attrs: { class: highlight, data-prism-part: root, data-mode: =input.mode, data-delay: =input.delay }
+    attrs: { class: highlight, data-prism-part: root }
     children:
       - { element: h3, attrs: { class: title, data-prism-part: title }, children: [ { text: =input.title } ] }
       - { element: div, attrs: { class: swatch, data-prism-part: swatch, aria-hidden: "true" } }
@@ -22,4 +20,4 @@ product-highlight:
           - { element: label, children: [ { element: input, attrs: { type: radio, name: =input.group, value: =input.c1 } }, { text: =input.c1 } ] }
           - { element: label, children: [ { element: input, attrs: { type: radio, name: =input.group, value: =input.c2 } }, { text: =input.c2 } ] }
           - { element: label, children: [ { element: input, attrs: { type: radio, name: =input.group, value: =input.c3 } }, { text: =input.c3 } ] }
-      - { element: p, attrs: { class: selected, data-prism-part: selected }, children: [ { text: "Selected colour is shown by the browser selection (enhancement off)" } ] }
+      - { element: p, attrs: { class: selected, data-prism-part: selected }, children: [ { text: Choose a colour } ] }

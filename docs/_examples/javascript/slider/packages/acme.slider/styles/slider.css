@@ -1,0 +1,9 @@
+:scope { display: block; max-width: 32rem; }
+/* without JavaScript: native horizontal scrolling, every slide reachable */
+.viewport { overflow-x: auto; scroll-snap-type: x mandatory; }
+.track { display: flex; }
+.slide { flex: 0 0 100%; min-width: 0; padding: 2rem; background: #eef; scroll-snap-align: start; }
+.controls { display: none; }
+/* with JavaScript (set by the script): the carousel takes over, the buttons appear */
+:scope[data-enhanced] .viewport { overflow: hidden; }
+:scope[data-enhanced] .controls { display: flex; gap: .5rem; margin-top: .5rem; }

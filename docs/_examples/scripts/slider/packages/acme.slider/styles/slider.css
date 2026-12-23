@@ -1,4 +1,0 @@
-:scope { display: block; max-width: 32rem; }
-.viewport { overflow: hidden; }
-.track { display: flex; }
-.slide { flex: 0 0 100%; min-width: 0; padding: 2rem; background: #eef; }

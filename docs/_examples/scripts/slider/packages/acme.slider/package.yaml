@@ -1,6 +1,0 @@
-# JS-01 JS-T15 fixture (synthetic data only): a component using a real, locally shipped third-party ES module.
-id: acme.slider
-version: "0.1.0"
-contract: prism/1.2
-requires: []
-components: [components.yaml]
