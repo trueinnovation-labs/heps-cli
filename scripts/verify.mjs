@@ -302,7 +302,7 @@ for (const pkg of ["packages/cli", "packages/starters"]) {
 }
 const findings = [];
 for (const f of files) {
-  if (!existsSync(f) || f.endsWith("package-lock.json") || f.includes("/.verify/") || f.endsWith("scripts/verify.mjs")) continue;
+  if (!existsSync(f) || statSync(f).isDirectory() || f.endsWith("package-lock.json") || f.includes("/.verify/") || f.endsWith("scripts/verify.mjs")) continue;
   if (/\.(png|jpe?g|gif|webp|ico|woff2?|ttf|zip|tgz)$/i.test(f)) continue;   // binary files: no text to scan
   const text = readFileSync(f, "utf8");
   for (const [name, re] of patterns) {

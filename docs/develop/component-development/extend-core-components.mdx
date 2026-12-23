@@ -1,20 +1,21 @@
 ---
 title: Extend core components
 sidebar_label: Extend core components
-sidebar_position: 4.1
+slug: /develop/extend-core-components
+sidebar_position: 2
 ---
 
 import CodeBlock from '@theme/CodeBlock';
-import heroCss from '!!raw-loader!../_examples/level-1/hero-parts.css';
-import heroVariants from '!!raw-loader!../_examples/level-2/theme-style-variants.yaml';
-import ctaYaml from '!!raw-loader!../_examples/core-components/my-cta.component.yaml';
-import ctaCss from '!!raw-loader!../_examples/core-components/my-cta.css';
-import heroSlot from '!!raw-loader!../_examples/core-components/hero-action-slot.yaml';
-import categoryHero from '!!raw-loader!../_examples/core-components/category-hero.yaml';
-import headerYaml from '!!raw-loader!../_examples/core-components/campaign-header.component.yaml';
-import headerPlacement from '!!raw-loader!../_examples/core-components/campaign-header.yaml';
-import sizeHelp from '!!raw-loader!../_examples/core-components/size-help.component.yaml';
-import sizeHelpPlacements from '!!raw-loader!../_examples/core-components/size-help.yaml';
+import heroCss from '!!raw-loader!../../_examples/level-1/hero-parts.css';
+import heroVariants from '!!raw-loader!../../_examples/level-2/theme-style-variants.yaml';
+import ctaYaml from '!!raw-loader!../../_examples/core-components/my-cta.component.yaml';
+import ctaCss from '!!raw-loader!../../_examples/core-components/my-cta.css';
+import heroSlot from '!!raw-loader!../../_examples/core-components/hero-action-slot.yaml';
+import categoryHero from '!!raw-loader!../../_examples/core-components/category-hero.yaml';
+import headerYaml from '!!raw-loader!../../_examples/core-components/campaign-header.component.yaml';
+import headerPlacement from '!!raw-loader!../../_examples/core-components/campaign-header.yaml';
+import sizeHelp from '!!raw-loader!../../_examples/core-components/size-help.component.yaml';
+import sizeHelpPlacements from '!!raw-loader!../../_examples/core-components/size-help.yaml';
 
 # Extend core components
 
@@ -43,8 +44,9 @@ published contract; whether a core component is already available on a HUB page 
 :::info Availability on the HUB
 The hero (`exp.home.hero`) is the first core component the HUB renders on Prism pages and inside your own views. Other
 core components show "not released for Prism pages yet" on the HUB; the offline preview shows them as labelled
-stand-ins. The offline preview of action slots and instance-scoped ids (sections 3 and 5) needs the next preview
-release of the core; until then, check these two on a connected HUB.
+stand-ins. The offline preview of action slots and instance-scoped ids (sections 3 and 5), and the `npm run check`
+diagnostic for a reference without a target, need the next preview release of the core; until then, check these on a
+connected HUB (the HUB checks them at installation).
 :::
 
 ## 1. Place a core component
@@ -54,7 +56,8 @@ Add the hero to a region of a composition. Use its published inputs: the buttons
 
 <CodeBlock language="yaml" title="compositions.yaml — add to home.content">{heroSlot}</CodeBlock>
 
-The component ID names the core implementation; the placement `id` names this occurrence. Another occurrence has its
+The `anatomy` block replaces the primary button with your component `my-cta` — you create it in section 3; leave the
+block out until then. The component ID names the core implementation; the placement `id` names this occurrence. Another occurrence has its
 own `id` and values. The four former button fields (`primaryCtaLabel` …) are replaced by `actions`: on the HUB a
 placement that still sets them gets `E_UNKNOWN_FIELD … replaced by "actions"` and `E_INPUT_MISSING actions`.
 
@@ -64,8 +67,8 @@ category page, where it is that page's category:
 <CodeBlock language="yaml" title="compositions.yaml — add to category.controls">{categoryHero}</CodeBlock>
 
 On the home page there is no category context: the HUB leaves such a button out and reports "no category context on
-the home surface". Do not write host paths into a package; on the home page link to a route that exists there, or let
-the editor set the link in Studio.
+the home surface". Do not write host paths into a package; on the home page link to a route that exists there
+(`=context.routes.home`).
 
 ## 2. Change its appearance
 
@@ -152,5 +155,6 @@ placements stay independent, and your CSS does not reach other placements.
 | `E_REF_UNRESOLVED` on `for` / `popovertarget` | Add the element with that `id` to the same component view. |
 | CSS does not apply | Use the registered stylesheet and published parts with `~=`; never private classes. |
 
-For the complete contract of each core component see the [Component Explorer](/components); for browser behaviour of
-your own components see [Component JavaScript](/develop/component-scripts).
+For the complete contract of each core component see the [Component Explorer](/components); for what an editor may
+change on a placement see [Editor dialogs](/develop/editor-dialogs) and [Policies](/develop/policies); for browser
+behaviour of your own components see [Component JavaScript](/develop/component-scripts).
