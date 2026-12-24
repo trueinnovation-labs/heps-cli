@@ -1,0 +1,17 @@
+shell:
+  header:
+    - id: header
+      component: shell.header
+  footer:
+    - id: footer
+      component: shell.footer
+home:
+  main:
+    # one instance of the media component; the inputs name asset ids from assets.yaml
+    - id: story
+      component: media-story
+      inputs:
+        title: In the studio
+        image: story
+        imageAlt: T-shirts on a rail
+        video: studio

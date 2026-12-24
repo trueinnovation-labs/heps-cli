@@ -1,5 +1,6 @@
 id: acme.media
 version: 1.0.0
 contract: prism/1.2
+defaultShell: shell
 components: [components.yaml]
 requires: []

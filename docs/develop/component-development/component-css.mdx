@@ -134,7 +134,8 @@ Do not declare or overwrite the host's read-only `--hub-*` or `--prism-*` variab
 
 To let a merchant change an existing token, list its type and label under `settings` in `theme.yaml`.
 Keep the default in CSS; do not create a second default in YAML. See
-[Design tokens](/design/design-tokens) and [Themes](/design/themes) for the exact contract, examples and font-delivery limitations.
+[Design tokens](/design/design-tokens) and [Themes](/design/themes) for the exact contract and examples. Images, videos
+and web fonts in your CSS (`url("../assets/…")`, `@font-face`): [Images, video and fonts](/develop/media-assets).
 
 For editor-driven, instance-specific styling values, declare a typed setting and bind it to a namespaced custom
 property in the view's `style` map. Only custom properties are permitted in this map, not arbitrary inline CSS.

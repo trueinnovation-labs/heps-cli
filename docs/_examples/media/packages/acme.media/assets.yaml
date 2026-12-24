@@ -2,11 +2,13 @@ story:
   file: assets/story.png
   type: image/png
   source: package
+  purpose: Story image of the home page (own photo)
   defaultAlt: T-shirts on a rail
 studio:
   file: assets/studio.mp4
   type: video/mp4
   source: package
+  purpose: Short studio clip of the home page (own footage)
   poster: story
   description: Short studio clip
 font-open-sans-400:

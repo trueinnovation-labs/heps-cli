@@ -220,8 +220,9 @@ step("examples: Luma reference project (4 packages) passes the engine check and 
   const mb = engine.build(mp, join(mp, "dist")); log(`build ${mp}\n${JSON.stringify(mb)}`);
   const zip = mb.ok ? execFileSync("unzip", ["-Z1", join(mp, "dist", "packages", "acme.media-1.0.0.zip")], { encoding: "utf8" }) : "";
   const all = ["assets/story.png", "assets/studio.mp4", "assets/fonts/opensans-400.woff2"].every((f) => zip.split("\n").includes(f));
-  step("examples: media example (image, video, font) passes the engine check and builds with every media file", mx.errors === 0 && mx.warnings === 0 && mb.ok && all,
-    `${mx.errors} errors, ${mx.warnings} warnings; build ${mb.ok ? "ok" : "failed"}; media in the package ZIP: ${all ? "all" : "missing"}`);
+  const mv = preview(join(ex, "media"));
+  step("examples: media example (image, video, font) passes the engine check, previews without errors and builds with every media file", mx.errors === 0 && mx.warnings === 0 && mv.shown.length === 0 && mb.ok && all,
+    `${mx.errors} errors, ${mx.warnings} warnings; preview: ${mv.pages} pages, ${mv.shown.length} visible errors; build ${mb.ok ? "ok" : "failed"}; media in the package ZIP: ${all ? "all" : "missing"}`);
   rmSync(mp, { recursive: true, force: true });
 }
 // Expression paths in the examples must stay inside the public context (the engine does not check them).

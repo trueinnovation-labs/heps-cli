@@ -50,7 +50,7 @@ error E_INTERFACE_BREAKING  components/teaser/component.yaml:12  public part 'ti
 
 ## Deliver
 
-The published preview produces the **bundle** of the package with your pages (`dist/<id>-<version>.bundle.zip`, e.g. `luma.storefront-2.0.0.bundle.zip`). Inspect this artifact locally. Uploading and installing Prism release bundles in the HUB Marketplace is the target delivery workflow, not yet available in this preview. Installation never makes anything live: assignment and publishing are separate operations.
+`heps build` writes one **delivery file** for the package with your pages: `dist/<root>-<version>.zip` (e.g. `dist/my.storefront-0.1.0.zip`). It holds `heps.lock` and one ZIP per package below `packages/`; the same package ZIPs are also written to `dist/packages/`. You upload exactly this one file; a developer HUB installs it through the Marketplace upload ([below](#installing-the-delivery-file-in-the-candidate-hub)). Installation never makes anything live: assignment and publishing are separate operations.
 
 To try the project in a HUB while you develop, without building, connect it to a developer HUB and sync it by hand
 (`heps connect`, `heps sync`): [Develop with a developer HUB](/develop/developer-hub).

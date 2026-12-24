@@ -33,8 +33,8 @@ npm run build
 
 | What | Why |
 |---|---|
-| `dist/<package>-0.1.0.zip` (four) | one artifact per package |
-| `dist/my.storefront-0.1.0.bundle.zip` | the storefront with everything it requires — the local delivery artifact |
+| `dist/packages/<package>-0.1.0.zip` (four) | one artifact per package |
+| `dist/my.storefront-0.1.0.zip` | the delivery file: the storefront with everything it requires — the one file you upload |
 | `heps.lock` | exact versions and content hashes |
 
 ## Verify
@@ -42,19 +42,19 @@ npm run build
 The output of `npm run build` ends with:
 
 ```text
-  my.design                0.1.0    dist/my.design-0.1.0.zip
-  my.layouts               0.1.0    dist/my.layouts-0.1.0.zip
-  my.reviews               0.1.0    dist/my.reviews-0.1.0.zip
-  my.storefront            0.1.0    dist/my.storefront-0.1.0.zip
-  bundle                   dist/my.storefront-0.1.0.bundle.zip
+  my.design                0.1.0    dist/packages/my.design-0.1.0.zip
+  my.layouts               0.1.0    dist/packages/my.layouts-0.1.0.zip
+  my.reviews               0.1.0    dist/packages/my.reviews-0.1.0.zip
+  my.storefront            0.1.0    dist/packages/my.storefront-0.1.0.zip
+  bundle                   dist/my.storefront-0.1.0.zip
   lock                              heps.lock
 ✓ heps build — 0 errors, 0 warnings (… ms)  [preview engine]
   Deliver: upload the bundle in the HUB Marketplace.
 ```
 
-**Terminal 2:** `unzip -l dist/my.storefront-0.1.0.bundle.zip` lists the four package ZIPs and `heps.lock` inside the bundle.
+**Terminal 2:** `unzip -l dist/my.storefront-0.1.0.zip` lists the four package ZIPs (below `packages/`) and `heps.lock` inside the delivery file.
 
-**You should see** in the project folder: `dist/my.storefront-0.1.0.bundle.zip` — the local delivery artifact — and `heps.lock` with the exact versions and content hashes.
+**You should see** in the project folder: `dist/my.storefront-0.1.0.zip` — the delivery file — and `heps.lock` with the exact versions and content hashes.
 
 ## What you can do now
 
