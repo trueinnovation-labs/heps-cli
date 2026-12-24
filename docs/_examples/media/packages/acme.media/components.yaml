@@ -1,0 +1,18 @@
+media-story:
+  inputs:
+    image: Asset<image>
+    imageAlt: String
+    video: Asset<video>
+    title: String
+  styles: [styles/media-story.css]
+  view:
+    element: section
+    attrs: { class: media-story, data-prism-part: root }
+    children:
+      - element: h2
+        attrs: { data-prism-part: title }
+        children: [ { text: =input.title } ]
+      - element: img
+        attrs: { src: =asset(input.image), alt: =input.imageAlt, data-prism-part: image }
+      - element: video
+        attrs: { src: =asset(input.video), poster: =asset(input.image), controls: true, muted: true, playsinline: true, data-prism-part: video }

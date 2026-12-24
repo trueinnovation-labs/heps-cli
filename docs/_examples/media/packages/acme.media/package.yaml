@@ -1,0 +1,5 @@
+id: acme.media
+version: 1.0.0
+contract: prism/1.2
+components: [components.yaml]
+requires: []

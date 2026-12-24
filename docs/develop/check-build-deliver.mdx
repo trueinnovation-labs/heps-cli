@@ -146,16 +146,21 @@ production use are not released.
 
 In a candidate developer HUB (Developer Mode, exclusive and bound to localhost) a member with the permission **Upload agency packages to the Marketplace** (`package.upload`)
 opens **Marketplace → My packages → Upload package** and drops or chooses the single delivery file
-`dist/<root>-<version>.zip` (at most 5 MB). Individual ZIPs from `dist/packages/` and folders are not accepted.
+`dist/<root>-<version>.zip` (up to the upload maximum of the HUB, 1 GiB by default; the panel shows the value).
+Individual ZIPs from `dist/packages/` and folders are not accepted. Images, video and fonts:
+[Images, video and fonts](/develop/media-assets).
 
-1. **Upload and check.** The panel shows the upload progress, then "being checked". The HUB reads the archive
-   safely, checks lockfile, manifests, file entries and content hashes, and runs its one installation validator on
-   all packages together. Nothing is written in this step.
+1. **Upload and check.** The panel shows the upload progress, then "being checked". The file is sent **once**; the HUB
+   reads the archive safely while it arrives, checks lockfile, manifests, file entries and content hashes, and runs its
+   one installation validator on all packages together. Nothing is installed in this step.
 2. **Plan.** The panel lists every package in dependency order, each marked *install* or *unchanged*. A file whose
-   packages are all installed already shows "nothing to do".
+   packages are all installed already shows "nothing to do". Parts of a valid package the HUB cannot install yet (for
+   example a template made only of capabilities) are listed under "Not taken over from this package"; the package
+   installs without them.
 3. **Install.** Only an explicit click on **Install** (it also needs **Install and uninstall packages**, `package.install`) writes the packages, all
-   in one step or none. If the file or the HUB changed after the plan was shown, the install is refused and you
-   upload again.
+   in one step or none. It works on exactly the checked upload; nothing is sent again. If the HUB changed after the
+   plan was shown, the install is refused and you upload again. A checked upload that is not installed is removed
+   after 24 hours ("The checked upload is no longer available").
 4. **Installed, not active.** The live storefront is unchanged. Activate the design in Studio when you are ready.
 
 A package with [component JavaScript](/develop/component-scripts) installs only in a HUB with component scripts enabled

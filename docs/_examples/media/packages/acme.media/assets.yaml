@@ -1,0 +1,16 @@
+story:
+  file: assets/story.png
+  type: image/png
+  source: package
+  defaultAlt: T-shirts on a rail
+studio:
+  file: assets/studio.mp4
+  type: video/mp4
+  source: package
+  poster: story
+  description: Short studio clip
+font-open-sans-400:
+  file: assets/fonts/opensans-400.woff2
+  type: font/woff2
+  source: package
+  purpose: Open Sans Regular (Apache License 2.0)

@@ -3,7 +3,7 @@
 // @trueinnovation/heps-core (asserting 0 errors, and E_CSS_SCOPE for the negative example) → install path from packed
 // archives of this repository → search queries → public-content check.
 // Full log: .verify/verify.log (contains local paths — keep it out of public places). Console: redacted summary.
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, cpSync, realpathSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -211,6 +211,18 @@ step("examples: Luma reference project (4 packages) passes the engine check and 
   const dx = check(join(ex, "dialogs"));
   step("examples: dialog reference example (fragments, objects, hub.video / hub.playback, dialogs.yaml) passes the engine check", dx.errors === 0 && dx.warnings === 0,
     `${dx.errors} errors, ${dx.warnings} warnings${dx.out ? " — " + dx.out.split("\n").slice(0, 3).join("; ") : ""}`);
+}
+// The media example (Images, video and fonts): an image, a video and a web font below assets/; it passes the engine
+// check and builds a delivery file that holds every media file.
+{
+  const mx = check(join(ex, "media"));
+  const mp = mkdtempSync(join(tmpdir(), "heps-media-")); cpSync(join(ex, "media"), mp, { recursive: true });
+  const mb = engine.build(mp, join(mp, "dist")); log(`build ${mp}\n${JSON.stringify(mb)}`);
+  const zip = mb.ok ? execFileSync("unzip", ["-Z1", join(mp, "dist", "packages", "acme.media-1.0.0.zip")], { encoding: "utf8" }) : "";
+  const all = ["assets/story.png", "assets/studio.mp4", "assets/fonts/opensans-400.woff2"].every((f) => zip.split("\n").includes(f));
+  step("examples: media example (image, video, font) passes the engine check and builds with every media file", mx.errors === 0 && mx.warnings === 0 && mb.ok && all,
+    `${mx.errors} errors, ${mx.warnings} warnings; build ${mb.ok ? "ok" : "failed"}; media in the package ZIP: ${all ? "all" : "missing"}`);
+  rmSync(mp, { recursive: true, force: true });
 }
 // Expression paths in the examples must stay inside the public context (the engine does not check them).
 const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout)$/;
