@@ -89,7 +89,7 @@ Components refer to an asset by its **id**; `assets.yaml` maps the id to the fil
 |---|---|---|---|
 | `file` | path | yes | The file, relative to the package (below `assets/`). |
 | `type` | MIME type | yes | For example `image/png`, `video/mp4`, `font/woff2`. |
-| `source` | `package` or `DAM` | yes | `package`: the file travels in the package. `DAM`: the asset is managed in the HUB's media management, not in the package. |
+| `source` | `package` or `DAM` | yes | `package`: the file travels in the package. `DAM`: the asset is managed in the connected DAM (the digital asset management system the HUB is linked to), not in the package. |
 | `purpose` | text | yes | What the asset is for; also the place to name its origin and licence. |
 | `defaultAlt` | text | no | The default alternative text of an image. |
 | `poster` | asset id | no | The poster image of a video. |
@@ -159,7 +159,7 @@ ranges, so the browser starts playing early and can seek.
 | `E_SCHEMA_INVALID <archive> would be larger than a ZIP file without zip64 allows — a package and its delivery file stay below 2 GiB; reduce the media; nothing was written` | `heps build` refused: the package is too large for one delivery file. Nothing was written. | Reduce the media. |
 | Upload: "The file is larger than …" | The delivery file is above the upload maximum of this HUB. | As above. |
 | Upload: "unsafe archive: compression ratio above 100:1 …" | A file inside compresses suspiciously well (for example a file of zeros named `.webm`). | Use real media files. |
-| Plan: "Notes from the check — not taken over or limited …" | The HUB installs the package but cannot take over this part yet (for example a template made only of capabilities). | Nothing is broken; the part is listed so you know what is missing. |
+| Plan: "Notes from the check — not taken over or limited …" | The HUB installs the package without this part: it is **not installed** (for example a template made only of capabilities, which the HUB cannot install yet). | The rest of the package is installed. The listed part is missing in the HUB until it is supported; do not rely on it, and keep it in your package. |
 
 ## 10. Good practice
 
@@ -173,7 +173,7 @@ ranges, so the browser starts playing early and can seek.
 - **Origin and licence:** bring only media and fonts you may distribute; name origin and licence in `purpose`
   (as the example does for Open Sans).
 - **Package or DAM:** media that belong to the design (backgrounds, icons, fonts, design imagery) travel in the
-  package; editorial media (campaign images, product photos) belong in the HUB's media management (`source: DAM`).
+  package; editorial media (campaign images, product photos) belong in the connected DAM (`source: DAM`), not in the package.
 
 ## 11. Development sync and release packages
 
