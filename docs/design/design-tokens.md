@@ -43,8 +43,9 @@ Studio shows "Accent color"; **reset** returns to the CSS value. Only listed tok
 
 ## Fonts
 
-Use font stacks (`Georgia, serif`) or fonts the storefront already provides. How brand web-font files are delivered
-with a package is still open in the contract; namespace any `@font-face` family you declare (`my-shop-brand`).
+Use font stacks (`Georgia, serif`), fonts the storefront already provides, or your own web fonts: a WOFF2 file below
+the package's `assets/`, declared in `assets.yaml` and loaded with `@font-face` and `url("../assets/…")`
+([Images, video and fonts](/develop/media-assets)). Namespace any `@font-face` family you declare (`my-shop-brand`).
 
 ## From Figma
 

@@ -1,0 +1,182 @@
+---
+title: Images, video and fonts
+sidebar_position: 9.5
+---
+
+import CodeBlock from "@theme/CodeBlock";
+import assetsYaml from "!!raw-loader!../_examples/media/packages/acme.media/assets.yaml";
+import componentsYaml from "!!raw-loader!../_examples/media/packages/acme.media/components.yaml";
+import componentCss from "!!raw-loader!../_examples/media/packages/acme.media/styles/media-story.css";
+import compositionsYaml from "!!raw-loader!../_examples/media/packages/acme.media/compositions.yaml";
+
+# Images, video and fonts
+
+A package brings its own media: product and story images, short videos and web fonts. They live in the package,
+travel in its delivery file and are served by the HUB from the installed version. This page shows how to add them,
+which types and sizes are allowed, how to use them in a component and what to do when a check refuses one.
+
+The example on this page is the checked project `docs/_examples/media` (verified with every documentation build).
+
+:::info Version
+The separate media budget, the media type check and the streaming build need **heps-core 0.10.0-preview.8** or later
+(`npx heps --version --json`; a new project installs it). With 0.10.0-preview.7 every file still counts against the
+10 MB project budget — update with `npm install @trueinnovation/heps-core@preview`.
+Uploading large delivery files needs a HUB with the streamed Marketplace upload (developer candidate).
+:::
+
+## 1. Put the files below `assets/`
+
+```text
+packages/acme.media/
+  package.yaml
+  components.yaml          the media component
+  assets.yaml              the asset ids
+  layouts.yaml  shells.yaml  compositions.yaml  templates.yaml   the home page that shows it
+  assets/
+    story.png
+    studio.mp4
+    fonts/opensans-400.woff2
+  styles/media-story.css
+```
+
+Every media file of a package lives below its `assets/` folder; subfolders are allowed. Names follow the
+[file path rules](/reference/files) (no whitespace, `%`, `\` or `:`).
+
+## 2. Allowed types
+
+| Kind | Extensions | Notes |
+|---|---|---|
+| Images | `.png`, `.jpg` / `.jpeg`, `.webp`, `.avif`, `.gif` | |
+| Video | `.mp4`, `.webm` | Use a format the target browsers play (H.264 MP4 or VP8/VP9 WebM); the HUB serves them with byte ranges, so the browser can seek. |
+| Fonts | `.woff2` | Referenced from your CSS with `url("../assets/…")`. |
+| Vector images | `.svg` | SVG is **text**: it is checked like your other files and counts against the text budget. |
+
+The check compares the first bytes of every media file with its type. A file named `.png` that is not a PNG is
+refused, so a media name never bypasses the checks of your text files.
+
+## 3. Budgets and limits
+
+**What you author** (checked by `heps check`, `heps build` and the HUB install with the same rules; sizes are decided
+before anything is read):
+
+| Budget | Limit |
+|---|---|
+| Text files: YAML, JSON, CSS, JavaScript, SVG, locales and every other file that is not media | at most 500 files and 10,000,000 bytes together |
+| Media files (the types above, below `assets/`) | no own limit; they count against the package size |
+| Files in the project | at most 2,000 |
+| One file | below 2 GiB |
+| Package content (text and media, unpacked) | **`heps check` / `heps build`: 1 GiB.** **HUB: its configured upload maximum** (1 GiB by default; the operator may set less, at most just below 2 GiB). The upload panel shows the value of your HUB. |
+
+**What you deliver** (the delivery file `dist/<root>-<version>.zip` of `heps build`):
+
+| | Limit |
+|---|---|
+| The delivery file | at most the HUB's upload maximum |
+| Its contents unpacked (the package ZIPs, `heps.lock`) | the upload maximum + 64 MiB |
+| Entries | at most 2,000 in the delivery file, and at most 2,000 in all package ZIPs together |
+| Compression | each entry at most 100:1 (protects the HUB from ZIP bombs) |
+| ZIP format | no zip64: the build refuses a package that would need it; in practice keep a single media file below about 1.9 GiB |
+
+The package ZIPs inside the delivery file count once, against the package content; they are not counted twice.
+
+## 4. Declare the assets
+
+Components refer to an asset by its **id**; `assets.yaml` maps the id to the file:
+
+<CodeBlock language="yaml" title="packages/acme.media/assets.yaml">{assetsYaml}</CodeBlock>
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `file` | path | yes | The file, relative to the package (below `assets/`). |
+| `type` | MIME type | yes | For example `image/png`, `video/mp4`, `font/woff2`. |
+| `source` | `package` or `DAM` | yes | `package`: the file travels in the package. `DAM`: the asset is managed in the HUB's media management, not in the package. |
+| `purpose` | text | yes | What the asset is for; also the place to name its origin and licence. |
+| `defaultAlt` | text | no | The default alternative text of an image. |
+| `poster` | asset id | no | The poster image of a video. |
+| `description` | text | no | A short description, e.g. of a video. |
+
+A missing required parameter is refused by the HUB install (`E_SCHEMA_INVALID … must have required property
+'purpose'`). `heps check` does not report it yet — check your `assets.yaml` against this table.
+
+## 5. Use them in a component
+
+An input of type `Asset<image>` or `Asset<video>` takes an asset id; `=asset(…)` turns it into the URL of the file:
+
+<CodeBlock language="yaml" title="packages/acme.media/components.yaml">{componentsYaml}</CodeBlock>
+
+A font is declared in `assets.yaml` like the other assets (see `font-open-sans-400` above) and loaded by your CSS with
+`url("../assets/…")` (the path relative to the stylesheet; the HUB rewrites it to the installed file):
+
+<CodeBlock language="css" title="packages/acme.media/styles/media-story.css">{componentCss}</CodeBlock>
+
+More on stylesheets: [Component CSS](/develop/component-css). More on inputs and views:
+[Create a component](/develop/create-component#images).
+
+## 6. Place the component with its assets and preview it
+
+A component instance on a page gets concrete asset ids in its composition — here the home page of the example:
+
+<CodeBlock language="yaml" title="packages/acme.media/compositions.yaml">{compositionsYaml}</CodeBlock>
+
+`templates.yaml` names the page (`home: { surface: home, layout: media-home, composition: home }`) and `shells.yaml`
+the shared frame, as in the starter ([Create a composition](/develop/create-composition)). Then:
+
+```bash
+npm run dev            # the home page shows the image, the video and the font
+```
+
+The preview serves the files of `assets/`, so the video plays and you can seek in it.
+
+## 7. Check and build
+
+```bash
+npm run check          # the budgets, the media types and everything else
+npm run build          # one ZIP per package and the delivery file in dist/
+```
+
+The build streams media into the ZIP files: already compressed media are stored as they are, text is compressed.
+Its memory use stays low however large the media are (measured: 979 MiB of media in 2.7 s with about 140 MiB of
+memory). The delivery file is reproducible: the same sources give the same bytes, and `heps.lock` names each package
+with its content hash.
+
+## 8. Upload and install in the HUB
+
+Upload the delivery file `dist/<root>-<version>.zip` once in **Marketplace → My packages → Upload package**
+([details](/develop/check-build-deliver#installing-the-delivery-file-in-the-candidate-hub)). The HUB checks it while
+it arrives and shows the plan; **Install** works on exactly the checked upload, without a second transfer. A checked
+upload that is not installed is removed after 24 hours.
+
+After the install, images, videos and fonts are served from the installed version. Videos are delivered in byte
+ranges, so the browser starts playing early and can seek.
+
+## 9. When something is refused
+
+| Message | What it means | What to do |
+|---|---|---|
+| `E_SCHEMA_INVALID … the file content is not PNG (its leading bytes do not match the type)` | A file's name says media, its content does not. | Export the file again in the named format, or give it the right extension. |
+| `E_SCHEMA_INVALID … the project's text files are larger than 500 files / 10000000 bytes (media below assets/ have their own budget)` | Too much text (YAML, CSS, JS, SVG, …). | Remove unused files; large SVGs are often better as PNG or WebP. |
+| `E_SCHEMA_INVALID … the project is larger than … bytes (the configured upload maximum)` | Text and media together are above the HUB's upload maximum. | Reduce or compress the media; ask the HUB operator for the configured maximum. |
+| `E_SCHEMA_INVALID <archive> would be larger than a ZIP file without zip64 allows — a package and its delivery file stay below 2 GiB; reduce the media; nothing was written` | `heps build` refused: the package is too large for one delivery file. Nothing was written. | Reduce the media. |
+| Upload: "The file is larger than …" | The delivery file is above the upload maximum of this HUB. | As above. |
+| Upload: "unsafe archive: compression ratio above 100:1 …" | A file inside compresses suspiciously well (for example a file of zeros named `.webm`). | Use real media files. |
+| Plan: "Notes from the check — not taken over or limited …" | The HUB installs the package but cannot take over this part yet (for example a template made only of capabilities). | Nothing is broken; the part is listed so you know what is missing. |
+
+## 10. Good practice
+
+- **Images:** WebP or AVIF for photos, PNG for graphics with sharp edges; export at the largest size the page shows
+  (usually up to about 2,000 px wide), not the camera original.
+- **Alternative text:** describe what the image shows for the page (`defaultAlt`, or an `imageAlt` input editors can
+  change); a decorative image gets an empty text.
+- **Video:** give it a `poster` image; use H.264 MP4 (or VP9 WebM) for every browser; keep it `muted` if it may play
+  by itself; short clips load best.
+- **Fonts:** WOFF2 only, with `font-display: swap` so text shows while the font loads; bring only the weights you use.
+- **Origin and licence:** bring only media and fonts you may distribute; name origin and licence in `purpose`
+  (as the example does for Open Sans).
+- **Package or DAM:** media that belong to the design (backgrounds, icons, fonts, design imagery) travel in the
+  package; editorial media (campaign images, product photos) belong in the HUB's media management (`source: DAM`).
+
+## 11. Development sync and release packages
+
+`heps sync` (the [development sync](/develop/developer-hub)) sends your files to a developer HUB while you work. It
+keeps its own small limit of **10 MB** for the whole project, media included. Large media belong in a release:
+`heps build`, then upload the delivery file as above.

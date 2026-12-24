@@ -18,7 +18,7 @@ sidebar_position: 2
 | `dialogs.yaml` | `<component id>: { groups: [ { label, fields } ] }` | [Editor dialogs](/develop/editor-dialogs) |
 | `policies.yaml` | `<composition>.<region>: { fields: { <instance id>: [fields] } }` | [Policies](/develop/policies) |
 | `fragments.yaml` | `<id>: { kind: inputs \| settings, field \| fields }` | [Editor dialogs](/develop/editor-dialogs#2-reuse-fields-with-fragments), [reference](/reference/dialog-fields) |
-| `assets.yaml` | `<asset id>: { file, type, defaultAlt }` | [Create a component](/develop/create-component#images) |
+| `assets.yaml` | `<asset id>: { file, type, source, purpose, defaultAlt?, poster?, description? }` — `file`, `type`, `source` and `purpose` are required | [Images, video and fonts](/develop/media-assets#4-declare-the-assets) |
 | `locales.yaml` | `default`, translations keyed by the English text | [Language and defaults](/reference/glossary#language-and-defaults) |
 | `heps.lock` | generated — never edited by hand | [Multiple packages](/develop/multiple-packages) |
 | `.heps/catalog.json` | the pinned catalog: `contract`, `hubRelease`, components, capabilities | [Components](/components) |

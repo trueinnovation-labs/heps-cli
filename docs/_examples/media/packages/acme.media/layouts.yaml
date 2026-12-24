@@ -1,0 +1,8 @@
+shell:
+  children:
+    - id: header
+    - id: main
+    - id: footer
+media-home:
+  children:
+    - { id: main }
