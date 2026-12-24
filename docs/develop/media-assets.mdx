@@ -112,7 +112,7 @@ ranges, so the browser starts playing early and can seek.
 | `E_SCHEMA_INVALID <archive> would be larger than a ZIP file without zip64 allows — a package and its delivery file stay below 2 GiB; reduce the media; nothing was written` | `heps build` refused: the package is too large for one delivery file. Nothing was written. | Reduce the media. |
 | Upload: "The file is larger than …" | The delivery file is above the upload maximum of this HUB. | As above. |
 | Upload: "unsafe archive: compression ratio above 100:1 …" | A file inside compresses suspiciously well (for example a file of zeros named `.webm`). | Use real media files. |
-| Plan: "Not taken over from this package …" | The HUB installs the package but cannot take over this part yet (for example a template made only of capabilities). | Nothing is broken; the part is listed so you know what is missing. |
+| Plan: "Notes from the check — not taken over or limited …" | The HUB installs the package but cannot take over this part yet (for example a template made only of capabilities). | Nothing is broken; the part is listed so you know what is missing. |
 
 ## 9. Development sync and release packages
 
