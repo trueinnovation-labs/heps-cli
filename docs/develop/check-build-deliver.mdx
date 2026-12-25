@@ -162,6 +162,13 @@ Individual ZIPs from `dist/packages/` and folders are not accepted. Images, vide
    plan was shown, the install is refused and you upload again. A checked upload that is not installed is removed
    after 24 hours ("The checked upload is no longer available").
 4. **Installed, not active.** The live storefront is unchanged. Activate the design in Studio when you are ready.
+5. **A category page goes live per audience.** A package whose pages are all category pages (`surface: category`
+   templates only) is never made storefront-wide. An editor assigns it in **Experience Setup**: an Experience on the
+   category page (its campaign active) → **+ Add audience variant** → pick the audience → **Use a page from a package** →
+   choose your template → **Create variant** → **Publish**. Only that audience sees your template on that category page, with the shop's real products;
+   everyone else and every other category keep their page. The template binds to no category — the editor chooses
+   the page. While an Experience assigns it, the package cannot be uninstalled. A package that also has a home page
+   (a full storefront) is not offered there yet.
 
 A package with [component JavaScript](/develop/component-scripts) installs only in a HUB with component scripts enabled
 (otherwise `E_ALLOWLIST … component scripts are not enabled in this HUB`). Its scripts run on the storefront only after
