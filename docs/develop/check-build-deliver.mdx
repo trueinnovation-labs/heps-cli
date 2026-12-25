@@ -156,7 +156,7 @@ Individual ZIPs from `dist/packages/` and folders are not accepted. Images, vide
 2. **Plan.** The panel lists every package in dependency order, each marked *install* or *unchanged*. A file whose
    packages are all installed already shows "nothing to do". Parts of a valid package the HUB cannot install yet (for
    example a template made only of capabilities) are listed under "Notes from the check — not taken over or limited in this HUB"; the package
-   installs without them.
+   installs without them — those parts are **not installed** in the HUB.
 3. **Install.** Only an explicit click on **Install** (it also needs **Install and uninstall packages**, `package.install`) writes the packages, all
    in one step or none. It works on exactly the checked upload; nothing is sent again. If the HUB changed after the
    plan was shown, the install is refused and you upload again. A checked upload that is not installed is removed
