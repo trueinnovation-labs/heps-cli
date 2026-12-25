@@ -1,0 +1,49 @@
+shell:
+  header:
+    - id: header
+      component: shell.header
+  footer:
+    - id: footer
+      component: shell.footer
+gear:
+  intro:
+    # The five HUB components placed by catalog id. The HUB renders each with its own module (data, rules, Commerce);
+    # the package decides where they sit and styles their published parts.
+    - id: strip
+      component: exp.category.campaign-strip
+      inputs: { eyebrow: Summer, title: Up to 30 % off gear, ctaLabel: Shop the sale, ctaHref: /sale }
+    - id: promo
+      component: exp.category.promo-banner
+      inputs:
+        title: Ready for the trail
+        description: Bags, bottles and watches for every route.
+        imageUrl: story
+        presentation: split
+        cta.label: Shop gear
+        cta.href: /gear
+    - id: categories
+      component: exp.category.cards
+      inputs:
+        title: Shop by category
+        columns: "3"
+        items:
+          - { title: Bags, href: /gear/bags, image: story, ctaLabel: Shop bags }
+          - { title: Fitness equipment, href: /gear/fitness-equipment }
+          - { title: Watches, href: /gear/watches }
+    - id: story
+      component: exp.category.cms-rich-content
+      inputs: { eyebrow: Story, title: Made for movement, body: Tested on the trail by our team., ctaLabel: Read more, ctaHref: /magazine }
+    - id: sellers
+      component: exp.hot.sellers
+      inputs:
+        title: Trending in gear
+        source.kind: static
+        source.skus: "24-MB01, 24-MB04, 24-WG02"
+        columns: "3"
+        badge.label: New
+  listing:
+    - id: items
+      capability: listing.items
+      inputs:
+        session: =context.listing
+        card: { component: com.plp.product-card }

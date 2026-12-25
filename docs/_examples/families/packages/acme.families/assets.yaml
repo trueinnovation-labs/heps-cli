@@ -1,0 +1,6 @@
+story:
+  file: assets/story.png
+  type: image/png
+  source: package
+  purpose: Promo and category card image (own photo)
+  defaultAlt: T-shirts on a rail

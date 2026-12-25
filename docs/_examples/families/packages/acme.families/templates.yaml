@@ -1,0 +1,6 @@
+# One category template: an editor assigns it per audience in Experience Setup (it binds to no category).
+gear:
+  surface: category
+  layout: gear
+  composition: gear
+  styles: [styles/gear.css]

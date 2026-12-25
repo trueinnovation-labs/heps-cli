@@ -1,0 +1,6 @@
+/* The published parts of the HUB components — plain CSS on [data-prism-part] (no HUB classes). */
+[data-prism-component="exp.category.campaign-strip"] [data-prism-part~="title"] { letter-spacing: .02em; }
+[data-prism-component="exp.category.promo-banner"] [data-prism-part~="action"] { border-radius: 999px; }
+[data-prism-component="exp.category.cards"] [data-prism-part~="item-title"] { text-transform: uppercase; }
+[data-prism-component="exp.category.cms-rich-content"] [data-prism-part~="eyebrow"] { color: var(--color-primary); }
+[data-prism-component="exp.hot.sellers"] [data-prism-part~="badge"] { font-weight: 700; }
