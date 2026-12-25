@@ -225,6 +225,23 @@ step("examples: Luma reference project (4 packages) passes the engine check and 
     `${mx.errors} errors, ${mx.warnings} warnings; preview: ${mv.pages} pages, ${mv.shown.length} visible errors; build ${mb.ok ? "ok" : "failed"}; media in the package ZIP: ${all ? "all" : "missing"}`);
   rmSync(mp, { recursive: true, force: true });
 }
+// The HUB components example (Use HUB components on your pages): one category template places Campaign Strip, Promo
+// Banner, Category Cards, CMS Rich Content and Hot Sellers by catalog id; it passes the engine check, its preview shows
+// each with its published parts and no error, and it builds.
+{
+  const fx = check(join(ex, "families"));
+  const fp = mkdtempSync(join(tmpdir(), "heps-families-")); cpSync(join(ex, "families"), fp, { recursive: true });
+  const fb = engine.build(fp, join(fp, "dist")); log(`build ${fp}\n${JSON.stringify(fb)}`);
+  const fv = preview(join(ex, "families"));
+  const out = mkdtempSync(join(tmpdir(), "heps-families-preview-")); engine.render(join(ex, "families"), out);
+  const html = existsSync(join(out, "p", "gear", "index.html")) ? rd(join(out, "p", "gear", "index.html")) : "";
+  const ids = ["exp.category.campaign-strip", "exp.category.promo-banner", "exp.category.cards", "exp.category.cms-rich-content", "exp.hot.sellers"];
+  const placed = ids.filter((id) => html.includes(`data-prism-component="${id}"`));
+  step("examples: HUB components example (five families on a category page) passes the engine check, previews each with its parts and no error, and builds",
+    fx.errors === 0 && fx.warnings === 0 && fv.shown.length === 0 && fb.ok && placed.length === ids.length,
+    `${fx.errors} errors, ${fx.warnings} warnings; preview: ${placed.length}/${ids.length} components, ${fv.shown.length} visible errors; build ${fb.ok ? "ok" : "failed"}`);
+  rmSync(fp, { recursive: true, force: true }); rmSync(out, { recursive: true, force: true });
+}
 // Expression paths in the examples must stay inside the public context (the engine does not check them).
 const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout)$/;
 const badPaths = [];

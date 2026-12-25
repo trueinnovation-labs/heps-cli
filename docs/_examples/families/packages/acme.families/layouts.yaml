@@ -1,0 +1,9 @@
+shell:
+  children:
+    - id: header
+    - id: main
+    - id: footer
+gear:
+  children:
+    - { id: intro }
+    - { id: listing }

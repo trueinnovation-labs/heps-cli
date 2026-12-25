@@ -16,6 +16,8 @@ import headerYaml from '!!raw-loader!../../_examples/core-components/campaign-he
 import headerPlacement from '!!raw-loader!../../_examples/core-components/campaign-header.yaml';
 import sizeHelp from '!!raw-loader!../../_examples/core-components/size-help.component.yaml';
 import sizeHelpPlacements from '!!raw-loader!../../_examples/core-components/size-help.yaml';
+import familiesYaml from '!!raw-loader!../../_examples/families/packages/acme.families/compositions.yaml';
+import familiesCss from '!!raw-loader!../../_examples/families/packages/acme.families/styles/gear.css';
 
 # Extend core components
 
@@ -42,9 +44,12 @@ Look up IDs, inputs, parts, variants and slots in the [Component Explorer](/comp
 published contract; whether a core component is already available on a HUB page is stated below.
 
 :::info Availability on the HUB
-The hero (`exp.home.hero`) is the first core component the HUB renders on Prism pages and inside your own views. Other
-core components show "not released for Prism pages yet" on the HUB; the offline preview shows them as labelled
-stand-ins. The offline preview of action slots and instance-scoped ids (sections 3 and 5) and the `npm run check`
+The HUB renders these core components on Prism pages (placed in a composition): the hero (`exp.home.hero`, also
+inside your own views), Hot Sellers (`exp.hot.sellers`), Category Cards (`exp.category.cards`), CMS Rich Content
+(`exp.category.cms-rich-content`), Promo Banner (`exp.category.promo-banner`) and Campaign Strip
+(`exp.category.campaign-strip`) — the last five need `@trueinnovation/heps-core` 0.10.0-preview.9 or later and are not
+available inside your own views ("released for page placements"). Other core components show "not released for Prism
+pages yet" on the HUB; the offline preview shows them as labelled stand-ins. The offline preview of action slots and instance-scoped ids (sections 3 and 5) and the `npm run check`
 diagnostic for a reference without a target need `@trueinnovation/heps-core` 0.10.0-preview.7 or later (`npx heps
 --version`); the HUB also checks them at installation.
 :::
@@ -69,6 +74,24 @@ category page, where it is that page's category:
 On the home page there is no category context: the HUB leaves such a button out and reports "no category context on
 the home surface". Do not write host paths into a package; on the home page link to a route that exists there
 (`=context.routes.home`).
+
+### Place the HUB components of a category or campaign page
+
+Hot Sellers, Category Cards, CMS Rich Content, Promo Banner and Campaign Strip are placed the same way, by catalog ID.
+The HUB renders each with its own module: Hot Sellers reads the products from your shop (the SKUs you list in
+`source.skus`, or a category with `source.kind: category` and `source.categoryId`) and shows each in the core product
+card — prices, stock and links to the product page always come from Commerce. A CMS Rich Content with `contentRef`
+shows the text of your CMS. Write the inputs with their catalog names, for example `source.kind`, `cta.label`:
+
+<CodeBlock language="yaml" title="compositions.yaml — a category page with the five components">{familiesYaml}</CodeBlock>
+
+Style them through their published parts (see each page in the [Component Explorer](/components)):
+
+<CodeBlock language="css" title="styles/gear.css">{familiesCss}</CodeBlock>
+
+Images are package asset ids from `assets.yaml` (or a path on your shop). Links accept `https:`, `mailto:`, `tel:` and
+paths on the shop; the HUB refuses anything else with `E_URL_NOT_ALLOWED` and leaves the value out. An editor assigns
+the category page per audience in Experience Setup ([going live per audience](/develop/check-build-deliver#installing-the-delivery-file-in-the-candidate-hub)).
 
 ## 2. Change its appearance
 

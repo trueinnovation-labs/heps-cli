@@ -1,0 +1,2312 @@
+{
+  "contract": "prism/1.2",
+  "hubRelease": "prototype",
+  "generatedFrom": "the HUB component catalog and the canonical Prism names of the component contract; snapshot 2026-12-03; conformity with the V1.2 contract and WP 3a (supported surfaces, capability inputs, ui.* capabilities, V1.2 surface names) 2026-12-14",
+  "components": {
+    "exp.campaign.categories": {
+      "group": "exp",
+      "catalogId": "exp.campaign.categories",
+      "moduleKind": "campaign-categories",
+      "label": "Campaign Categories",
+      "description": "Links to the categories featured in a campaign.",
+      "category": "Campaign",
+      "surfaces": [
+        "campaign"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "items": {
+          "type": "json",
+          "required": true
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.campaign.faq": {
+      "group": "exp",
+      "catalogId": "exp.campaign.faq",
+      "moduleKind": "campaign-faq",
+      "label": "Campaign FAQ",
+      "description": "Frequently asked questions with answers.",
+      "category": "Campaign",
+      "surfaces": [
+        "campaign",
+        "home",
+        "category",
+        "cms-page"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "items": {
+          "type": "json",
+          "required": true
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.campaign.hero": {
+      "group": "exp",
+      "catalogId": "exp.campaign.hero",
+      "moduleKind": "campaign-hero",
+      "label": "Campaign Hero",
+      "description": "Opening banner for a campaign landing page.",
+      "category": "Campaign",
+      "surfaces": [
+        "campaign"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "primaryCtaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "primaryCtaHref": {
+          "type": "text",
+          "required": false
+        },
+        "secondaryCtaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "secondaryCtaHref": {
+          "type": "text",
+          "required": false
+        },
+        "imageUrl": {
+          "type": "text",
+          "required": false
+        },
+        "imageAlt": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.campaign.highlights": {
+      "group": "exp",
+      "catalogId": "exp.campaign.highlights",
+      "moduleKind": "campaign-highlights",
+      "label": "Campaign Highlights",
+      "description": "Grid of highlights, each with a title and a short text.",
+      "category": "Campaign",
+      "surfaces": [
+        "campaign",
+        "category"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "items": {
+          "type": "json",
+          "required": true
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.campaign.summary": {
+      "group": "exp",
+      "catalogId": "exp.campaign.summary",
+      "moduleKind": "campaign-summary",
+      "label": "Campaign Summary",
+      "description": "Short summary text for a campaign page.",
+      "category": "Campaign",
+      "surfaces": [
+        "campaign"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "text": {
+          "type": "textarea",
+          "required": true
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.category.campaign-strip": {
+      "group": "exp",
+      "catalogId": "exp.category.campaign-strip",
+      "moduleKind": "category-campaign-strip",
+      "label": "Campaign Strip",
+      "description": "Eye-catching strip that highlights a campaign with a short message and a button.",
+      "category": "Campaign",
+      "surfaces": [
+        "category"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "link",
+          "required": false
+        }
+      },
+      "parts": [
+        "content",
+        "eyebrow",
+        "title",
+        "description",
+        "action"
+      ],
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts published"
+      }
+    },
+    "exp.category.cards": {
+      "group": "exp",
+      "catalogId": "exp.category.cards",
+      "moduleKind": "category-cards",
+      "label": "Category Cards",
+      "description": "Tiles that lead customers to categories, each with an image and a link.",
+      "category": "Commerce",
+      "surfaces": [
+        "home",
+        "category",
+        "cms-page"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "items": {
+          "type": "arrayOf",
+          "required": true
+        },
+        "columns": {
+          "type": "select",
+          "required": false
+        }
+      },
+      "parts": [
+        "header",
+        "eyebrow",
+        "title",
+        "description",
+        "grid",
+        "item",
+        "media",
+        "item-eyebrow",
+        "item-title",
+        "item-description",
+        "action"
+      ],
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts published"
+      }
+    },
+    "exp.category.cms-rich-content": {
+      "group": "exp",
+      "catalogId": "exp.category.cms-rich-content",
+      "moduleKind": "category-cms-rich-content",
+      "label": "CMS Rich Content",
+      "description": "Text block with headline, body copy and an optional button.",
+      "category": "CMS",
+      "surfaces": [
+        "category",
+        "home",
+        "magazine",
+        "cms-page"
+      ],
+      "inputs": {
+        "contentRef": {
+          "type": "contentRef",
+          "required": false
+        },
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "body": {
+          "type": "textarea",
+          "required": true
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        },
+        "imageUrl": {
+          "type": "assetRef",
+          "required": false
+        },
+        "imageAlt": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": [
+        "content",
+        "eyebrow",
+        "media",
+        "title",
+        "body",
+        "action"
+      ],
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts published"
+      }
+    },
+    "exp.category.promo-banner": {
+      "group": "exp",
+      "catalogId": "exp.category.promo-banner",
+      "moduleKind": "category-promo-banner",
+      "label": "Promo Banner",
+      "description": "Banner for an offer or promotion with image, text and button.",
+      "category": "Campaign",
+      "surfaces": [
+        "category",
+        "home",
+        "cms-page"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": true
+        },
+        "mediaType": {
+          "type": "select",
+          "required": false
+        },
+        "imageUrl": {
+          "type": "assetRef",
+          "required": false
+        },
+        "videoAssetRef": {
+          "type": "assetRef",
+          "required": false
+        },
+        "posterAssetRef": {
+          "type": "assetRef",
+          "required": false
+        },
+        "presentation": {
+          "type": "select",
+          "required": false
+        },
+        "cta.label": {
+          "type": "text",
+          "required": false
+        },
+        "cta.href": {
+          "type": "link",
+          "required": false
+        },
+        "playback.autoplay": {
+          "type": "boolean",
+          "required": false
+        },
+        "playback.muted": {
+          "type": "boolean",
+          "required": false
+        },
+        "playback.loop": {
+          "type": "boolean",
+          "required": false
+        },
+        "playback.controls": {
+          "type": "boolean",
+          "required": false
+        },
+        "playback.playsInline": {
+          "type": "boolean",
+          "required": false
+        }
+      },
+      "parts": [
+        "media",
+        "content",
+        "eyebrow",
+        "title",
+        "description",
+        "action"
+      ],
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts published"
+      }
+    },
+    "exp.featured.product": {
+      "group": "exp",
+      "catalogId": "exp.featured.product",
+      "moduleKind": "featured-product",
+      "label": "Featured Product",
+      "description": "One product from your shop, shown as a product card with image, name and price.",
+      "category": "Commerce",
+      "surfaces": [
+        "home",
+        "category",
+        "magazine",
+        "cms-page"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "product": {
+          "type": "productSku",
+          "required": false
+        },
+        "imageRatio": {
+          "type": "select",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.home.brand-community": {
+      "group": "exp",
+      "catalogId": "exp.home.brand-community",
+      "moduleKind": "home-brand-community",
+      "label": "Home Brand Community",
+      "description": "Brand story or community section with an image and a button.",
+      "category": "Editorial",
+      "surfaces": [
+        "home",
+        "cms-page"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": true
+        },
+        "primaryCtaLabel": {
+          "type": "text",
+          "required": true
+        },
+        "primaryCtaHref": {
+          "type": "text",
+          "required": true
+        },
+        "secondaryCtaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "secondaryCtaHref": {
+          "type": "text",
+          "required": false
+        },
+        "backgroundImageUrl": {
+          "type": "assetRef",
+          "required": false
+        },
+        "primaryCtaVariant": {
+          "type": "string",
+          "required": false
+        },
+        "secondaryCtaVariant": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.home.hero": {
+      "group": "exp",
+      "catalogId": "exp.home.hero",
+      "moduleKind": "hero",
+      "label": "Hero",
+      "description": "Large opening banner with image or video, headline and buttons.",
+      "category": "Editorial",
+      "surfaces": [
+        "home",
+        "category",
+        "magazine",
+        "cms-page"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "mediaType": {
+          "type": "select",
+          "required": false
+        },
+        "imageUrl": {
+          "type": "assetRef",
+          "required": false
+        },
+        "videoAssetRef": {
+          "type": "assetRef",
+          "required": false
+        },
+        "posterAssetRef": {
+          "type": "assetRef",
+          "required": false
+        },
+        "imageAlt": {
+          "type": "text",
+          "required": false
+        },
+        "graphicUrl": {
+          "type": "assetRef",
+          "required": false
+        },
+        "graphicAlt": {
+          "type": "text",
+          "required": false
+        },
+        "actions": {
+          "type": "list",
+          "required": true,
+          "minItems": 1,
+          "item": {
+            "label": {
+              "type": "text",
+              "required": true
+            },
+            "href": {
+              "type": "link",
+              "required": true
+            },
+            "emphasis": {
+              "type": "select",
+              "enum": [
+                "primary",
+                "secondary"
+              ],
+              "required": true
+            }
+          },
+          "note": "at least one entry, no maximum; each item is part `action` with role `action-<emphasis>`"
+        },
+        "playback.autoplay": {
+          "type": "boolean",
+          "required": false
+        },
+        "playback.muted": {
+          "type": "boolean",
+          "required": false
+        },
+        "playback.loop": {
+          "type": "boolean",
+          "required": false
+        },
+        "playback.controls": {
+          "type": "boolean",
+          "required": false
+        },
+        "playback.playsInline": {
+          "type": "boolean",
+          "required": false
+        }
+      },
+      "parts": [
+        "media",
+        "overlay",
+        "content",
+        "eyebrow",
+        "title",
+        "description",
+        "actions",
+        "action",
+        "action-primary",
+        "action-secondary"
+      ],
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts published"
+      },
+      "decidedChanges": [
+        {
+          "replaces": [
+            "primaryCtaLabel",
+            "primaryCtaHref",
+            "secondaryCtaLabel",
+            "secondaryCtaHref"
+          ],
+          "with": "actions — a list of { label, href, emphasis: primary | secondary }",
+          "note": "decided in the component contract; in the Prism interface the four HUB button fields become one list of actions"
+        }
+      ]
+    },
+    "exp.home.membership-cta": {
+      "group": "exp",
+      "catalogId": "exp.home.membership-cta",
+      "moduleKind": "home-membership-cta",
+      "label": "Home Membership CTA",
+      "description": "Invitation to join your membership program, with a button.",
+      "category": "Campaign",
+      "surfaces": [
+        "home",
+        "cms-page"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "primaryCtaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "primaryCtaHref": {
+          "type": "text",
+          "required": false
+        },
+        "secondaryCtaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "secondaryCtaHref": {
+          "type": "text",
+          "required": false
+        },
+        "backgroundImageUrl": {
+          "type": "assetRef",
+          "required": false
+        },
+        "backgroundImageAlt": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.hot.sellers": {
+      "group": "exp",
+      "catalogId": "exp.hot.sellers",
+      "moduleKind": "hot-sellers",
+      "label": "Hot Sellers",
+      "description": "Row of selected products from your shop, such as bestsellers or new arrivals.",
+      "category": "Commerce",
+      "surfaces": [
+        "home",
+        "category",
+        "cart",
+        "product-detail",
+        "magazine",
+        "cms-page"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "subtitle": {
+          "type": "textarea",
+          "required": false
+        },
+        "source.kind": {
+          "type": "select",
+          "required": true
+        },
+        "source.skus": {
+          "type": "productSku",
+          "required": false
+        },
+        "source.categoryId": {
+          "type": "categoryRef",
+          "required": false
+        },
+        "count": {
+          "type": "select",
+          "required": false
+        },
+        "columns": {
+          "type": "select",
+          "required": false
+        },
+        "imageOverrides": {
+          "type": "arrayOf",
+          "required": false
+        },
+        "badge.label": {
+          "type": "text",
+          "required": false
+        },
+        "badge.variant": {
+          "type": "select",
+          "required": false
+        },
+        "badge.tone": {
+          "type": "select",
+          "required": false
+        }
+      },
+      "parts": [
+        "header",
+        "title",
+        "subtitle",
+        "grid",
+        "item",
+        "badge"
+      ],
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts published"
+      },
+      "children": [
+        "com.plp.product-card"
+      ]
+    },
+    "exp.navigation.promo": {
+      "group": "exp",
+      "catalogId": "exp.navigation.promo",
+      "moduleKind": "navigation-promo",
+      "label": "Navigation Promo",
+      "description": "Promotion tile in the navigation menu.",
+      "category": "Campaign",
+      "surfaces": [
+        "global"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.pdp.editorial": {
+      "group": "exp",
+      "catalogId": "exp.pdp.editorial",
+      "moduleKind": "pdp-editorial",
+      "label": "PDP Editorial",
+      "description": "Editorial note on the product page, between the product details and the reviews.",
+      "category": "Editorial",
+      "surfaces": [
+        "product-detail"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "body": {
+          "type": "textarea",
+          "required": true
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.process.steps": {
+      "group": "exp",
+      "catalogId": "exp.process.steps",
+      "moduleKind": "process-steps",
+      "label": "Process Steps",
+      "description": "Numbered steps that explain a process, for example “How it works”.",
+      "category": "CMS",
+      "surfaces": [
+        "category"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "items": {
+          "type": "json",
+          "required": true
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.product.badge": {
+      "group": "exp",
+      "catalogId": "exp.product.badge",
+      "moduleKind": "product-badge",
+      "label": "Product Badge",
+      "description": "Small label on product images, such as “Sale” or “New”.",
+      "category": "Campaign",
+      "surfaces": [
+        "product-card"
+      ],
+      "inputs": {
+        "label": {
+          "type": "text",
+          "required": true
+        },
+        "variant": {
+          "type": "select",
+          "required": true
+        },
+        "tone": {
+          "type": "select",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "cart-campaign-countdown": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "cart-campaign-countdown",
+      "label": "Campaign Countdown",
+      "description": "Shows how much time is left in the current campaign.",
+      "category": "Campaign",
+      "surfaces": [
+        "cart"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "endDate": {
+          "type": "datetime",
+          "required": true
+        },
+        "expiredMessage": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "cart-promotion-banner": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "cart-promotion-banner",
+      "label": "Promotion Banner",
+      "description": "Promotion message in the cart, for example a discount or a free-shipping hint.",
+      "category": "Campaign",
+      "surfaces": [
+        "cart"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "cart-trust-strip": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "cart-trust-strip",
+      "label": "Trust Strip",
+      "description": "Short trust signals such as free returns or secure payment.",
+      "category": "Commerce",
+      "surfaces": [
+        "cart",
+        "home",
+        "cms-page"
+      ],
+      "inputs": {
+        "item1": {
+          "type": "text",
+          "required": true
+        },
+        "item2": {
+          "type": "text",
+          "required": false
+        },
+        "item3": {
+          "type": "text",
+          "required": false
+        },
+        "item4": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "checkout-completion-cta": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "checkout-completion-cta",
+      "label": "Order Completion CTA",
+      "description": "Closing message with an optional button after the order is placed.",
+      "category": "Campaign",
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "checkout-hero": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "checkout-hero",
+      "label": "Checkout Hero",
+      "description": "Welcome or campaign message at the top of the checkout.",
+      "category": "Campaign",
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "checkout-review-message": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "checkout-review-message",
+      "label": "Order Review Message",
+      "description": "Short messages on the order confirmation page.",
+      "category": "Commerce",
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "item1": {
+          "type": "text",
+          "required": true
+        },
+        "item2": {
+          "type": "text",
+          "required": false
+        },
+        "item3": {
+          "type": "text",
+          "required": false
+        },
+        "item4": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "checkout-trust-banner": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "checkout-trust-banner",
+      "label": "Trust Banner",
+      "description": "Trust signals above the checkout, such as secure payment or fast delivery.",
+      "category": "Commerce",
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "item1": {
+          "type": "text",
+          "required": true
+        },
+        "item2": {
+          "type": "text",
+          "required": false
+        },
+        "item3": {
+          "type": "text",
+          "required": false
+        },
+        "item4": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "search-below-results": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "search-below-results",
+      "label": "Below Results",
+      "description": "Content shown below the search results.",
+      "category": "Commerce",
+      "surfaces": [
+        "search"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "text": {
+          "type": "textarea",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "search-intro": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "search-intro",
+      "label": "Search Intro",
+      "description": "Short text above the search results, such as a tip or a seasonal note.",
+      "category": "Commerce",
+      "surfaces": [
+        "search"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "text": {
+          "type": "textarea",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "search-no-results-help": {
+      "group": "exp",
+      "catalogId": null,
+      "moduleKind": "search-no-results-help",
+      "label": "No-Results Help",
+      "description": "Help text shown when a search finds nothing.",
+      "category": "Commerce",
+      "surfaces": [
+        "search"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": false
+        },
+        "text": {
+          "type": "textarea",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not yet referenceable — catalog ID pending; inputs known"
+      }
+    },
+    "shell.header": {
+      "group": "shell",
+      "catalogId": "shell.header",
+      "label": "Header",
+      "description": "The storefront header in the shell: logo, navigation, cart with item count, trust line.",
+      "surfaces": [
+        "shell"
+      ],
+      "inputs": {},
+      "parts": [
+        "logo",
+        "nav",
+        "nav-link",
+        "cart",
+        "cart-count",
+        "trust"
+      ],
+      "status": {
+        "implementation": "HUB storefront shell",
+        "interface": "parts published"
+      }
+    },
+    "shell.footer": {
+      "group": "shell",
+      "catalogId": "shell.footer",
+      "label": "Footer",
+      "description": "The storefront footer in the shell: legal line and links.",
+      "surfaces": [
+        "shell"
+      ],
+      "inputs": {},
+      "parts": [
+        "legal"
+      ],
+      "status": {
+        "implementation": "HUB storefront shell",
+        "interface": "parts published"
+      }
+    },
+    "com.plp.product-card": {
+      "group": "com",
+      "label": "Product Card",
+      "description": "Primary product listing card with image, name, price and add-to-cart.",
+      "surfaces": [
+        "category"
+      ],
+      "children": [],
+      "parts": [
+        "image",
+        "title",
+        "prices",
+        "price",
+        "comparePrice",
+        "swatch",
+        "action"
+      ],
+      "presets": [
+        "compact",
+        "feature"
+      ],
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts and presets published"
+      },
+      "catalogId": "com.plp.product-card",
+      "inputs": {
+        "product": {
+          "type": "Product",
+          "required": true
+        }
+      },
+      "settings": {
+        "quickAdd": "boolean — shows the quick-add action (capability `product.quickAdd`); set by the preset `feature`",
+        "showColors": "boolean — shows colour swatches; the preset `compact` sets it to false"
+      }
+    }
+  },
+  "capabilities": {
+    "checkout.contact": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "checkout"
+      ],
+      "label": "Checkout contact",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CheckoutSession",
+          "required": true
+        }
+      }
+    },
+    "checkout.delivery": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "checkout"
+      ],
+      "label": "Checkout delivery",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CheckoutSession",
+          "required": true
+        }
+      }
+    },
+    "checkout.errors": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "checkout"
+      ],
+      "label": "Checkout errors",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CheckoutSession",
+          "required": true
+        }
+      }
+    },
+    "checkout.payment": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "checkout"
+      ],
+      "label": "Checkout payment",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CheckoutSession",
+          "required": true
+        }
+      }
+    },
+    "checkout.placeOrder": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "checkout"
+      ],
+      "label": "Place order",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CheckoutSession",
+          "required": true
+        }
+      }
+    },
+    "checkout.summary": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "checkout"
+      ],
+      "label": "Checkout summary",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CheckoutSession",
+          "required": true
+        }
+      }
+    },
+    "listing.controls": {
+      "owner": "Commerce",
+      "protected": false,
+      "parts": [
+        "group",
+        "legend",
+        "option",
+        "sort"
+      ],
+      "requiredOn": [
+        "category"
+      ],
+      "label": "Filters and sorting",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "category"
+      ],
+      "inputs": {
+        "session": {
+          "type": "ListingSession",
+          "required": true
+        }
+      }
+    },
+    "listing.items": {
+      "owner": "Commerce",
+      "protected": false,
+      "parts": [
+        "root",
+        "count",
+        "grid",
+        "item",
+        "insertion",
+        "more"
+      ],
+      "requiredOn": [
+        "category"
+      ],
+      "label": "Product list",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "category"
+      ],
+      "inputs": {
+        "session": {
+          "type": "ListingSession",
+          "required": true
+        },
+        "card": {
+          "type": "ComponentRef",
+          "required": false,
+          "note": "optional: inferred from the reference package; how the listing hands a product to the card is an open contract item"
+        },
+        "columns": {
+          "type": "ResponsiveColumns",
+          "required": false,
+          "note": "ResponsiveColumns is listed as a settings type in spec 04:32, but a capability takes only inputs (spec 04:48) — open contract item"
+        },
+        "insertions": {
+          "type": "list",
+          "required": false,
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "String",
+                "required": true
+              },
+              "afterProduct": {
+                "type": "Integer",
+                "required": true
+              },
+              "whenShort": {
+                "type": "String",
+                "enum": [
+                  "end",
+                  "hide"
+                ],
+                "required": false,
+                "note": "optional; when omitted the host applies hide (V1.2 defaults) — inputs have no default mechanism"
+              },
+              "instance": {
+                "type": "object",
+                "required": true,
+                "note": "one placement { component | capability, inputs, preset?, settings?, styleVariant? } (spec 04 §Insertions); V1.2 names no type for it — open contract item"
+              }
+            }
+          },
+          "note": "fields from spec 04 §Insertions; the field types id String and afterProduct Integer are inferred — not named by V1.2"
+        }
+      }
+    },
+    "listing.pagination": {
+      "owner": "Commerce",
+      "protected": false,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "category"
+      ],
+      "label": "Pagination",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "category"
+      ],
+      "inputs": {
+        "session": {
+          "type": "ListingSession",
+          "required": true
+        }
+      }
+    },
+    "product.details": {
+      "owner": "Commerce",
+      "protected": false,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [],
+      "label": "Product details",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts published"
+      },
+      "surfaces": [
+        "product-detail"
+      ]
+    },
+    "product.gallery": {
+      "owner": "Commerce",
+      "protected": false,
+      "parts": [
+        "main",
+        "thumbs",
+        "video",
+        "zoom"
+      ],
+      "requiredOn": [],
+      "label": "Product gallery",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "product-detail"
+      ],
+      "inputs": {
+        "session": {
+          "type": "ProductSession",
+          "required": true
+        }
+      }
+    },
+    "product.purchase": {
+      "owner": "Commerce",
+      "protected": true,
+      "parts": [
+        "prices",
+        "price",
+        "comparePrice",
+        "size",
+        "action",
+        "delivery"
+      ],
+      "requiredOn": [
+        "product-detail"
+      ],
+      "variants": [
+        "compact"
+      ],
+      "label": "Purchase box",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts published"
+      },
+      "surfaces": [
+        "product-detail"
+      ]
+    },
+    "product.variants": {
+      "owner": "Commerce",
+      "protected": false,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "product-detail"
+      ],
+      "label": "Variant selection",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "product-detail"
+      ],
+      "inputs": {
+        "session": {
+          "type": "ProductSession",
+          "required": true
+        }
+      }
+    },
+    "product.quickAdd": {
+      "owner": "Commerce",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [],
+      "variants": [],
+      "label": "Quick add",
+      "description": "Adds a product to the cart directly from a product card or teaser; the HUB runs it through its existing trusted quick-add implementation. A product that needs a choice (size, colour) links to its product page instead. Used in an own component's view (`capability: product.quickAdd`) and by the core product card's `quickAdd` setting.",
+      "status": {
+        "implementation": "HUB + Commerce (the trusted quick-add implementation; the same rendering in own component views and in the core product card)",
+        "interface": "inputs, parts and supported surfaces published; no states are published (the inside is the protected Commerce function)"
+      },
+      "surfaces": [
+        "home",
+        "category"
+      ],
+      "inputs": {
+        "product": {
+          "type": "Product",
+          "required": true
+        }
+      }
+    },
+    "product.compare": {
+      "owner": "Commerce",
+      "protected": null,
+      "parts": [],
+      "requiredOn": [],
+      "variants": [],
+      "label": "Product comparison",
+      "description": "Compares products. Decided as a Commerce capability entry; whether and how it is admitted is decided later.",
+      "status": {
+        "implementation": "decided as a capability entry; its admission and implementation are decided later",
+        "interface": "not yet published (parts, inputs and states follow with the next contract text)"
+      },
+      "surfaces": []
+    },
+    "cart.entry": {
+      "owner": "HUB",
+      "protected": true,
+      "parts": [
+        "trigger",
+        "icon",
+        "label",
+        "count",
+        "panel",
+        "panel-title",
+        "lines",
+        "line",
+        "subtotal",
+        "panel-action"
+      ],
+      "inputs": {
+        "action": {
+          "type": "select",
+          "enum": [
+            "openPanel",
+            "goToCartPage"
+          ],
+          "required": false
+        }
+      },
+      "requiredOn": [],
+      "label": "Cart entry",
+      "status": {
+        "implementation": "prototype stand-in — names, parts and inputs are illustrative until the production catalog",
+        "interface": "parts published (prototype)"
+      },
+      "surfaces": []
+    },
+    "search.entry": {
+      "owner": "HUB",
+      "protected": true,
+      "parts": [
+        "trigger",
+        "icon",
+        "label",
+        "panel",
+        "suggestions",
+        "suggestion"
+      ],
+      "inputs": {},
+      "requiredOn": [],
+      "label": "Search entry",
+      "status": {
+        "implementation": "prototype stand-in — names, parts and inputs are illustrative until the production catalog",
+        "interface": "parts published (prototype)"
+      },
+      "surfaces": []
+    },
+    "account.entry": {
+      "owner": "HUB",
+      "protected": true,
+      "parts": [
+        "trigger",
+        "icon",
+        "label",
+        "panel",
+        "panel-action"
+      ],
+      "inputs": {},
+      "requiredOn": [],
+      "label": "Account entry",
+      "status": {
+        "implementation": "prototype stand-in — names, parts and inputs are illustrative until the production catalog",
+        "interface": "parts published (prototype)"
+      },
+      "surfaces": []
+    },
+    "ui.dialog": {
+      "owner": "HUB",
+      "protected": null,
+      "parts": [],
+      "requiredOn": [],
+      "surfaces": [],
+      "label": "Dialog",
+      "description": "Modal, drawer or sheet (APG dialog): one block-owned trigger per instance, content as slot, published data-state.",
+      "status": {
+        "implementation": "decided — built in a later step",
+        "interface": "not yet published (follows with the building-block list)"
+      }
+    },
+    "ui.tabs": {
+      "owner": "HUB",
+      "protected": null,
+      "parts": [],
+      "requiredOn": [],
+      "surfaces": [],
+      "label": "Tabs",
+      "description": "Accessible tabs (APG tabs); all panels are rendered.",
+      "status": {
+        "implementation": "decided — built in a later step",
+        "interface": "not yet published (follows with the building-block list)"
+      }
+    },
+    "ui.scroller": {
+      "owner": "HUB",
+      "protected": null,
+      "parts": [],
+      "requiredOn": [],
+      "surfaces": [],
+      "label": "Scroller",
+      "description": "Horizontal rail with previous/next buttons — also used by the product gallery carousel.",
+      "status": {
+        "implementation": "decided — built in a later step",
+        "interface": "not yet published (follows with the building-block list)"
+      }
+    }
+  },
+  "commerceImplementation": {
+    "com.plp.product-listing": {
+      "group": "com",
+      "label": "Product Listing",
+      "description": "Container for the full product listing experience: grid, toolbar, facets, pagination.",
+      "surfaces": [
+        "plp",
+        "category"
+      ],
+      "children": [
+        "com.plp.layered-navigation",
+        "com.plp.toolbar",
+        "com.plp.product-grid",
+        "com.plp.pagination"
+      ],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.layered-navigation": {
+      "group": "com",
+      "label": "Layered Navigation",
+      "description": "Facet filter panel with attribute options, swatches and price sliders.",
+      "surfaces": [
+        "plp",
+        "category"
+      ],
+      "children": [
+        "com.plp.facet-link",
+        "com.plp.facet-count",
+        "com.plp.checkbox-renderer"
+      ],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.facet-link": {
+      "group": "com",
+      "label": "Facet Link",
+      "description": "Individual facet option link in layered navigation.",
+      "surfaces": [
+        "plp"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.facet-count": {
+      "group": "com",
+      "label": "Facet Count",
+      "description": "Product count badge for a facet option.",
+      "surfaces": [
+        "plp"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.checkbox-renderer": {
+      "group": "com",
+      "label": "Checkbox Facet Renderer",
+      "description": "Checkbox-style renderer for boolean and multi-select facets.",
+      "surfaces": [
+        "plp"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.toolbar": {
+      "group": "com",
+      "label": "Toolbar",
+      "description": "Sort dropdown, product count and view toggle (grid/list).",
+      "surfaces": [
+        "plp",
+        "category"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.product-grid": {
+      "group": "com",
+      "label": "Product Grid",
+      "description": "Responsive grid layout that renders product cards.",
+      "surfaces": [
+        "plp",
+        "category"
+      ],
+      "children": [
+        "com.plp.product-card",
+        "com.plp.empty-state"
+      ],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.product-card": {
+      "group": "com",
+      "label": "Product Card",
+      "description": "Primary product listing card with image, name, price and add-to-cart.",
+      "surfaces": [
+        "plp",
+        "category"
+      ],
+      "children": [],
+      "parts": [
+        "image",
+        "title",
+        "prices",
+        "price",
+        "comparePrice",
+        "swatch",
+        "action"
+      ],
+      "presets": [
+        "compact",
+        "feature"
+      ],
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts published"
+      }
+    },
+    "com.plp.empty-state": {
+      "group": "com",
+      "label": "Empty State",
+      "description": "Shown when no products match the active filters.",
+      "surfaces": [
+        "plp",
+        "category"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.pagination": {
+      "group": "com",
+      "label": "Pagination",
+      "description": "Classic page navigation, load-more button, or infinite scroll.",
+      "surfaces": [
+        "plp",
+        "category"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.plp.breadcrumb": {
+      "group": "com",
+      "label": "Breadcrumb",
+      "description": "Category breadcrumb trail from root to current category.",
+      "surfaces": [
+        "plp",
+        "category",
+        "pdp"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.pdp.gallery": {
+      "group": "com",
+      "label": "Product Gallery",
+      "description": "Main image gallery with zoom, thumbnails and video support.",
+      "surfaces": [
+        "pdp"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.pdp.product-information": {
+      "group": "com",
+      "label": "Product Information",
+      "description": "Product name, SKU, description, attributes and specifications.",
+      "surfaces": [
+        "pdp"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.pdp.price-box": {
+      "group": "com",
+      "label": "Price Box",
+      "description": "Final price, original price, discount badge and tax display.",
+      "surfaces": [
+        "pdp",
+        "plp"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.pdp.variant-selector": {
+      "group": "com",
+      "label": "Variant Selector",
+      "description": "Configurable product options: size, color, swatch pickers.",
+      "surfaces": [
+        "pdp"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.pdp.editorial-card": {
+      "group": "com",
+      "label": "Product Editorial Card",
+      "description": "Editorial-style product card for campaign landing pages.",
+      "surfaces": [
+        "pdp",
+        "campaign"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.cart.items": {
+      "group": "com",
+      "label": "Cart Items",
+      "description": "Full list of cart line items with quantity editors and remove actions.",
+      "surfaces": [
+        "cart"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not placed by packages; no capability published for it yet"
+      }
+    },
+    "com.cart.order-summary": {
+      "group": "com",
+      "label": "Order Summary",
+      "description": "Subtotal, discounts, applied taxes, selected shipping and grand total — exactly as the Commerce backend returns them; rendered by OrderSummary.",
+      "surfaces": [
+        "cart",
+        "checkout"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not placed by packages; no capability published for it yet"
+      }
+    },
+    "com.cart.line-item": {
+      "group": "com",
+      "label": "Cart Line Item",
+      "description": "Single cart line item with quantity editor and remove action.",
+      "surfaces": [
+        "cart"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not placed by packages; no capability published for it yet"
+      }
+    },
+    "com.cart.mini-cart": {
+      "group": "com",
+      "label": "Mini Cart Flyout",
+      "description": "Slide-out cart summary accessible from the site header.",
+      "surfaces": [
+        "header"
+      ],
+      "children": [
+        "com.cart.mini-line-item"
+      ],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not placed by packages; no capability published for it yet"
+      }
+    },
+    "com.cart.mini-line-item": {
+      "group": "com",
+      "label": "Mini Cart Line Item",
+      "description": "Compact line item shown in the mini cart flyout.",
+      "surfaces": [
+        "header"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not placed by packages; no capability published for it yet"
+      }
+    },
+    "com.checkout.form": {
+      "group": "com",
+      "label": "Checkout Form",
+      "description": "Multi-step checkout: address, shipping method, payment and confirmation.",
+      "surfaces": [
+        "checkout"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "reached through capabilities; not placed directly"
+      }
+    },
+    "com.search.overlay": {
+      "group": "com",
+      "label": "Search Overlay",
+      "description": "Full-screen search with autocomplete and quick results.",
+      "surfaces": [
+        "header"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not placed by packages; no capability published for it yet"
+      }
+    },
+    "com.global.account-flyout": {
+      "group": "com",
+      "label": "Account Flyout",
+      "description": "Account menu flyout for signed-in users.",
+      "surfaces": [
+        "header"
+      ],
+      "children": [],
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "not placed by packages; no capability published for it yet"
+      }
+    }
+  },
+  "extensionPoints": {
+    "ext.product-card.badge": {
+      "label": "Product Card Badge",
+      "description": "A badge or ribbon in the image corner of the product card, driven by campaigns and audiences: label, look (badge or ribbon) and tone.",
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "in Prism: a slot of the product card (syntax with the next contract text)"
+      }
+    }
+  },
+  "templateFragments": {
+    "tpl.home.trending-now": {
+      "label": "Home Trending Now",
+      "description": "A fixed block of the HUB home page (trending products). It is not tied to a campaign or audience and cannot be inserted by a package.",
+      "status": {
+        "implementation": "static block of the HUB home page; currently not used",
+        "interface": "not insertable (no approved template fragments)"
+      }
+    }
+  },
+  "fragments": {
+    "hub.video": {
+      "kind": "inputs",
+      "fields": {
+        "asset": {
+          "type": "Asset<video>",
+          "label": "Video"
+        },
+        "poster": {
+          "type": "Asset<image>",
+          "required": false,
+          "label": "Poster"
+        }
+      }
+    },
+    "hub.playback": {
+      "kind": "settings",
+      "fields": {
+        "autoplay": {
+          "type": "String",
+          "enum": [
+            "off",
+            "muted"
+          ],
+          "default": "off",
+          "label": "Autoplay"
+        },
+        "muted": {
+          "type": "Boolean",
+          "default": true,
+          "label": "Muted (click to play)"
+        },
+        "loop": {
+          "type": "Boolean",
+          "default": false,
+          "label": "Loop"
+        },
+        "controls": {
+          "type": "Boolean",
+          "default": true,
+          "label": "Controls"
+        },
+        "playsInline": {
+          "type": "Boolean",
+          "default": true,
+          "label": "Plays inline"
+        }
+      }
+    }
+  }
+}
