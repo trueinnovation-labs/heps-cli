@@ -100,8 +100,12 @@ checkout:
 - One `home`, one `product-detail` and one `checkout` template per package (a further one is skipped with a note). **Make live** in Studio makes them the
   pages of the whole shop.
 - Your component scripts never run on the checkout (a secure page).
-- You position and style a block through its root and its public parts. Your theme and template CSS never reach
-  inside a protected block, so Add to Cart, the steps and the order button cannot be restyled or hidden from inside.
+- **Inside a protected block the HUB decides.** Your theme and template CSS never reach inside it: Add to Cart, the
+  checkout steps and the order button cannot be restyled or hidden from inside. You style the block only through its
+  root and its public parts.
+- **Around the block you decide.** Where the block sits, its region, its size and the design around it are yours —
+  including, technically, hiding or covering the whole block or its region with your layout CSS. The HUB does not
+  prevent that; a product page or checkout whose block is hidden simply does not work, so test your layout.
 
 ## Common mistakes
 
