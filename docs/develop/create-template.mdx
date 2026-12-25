@@ -57,8 +57,13 @@ checkout:
   composition: checkout
 ```
 
-**In the HUB today:** a template's own `shell` is not applied yet (a note) — the shell of the live design frames the
-page.
+**In the HUB:** the shell follows the template a visitor's page actually uses. A template that names a `shell`
+brings it along — a checkout gets its secure shell, a category page that one audience sees gets its own frame while
+other audiences keep the default. Every other page uses the `defaultShell` of the live design.
+
+- A shell of another package (`acme.frame-kit:frame`) works when that package is in your `requires`.
+- A reduced shell may leave out `shell.header` or `shell.footer` (a note says so): those pages then have no shop
+  navigation, search, cart or account, or no footer.
 
 **Result:** a new page type that merchants can assign in Experience Setup.
 
