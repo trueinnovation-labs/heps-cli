@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Check, build and deliver | HEPS Prism</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Check, build and deliver | HEPS Prism"><meta data-rh="true" name="description" content="Check"><meta data-rh="true" property="og:description" content="Check"><link data-rh="true" rel="icon" href="/heps-cli/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver" hreflang="en"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Check, build and deliver","item":"https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"}]}</script><link rel="stylesheet" href="/heps-cli/assets/css/styles.bc075eb3.css">
-<script src="/heps-cli/assets/js/runtime~main.7c1d7ded.js" defer="defer"></script>
+<script src="/heps-cli/assets/js/runtime~main.08566179.js" defer="defer"></script>
 <script src="/heps-cli/assets/js/main.7c6ddb61.js" defer="defer"></script>
 </head>
 <body>
@@ -102,13 +102,17 @@ in one step or none. It works on exactly the checked upload; nothing is sent aga
 plan was shown, the install is refused and you upload again. A checked upload that is not installed is removed
 after 24 hours (&quot;The checked upload is no longer available&quot;).</li>
 <li class=""><strong>Installed, not active.</strong> The live storefront is unchanged. Activate the design in Studio when you are ready.</li>
-<li class=""><strong>A category page goes live per audience.</strong> A package whose pages are all category pages (<code>surface: category</code>
-templates only) is never made storefront-wide. An editor assigns it in <strong>Experience Setup</strong>: an Experience on the
+<li class=""><strong>A category page goes live per audience.</strong> Every <code>surface: category</code> template is never made storefront-wide —
+in a package of category pages only, and in a package that also has a home page. An editor assigns it in
+<strong>Experience Setup</strong>: an Experience on the
 category page (its campaign active) → <strong>+ Add audience variant</strong> → pick the audience → <strong>Use a page from a package</strong> →
 choose your template → <strong>Create variant</strong> → <strong>Publish</strong>. Only that audience sees your template on that category page, with the shop&#x27;s real products;
 everyone else and every other category keep their page. The template binds to no category — the editor chooses
-the page. While an Experience assigns it, the package cannot be uninstalled. A package that also has a home page
-(a full storefront) is not offered there yet.</li>
+the page. While an Experience assigns it, the package cannot be uninstalled.</li>
+<li class=""><strong>A package with a home page and category pages.</strong> <strong>Make live</strong> in Studio makes its home page storefront-wide;
+its category templates stay off every page and are offered per audience in Experience Setup (step 5). Studio never
+offers a category template as the page of a category. A package of own components only (no page of its own) is
+not a design: <strong>Make live</strong> refuses it, and it never replaces the live design.</li>
 </ol>
 <p>A package with <a class="" href="/heps-cli/develop/component-scripts">component JavaScript</a> installs only in a HUB with component scripts enabled
 (otherwise <code>E_ALLOWLIST … component scripts are not enabled in this HUB</code>). Its scripts run on the storefront only after
