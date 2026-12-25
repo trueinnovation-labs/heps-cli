@@ -38,8 +38,9 @@ A template is the blueprint of one page type: **surface + layout + composition +
 | `context` | no | needed only on a surface that offers several context types; none of today's surfaces does, so you can leave it out |
 | `eligibility` | no | a declaration over the public context, e.g. `=context.product.comparePrice != null` |
 
-- **Several templates for one surface** (normal and VIP product page): each gets its own name; the HUB decides which
-  one a visitor sees ([Audience and category experiences](/develop/audiences-and-categories)).
+- **Several templates for one surface**: each gets its own name; the HUB decides which one a visitor sees. Today the
+  HUB does this for category pages, per audience ([Audience and category experiences](/develop/audiences-and-categories));
+  home, product page and checkout have one template per package.
 - Each page has four explicit definitions. More to write than one file — but every question has exactly one place and
   layouts and stylesheets are reusable.
 
@@ -56,7 +57,51 @@ checkout:
   composition: checkout
 ```
 
+**In the HUB today:** a template's own `shell` is not applied yet (a note) — the shell of the live design frames the
+page.
+
 **Result:** a new page type that merchants can assign in Experience Setup.
+
+## Product page and checkout in the HUB
+
+The HUB runs the shop functions; your template decides **where** they sit and how they look. Place the Commerce
+capabilities in your composition (not inside your own component's view). The HUB renders its protected blocks in
+those regions:
+
+| Page | Capability | What the HUB renders there |
+|---|---|---|
+| product page | `product.gallery` | the product gallery |
+| | `product.purchase` (**required**) | one protected block: title, price, variants and Add to Cart |
+| | `product.variants` | renders inside the `product.purchase` block |
+| | `product.details` | the product description |
+| checkout | `checkout.placeOrder` (**required**) | one protected checkout flow: contact, delivery, payment and the order, with the exits back to the cart |
+| | `checkout.contact`, `checkout.delivery`, `checkout.payment`, `checkout.errors` | render inside the `checkout.placeOrder` flow |
+| | `checkout.summary` | the order summary of the cart |
+
+```yaml
+# compositions.yaml — a checkout with a title, the flow and a summary column
+checkout:
+  intro:
+    - { id: title, component: checkout-title }
+  steps:
+    - { id: contact, capability: checkout.contact }
+    - { id: order, capability: checkout.placeOrder }
+  aside:
+    - { id: summary, capability: checkout.summary }
+    - { id: trust, component: note, inputs: { text: "Free returns within 30 days" } }
+```
+
+- Without the required capability the HUB **does not install** the template: a product page without Add to Cart, or a
+  checkout without the order, never goes live.
+- A capability that renders inside another block but sits in a different region gets a note; it still renders inside
+  the block.
+- A capability inside your own component's view is not taken over yet: the template is skipped with a note and the
+  rest of the package installs.
+- One `home`, one `product-detail` and one `checkout` template per package (a further one is skipped with a note). **Make live** in Studio makes them the
+  pages of the whole shop.
+- Your component scripts never run on the checkout (a secure page).
+- You position and style a block through its root and its public parts. Your theme and template CSS never reach
+  inside a protected block, so Add to Cart, the steps and the order button cannot be restyled or hidden from inside.
 
 ## Common mistakes
 
