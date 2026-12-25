@@ -112,6 +112,26 @@ checkout:
   including, technically, hiding or covering the whole block or its region with your layout CSS. The HUB does not
   prevent that; a product page or checkout whose block is hidden simply does not work, so test your layout.
 
+## Landing pages in the HUB
+
+An `experience-landing` template is a page design for a campaign's landing page. It uses the same context as the home
+page.
+
+```yaml
+# templates.yaml
+summer-landing:
+  surface: experience-landing
+  shell: event          # optional: its own frame
+  layout: landing
+  composition: summer-landing
+```
+
+- The merchant gives the campaign a landing address (for example `/summer-sale`) and creates an Experience for the
+  location **Campaign landing page**.
+- In Experience Setup they give an audience your landing template. Visitors of that audience see your page in its
+  shell; everyone else keeps the campaign's existing landing.
+- Your landing template is never a page of its own and is never made live for the whole shop.
+
 ## Common mistakes
 
 | Mistake | Result |
