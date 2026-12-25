@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Check, build and deliver | HEPS Prism</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Check, build and deliver | HEPS Prism"><meta data-rh="true" name="description" content="Check"><meta data-rh="true" property="og:description" content="Check"><link data-rh="true" rel="icon" href="/heps-cli/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver" hreflang="en"><link data-rh="true" rel="alternate" href="https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Check, build and deliver","item":"https://trueinnovation-labs.github.io/heps-cli/develop/check-build-deliver"}]}</script><link rel="stylesheet" href="/heps-cli/assets/css/styles.bc075eb3.css">
-<script src="/heps-cli/assets/js/runtime~main.8e68d8c3.js" defer="defer"></script>
+<script src="/heps-cli/assets/js/runtime~main.59b517a1.js" defer="defer"></script>
 <script src="/heps-cli/assets/js/main.7c6ddb61.js" defer="defer"></script>
 </head>
 <body>
@@ -96,7 +96,7 @@ one installation validator on all packages together. Nothing is installed in thi
 <li class=""><strong>Plan.</strong> The panel lists every package in dependency order, each marked <em>install</em> or <em>unchanged</em>. A file whose
 packages are all installed already shows &quot;nothing to do&quot;. Parts of a valid package the HUB cannot install yet (for
 example a template made only of capabilities) are listed under &quot;Notes from the check — not taken over or limited in this HUB&quot;; the package
-installs without them.</li>
+installs without them — those parts are <strong>not installed</strong> in the HUB.</li>
 <li class=""><strong>Install.</strong> Only an explicit click on <strong>Install</strong> (it also needs <strong>Install and uninstall packages</strong>, <code>package.install</code>) writes the packages, all
 in one step or none. It works on exactly the checked upload; nothing is sent again. If the HUB changed after the
 plan was shown, the install is refused and you upload again. A checked upload that is not installed is removed
