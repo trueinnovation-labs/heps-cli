@@ -15,7 +15,7 @@ const TOKEN = "heps_act_" + "a".repeat(43);
 const KEY = "heps_dc_" + "b".repeat(43);
 
 const hub = { mode: "ok", activations: 0, received: null, catalog: true };
-const HUB_CATALOG = { contract: "prism/1.2", components: { "exp.home.hero": {}, "ext.acme--banner": { group: "ext", origin: { kind: "trusted-extension" } } }, capabilities: {} };
+const HUB_CATALOG = { contract: "prism/1.2", components: { "exp.home.hero": {}, "exp.category.acme-banner": { group: "exp", origin: { kind: "trusted-extension" } } }, capabilities: {} };
 const json = (res, status, body) => { res.writeHead(status, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
 const server = createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
@@ -96,6 +96,9 @@ test("connect: redeems once, stores the key for the user only, the project file 
   assert.doesNotMatch(projectFile, /heps_/);
   assert.deepEqual(JSON.parse(projectFile), { version: 1, name: "Shop", hub: { url, environment: "development" }, connectionId: "dc_1" });
   assert.equal(statSync(join(config, "credentials.json")).mode & 0o777, 0o600);
+  // #471 S5 — connect already pins this HUB's catalog: the first heps check knows its trusted components
+  assert.match(r.out, /\.heps\/catalog\.json pinned from the HUB \(2 components\)/);
+  assert.ok(JSON.parse(readFileSync(join(project, ".heps", "catalog.json"), "utf8")).components["exp.category.acme-banner"]);
   const again = await heps("connect", file);
   assert.equal(again.code, 3);
   assert.match(again.out, /already used/);

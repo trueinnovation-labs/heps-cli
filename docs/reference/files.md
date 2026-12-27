@@ -21,7 +21,7 @@ sidebar_position: 2
 | `assets.yaml` | `<asset id>: { file, type, source, purpose, defaultAlt?, poster?, description? }` — `file`, `type`, `source` and `purpose` are required | [Images, video and fonts](/develop/media-assets#4-declare-the-assets) |
 | `locales.yaml` | `default`, translations keyed by the English text | [Language and defaults](/reference/glossary#language-and-defaults) |
 | `heps.lock` | generated — never edited by hand | [Multiple packages](/develop/multiple-packages) |
-| `.heps/catalog.json` | the pinned catalog: `contract`, `hubRelease`, components, capabilities. `heps sync` refreshes it from the connected HUB: the core catalog plus the trusted custom components that HUB releases (group `ext`, e.g. `ext.acme--banner`). Never edit it by hand. | [Components](/components) |
+| `.heps/catalog.json` | the pinned catalog: `contract`, `hubRelease`, components, capabilities. `heps connect` and `heps sync` refresh it from the connected HUB: the core catalog plus the trusted custom components that HUB releases, under the HUB catalog id they have everywhere (`exp.<page>.<vendor>-<name>`, e.g. `exp.category.acme-banner`, with `origin` `trusted-extension`). Never edit it by hand. | [Components](/components) |
 
 **Generated, never written by you:** the manifest and public interface (at build), the `@layer`/`@scope` wraps, the
 `prism-*` classes, `heps.lock`.

@@ -165,10 +165,12 @@ export async function connect(values, positionals) {
   writeCredentials(creds);
   mkdirSync(join(dir, ".heps"), { recursive: true });
   writeFileSync(join(dir, PROJECT_FILE), `${JSON.stringify({ version: 1, name: body.name, hub: hubInfo, connectionId: body.connectionId }, null, 2)}\n`);
+  // #471 S5 (PO decision D) — pin this HUB's catalog right away, so the first `heps check` already knows its components
+  const catalog = await pinHubCatalog(dir, hubInfo, body.developerKey.key);
 
   const result = {
     connectionId: body.connectionId, name: body.name, hub: hubInfo, member: body.member?.name ?? null,
-    expiresAt: body.developerKey.expiresAt, projectFile: PROJECT_FILE.split(sep).join("/"), credentials: credentialsFile(),
+    expiresAt: body.developerKey.expiresAt, projectFile: PROJECT_FILE.split(sep).join("/"), credentials: credentialsFile(), catalog,
   };
   if (json) console.log(JSON.stringify({ ok: true, ...result }, null, 2));
   else {
@@ -178,6 +180,9 @@ export async function connect(values, positionals) {
       `  Connection saved in ${result.projectFile} (no secret — safe to commit).`,
       `  Your developer key is stored for you only in ${result.credentials}.`,
       `  The connection file ${file} is used up; you can delete it.`,
+      catalog.pinned
+        ? `  .heps/catalog.json pinned from the HUB (${catalog.components} components) — heps check uses it offline.`
+        : `  .heps/catalog.json not refreshed (${catalog.reason}) — heps sync tries again.`,
       "",
       "Next:  heps sync",
     ].join("\n"));
@@ -274,7 +279,7 @@ export async function sync(values) {
 }
 
 /**
- * After a successful sync: pin the HUB's component catalog (the shipped core catalog plus the trusted components this
+ * After connect and after a successful sync: pin the HUB's component catalog (the shipped core catalog plus the trusted components this
  * HUB releases) as the project's `.heps/catalog.json` — a derived snapshot, never edited by hand; `heps check` and
  * `heps inspect` read it offline. A HUB without the call (older) or an unexpected answer leaves the file unchanged.
  */
