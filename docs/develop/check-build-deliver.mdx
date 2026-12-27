@@ -67,8 +67,7 @@ behaviour on a real storefront.
 :::info Preview
 `check`, `dev` and `build` work in the preview (Python 3.9 or later, [Install and create a project](/get-started/installation)):
 `npm run build` checks first, resolves `requires`, writes one ZIP per package and one bundle to `dist/`, and `heps.lock`.
-The Marketplace installation is not part of the preview. The CLI delivery commands (`heps auth`, `heps package …`) and the connected
-preview (`heps dev --target`) come later.
+Marketplace installation is performed in the compatible development HUB; it is not part of the offline preview. The CLI delivery commands (`heps auth`, `heps package …`) and the connected preview (`heps dev --target`) come later.
 
 The examples of this documentation are checked today with the preview engine and their preview must show no error.
 The checker checks the V1.2 file forms, CSS roles, isolation and stylesheet references, and every capability you place —
@@ -154,25 +153,16 @@ Individual ZIPs from `dist/packages/` and folders are not accepted. Images, vide
    reads the archive safely while it arrives, checks lockfile, manifests, file entries and content hashes, and runs its
    one installation validator on all packages together. Nothing is installed in this step.
 2. **Plan.** The panel lists every package in dependency order, each marked *install* or *unchanged*. A file whose
-   packages are all installed already shows "nothing to do". Parts of a valid package the HUB cannot install yet (for
-   example a template made only of capabilities) are listed under "Notes from the check — not taken over or limited in this HUB"; the package
+   packages are all installed already shows "nothing to do". Parts of a valid package the HUB cannot apply (for example a template missing a required Commerce capability) are listed under "Notes from the check — not taken over or limited in this HUB"; the package
    installs without them — those parts are **not installed** in the HUB.
 3. **Install.** Only an explicit click on **Install** (it also needs **Install and uninstall packages**, `package.install`) writes the packages, all
    in one step or none. It works on exactly the checked upload; nothing is sent again. If the HUB changed after the
    plan was shown, the install is refused and you upload again. A checked upload that is not installed is removed
    after 24 hours ("The checked upload is no longer available").
 4. **Installed, not active.** The live storefront is unchanged. Activate the design in Studio when you are ready.
-5. **A category page goes live per audience.** Every `surface: category` template is never made storefront-wide —
-   in a package of category pages only, and in a package that also has a home page. An editor assigns it in
-   **Experience Setup**: an Experience on the
-   category page (its campaign active) → **+ Add audience variant** → pick the audience → **Use a page from a package** →
-   choose your template → **Create variant** → **Publish**. Only that audience sees your template on that category page, with the shop's real products;
-   everyone else and every other category keep their page. The template binds to no category — the editor chooses
-   the page. While an Experience assigns it, the package cannot be uninstalled.
-6. **A package with a home page and category pages.** **Make live** in Studio makes its home page storefront-wide;
-   its category templates stay off every page and are offered per audience in Experience Setup (step 5). Studio never
-   offers a category template as the page of a category. A package of own components only (no page of its own) is
-   not a design: **Make live** refuses it, and it never replaces the live design.
+5. **Publish a specific category.** An installed, eligible category template can become a category's published standard through **Studio → Sites → Change Composition**. For an audience variant, use the category's Experience in **Experience Setup**: **+ Add audience variant** → pick the audience → **Use a page from a package** → choose the template → **Create variant** → **Publish**. That audience receives the variant before the standard; unaffected categories keep their own pages. See [Audience and category experiences](/develop/audiences-and-categories).
+6. **Activate a storefront design.** Use **Make live** in Studio. The design's storefront templates apply to their supported surfaces; category templates are assigned explicitly, not made live across every category. A package that contains only components is not a storefront design. It cannot replace the live design. Test all affected surfaces before and after activation. While a package is in use, uninstall is refused.
+
 
 A package with [component JavaScript](/develop/component-scripts) installs only in a HUB with component scripts enabled
 (otherwise `E_ALLOWLIST … component scripts are not enabled in this HUB`). Its scripts run on the storefront only after

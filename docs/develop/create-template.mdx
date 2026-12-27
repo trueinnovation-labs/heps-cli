@@ -17,7 +17,7 @@ A template is the blueprint of one page type: **surface + layout + composition +
 <CodeBlock language="yaml" title="examples/template.yaml (from the starter)">{exTpl}</CodeBlock>
 
 2. **Name it** and set the **surface** (the page type): `home`, `category`, `product-detail`, `checkout`
-   or `experience-landing`.
+   or `experience-landing`. A matching development-HUB catalog additionally supports `cart`, `search` and `order-confirmation`. See [Surfaces and templates](/architecture/surfaces-and-templates) for availability.
 3. **Point to a layout and a composition** — create them if they do not exist yet
    ([Create a layout](/develop/create-layout), [Create a composition](/develop/create-composition)).
 4. **List its stylesheets** by direct path.
@@ -39,7 +39,7 @@ A template is the blueprint of one page type: **surface + layout + composition +
 | `eligibility` | no | a declaration over the public context, e.g. `=context.product.comparePrice != null` |
 
 - **Several templates for one surface**: each gets its own name; the HUB decides which one a visitor sees. Today the
-  HUB does this for category pages, per audience ([Audience and category experiences](/develop/audiences-and-categories));
+  HUB does this for category pages as a published standard or per audience ([Audience and category experiences](/develop/audiences-and-categories));
   home, product page and checkout have one template per package.
 - Each page has four explicit definitions. More to write than one file — but every question has exactly one place and
   layouts and stylesheets are reusable.
@@ -69,8 +69,7 @@ other audiences keep the default. Every other page uses the `defaultShell` of th
 
 ## Product page and checkout in the HUB
 
-The HUB runs the shop functions; your template decides **where** they sit and how they look. Place the Commerce
-capabilities in your composition (not inside your own component's view). The HUB renders its protected blocks in
+The HUB runs the shop functions; your template decides **where** they sit and how they look. Place the Commerce capabilities in your composition. On the development HUB, supported protected blocks can also be placed through a component view; the canonical layout still owns their region and the HUB owns the block. Prefer direct placements for a new page until the matching catalog is released. The HUB renders its protected blocks in
 those regions:
 
 | Page | Capability | What the HUB renders there |
@@ -89,10 +88,10 @@ checkout:
   intro:
     - { id: title, component: checkout-title }
   steps:
-    - { id: contact, capability: checkout.contact }
-    - { id: order, capability: checkout.placeOrder }
+    - { id: contact, capability: checkout.contact, inputs: { session: "=context.checkout" } }
+    - { id: order, capability: checkout.placeOrder, inputs: { session: "=context.checkout" } }
   aside:
-    - { id: summary, capability: checkout.summary }
+    - { id: summary, capability: checkout.summary, inputs: { session: "=context.checkout" } }
     - { id: trust, component: note, inputs: { text: "Free returns within 30 days" } }
 ```
 
@@ -100,8 +99,7 @@ checkout:
   checkout without the order, never goes live.
 - A capability that renders inside another block but sits in a different region gets a note; it still renders inside
   the block.
-- A capability inside your own component's view is not taken over yet: the template is skipped with a note and the
-  rest of the package installs.
+- A required protected block must occur once, including placements nested in component views and slot fills. Do not duplicate it or place it in a loop. Bind the session for the current surface; the HUB reports an unsupported placement and does not activate a template that violates the protected-block contract.
 - One `home`, one `product-detail` and one `checkout` template per package (a further one is skipped with a note). **Make live** in Studio makes them the
   pages of the whole shop.
 - Your component scripts never run on the checkout (a secure page).
@@ -111,6 +109,104 @@ checkout:
 - **Around the block you decide.** Where the block sits, its region, its size and the design around it are yours —
   including, technically, hiding or covering the whole block or its region with your layout CSS. The HUB does not
   prevent that; a product page or checkout whose block is hidden simply does not work, so test your layout.
+
+## Cart, search and order confirmation in the HUB
+
+:::caution Requires the matching catalog and core
+These three surfaces work in the development HUB. The currently published preview catalog does not yet include all of them. The YAML below describes the implemented HUB contract, not an example verified with the older published checker. Before using it in a delivery, obtain the matching released core and catalog and check the whole project.
+:::
+
+A template uses the same package, layout and composition structure on every surface. The HUB owns the route and the session. Use the existing blocks; do not implement your own cart, search or order verification.
+
+| Surface | Required block | Other blocks and published placements |
+|---|---|---|
+| `cart` | `cart.items` | `cart.summary`; the items block exposes `cross-sell` for a filled cart |
+| `search` | `listing.items` | `listing.controls`, `listing.pagination`; the search listing exposes `intro`, `no-results-help`, `below-results` |
+| `order-confirmation` | `checkout.confirmation` | exposes `review-message` and `completion-cta`; requires checkout in the same package |
+
+### 1. Add the page templates
+
+In a storefront package that already contains a checkout template and a default shell, add these records to `templates.yaml`:
+
+```yaml
+cart:
+  surface: cart
+  layout: cart
+  composition: cart
+search:
+  surface: search
+  layout: search
+  composition: search
+confirmation:
+  surface: order-confirmation
+  layout: confirmation
+  composition: confirmation
+```
+
+### 2. Define their layouts
+
+Add the following named layouts to `layouts.yaml`. The cart has two regions in a parent region, the search and confirmation have one region each. Use template CSS and the public layout hooks for responsive arrangement.
+
+```yaml
+cart:
+  children:
+    - id: columns
+      children:
+        - id: main
+        - id: aside
+search:
+  children:
+    - id: results
+confirmation:
+  children:
+    - id: order
+```
+
+### 3. Place the protected blocks
+
+Add these compositions to `compositions.yaml`. The session input is a reference to the HUB's session on that surface.
+
+```yaml
+cart:
+  main:
+    - id: items
+      capability: cart.items
+      inputs: { session: "=context.cart" }
+  aside:
+    - id: summary
+      capability: cart.summary
+      inputs: { session: "=context.cart" }
+search:
+  results:
+    - id: controls
+      capability: listing.controls
+      inputs: { session: "=context.listing" }
+    - id: products
+      capability: listing.items
+      inputs: { session: "=context.listing", columns: { default: 3 } }
+    - id: pagination
+      capability: listing.pagination
+      inputs: { session: "=context.listing" }
+confirmation:
+  order:
+    - id: confirmation
+      capability: checkout.confirmation
+      inputs: { session: "=context.checkout" }
+      anatomy:
+        slots:
+          review-message:
+            component: exp.checkout.review-message
+            inputs:
+              item1: Keep your order number handy.
+```
+
+Use the published slot declarations when adding editorial components. Slot content is rendered by its owning block, not inserted as a second standalone block. The confirmation content remains part of the checkout Experience: it appears on the confirmation page, not between checkout steps. Its template follows the resolved checkout package and is not assigned separately to an audience.
+
+### 4. Check the result in a test HUB
+
+After obtaining a matching toolset, run `npm run check` and `npm run build`, install the bundle and activate it in a local developer HUB. A cart with a product shows the line items and summary; an empty cart stays functional. Search uses the same HUB-owned query, filters, sorting and pagination, including empty results. Complete a test checkout and verify that the confirmation uses its own layout, shell/styles and the verified order.
+
+Do not mistake file rendering for an end-to-end pass. Checkout, cart and confirmation Studio publication is still being completed; the confirmation's own components are not yet fully editable in Studio Sites. Test these editing flows once the compatible HUB supports them. Component JavaScript is never used for the protected checkout or confirmation behaviour.
 
 ## Landing pages in the HUB
 

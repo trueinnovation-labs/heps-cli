@@ -47,5 +47,5 @@ These details are not decided yet. The documentation says so where they matter a
 | the object notation for inputs (type, label, required, constraints) | [YAML schemas](/reference/yaml) |
 | how web fonts are delivered with a package | [Design tokens](/design/design-tokens) |
 | whether an Experience theme may style the header and footer of the storefront it is installed into | [Themes](/design/themes) |
-| `cart` and `search` pages (not part of this contract version) | [Surfaces and templates](/architecture/surfaces-and-templates) |
+| publication of the added `cart`, `search` and `order-confirmation` surfaces and their catalog entries | [Surfaces and templates](/architecture/surfaces-and-templates) — implemented in the development HUB; matching published tools still required |
 | parts, inputs and tokens of most core components | [Component Explorer](/components) (status per entry) |

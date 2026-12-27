@@ -57,7 +57,7 @@ stand-ins:
   included).
 - **Fonts:** the theme loads Open Sans from the package with `@font-face`; the preview does not yet serve files
   referenced from CSS with `url()`, so it shows the fallback font. `npm run build` packages the fonts correctly.
-- **Cart and search pages** are not part of the starter — their page contracts are not defined yet.
+- **Cart, search and order-confirmation pages** are not part of this published starter. The development HUB implements them; they require a matching released core/catalog. See [Surfaces and templates](/architecture/surfaces-and-templates).
 - **Images and licences:** the sample images are Magento sample data under the Open Software License 3.0; the fonts are
   Apache 2.0. `THIRD_PARTY_NOTICES.md` and `ASSET-LICENSES.json` in the project list every file. Replace the images
   with your own before you go live.
