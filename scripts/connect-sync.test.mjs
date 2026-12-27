@@ -96,7 +96,7 @@ test("connect: redeems once, stores the key for the user only, the project file 
   assert.doesNotMatch(projectFile, /heps_/);
   assert.deepEqual(JSON.parse(projectFile), { version: 1, name: "Shop", hub: { url, environment: "development" }, connectionId: "dc_1" });
   assert.equal(statSync(join(config, "credentials.json")).mode & 0o777, 0o600);
-  // #471 S5 — connect already pins this HUB's catalog: the first heps check knows its trusted components
+  // connect already pins this HUB's catalog: the first heps check knows its trusted components
   assert.match(r.out, /\.heps\/catalog\.json pinned from the HUB \(2 components\)/);
   assert.ok(JSON.parse(readFileSync(join(project, ".heps", "catalog.json"), "utf8")).components["exp.category.acme-banner"]);
   const again = await heps("connect", file);
@@ -176,7 +176,7 @@ test("connect hardening: no redirects, unexpected answers and unreadable credent
 });
 
 
-test("#471 S5 — sync pins the HUB's catalog as .heps/catalog.json (core + released trusted components); an older HUB leaves it", async () => {
+test("sync pins the HUB's catalog as .heps/catalog.json (core + released trusted components); an older HUB leaves it", async () => {
   hub.mode = "ok"; hub.catalog = true;
   // the project and the stored key point at the stand-in HUB again (an earlier case pointed them at a dead port)
   const conn = JSON.parse(readFileSync(join(project, ".heps", "connection.json"), "utf8"));

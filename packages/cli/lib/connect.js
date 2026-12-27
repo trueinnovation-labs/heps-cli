@@ -165,7 +165,7 @@ export async function connect(values, positionals) {
   writeCredentials(creds);
   mkdirSync(join(dir, ".heps"), { recursive: true });
   writeFileSync(join(dir, PROJECT_FILE), `${JSON.stringify({ version: 1, name: body.name, hub: hubInfo, connectionId: body.connectionId }, null, 2)}\n`);
-  // #471 S5 (PO decision D) — pin this HUB's catalog right away, so the first `heps check` already knows its components
+  // pin this HUB's catalog right away, so the first `heps check` already knows its components
   const catalog = await pinHubCatalog(dir, hubInfo, body.developerKey.key);
 
   const result = {
