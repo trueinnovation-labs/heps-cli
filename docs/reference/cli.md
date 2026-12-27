@@ -27,8 +27,8 @@ The documentation writes `heps <command>` for short; type `npx heps <command>` i
 | `heps check` | validation, offline and deterministic | local | `--json` | ✓ (Python 3.9+) |
 | `heps build` | the package artifacts, the bundle and `heps.lock` (runs `check` first) | local | `--out` (default `dist`), `--json` | ✓ (Python 3.9+) |
 | `heps inspect [<id>]` | components, parts, variants, tokens, settings from `.heps/catalog.json` | local; later `--refresh --target <env>` | `--json` | ✓ |
-| `heps connect <file>` | connect the project to a developer HUB with the connection file from your HUB administrator (once) | connected | `--json` | ✓ |
-| `heps sync` | upload `packages/` to the connected developer HUB; the HUB validates and installs the development packages | connected | `--json` | ✓ |
+| `heps connect <file>` | connect the project to a developer HUB with the connection file from your HUB administrator (once); pins that HUB's component catalog as `.heps/catalog.json` | connected | `--json` | ✓ |
+| `heps sync` | upload `packages/` to the connected developer HUB; the HUB validates and installs the development packages. Then it pins the HUB's component catalog as `.heps/catalog.json`: core components plus the trusted custom components of that HUB. `heps check` and `heps inspect` use it offline. | connected | `--json` | ✓ |
 | `heps auth login\|logout` | connect to an authorized HUB environment | connected (later) | `--target` | later |
 | `heps package install\|activate\|deactivate\|uninstall\|status` | lifecycle through the one HUB installer | connected (later) | `--target`, `--dry-run`, `--allow-live`, `--yes`, `--json` | later |
 

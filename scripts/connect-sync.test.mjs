@@ -14,7 +14,8 @@ const CLI = join(root, "packages/cli/bin/heps.js");
 const TOKEN = "heps_act_" + "a".repeat(43);
 const KEY = "heps_dc_" + "b".repeat(43);
 
-const hub = { mode: "ok", activations: 0, received: null };
+const hub = { mode: "ok", activations: 0, received: null, catalog: true };
+const HUB_CATALOG = { contract: "prism/1.2", components: { "exp.home.hero": {}, "exp.category.acme-banner": { group: "exp", origin: { kind: "trusted-extension" } } }, capabilities: {} };
 const json = (res, status, body) => { res.writeHead(status, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
 const server = createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
@@ -28,6 +29,11 @@ const server = createServer(async (req, res) => {
     if (hub.activations++ > 0) return json(res, 401, { ok: false, error: { code: "used", message: "This activation key was already used." } });
     return json(res, 200, { ok: true, connectionId: input.connectionId, name: "Shop", member: { name: "Dana" },
       hub: { url: "ignored", environment: "development" }, developerKey: { key: KEY, expiresAt: new Date(Date.now() + 86_400_000).toISOString() } });
+  }
+  if (req.url === "/api/hub/developer-connection/catalog") {
+    if (!hub.catalog) return json(res, 404, {});
+    if (req.method !== "GET" || req.headers.authorization !== `Bearer ${KEY}`) return json(res, 401, { ok: false, error: { code: "invalid", message: "x" } });
+    return json(res, 200, { hub: { url, environment: "development" }, catalog: HUB_CATALOG });
   }
   if (req.url === "/api/hub/developer-connection/sync") {
     if (req.headers.authorization !== `Bearer ${KEY}`) return json(res, 401, { ok: false, error: { code: "invalid", message: "x" } });
@@ -90,6 +96,9 @@ test("connect: redeems once, stores the key for the user only, the project file 
   assert.doesNotMatch(projectFile, /heps_/);
   assert.deepEqual(JSON.parse(projectFile), { version: 1, name: "Shop", hub: { url, environment: "development" }, connectionId: "dc_1" });
   assert.equal(statSync(join(config, "credentials.json")).mode & 0o777, 0o600);
+  // connect already pins this HUB's catalog: the first heps check knows its trusted components
+  assert.match(r.out, /\.heps\/catalog\.json pinned from the HUB \(2 components\)/);
+  assert.ok(JSON.parse(readFileSync(join(project, ".heps", "catalog.json"), "utf8")).components["exp.category.acme-banner"]);
   const again = await heps("connect", file);
   assert.equal(again.code, 3);
   assert.match(again.out, /already used/);
@@ -166,3 +175,27 @@ test("connect hardening: no redirects, unexpected answers and unreadable credent
   assert.ok(JSON.parse(readFileSync(join(cfg, "credentials.json"), "utf8")).connections.other, "other connections are kept");
 });
 
+
+test("sync pins the HUB's catalog as .heps/catalog.json (core + released trusted components); an older HUB leaves it", async () => {
+  hub.mode = "ok"; hub.catalog = true;
+  // the project and the stored key point at the stand-in HUB again (an earlier case pointed them at a dead port)
+  const conn = JSON.parse(readFileSync(join(project, ".heps", "connection.json"), "utf8"));
+  const creds = JSON.parse(readFileSync(join(config, "credentials.json"), "utf8"));
+  writeFileSync(join(project, ".heps", "connection.json"), JSON.stringify({ ...conn, hub: { ...conn.hub, url } }));
+  creds.connections.dc_1.hub = url;
+  writeFileSync(join(config, "credentials.json"), JSON.stringify(creds));
+  const pinned = join(project, ".heps", "catalog.json");
+  rmSync(pinned, { force: true });
+  const r = await heps("sync");
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /\.heps\/catalog\.json pinned from the HUB \(2 components\)/);
+  assert.deepEqual(JSON.parse(readFileSync(pinned, "utf8")), HUB_CATALOG);
+  // a HUB without the catalog call: the sync still succeeds, the pinned file stays as it is
+  hub.catalog = false;
+  writeFileSync(pinned, JSON.stringify({ contract: "prism/1.2", components: {} }));
+  const older = await heps("sync");
+  assert.equal(older.code, 0, older.out);
+  assert.match(older.out, /\.heps\/catalog\.json not refreshed \(HTTP 404\)/);
+  assert.deepEqual(JSON.parse(readFileSync(pinned, "utf8")), { contract: "prism/1.2", components: {} });
+  hub.catalog = true;
+});

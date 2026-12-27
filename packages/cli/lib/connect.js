@@ -13,6 +13,8 @@ import { EXIT, emitError, paint } from "./out.js";
 
 const ACTIVATE_PATH = "/api/hub/developer-connection/activate";
 const SYNC_PATH = "/api/hub/developer-connection/sync";
+// The HUB's component catalog (core + its released trusted components), pinned as .heps/catalog.json after a sync.
+const CATALOG_PATH = "/api/hub/developer-connection/catalog";
 /** The HUB enforces the same limit on what it receives; checked here first for a clear message. */
 export const PROJECT_LIMITS = { maxFiles: 500, maxTotalBytes: 10_000_000 };
 const PROJECT_FILE = join(".heps", "connection.json");
@@ -163,10 +165,12 @@ export async function connect(values, positionals) {
   writeCredentials(creds);
   mkdirSync(join(dir, ".heps"), { recursive: true });
   writeFileSync(join(dir, PROJECT_FILE), `${JSON.stringify({ version: 1, name: body.name, hub: hubInfo, connectionId: body.connectionId }, null, 2)}\n`);
+  // pin this HUB's catalog right away, so the first `heps check` already knows its components
+  const catalog = await pinHubCatalog(dir, hubInfo, body.developerKey.key);
 
   const result = {
     connectionId: body.connectionId, name: body.name, hub: hubInfo, member: body.member?.name ?? null,
-    expiresAt: body.developerKey.expiresAt, projectFile: PROJECT_FILE.split(sep).join("/"), credentials: credentialsFile(),
+    expiresAt: body.developerKey.expiresAt, projectFile: PROJECT_FILE.split(sep).join("/"), credentials: credentialsFile(), catalog,
   };
   if (json) console.log(JSON.stringify({ ok: true, ...result }, null, 2));
   else {
@@ -176,6 +180,9 @@ export async function connect(values, positionals) {
       `  Connection saved in ${result.projectFile} (no secret — safe to commit).`,
       `  Your developer key is stored for you only in ${result.credentials}.`,
       `  The connection file ${file} is used up; you can delete it.`,
+      catalog.pinned
+        ? `  .heps/catalog.json pinned from the HUB (${catalog.components} components) — heps check uses it offline.`
+        : `  .heps/catalog.json not refreshed (${catalog.reason}) — heps sync tries again.`,
       "",
       "Next:  heps sync",
     ].join("\n"));
@@ -250,8 +257,9 @@ export async function sync(values) {
   if (!res.ok || !Array.isArray(body?.packages)) return refusal(json, res, body, hub);
 
   const seconds = ((Date.now() - t0) / 1000).toFixed(1);
+  const catalog = await pinHubCatalog(dir, hub, cred.key);
   if (json) {
-    console.log(JSON.stringify({ ok: body.ok, hub, files: files.length, bytes: total, packages: body.packages, developerUrl: body.developerUrl }, null, 2));
+    console.log(JSON.stringify({ ok: body.ok, hub, files: files.length, bytes: total, packages: body.packages, developerUrl: body.developerUrl, catalog }, null, 2));
   } else {
     for (const p of body.packages) {
       if (p.outcome === "refused") {
@@ -262,7 +270,26 @@ export async function sync(values) {
       }
       for (const d of p.diagnostics ?? []) console.log(`  ${d.level === "problem" ? paint("33", "problem") : "note   "}  ${d.message}`);
     }
+    console.log(catalog.pinned
+      ? `catalog    .heps/catalog.json pinned from the HUB (${catalog.components} components) — heps check uses it offline`
+      : `note       .heps/catalog.json not refreshed (${catalog.reason}) — heps check uses the catalog you have`);
     console.log(`\n${files.length} files synced in ${seconds} s.  Open: ${body.developerUrl}`);
   }
   return body.ok ? EXIT.ok : EXIT.invalid;
+}
+
+/**
+ * After connect and after a successful sync: pin the HUB's component catalog (the shipped core catalog plus the trusted components this
+ * HUB releases) as the project's `.heps/catalog.json` — a derived snapshot, never edited by hand; `heps check` and
+ * `heps inspect` read it offline. A HUB without the call (older) or an unexpected answer leaves the file unchanged.
+ */
+async function pinHubCatalog(dir, hub, key) {
+  const { res, body } = await request(`${hub.url}${CATALOG_PATH}`, { method: "GET", headers: { authorization: `Bearer ${key}` } });
+  const catalog = body?.catalog;
+  if (!res || !res.ok || !catalog || typeof catalog !== "object" || typeof catalog.contract !== "string" || !catalog.components || typeof catalog.components !== "object") {
+    return { pinned: false, reason: !res ? "HUB not reachable" : res.ok ? "unexpected answer" : `HTTP ${res.status}` };
+  }
+  mkdirSync(join(dir, ".heps"), { recursive: true });
+  writeFileSync(join(dir, ".heps", "catalog.json"), JSON.stringify(catalog, null, 2) + "\n");
+  return { pinned: true, components: Object.keys(catalog.components).length };
 }
