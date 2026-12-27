@@ -25,9 +25,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 :::info Availability
 Component JavaScript needs a developer kit and a HUB with JavaScript support. `@trueinnovation/heps-core`
-0.10.0-preview.7 checks and builds component scripts; the local script preview `heps dev --scripts` comes with the next
-preview release of `@trueinnovation/heps-cli`. On the HUB an administrator must enable component scripts. Check your
-versions with `npx heps --version`.
+0.10.0-preview.7 checks and builds component scripts. The CLI development branch supports local script preview, but the currently published CLI does not yet expose `heps dev --scripts`. Before following the local run steps below, run `npx heps dev --help` and confirm that `--scripts` is listed. If it is not, use the declarative preview and wait for a matching released CLI; do not install an unpublished tool from an unknown source. On the HUB an administrator must enable component scripts.
 :::
 
 Prism renders a component from its declared view, inputs, settings and styles. JavaScript is an **optional browser
@@ -123,6 +121,8 @@ The page around it is the usual template, layout and shell (see [Create a templa
 <CodeBlock language="yaml" title="shells.yaml">{hlShells}</CodeBlock>
 
 ## 2. Run and check it locally
+
+Requires the CLI with `--scripts` in `npx heps dev --help` (see Availability above).
 
 ```bash
 npx heps check
@@ -327,7 +327,7 @@ rule with obfuscation.
 | Storefront home, category, product and landing pages | Only with scripts enabled in the HUB, a matching approval and the component placed |
 | Product cards and hosted slots (for example inside Hot Sellers), CMS and magazine pages | Never in this stage — the component renders without its script |
 | HUB Console, Studio editor, previews | Never |
-| Cart, checkout, payment, account, login, register | Never |
+| Cart, search, checkout, order confirmation, payment, account, login, register | Never |
 
 The Studio editor shows your component without JavaScript. Test the behaviour with `heps dev --scripts` and on the
 approved storefront.

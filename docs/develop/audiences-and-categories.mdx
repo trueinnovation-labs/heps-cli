@@ -38,9 +38,28 @@ Known fields: `product.comparePrice` (product page), `category.title` and `categ
 ## Category pages
 
 - One package format; there is no special "category package". A package provides `category` templates like any other.
-- There is no category id in the context: you choose categories by **assignment** in Experience Setup.
-- A package whose pages are **all** category pages is never switched on for the whole storefront at once; the merchant
-  assigns it in Experience Setup for the audiences that should see it.
+- There is no category id in the context. The merchant chooses the actual category, not the package. Two categories with the same title can both satisfy the same eligibility condition.
+- Installing a package or making its home page live does not assign category templates across the store.
+
+### Publish a category's default in the HUB
+
+Use an installed release and an authorized Studio user on the development HUB.
+
+1. Open **Studio → Sites** and expand the category tree.
+2. Select a category and choose **Change Composition**.
+3. Choose an eligible template from the installed package and apply the assignment.
+4. Open that category in the storefront as a visitor. The assigned template is its published standard; other categories keep their assignments.
+5. If an active Experience has an audience-specific assignment, verify that this audience sees that variant instead of the standard.
+
+For example, `eligibility: =context.category.title == "Gear"` makes the template eligible for a category titled Gear. The HUB checks the default when it is offered, saved and delivered. No eligibility declaration means there is no restriction from eligibility. Do not use eligibility as a routing rule or a way of selecting between templates in a package.
+
+### Assign a variant to an audience
+
+Use **Experience Setup** on the category's Experience and assign the template to an audience. Follow [installation and assignment](/develop/check-build-deliver#installing-the-delivery-file-in-the-candidate-hub). Audience assignments override the published standard; assignment does not alter the package's files.
+
+:::caution Development HUB limit
+Assigning the category's standard is available, but full Studio editing of the Prism category template is still under development. The public catalog and the offline tools are released separately from the HUB; use a compatible toolset. Do not infer publication or full editor support from a successful preview.
+:::
 
 :::info Preview
 The files on this page follow the decided contract (`prism/1.2`). The preview checks their file forms and references, not the `eligibility` conditions against the context type; the assignment in Experience Setup happens in the HUB and is not part of the offline prototype.

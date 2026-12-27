@@ -153,7 +153,7 @@ labelled stand-ins:
 - products, prices, filters and the navigation are **sample data** — the navigation lists the pages of your project;
 - fonts that a stylesheet loads with `url()` are not served by the preview yet (the fallback font is shown);
   `npm run build` packages them correctly;
-- cart and search pages have no page contract yet.
+- the published preview catalog predates the development HUB's cart, search and order-confirmation surfaces. Author these templates only with a matching core/catalog; see [Surfaces and templates](/architecture/surfaces-and-templates).
 
 ## Update the tools
 

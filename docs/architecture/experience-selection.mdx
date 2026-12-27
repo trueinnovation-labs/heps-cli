@@ -10,7 +10,7 @@ Your package **offers** templates. The HUB **decides** which one a visitor sees.
 ```mermaid
 flowchart LR
  accTitle: Diagram — Experience selection
- P[Your package<br/>offers templates] --> S[Experience Setup<br/>merchant assigns]
+ P[Your package<br/>offers templates] --> S[Studio / Experience Setup<br/>merchant assigns]
  S --> D[HUB experience decision<br/>picks per visitor]
  D --> V[Visitor sees the page]
 ```
@@ -19,17 +19,14 @@ flowchart LR
 |---|---|---|
 | provide the alternative page: template, layout, composition, styles | you | your package |
 | optionally declare on which pages it is valid (`eligibility`) | you | `templates.yaml` |
-| assign it to an audience, a campaign or a category | the merchant | Experience Setup |
+| assign a category's published default or an audience variant | the merchant | Studio Sites (default), Experience Setup (audience) |
 | pick it for each visitor at runtime | the HUB | its experience decision |
 
 - **Eligibility is a declaration, not a selection** — a condition over the page's public context, e.g.
   `=context.product.comparePrice != null`. An assignment that breaks it is reported, and the HUB uses its documented
   fallback.
 - **Audiences never appear in a package.** There is no audience field in the page context.
-- **Category pages:** one package format; a package whose pages are all category pages is assigned per audience in
-  Experience Setup and is never switched on for the whole storefront at once. Example: an agency delivers a
-  "Women — winter" category design. It must not replace the women's category page for every visitor at once; the
-  merchant assigns it to the winter campaign or to the audiences that should see it.
+- **Category pages:** one package format. In the development HUB an installed, eligible category template can be assigned as the published standard for one category in Studio Sites. Audience assignments in Experience Setup take precedence. Neither installation nor Make live assigns a package's category templates to all categories. Eligibility validates an assignment; it never chooses a template. See [Category pages](/develop/audiences-and-categories#category-pages) for the exact workflow and current limitations.
 - **Installing is not publishing:** installation never makes anything live; publishing in Studio or Experience Setup does.
 
 How to build these pages: [Audience and category experiences](/develop/audiences-and-categories).

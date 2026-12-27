@@ -99,6 +99,20 @@ npm run docs:build:pages   # optional: the build with the public address and the
 npm run docs:deploy        # builds with the public address and pushes the result to the gh-pages branch
 ```
 
+## Developer documentation quality
+
+The public site is the guide for people who do not have the HUB source. Keep its existing navigation: Get started (learning by doing), Architecture and Design (concepts), Develop (task-oriented instructions), Components and Reference (lookup). Use one authoritative example and link to it instead of copying it across pages.
+
+For each changed capability:
+
+- State the supported tool and HUB versions, prerequisites, the goal and limitations before the steps. Do not describe an unreleased contract as shipped.
+- Give numbered actions, file names and commands that accomplish the task, plus the outcome and the most useful diagnostic or correction.
+- Prefer short, copyable examples in `docs/_examples/` with the existing validation harness. A future-contract illustration must be labelled and does not count as a tested example until the matching tools are released.
+- Check keyboard and responsive behaviour for UI examples; never put credentials, private paths or private implementation details in the documentation.
+- Run `npm run verify`, check the public-path build and review changed pages on the deployed site. A passing static site build is not proof of HUB delivery; validate real workflows separately.
+
+Writing references: [Google developer documentation style guide — Procedures](https://developers.google.com/style/procedures), [GitHub Docs — Content design principles](https://docs.github.com/en/contributing/writing-for-github-docs/content-design-principles), and [Microsoft Style Guide — Code examples](https://learn.microsoft.com/en-us/style-guide/developer-content/code-examples).
+
 ## Earlier versions
 
 The earlier HEPS v2 tool is preserved in the tag `main-pre-prism`.

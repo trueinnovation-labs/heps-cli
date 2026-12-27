@@ -18,10 +18,9 @@ landing-summer:
 ```
 
 - `component:` places a component (core or own); `capability:` places a Commerce function (some capabilities are additionally protected).
-- `listing.items` is the functional product listing (filter, sort, pages) and needs a listing session — it belongs on category pages. A curated list of products (home, landing page, recommendations) is your own component that places the core product card per product, like `luma-product-rail`.
+- `listing.items` is the functional product listing (filter, sort, pages) and needs a listing session — it belongs on category pages and, with the matching core/catalog, search pages. A curated list of products (home, landing page, recommendations) is your own component that places the core product card per product, like `luma-product-rail`.
 - `inputs` carry content; `styleVariant` picks a look; `preset` a predefined configuration.
-- **Instance ids are stable.** Saved editor values are keyed by composition and instance — never rename an id just to
-  reorder.
+- **Instance ids are stable.** Use a unique id for each placement within a composition (start with a letter; then letters, digits, `_` or `-`). In the development HUB, a package slot is identified by its surface and instance id, not its region. Move an instance rather than rename it: the region can change without losing its Studio edits or Experience overrides. Reusing an id across templates of the same surface intentionally refers to the same logical slot; use distinct ids for unrelated content. Shell placements have their own shell-scoped identity. Published slots of protected blocks use their catalog-defined names. Do not derive ids from CSS selectors or layout position.
 
 Reordering is a list move:
 

@@ -82,7 +82,6 @@ flowchart TD
    installed  luma.design 2.0.0-dev
    installed  luma.layouts 2.0.0-dev
    installed  luma.storefront 2.0.0-dev  (pages: luma.storefront--home, luma.storefront--category--category, luma.storefront--category--jackets-v2)
-     problem  component luma.storefront:luma-topbar skipped — input "links": a list of object is not supported yet (only a list of Product)
      note     context.selectedProducts → no products (choose them in Studio)
      note     luma.storefront/compositions.yaml jackets-v2.filters.jackets-filters: listing.controls renders in region "listing" with the product list — …; region "filters" stays empty
 
@@ -113,10 +112,7 @@ flowchart TD
 
 ## Preview a category template
 
-Each `surface: category` template in `templates.yaml` becomes its own page in the HUB
-(`<package>--category--<template>`). It is a **preview only**: the HUB never shows it on a category page by itself, and
-Studio does not offer it. Assigning a design to a category page is done in Experience Setup, per audience — see
-[going live per audience](/develop/check-build-deliver#installing-the-delivery-file-in-the-candidate-hub) (step 5).
+Each `surface: category` template in `templates.yaml` has a template-specific preview in the development project. Previewing it does not assign that design to the real category. To publish an installed category template as the standard or an audience variant, follow [Audience and category experiences](/develop/audiences-and-categories).
 
 1. Sync. The sync line lists the page, for example `luma.storefront--category--jackets-v2`.
 2. In Studio → Developer, the template's row under **Pages** asks once for a category: **Choose category**, type a
@@ -183,13 +179,11 @@ its packages, or one of its components used on another page.
 
 The developer HUB is a preview; `npm run check` checks more than the HUB applies today:
 
-- **Home page and category preview.** Product page templates are reported as a `note` and not synced. A category
-  template is a preview only (see above).
+- **Templates and previews.** Available page types depend on the HUB and the connected catalog. The development HUB now renders Prism product, checkout and campaign landing templates as well as home and category; the new cart, search and confirmation surfaces need matching tools. A development preview remains distinct from an installed release's published assignment.
 - **Product list:** not shown yet are `insertion` and `more`, `comparePrice` (the list has one price per product), the
   card preset `feature`, your own product cards and the wishlist heart. The card has no container for its swatches:
-  they follow the card's own layout. `=context.category.title` is not supported yet (that input stays empty).
-- **Inputs that are lists of objects** are not supported yet: the component is skipped (`problem`). In the Starter
-  storefront this skips the top bar and the footer links.
+  they follow the card's own layout. The development HUB supplies the category title and plain-text description through its public context; use those fields only in compatible text inputs.
+- **Lists of objects** are supported by the development HUB's existing Studio item-list editor. Color and lists of strings inside list entries do not yet have the full editor support; check the component's placement status. The offline preview may differ.
 - **Links and products** of your sample context (`context.routes`, `context.selectedProducts`) are chosen in Studio.
 - **Moving components** in Studio works within their region.
 - **No automatic sync** and no version history for development packages: run the sync after each change you want to
@@ -200,7 +194,7 @@ The developer HUB is a preview; `npm run check` checks more than the HUB applies
 - **Component JavaScript** syncs only to a HUB with component scripts enabled, and runs on the storefront only after
   approval; the Studio editor never runs it ([Component JavaScript](/develop/component-scripts)).
 
-The planned release delivery is the [Marketplace upload](/develop/check-build-deliver#deliver) of the built bundle. It is not part of developer sync. Use only your own trusted development packages on an exclusive local HUB; do not expose this development environment through a proxy or use it for production or shared hosting.
+Release delivery is the [Marketplace upload](/develop/check-build-deliver#deliver) of the built bundle in a compatible development HUB. It is not part of developer sync. Use only your own trusted development packages on an exclusive local HUB; do not expose this development environment through a proxy or use it for production or shared hosting.
 
 :::caution Development candidate and release boundary
 The common component interpreter and installation-mode package validator are present in the newer development

@@ -13,7 +13,7 @@ sidebar_position: 1
 | develop | `npm run dev` · `npm run check` · `npm run build` | constantly | `dev`, `check` and `build` ✓ (Python 3.9 or later, [Install and create a project](/get-started/installation)) |
 | look up | `npx heps inspect` · `npx heps inspect com.plp.product-card --json` · [Component Explorer](/components) | daily | Component Explorer ✓ · `inspect` ✓ |
 | try in a HUB | once `heps connect <file>`, then `heps sync` in the project · Studio → Developer | whenever you want to see it in the HUB | ✓ manual sync, [Develop with a developer HUB](/develop/developer-hub) |
-| deliver | upload the ZIP in the HUB Marketplace · later `heps package install --dry-run --target dev` | per delivery | simulated |
+| deliver | upload the single built bundle in the development HUB Marketplace | per delivery | HUB workflow; remote CLI installation comes later |
 
 ## The loop
 
@@ -36,7 +36,7 @@ diagnostic names the file and the position, so the fix is local.
 
 | Offline — no HUB needed | Developer HUB — on your computer (preview) | Connected — an authorized HUB environment (later) |
 |---|---|---|
-| create, dev, check, build, inspect (with the pinned catalog) | manual sync of the project folder, run in the HUB folder ([Develop with a developer HUB](/develop/developer-hub)) | `inspect --refresh`, `dev --target` (draft preview, read-only), `auth`, package lifecycle |
+| create, dev, check, build, inspect (with the pinned catalog) | `heps connect` once, then `heps sync` in your project ([Develop with a developer HUB](/develop/developer-hub)) | `inspect --refresh`, `dev --target` (draft preview, read-only), `auth`, package lifecycle |
 
 The HUB stays authoritative: it alone decides authorization and what goes live; its binding contract check at install comes with the production validator.
 
@@ -47,7 +47,5 @@ stop when the contract is silent. [Automation and non-interactive usage](/refere
 
 :::info Preview
 `create`, `check`, `dev`, `build` and `inspect` work (`check`, `dev` and `build` need Python 3.9 or later, [Install and create a project](/get-started/installation));
-the connected commands (`auth`, `package …`, `dev --target`) answer `E_NOT_AVAILABLE`. A developer HUB on your computer
-syncs the project folder by hand ([Develop with a developer HUB](/develop/developer-hub)). Delivery is the Marketplace
-upload (not part of the preview).
+the connected commands (`auth`, `package …`, `dev --target`) answer `E_NOT_AVAILABLE`. The supported local developer workflow is `heps connect` and `heps sync` from your project. Release delivery is a separate Marketplace upload in a compatible development HUB, not a CLI install command. See [Check, build and deliver](/develop/check-build-deliver).
 :::
