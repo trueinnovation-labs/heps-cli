@@ -1,7 +1,7 @@
 {
   "contract": "prism/1.2",
   "hubRelease": "prototype",
-  "generatedFrom": "the HUB component catalog and the canonical Prism names of the component contract; snapshot 2026-12-03; conformity with the V1.2 contract and WP 3a (supported surfaces, capability inputs, ui.* capabilities, V1.2 surface names) 2026-12-14",
+  "generatedFrom": "the HUB component catalog and the canonical Prism names of the component contract; snapshot 2026-12-03; conformity with the V1.2 contract and WP 3a (supported surfaces, capability inputs, ui.* capabilities, V1.2 surface names) 2026-12-14; 2026-12-27: cart, search and order-confirmation surfaces, catalog ids for cart/checkout/search components, listing settings, header slots; the retired magazine surface removed",
   "components": {
     "exp.campaign.categories": {
       "group": "exp",
@@ -389,7 +389,6 @@
       "surfaces": [
         "category",
         "home",
-        "magazine",
         "cms-page"
       ],
       "inputs": {
@@ -688,7 +687,6 @@
       "surfaces": [
         "home",
         "category",
-        "magazine",
         "cms-page"
       ],
       "inputs": {
@@ -782,7 +780,6 @@
       "surfaces": [
         "home",
         "category",
-        "magazine",
         "cms-page"
       ],
       "inputs": {
@@ -969,7 +966,6 @@
         "category",
         "cart",
         "product-detail",
-        "magazine",
         "cms-page"
       ],
       "inputs": {

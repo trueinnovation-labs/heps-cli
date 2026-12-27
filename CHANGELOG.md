@@ -11,15 +11,23 @@
   `exp.cart.promotion-banner`, `exp.cart.campaign-countdown`, `exp.cart.trust-strip`, `exp.checkout.hero`,
   `exp.checkout.trust-banner`, `exp.checkout.review-message`, `exp.checkout.completion-cta`, `exp.search.intro`,
   `exp.search.no-results-help`, `exp.search.below-results`. Their former module-kind entries (`cart-promotion-banner`,
-  `checkout-hero`, …) are gone from the catalog — `heps check` reports such a reference as unknown.
+  `cart-campaign-countdown`, `cart-trust-strip`, `checkout-hero`, `checkout-trust-banner`, `checkout-review-message`,
+  `checkout-completion-cta`, `search-intro`, `search-no-results-help`, `search-below-results`) are gone from the
+  catalog — `heps check` now reports such a reference with the warning `W_UNKNOWN_REFERENCE`; use the new ids.
 - **Listing settings.** The product listing capabilities publish their functional settings (filter layout and
-  filters, sort, columns, the card's buy button, colour options, wishlist), each changeable in Studio only where your
-  `policies.yaml` releases it; visual choices stay CSS on the published parts.
+  filters, sort, the card's buy button, colour options, wishlist) and the `columns` input, each changeable in Studio
+  only where your `policies.yaml` releases it; visual choices stay CSS on the published parts.
 - **Header slots.** `shell.header` publishes one slot per navigation node with a promo, accepting
   `exp.navigation.promo`.
 - **Package title.** `package.yaml` may carry an optional `title` (1–80 characters); the HUB shows it as the package
   name, otherwise the id.
-- Docs: the example catalogs (`docs/_examples/*/.heps/catalog.json`) are the catalog of this core version.
+- The catalog no longer lists the retired `magazine` surface (editorial pages are CMS pages in the HUB).
+- **Known limits (unchanged from 0.10.0-preview.9):** `heps check` does not yet validate the value or length of
+  `package.yaml` `title`, setting values against the catalog's allowed values, unknown `policies.yaml` field names, or
+  missing/unknown inputs of HUB components — the HUB checks these at sync and install. HUB component inputs still use
+  the HUB field types (`text`, `textarea`, `select`, …), not the V1.2 type names.
+- Docs: the example catalogs (`docs/_examples/*/.heps/catalog.json`) are the catalog of this core version; the
+  "matching core/catalog" notes now name 0.10.0-preview.10.
 - `@trueinnovation/heps-starters` stays 0.11.0-preview.2.
 
 ## @trueinnovation/heps-cli 0.11.0-preview.7
