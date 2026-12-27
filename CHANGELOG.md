@@ -1,5 +1,27 @@
 # Changelog
 
+## @trueinnovation/heps-cli 0.11.0-preview.8 · @trueinnovation/heps-core 0.10.0-preview.10
+- **New page types: cart, search and order confirmation.** The contract `prism/1.2` adds the surfaces `cart`
+  (`CartContext`: `cart: CartSession`), `search` (`SearchContext`: `listing: ListingSession`) and `order-confirmation`
+  (`OrderConfirmationContext`: `checkout: CheckoutSession`). The catalog publishes their protected blocks
+  `cart.items` (with the slot `cross-sell`), `cart.summary` and `checkout.confirmation` (with the slots
+  `review-message` and `completion-cta`); `listing.items`, `listing.controls` and `listing.pagination` are available on
+  `search` too, with the search slots `intro`, `no-results-help` and `below-results`.
+- **Cart, checkout and search components get catalog ids.** They are now placeable by id:
+  `exp.cart.promotion-banner`, `exp.cart.campaign-countdown`, `exp.cart.trust-strip`, `exp.checkout.hero`,
+  `exp.checkout.trust-banner`, `exp.checkout.review-message`, `exp.checkout.completion-cta`, `exp.search.intro`,
+  `exp.search.no-results-help`, `exp.search.below-results`. Their former module-kind entries (`cart-promotion-banner`,
+  `checkout-hero`, …) are gone from the catalog — `heps check` reports such a reference as unknown.
+- **Listing settings.** The product listing capabilities publish their functional settings (filter layout and
+  filters, sort, columns, the card's buy button, colour options, wishlist), each changeable in Studio only where your
+  `policies.yaml` releases it; visual choices stay CSS on the published parts.
+- **Header slots.** `shell.header` publishes one slot per navigation node with a promo, accepting
+  `exp.navigation.promo`.
+- **Package title.** `package.yaml` may carry an optional `title` (1–80 characters); the HUB shows it as the package
+  name, otherwise the id.
+- Docs: the example catalogs (`docs/_examples/*/.heps/catalog.json`) are the catalog of this core version.
+- `@trueinnovation/heps-starters` stays 0.11.0-preview.2.
+
 ## @trueinnovation/heps-cli 0.11.0-preview.7
 - **Quick add inside your own components.** `capability: product.quickAdd` with `inputs: { product: =input.product }`
   places the HUB's trusted add-to-cart in your own component's view; the core product card shows the same quick add with

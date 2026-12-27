@@ -174,6 +174,113 @@
         "interface": "inputs known; parts not yet published"
       }
     },
+    "exp.cart.campaign-countdown": {
+      "group": "exp",
+      "catalogId": "exp.cart.campaign-countdown",
+      "moduleKind": "cart-campaign-countdown",
+      "label": "Campaign Countdown",
+      "description": "Shows how much time is left in the current campaign.",
+      "category": "Campaign",
+      "surfaces": [
+        "cart"
+      ],
+      "inputs": {
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "endDate": {
+          "type": "datetime",
+          "required": true
+        },
+        "expiredMessage": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.cart.promotion-banner": {
+      "group": "exp",
+      "catalogId": "exp.cart.promotion-banner",
+      "moduleKind": "cart-promotion-banner",
+      "label": "Promotion Banner",
+      "description": "Promotion message in the cart, for example a discount or a free-shipping hint.",
+      "category": "Campaign",
+      "surfaces": [
+        "cart"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.cart.trust-strip": {
+      "group": "exp",
+      "catalogId": "exp.cart.trust-strip",
+      "moduleKind": "cart-trust-strip",
+      "label": "Trust Strip",
+      "description": "Short trust signals such as free returns or secure payment.",
+      "category": "Commerce",
+      "surfaces": [
+        "cart",
+        "home",
+        "cms-page"
+      ],
+      "inputs": {
+        "item1": {
+          "type": "text",
+          "required": true
+        },
+        "item2": {
+          "type": "text",
+          "required": false
+        },
+        "item3": {
+          "type": "text",
+          "required": false
+        },
+        "item4": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
     "exp.category.campaign-strip": {
       "group": "exp",
       "catalogId": "exp.category.campaign-strip",
@@ -206,11 +313,17 @@
           "required": false
         }
       },
-      "parts": null,
+      "parts": [
+        "content",
+        "eyebrow",
+        "title",
+        "description",
+        "action"
+      ],
       "presets": null,
       "status": {
         "implementation": "registered in the HUB",
-        "interface": "inputs known; parts not yet published"
+        "interface": "parts published"
       }
     },
     "exp.category.cards": {
@@ -247,11 +360,23 @@
           "required": false
         }
       },
-      "parts": null,
+      "parts": [
+        "header",
+        "eyebrow",
+        "title",
+        "description",
+        "grid",
+        "item",
+        "media",
+        "item-eyebrow",
+        "item-title",
+        "item-description",
+        "action"
+      ],
       "presets": null,
       "status": {
         "implementation": "registered in the HUB",
-        "interface": "inputs known; parts not yet published"
+        "interface": "parts published"
       }
     },
     "exp.category.cms-rich-content": {
@@ -301,11 +426,18 @@
           "required": false
         }
       },
-      "parts": null,
+      "parts": [
+        "content",
+        "eyebrow",
+        "media",
+        "title",
+        "body",
+        "action"
+      ],
       "presets": null,
       "status": {
         "implementation": "registered in the HUB",
-        "interface": "inputs known; parts not yet published"
+        "interface": "parts published"
       }
     },
     "exp.category.promo-banner": {
@@ -379,6 +511,163 @@
         },
         "playback.playsInline": {
           "type": "boolean",
+          "required": false
+        }
+      },
+      "parts": [
+        "media",
+        "content",
+        "eyebrow",
+        "title",
+        "description",
+        "action"
+      ],
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "parts published"
+      }
+    },
+    "exp.checkout.completion-cta": {
+      "group": "exp",
+      "catalogId": "exp.checkout.completion-cta",
+      "moduleKind": "checkout-completion-cta",
+      "label": "Order Completion CTA",
+      "description": "Closing message with an optional button after the order is placed.",
+      "category": "Campaign",
+      "surfaces": [
+        "checkout",
+        "order-confirmation"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.checkout.hero": {
+      "group": "exp",
+      "catalogId": "exp.checkout.hero",
+      "moduleKind": "checkout-hero",
+      "label": "Checkout Hero",
+      "description": "Welcome or campaign message at the top of the checkout.",
+      "category": "Campaign",
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "eyebrow": {
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": false
+        },
+        "ctaLabel": {
+          "type": "text",
+          "required": false
+        },
+        "ctaHref": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.checkout.review-message": {
+      "group": "exp",
+      "catalogId": "exp.checkout.review-message",
+      "moduleKind": "checkout-review-message",
+      "label": "Order Review Message",
+      "description": "Short messages on the order confirmation page.",
+      "category": "Commerce",
+      "surfaces": [
+        "checkout",
+        "order-confirmation"
+      ],
+      "inputs": {
+        "item1": {
+          "type": "text",
+          "required": true
+        },
+        "item2": {
+          "type": "text",
+          "required": false
+        },
+        "item3": {
+          "type": "text",
+          "required": false
+        },
+        "item4": {
+          "type": "text",
+          "required": false
+        }
+      },
+      "parts": null,
+      "presets": null,
+      "status": {
+        "implementation": "registered in the HUB",
+        "interface": "inputs known; parts not yet published"
+      }
+    },
+    "exp.checkout.trust-banner": {
+      "group": "exp",
+      "catalogId": "exp.checkout.trust-banner",
+      "moduleKind": "checkout-trust-banner",
+      "label": "Trust Banner",
+      "description": "Trust signals above the checkout, such as secure payment or fast delivery.",
+      "category": "Commerce",
+      "surfaces": [
+        "checkout"
+      ],
+      "inputs": {
+        "item1": {
+          "type": "text",
+          "required": true
+        },
+        "item2": {
+          "type": "text",
+          "required": false
+        },
+        "item3": {
+          "type": "text",
+          "required": false
+        },
+        "item4": {
+          "type": "text",
           "required": false
         }
       },
@@ -729,12 +1018,22 @@
           "required": false
         }
       },
-      "parts": null,
+      "parts": [
+        "header",
+        "title",
+        "subtitle",
+        "grid",
+        "item",
+        "badge"
+      ],
       "presets": null,
       "status": {
         "implementation": "registered in the HUB",
-        "interface": "inputs known; parts not yet published"
-      }
+        "interface": "parts published"
+      },
+      "children": [
+        "com.plp.product-card"
+      ]
     },
     "exp.navigation.promo": {
       "group": "exp",
@@ -876,264 +1175,9 @@
         "interface": "inputs known; parts not yet published"
       }
     },
-    "cart-campaign-countdown": {
+    "exp.search.below-results": {
       "group": "exp",
-      "catalogId": null,
-      "moduleKind": "cart-campaign-countdown",
-      "label": "Campaign Countdown",
-      "description": "Shows how much time is left in the current campaign.",
-      "category": "Campaign",
-      "surfaces": [
-        "cart"
-      ],
-      "inputs": {
-        "title": {
-          "type": "text",
-          "required": true
-        },
-        "endDate": {
-          "type": "datetime",
-          "required": true
-        },
-        "expiredMessage": {
-          "type": "text",
-          "required": false
-        }
-      },
-      "parts": null,
-      "presets": null,
-      "status": {
-        "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
-      }
-    },
-    "cart-promotion-banner": {
-      "group": "exp",
-      "catalogId": null,
-      "moduleKind": "cart-promotion-banner",
-      "label": "Promotion Banner",
-      "description": "Promotion message in the cart, for example a discount or a free-shipping hint.",
-      "category": "Campaign",
-      "surfaces": [
-        "cart"
-      ],
-      "inputs": {
-        "eyebrow": {
-          "type": "text",
-          "required": false
-        },
-        "title": {
-          "type": "text",
-          "required": true
-        },
-        "description": {
-          "type": "textarea",
-          "required": false
-        },
-        "ctaLabel": {
-          "type": "text",
-          "required": false
-        },
-        "ctaHref": {
-          "type": "text",
-          "required": false
-        }
-      },
-      "parts": null,
-      "presets": null,
-      "status": {
-        "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
-      }
-    },
-    "cart-trust-strip": {
-      "group": "exp",
-      "catalogId": null,
-      "moduleKind": "cart-trust-strip",
-      "label": "Trust Strip",
-      "description": "Short trust signals such as free returns or secure payment.",
-      "category": "Commerce",
-      "surfaces": [
-        "cart",
-        "home",
-        "cms-page"
-      ],
-      "inputs": {
-        "item1": {
-          "type": "text",
-          "required": true
-        },
-        "item2": {
-          "type": "text",
-          "required": false
-        },
-        "item3": {
-          "type": "text",
-          "required": false
-        },
-        "item4": {
-          "type": "text",
-          "required": false
-        }
-      },
-      "parts": null,
-      "presets": null,
-      "status": {
-        "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
-      }
-    },
-    "checkout-completion-cta": {
-      "group": "exp",
-      "catalogId": null,
-      "moduleKind": "checkout-completion-cta",
-      "label": "Order Completion CTA",
-      "description": "Closing message with an optional button after the order is placed.",
-      "category": "Campaign",
-      "surfaces": [
-        "checkout"
-      ],
-      "inputs": {
-        "eyebrow": {
-          "type": "text",
-          "required": false
-        },
-        "title": {
-          "type": "text",
-          "required": true
-        },
-        "description": {
-          "type": "textarea",
-          "required": false
-        },
-        "ctaLabel": {
-          "type": "text",
-          "required": false
-        },
-        "ctaHref": {
-          "type": "text",
-          "required": false
-        }
-      },
-      "parts": null,
-      "presets": null,
-      "status": {
-        "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
-      }
-    },
-    "checkout-hero": {
-      "group": "exp",
-      "catalogId": null,
-      "moduleKind": "checkout-hero",
-      "label": "Checkout Hero",
-      "description": "Welcome or campaign message at the top of the checkout.",
-      "category": "Campaign",
-      "surfaces": [
-        "checkout"
-      ],
-      "inputs": {
-        "eyebrow": {
-          "type": "text",
-          "required": false
-        },
-        "title": {
-          "type": "text",
-          "required": true
-        },
-        "description": {
-          "type": "textarea",
-          "required": false
-        },
-        "ctaLabel": {
-          "type": "text",
-          "required": false
-        },
-        "ctaHref": {
-          "type": "text",
-          "required": false
-        }
-      },
-      "parts": null,
-      "presets": null,
-      "status": {
-        "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
-      }
-    },
-    "checkout-review-message": {
-      "group": "exp",
-      "catalogId": null,
-      "moduleKind": "checkout-review-message",
-      "label": "Order Review Message",
-      "description": "Short messages on the order confirmation page.",
-      "category": "Commerce",
-      "surfaces": [
-        "checkout"
-      ],
-      "inputs": {
-        "item1": {
-          "type": "text",
-          "required": true
-        },
-        "item2": {
-          "type": "text",
-          "required": false
-        },
-        "item3": {
-          "type": "text",
-          "required": false
-        },
-        "item4": {
-          "type": "text",
-          "required": false
-        }
-      },
-      "parts": null,
-      "presets": null,
-      "status": {
-        "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
-      }
-    },
-    "checkout-trust-banner": {
-      "group": "exp",
-      "catalogId": null,
-      "moduleKind": "checkout-trust-banner",
-      "label": "Trust Banner",
-      "description": "Trust signals above the checkout, such as secure payment or fast delivery.",
-      "category": "Commerce",
-      "surfaces": [
-        "checkout"
-      ],
-      "inputs": {
-        "item1": {
-          "type": "text",
-          "required": true
-        },
-        "item2": {
-          "type": "text",
-          "required": false
-        },
-        "item3": {
-          "type": "text",
-          "required": false
-        },
-        "item4": {
-          "type": "text",
-          "required": false
-        }
-      },
-      "parts": null,
-      "presets": null,
-      "status": {
-        "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
-      }
-    },
-    "search-below-results": {
-      "group": "exp",
-      "catalogId": null,
+      "catalogId": "exp.search.below-results",
       "moduleKind": "search-below-results",
       "label": "Below Results",
       "description": "Content shown below the search results.",
@@ -1155,12 +1199,12 @@
       "presets": null,
       "status": {
         "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
+        "interface": "inputs known; parts not yet published"
       }
     },
-    "search-intro": {
+    "exp.search.intro": {
       "group": "exp",
-      "catalogId": null,
+      "catalogId": "exp.search.intro",
       "moduleKind": "search-intro",
       "label": "Search Intro",
       "description": "Short text above the search results, such as a tip or a seasonal note.",
@@ -1182,12 +1226,12 @@
       "presets": null,
       "status": {
         "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
+        "interface": "inputs known; parts not yet published"
       }
     },
-    "search-no-results-help": {
+    "exp.search.no-results-help": {
       "group": "exp",
-      "catalogId": null,
+      "catalogId": "exp.search.no-results-help",
       "moduleKind": "search-no-results-help",
       "label": "No-Results Help",
       "description": "Help text shown when a search finds nothing.",
@@ -1209,7 +1253,7 @@
       "presets": null,
       "status": {
         "implementation": "registered in the HUB",
-        "interface": "not yet referenceable — catalog ID pending; inputs known"
+        "interface": "inputs known; parts not yet published"
       }
     },
     "shell.header": {
@@ -1232,6 +1276,22 @@
       "status": {
         "implementation": "HUB storefront shell",
         "interface": "parts published"
+      },
+      "slots": {
+        "women": {
+          "accepts": "exp.navigation.promo",
+          "rendered": "in the flyout of the Women navigation entry",
+          "surfaces": [
+            "shell"
+          ]
+        },
+        "jackets-women": {
+          "accepts": "exp.navigation.promo",
+          "rendered": "in the flyout of the Women Jackets navigation entry",
+          "surfaces": [
+            "shell"
+          ]
+        }
       }
     },
     "shell.footer": {
@@ -1285,7 +1345,8 @@
       },
       "settings": {
         "quickAdd": "boolean — shows the quick-add action (capability `product.quickAdd`); set by the preset `feature`",
-        "showColors": "boolean — shows colour swatches; the preset `compact` sets it to false"
+        "showColors": "boolean — shows colour swatches; the preset `compact` sets it to false",
+        "wishlist": "boolean — shows the wishlist action (default true)"
       }
     }
   },
@@ -1434,6 +1495,47 @@
         }
       }
     },
+    "checkout.confirmation": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "order-confirmation"
+      ],
+      "label": "Order confirmation",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "order-confirmation"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CheckoutSession",
+          "required": true
+        }
+      },
+      "slots": {
+        "review-message": {
+          "accepts": "one HUB or package component",
+          "surfaces": [
+            "order-confirmation"
+          ],
+          "rendered": "inside the order confirmation, after the order details"
+        },
+        "completion-cta": {
+          "accepts": "one HUB or package component",
+          "surfaces": [
+            "order-confirmation"
+          ],
+          "rendered": "after the continue-shopping action"
+        }
+      },
+      "description": "The order confirmation page's protected block: the verified order, its payment state and the way back to the shop. Its slots are zones of the checkout experience. The confirmation page uses the order-confirmation template of the design whose checkout template the page uses, so that template requires its package's checkout template."
+    },
     "listing.controls": {
       "owner": "Commerce",
       "protected": false,
@@ -1452,12 +1554,41 @@
         "interface": "parts and inputs published"
       },
       "surfaces": [
-        "category"
+        "category",
+        "search"
       ],
       "inputs": {
         "session": {
           "type": "ListingSession",
           "required": true
+        }
+      },
+      "settings": {
+        "layout": {
+          "type": "String",
+          "enum": [
+            "sidebar",
+            "top",
+            "chips",
+            "drawer"
+          ],
+          "default": "sidebar",
+          "label": "Filter layout"
+        },
+        "filters": {
+          "type": "String",
+          "default": "",
+          "label": "Filters",
+          "note": "which of the commerce filters show, in which order (comma-separated codes, a leading '-' hides one); empty = the commerce system's list"
+        },
+        "sort": {
+          "type": "String",
+          "enum": [
+            "shown",
+            "hidden"
+          ],
+          "default": "hidden",
+          "label": "Sort selection"
         }
       }
     },
@@ -1473,7 +1604,8 @@
         "more"
       ],
       "requiredOn": [
-        "category"
+        "category",
+        "search"
       ],
       "label": "Product list",
       "status": {
@@ -1481,7 +1613,8 @@
         "interface": "parts and inputs published"
       },
       "surfaces": [
-        "category"
+        "category",
+        "search"
       ],
       "inputs": {
         "session": {
@@ -1530,6 +1663,32 @@
           },
           "note": "fields from spec 04 §Insertions; the field types id String and afterProduct Integer are inferred — not named by V1.2"
         }
+      },
+      "slots": {
+        "intro": {
+          "accepts": "one HUB or package component",
+          "surfaces": [
+            "search"
+          ],
+          "rendered": "above the results"
+        },
+        "no-results-help": {
+          "accepts": "one HUB or package component",
+          "surfaces": [
+            "search"
+          ],
+          "rendered": "only when nothing matches, in place of the generic tips"
+        },
+        "below-results": {
+          "accepts": "one HUB or package component",
+          "surfaces": [
+            "search"
+          ],
+          "rendered": "below the results"
+        }
+      },
+      "surfaceNotes": {
+        "search": "rendered by the HUB search listing (sorting, filters and paging always shown); the parts are not rendered on search yet"
       }
     },
     "listing.pagination": {
@@ -1547,7 +1706,8 @@
         "interface": "parts and inputs published"
       },
       "surfaces": [
-        "category"
+        "category",
+        "search"
       ],
       "inputs": {
         "session": {
@@ -1685,6 +1845,63 @@
         "interface": "not yet published (parts, inputs and states follow with the next contract text)"
       },
       "surfaces": []
+    },
+    "cart.items": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [
+        "cart"
+      ],
+      "label": "Cart items",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "cart"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CartSession",
+          "required": true
+        }
+      },
+      "slots": {
+        "cross-sell": {
+          "accepts": "one HUB or package component",
+          "rendered": "after the line items, only for a filled cart",
+          "surfaces": [
+            "cart"
+          ]
+        }
+      },
+      "description": "The cart's line items (quantity, remove, clear) — the HUB's protected cart; the empty state when the cart is empty."
+    },
+    "cart.summary": {
+      "owner": "HUB/Commerce/provider",
+      "protected": true,
+      "parts": [
+        "root"
+      ],
+      "requiredOn": [],
+      "label": "Cart summary",
+      "status": {
+        "implementation": "HUB + Commerce (the binding to the trusted implementation is published with the catalog lookup)",
+        "interface": "parts and inputs published"
+      },
+      "surfaces": [
+        "cart"
+      ],
+      "inputs": {
+        "session": {
+          "type": "CartSession",
+          "required": true
+        }
+      },
+      "description": "The cart's price summary and the way to checkout (HUB-owned; not shown for an empty cart)."
     },
     "cart.entry": {
       "owner": "HUB",
