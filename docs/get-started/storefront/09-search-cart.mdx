@@ -23,7 +23,7 @@ import f5 from '!!raw-loader!../../_generated/storefront/step-09/packages/my.sto
 
 Search results and the cart are **HUB functions**: the HUB runs the query, the filters, the cart and its prices. Your templates decide **where** they sit and **how** the page around them looks — the same way as on the category page.
 
-The search page uses the same three listing blocks as the category page; the HUB always shows its filters, sorting and paging there. The cart places the protected `cart.items` (quantities, remove, empty state) and `cart.summary`. `cross-sell` is a **published slot** of `cart.items`: the block renders your tile after the line items, only for a filled cart. `exp.cart.promotion-banner` is a core component released for cart pages.
+The search page uses the same three listing blocks as the category page; the HUB always shows its filters, sorting and paging there. `listing.items` publishes three search slots — `intro`, `no-results-help` and `below-results` — for your texts. Fill at least one: the HUB installs a template only if it contains a component, and a page of capabilities alone is skipped with a note. The cart places the protected `cart.items` (quantities, remove, empty state) and `cart.summary`. `cross-sell` is a **published slot** of `cart.items`: the block renders your tile after the line items, only for a filled cart. `exp.cart.promotion-banner` is a core component released for cart pages.
 
 ## How
 
@@ -34,14 +34,14 @@ Every file is shown **complete**. In files that already exist, the **highlighted
 | # | Action | File | Why |
 |---|---|---|---|
 | 1 | **Change** | `packages/my.layouts/layouts.yaml` | the structures `cart` (note, items, summary) and `search` (one results region) |
-| 2 | **Change** | `packages/my.storefront/compositions.yaml` | what goes into them: the HUB's cart blocks with a cross-selling tile, the HUB's product list for the search |
+| 2 | **Change** | `packages/my.storefront/compositions.yaml` | what goes into them: the HUB's cart blocks with a cross-selling tile; the HUB's product list for the search with its slots `intro` and `no-results-help` |
 | 3 | **Change** | `packages/my.storefront/templates.yaml` | the templates `cart` and `search` |
 | 4 | **Create** | `packages/my.storefront/styles/cart.css` | items left, the summary right and sticky; stacked on phones |
 | 5 | **Create** | `packages/my.storefront/styles/search.css` | the results in a centred column |
 
 <CodeBlock language="yaml" metastring="{22-29}" title="1 · packages/my.layouts/layouts.yaml — complete file · highlighted = new in this step">{f1}</CodeBlock>
 
-<CodeBlock language="yaml" metastring="{79-116}" title="2 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
+<CodeBlock language="yaml" metastring="{79-127}" title="2 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
 
 <CodeBlock language="yaml" metastring="{17-26}" title="3 · packages/my.storefront/templates.yaml — complete file · highlighted = new in this step">{f3}</CodeBlock>
 
@@ -57,7 +57,7 @@ Every file is shown **complete**. In files that already exist, the **highlighted
 |---|---|
 | `layouts.yaml` — `cart`, `search` | the regions `cart-intro`, `cart-main`, `cart-aside` and `search-results` |
 | `compositions.yaml` — `cart` | a note on top, `cart.items` with the cross-selling tile, `cart.summary` |
-| `compositions.yaml` — `search` | `listing.controls`, `listing.items` (3 / 2 / 1 columns, compact cards), `listing.pagination` |
+| `compositions.yaml` — `search` | `listing.controls`, `listing.items` (3 / 2 / 1 columns, compact cards) with the slots `intro` and `no-results-help`, `listing.pagination` |
 | `templates.yaml` | the templates `cart` and `search` with their stylesheets |
 | `styles/cart.css`, `styles/search.css` | the geometry of the two pages |
 
@@ -87,6 +87,7 @@ Read more (optional): [Create a template](/develop/create-template#cart-search-a
 | `E_SURFACE_UNSUPPORTED` for `cart` or `search` | your project uses an older core — `npm update @trueinnovation/heps-cli @trueinnovation/heps-core`, then `npx heps --version` |
 | `E_INPUT_MISSING … session` | every cart block needs `session: =context.cart`, every listing block `session: =context.listing` |
 | `W_REGION_UNKNOWN` | the region names in `compositions.yaml` must match `layouts.yaml` (`cart-main`, `search-results`, …) |
+| `heps sync` or the install note says *a template made only of capabilities … skipped* | the HUB needs at least one component in a template — here the slot fills of `listing.items` on the search page |
 
 More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
 

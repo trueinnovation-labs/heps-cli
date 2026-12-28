@@ -87,8 +87,9 @@ only after approval (part 11).
 - `policies.yaml` releases: `promo` and `story` on the home page, the order of the home region, the filter and product list options of the category page.
 
 **Known limits:** `npm run check` does not check the field names in `policies.yaml`, the values of settings or the
-inputs of HUB components — the HUB does (part 7 and 8). The contract's `add`, `remove`, `min` and `max` are not
-evaluated by the HUB yet.
+inputs of HUB components. The HUB applies the product list's fields and `reorder` (part 9); it does **not** apply the
+field releases of your own and core components yet — Studio offers all their fields. The contract's `add`, `remove`,
+`min` and `max` are not evaluated either ([Policies](/develop/policies)).
 
 ## 5. Design all eight page types
 
@@ -108,7 +109,9 @@ visible error. The checkout has no header (the `secure` shell).
 `checkout.confirmation` (slots `review-message`, `completion-cta`), `shell.header` (slots `women`, `jackets-women`).
 
 **Expected:** every protected block is placed once with its `session`; no own markup replaces prices, Add to Cart, the
-cart or the checkout. The real behaviour is checked in part 8.
+cart or the checkout. The package has no magazine or brand page: editorial pages are CMS pages, and a CMS link enters
+the navigation through **Studio → Navigation** ([Editorial pages belong to the CMS](/architecture/surfaces-and-templates#editorial-pages-belong-to-the-cms)).
+The real behaviour is checked in part 8.
 
 **Known limit:** in the HUB the filters, the products and the paging render together in the region of `listing.items`
 ([Developer HUB](/develop/developer-hub#preview-a-category-template)); the tutorial's category CSS uses one column then.
@@ -156,9 +159,8 @@ package ids is refused while they are synced as development packages.
 | Page | Address | Expected |
 |---|---|---|
 | Home | `/` | your hero, banner and story; your header and footer |
-| Navigation | hover *Women* | the flyout shows your promotion *Summer layers* with its link |
-| Category | a category, for example `/c/women` | your heading with the category's title; filters, real products with prices, paging; one column on the phone (after part 9 assigns it) |
-| Search | search for a product | the results in your design; filters, sorting, paging; an empty search shows the HUB's *no results* state |
+| Navigation | hover *Women* | the flyout shows your promotion *Summer layers*; *Shop now* opens `/c/women` |
+| Search | search for a product | the results in your design with your text *Narrow your results with the filters.*; filters, sorting, paging; a search without results shows *Nothing found?* |
 | Product | open a product | gallery, details, variants, real price and **Add to Cart** in your purchase box; your reviews below |
 | Cart | `/cart` with a product | line items, quantities, totals, your cross-selling tile; empty cart: the empty state, no tile |
 | Checkout | proceed to checkout | no shop navigation (your `secure` frame); contact, delivery, payment and the order with your summary column |
@@ -174,14 +176,14 @@ one (part 11); the remote CLI installation (`heps package install`) does not exi
 | Check | Do | Expected |
 |---|---|---|
 | Edit and publish | **Studio → Sites**, home → **Edit**; change the promo banner title; publish | the storefront shows the new title after reload |
-| Only released fields | in the editor, select the hero | its fields are not editable (not released in `policies.yaml`) |
-| Reorder | move the story teaser above the promo banner; publish | the new order on the storefront. A region without `reorder` cannot be reordered |
+| Reorder | move the story teaser above the promo banner; publish | the new order on the storefront. Publishing a reordered region without `reorder` (for example the product page's `buybox`) is refused, nothing is written |
 | Draft | change a text, do **not** publish | the anonymous visitor still sees the published text |
-| Category standard | **Studio → Sites**, a category → **Change composition** → your category template → apply | that category shows your design; other categories are unchanged ([Audience and category experiences](/develop/audiences-and-categories#publish-a-categorys-default-in-the-hub)) |
+| Category standard | **Studio → Sites**, the category *Women* → **Change Composition** → your category template → apply | `/c/women` shows your heading with the category's title, filters, real products with prices and paging — one column on the phone; other categories are unchanged ([Audience and category experiences](/develop/audiences-and-categories#publish-a-categorys-default-in-the-hub)) |
 | Category template | **Studio → Design Library** → your design → **Edit** | the editor opens the category template on its first eligible category; edits published there appear where the template is delivered on that category |
 | Product list options | in the category editor, change the filter layout or the columns; publish | the storefront follows; the look (spacing, prices) stays your CSS |
+| Unreleased fields | in the editor, select the hero | known limit: its fields are editable, because the HUB does not apply component field releases yet — record what you see |
 | Cart, checkout, confirmation | **Studio → Sites** → cart, checkout, **Order confirmation** → **Edit**; change a text of your components; publish | the change appears on that page only; publishing the checkout keeps the confirmation's content and the other way round |
-| Package name | the design card and **Change composition** | the package is shown by its `title` if you set one, else by its id |
+| Package name | the design card and **Change Composition** | the package is shown by its `title` if you set one, else by its id |
 
 **Known limits:** the layout of a template is not edited in Studio. A category template's Studio edit is stored for its
 preview category. **Make live** of another design releases your category standards; making yours live again does not
@@ -217,7 +219,7 @@ a page of its own and is never made live for the whole shop.
 | Scripts on protected pages | open cart, checkout, confirmation | no component script runs there, nor in Studio |
 | Revoke scripts | **Revoke scripts**; reload | the countdown shows the end date again |
 | Uninstall while live | **Uninstall** on your package | blocked: *Blocked while live – make another design live in Studio first* |
-| Restore and uninstall | make the previous design live again; **Uninstall** | *Not installed · stored in your HUB*; the storefront shows the previous design |
+| Restore and uninstall | make the previous design live again; **Uninstall** | the package shows *Not installed · 0.1.0* and *Stored in your HUB · hidden from Studio*; the storefront shows the previous design |
 
 ## Record and restore
 

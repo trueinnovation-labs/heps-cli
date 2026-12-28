@@ -11,7 +11,7 @@ shell:
               title: Summer layers
               description: Light jackets for long days.
               ctaLabel: Shop now
-              ctaHref: /category
+              ctaHref: /c/women
   footer:
     - id: footer
       component: shell.footer

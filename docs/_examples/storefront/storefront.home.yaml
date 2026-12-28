@@ -7,7 +7,7 @@ home:
         title: Gear for every trail
         description: Light, tough and made to move.
         actions:
-          - { label: Shop jackets, href: /category, emphasis: primary }
+          - { label: Shop jackets, href: /c/women, emphasis: primary }
   content:
     - id: promo
       component: promo-banner
@@ -17,7 +17,7 @@ home:
         text: Jackets and layers for cold days.
         image: promo
         imageAlt: Hiker in the snow
-        link: /category
+        link: /c/women
         linkLabel: Shop the sale
     - id: story
       component: story-teaser

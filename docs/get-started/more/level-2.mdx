@@ -106,7 +106,7 @@ components:
 
 ### 6. Release what merchants may change
 
-Only released fields are editable in Studio. The starter's `policies.yaml` releases the story teaser on four pages; its
+Only released fields are editable in Studio (the contract; the HUB applies it today for the product list and region order — [Policies](/develop/policies#what-the-hub-applies-today)). The starter's `policies.yaml` releases the story teaser on four pages; its
 `home.content` block reads:
 
 ```yaml
@@ -145,7 +145,7 @@ Run `npm run dev` and open `http://localhost:4321/__heps/editor/` to try the loc
 | the variant rule written into `theme.css` | `E_CSS_VARIANT_LOCATION` | put it in `styles/variants/exp-home-hero.css` |
 | `styleVariant: dark` without declaring `dark` | `E_REF_UNRESOLVED` | declare it in `theme.yaml` first |
 | a part placed inside an unpublished wrapper in your own view | `E_PART_PRIVATE_WRAPPER` | make the wrapper a part |
-| a field listed in `policies.yaml` that the component does not have | reported at install | use the field names of the component's `component.yaml` |
+| a field listed in `policies.yaml` that the component does not have | not reported yet (the HUB does not apply component field releases yet) | use the field names of the component's `component.yaml` |
 | renaming instance ids while reordering | saved editor values are lost | keep ids, move the items |
 
 ## Complete example

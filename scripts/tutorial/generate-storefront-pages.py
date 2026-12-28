@@ -134,7 +134,7 @@ my-storefront/
   files=[("create", "packages/my.storefront/policies.yaml", "releases `promo` and `story` and the order of the home region `content`; the filter options and the product list options of the category page")],
   check_term=CHECK, check_cmd="npm run check",
   see="no change — see above.",
-  wrong=[("`E_YAML_SYNTAX`", "indentation — compare with the file above"), ("a field is not editable in Studio (later, in the HUB)", "the instance id (`promo`, `story`, `controls`, `listing`) or the field name differs from the composition, the component or the catalog"), ("`heps sync` reports *… is not a releasable setting*", "release only the names listed in [Policies](/develop/policies#product-discovery-functional-fields-and-visual-styling)")],
+  wrong=[("`E_YAML_SYNTAX`", "indentation — compare with the file above"), ("a field is not editable in Studio (later, in the HUB)", "the instance id (`promo`, `story`, `controls`, `listing`) or the field name differs from the composition, the component or the catalog"), ("`heps sync` reports *… is not a releasable setting*", "release only the names listed in [Policies](/develop/policies#product-discovery-functional-fields-and-visual-styling)"), ("in Studio, a field of `promo` is editable although it is not released", "expected today: the HUB applies field releases only for the product list and `reorder`")],
   more=[("Policies", "/develop/policies")]),
  dict(n=9, slug="09-search-cart", title="Search and cart", who="Developer and designer", time="15 min",
   goal="Two more shop pages: the search results with the same product list as the category page, and the cart with its line items, summary and a cross-selling tile.",
@@ -142,13 +142,13 @@ my-storefront/
   tools="A template per surface (`search`, `cart`). The HUB owns the search query and the cart; you place its blocks `listing.*`, `cart.items` and `cart.summary` and fill the published slot `cross-sell`.",
   cmds=[],
   files=[("edit", "packages/my.layouts/layouts.yaml", "the structures `cart` (note, items, summary) and `search` (one results region)"),
-         ("edit", "packages/my.storefront/compositions.yaml", "what goes into them: the HUB's cart blocks with a cross-selling tile, the HUB's product list for the search"),
+         ("edit", "packages/my.storefront/compositions.yaml", "what goes into them: the HUB's cart blocks with a cross-selling tile; the HUB's product list for the search with its slots `intro` and `no-results-help`"),
          ("edit", "packages/my.storefront/templates.yaml", "the templates `cart` and `search`"),
          ("create", "packages/my.storefront/styles/cart.css", "items left, the summary right and sticky; stacked on phones"),
          ("create", "packages/my.storefront/styles/search.css", "the results in a centred column")],
   check_term=CHECK, check_cmd="npm run check",
   see="**cart** and **search** in the page list. Both show the HUB blocks as labelled stand-ins (dotted outline) in your layout — the real cart and search results appear in the HUB.",
-  wrong=[("`E_SURFACE_UNSUPPORTED` for `cart` or `search`", "your project uses an older core — `npm update @trueinnovation/heps-cli @trueinnovation/heps-core`, then `npx heps --version`"), ("`E_INPUT_MISSING … session`", "every cart block needs `session: =context.cart`, every listing block `session: =context.listing`"), ("`W_REGION_UNKNOWN`", "the region names in `compositions.yaml` must match `layouts.yaml` (`cart-main`, `search-results`, …)")],
+  wrong=[("`E_SURFACE_UNSUPPORTED` for `cart` or `search`", "your project uses an older core — `npm update @trueinnovation/heps-cli @trueinnovation/heps-core`, then `npx heps --version`"), ("`E_INPUT_MISSING … session`", "every cart block needs `session: =context.cart`, every listing block `session: =context.listing`"), ("`W_REGION_UNKNOWN`", "the region names in `compositions.yaml` must match `layouts.yaml` (`cart-main`, `search-results`, …)"), ("`heps sync` or the install note says *a template made only of capabilities … skipped*", "the HUB needs at least one component in a template — here the slot fills of `listing.items` on the search page")],
   more=[("Create a template", "/develop/create-template#cart-search-and-order-confirmation-in-the-hub"), ("cart.items", "/components/capabilities/cart.items")]),
  dict(n=10, slug="10-checkout", title="Checkout and order confirmation", who="Developer and designer", time="20 min",
   goal="A checkout in a reduced frame without the shop navigation, and an order confirmation in your own design: a thank-you heading, the HUB's verified order and two editorial zones.",
@@ -326,15 +326,15 @@ The product list has **functional options** — filter layout, which filters, so
  changed=[("`policies.yaml` (new) — `home.content`", "`promo` and `story`: texts, image, link, look; `reorder: true`: the order of the home sections"),
           ("`category.filters`", "the filters (`controls`): layout, filters, sorting"),
           ("`category.listing`", "the product list (`listing`): columns, buy button, colour options, wishlist")],
- visual=None, nochange="**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **`npm run check` does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. The HUB checks it at `heps sync` and installation and names the instance and field. Every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`), or a name the catalog publishes for a HUB block. `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.",
+ visual=None, nochange="**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **`npm run check` does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. **What the HUB applies today:** the product list's fields and `reorder` — a name that is not releasable gets a note at `heps sync`. The field releases of `promo` and `story` are part of the contract but not applied by the HUB yet: Studio offers all their fields ([Policies](/develop/policies)). Every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`), or a name the catalog publishes for a HUB block. `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.",
  can=["release exactly the fields editors need", "release the product list's functional options from the catalog", "allow or lock the order of a region", "protect everything else"]),
 9: dict(
  why="""Search results and the cart are **HUB functions**: the HUB runs the query, the filters, the cart and its prices. Your templates decide **where** they sit and **how** the page around them looks — the same way as on the category page.
 
-The search page uses the same three listing blocks as the category page; the HUB always shows its filters, sorting and paging there. The cart places the protected `cart.items` (quantities, remove, empty state) and `cart.summary`. `cross-sell` is a **published slot** of `cart.items`: the block renders your tile after the line items, only for a filled cart. `exp.cart.promotion-banner` is a core component released for cart pages.""",
+The search page uses the same three listing blocks as the category page; the HUB always shows its filters, sorting and paging there. `listing.items` publishes three search slots — `intro`, `no-results-help` and `below-results` — for your texts. Fill at least one: the HUB installs a template only if it contains a component, and a page of capabilities alone is skipped with a note. The cart places the protected `cart.items` (quantities, remove, empty state) and `cart.summary`. `cross-sell` is a **published slot** of `cart.items`: the block renders your tile after the line items, only for a filled cart. `exp.cart.promotion-banner` is a core component released for cart pages.""",
  changed=[("`layouts.yaml` — `cart`, `search`", "the regions `cart-intro`, `cart-main`, `cart-aside` and `search-results`"),
           ("`compositions.yaml` — `cart`", "a note on top, `cart.items` with the cross-selling tile, `cart.summary`"),
-          ("`compositions.yaml` — `search`", "`listing.controls`, `listing.items` (3 / 2 / 1 columns, compact cards), `listing.pagination`"),
+          ("`compositions.yaml` — `search`", "`listing.controls`, `listing.items` (3 / 2 / 1 columns, compact cards) with the slots `intro` and `no-results-help`, `listing.pagination`"),
           ("`templates.yaml`", "the templates `cart` and `search` with their stylesheets"),
           ("`styles/cart.css`, `styles/search.css`", "the geometry of the two pages")],
  visual=None, nochange="", tech="""**In the HUB:** after **Make live** the cart at `/cart` and the search results use your templates. The cart shows the real line items and totals; an empty cart shows the HUB's empty state and no cross-selling tile. Search keeps the HUB's query, filters, sorting and paging, including *no results*.""",
@@ -354,7 +354,7 @@ The search page uses the same three listing blocks as the category page; the HUB
 11: dict(
  why="""Campaigns need their own pages. In the HUB a merchant gives a campaign a **landing address** (for example `/summer-sale`) and, in Experience Setup, assigns your landing template to an audience. Your package only provides the design: it never names the campaign, the address or the audience.
 
-`experience-landing` has the same context as the home page, so the hero and your promo banner work unchanged — with campaign texts.""",
+`experience-landing` has the same context as the home page, so the hero and your promo banner work unchanged — with campaign texts. (The hero's catalog entry lists the HUB page types home, category and CMS page; on a landing page the HUB accepts it with the home context.)""",
  changed=[("`layouts.yaml` — `landing`", "the regions `landing-hero` and `landing-content`"),
           ("`compositions.yaml` — `summer-landing`", "the HUB hero and your promo banner with campaign texts"),
           ("`templates.yaml`", "the template `summer-landing` (surface `experience-landing`)"),
