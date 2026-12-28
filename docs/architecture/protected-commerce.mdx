@@ -14,7 +14,7 @@ sidebar_position: 9
 | validation at install, rendering, sanitizing rich text | your files — checked with the same rules |
 
 **Capabilities** are Commerce functions you place by name. **Commerce-owned** means the data and logic come from Commerce; **protected** (marked in the catalog) additionally means the function itself — e.g. add to cart, checkout — can never be replaced or rebuilt, only placed and styled. Capabilities: `product.purchase`, `product.variants`,
-`product.gallery`, `product.details`, `listing.controls`, `listing.items`, `listing.pagination`, `checkout.*`, and (in the development HUB with the matching contract) `cart.items`, `cart.summary` and `checkout.confirmation` ([Commerce capabilities](/components)). The session used by each capability belongs to the HUB; see [public context](/reference/expressions-and-context). You place and style them; you never rebuild price, stock or cart. Your CSS must
+`product.gallery`, `product.details`, `listing.controls`, `listing.items`, `listing.pagination`, `checkout.*`, and — with `@trueinnovation/heps-core` 0.10.0-preview.10 or later — `cart.items`, `cart.summary` and `checkout.confirmation` ([Commerce capabilities](/components)). The session used by each capability belongs to the HUB; see [public context](/reference/expressions-and-context). You place and style them; you never rebuild price, stock or cart. Your CSS must
 never hide mandatory information (price, compare price, size, action, delivery) or block media controls.
 
 ## Products inside CMS articles

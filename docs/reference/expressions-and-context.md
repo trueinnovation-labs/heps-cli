@@ -49,7 +49,7 @@ diagnostic.
 | `search` | `SearchContext` | `routes`, `listing` (opaque `ListingSession`) |
 | `order-confirmation` | `OrderConfirmationContext` | `routes`, `checkout` (opaque `CheckoutSession`) |
 
-The last three surfaces describe the development HUB's contract additions; use them only with a matching released core/catalog. An opaque session is a handle for a Commerce capability, not a record your component can inspect or change. For example, `cart.items` takes `session: =context.cart`, `listing.items` on search takes `session: =context.listing`, and `checkout.confirmation` takes `session: =context.checkout`. Never extract private session fields or substitute an independently fetched cart or order.
+The last three surfaces need `@trueinnovation/heps-core` 0.10.0-preview.10 or later. An opaque session is a handle for a Commerce capability, not a record your component can inspect or change. For example, `cart.items` takes `session: =context.cart`, `listing.items` on search takes `session: =context.listing`, and `checkout.confirmation` takes `session: =context.checkout`. Never extract private session fields or substitute an independently fetched cart or order.
 
 Every context also has `routes` — `home`, `category`, `product`, `cart`, `account`, `signIn`, `search`, `filteredCategory` (URLs; the names after `product` are provisional in this version) — and `navigation`. **Preview:** the offline preview knows `routes.home`, `routes.category` and `routes.product` (they point to your preview pages); the other route names show `E_BINDING_TYPE` in the preview until they are published.
 

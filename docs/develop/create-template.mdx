@@ -17,7 +17,7 @@ A template is the blueprint of one page type: **surface + layout + composition +
 <CodeBlock language="yaml" title="examples/template.yaml (from the starter)">{exTpl}</CodeBlock>
 
 2. **Name it** and set the **surface** (the page type): `home`, `category`, `product-detail`, `checkout`
-   or `experience-landing`. A matching development-HUB catalog additionally supports `cart`, `search` and `order-confirmation`. See [Surfaces and templates](/architecture/surfaces-and-templates) for availability.
+   `experience-landing`, `cart`, `search` or `order-confirmation` (the last three with `@trueinnovation/heps-core` 0.10.0-preview.10 or later). See [Surfaces and templates](/architecture/surfaces-and-templates).
 3. **Point to a layout and a composition** — create them if they do not exist yet
    ([Create a layout](/develop/create-layout), [Create a composition](/develop/create-composition)).
 4. **List its stylesheets** by direct path.
@@ -112,8 +112,8 @@ checkout:
 
 ## Cart, search and order confirmation in the HUB
 
-:::caution Requires the matching catalog and core
-These three surfaces work in the development HUB. The currently published preview catalog does not yet include all of them. The YAML below describes the implemented HUB contract, not an example verified with the older published checker. Before using it in a delivery, obtain the matching released core and catalog and check the whole project.
+:::caution Requires heps-core 0.10.0-preview.10
+These three surfaces are in the catalog of `@trueinnovation/heps-core` 0.10.0-preview.10 and later; with an older core `heps check` reports them as unknown.
 :::
 
 A template uses the same package, layout and composition structure on every surface. The HUB owns the route and the session. Use the existing blocks; do not implement your own cart, search or order verification.

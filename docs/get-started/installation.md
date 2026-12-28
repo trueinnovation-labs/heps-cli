@@ -16,9 +16,9 @@ a project and records their exact versions in the project's `package-lock.json`.
 
 | Package | What it does | Version |
 |---|---|---|
-| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect`, `connect` and `sync` (developer HUB) | `0.11.0-preview.7` |
+| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect`, `connect` and `sync` (developer HUB) | `0.11.0-preview.8` |
 | [`@trueinnovation/heps-starters`](https://www.npmjs.com/package/@trueinnovation/heps-starters) | the starters a new project begins with, and the component templates | `0.11.0-preview.2` |
-| [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.9` |
+| [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.10` |
 
 All three are **previews** under the npm dist-tag `preview`; that is why every command names `@preview`.
 
@@ -153,7 +153,7 @@ labelled stand-ins:
 - products, prices, filters and the navigation are **sample data** — the navigation lists the pages of your project;
 - fonts that a stylesheet loads with `url()` are not served by the preview yet (the fallback font is shown);
   `npm run build` packages them correctly;
-- the published preview catalog predates the development HUB's cart, search and order-confirmation surfaces. Author these templates only with a matching core/catalog; see [Surfaces and templates](/architecture/surfaces-and-templates).
+- cart, search and order-confirmation templates need `@trueinnovation/heps-core` 0.10.0-preview.10 or later; see [Surfaces and templates](/architecture/surfaces-and-templates).
 
 ## Update the tools
 
