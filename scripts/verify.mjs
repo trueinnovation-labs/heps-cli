@@ -168,7 +168,7 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     for (const p of ["packages/cli", "packages/starters"]) {
       const files = JSON.parse(run("npm", ["pack", "--dry-run", "--json"], { cwd: join(root, p) }).stdout)[0].files.map((f) => f.path);
       if (!files.includes("README.md")) bad.push(`${p}: no README.md in the npm package`);
-      else if (!readFileSync(join(root, p, "README.md"), "utf8").includes("https://trueinnovation-labs.github.io/heps-cli/")) bad.push(`${p}/README.md: no link to the developer site`);
+      else if (!linksDeveloperSite(readFileSync(join(root, p, "README.md"), "utf8"))) bad.push(`${p}/README.md: no link to the developer site`);
     }
     const retired = /Select a starter template|Storefront skeleton in packages|\bEmpty Storefront\b/;
     for (const f of walkAll(join(root, "docs")).filter((f) => /\.(md|mdx)$/.test(f) && !f.includes("_generated"))) {
@@ -193,9 +193,13 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     const pj = join(iw, "my-storefront");
     const inst = cr.status === 0 ? run("npm", ["install", "--no-save", "--no-audit", "--no-fund", ...tgz], { cwd: pj, env }) : { status: -1 };
     const ck = inst.status === 0 ? run("npm", ["run", "check"], { cwd: pj, env }) : { status: -1 };
-    step("install path: CLI and starters packed from this repository, core from the npm registry, project created as in step 1, installed, `npm run check` passes",
-      cr.status === 0 && inst.status === 0 && ck.status === 0,
-      cr.status !== 0 ? "create failed — see .verify/verify.log" : inst.status !== 0 ? "npm install failed — see .verify/verify.log" : ck.status !== 0 ? "npm run check failed — see .verify/verify.log" : "create + install + check ok");
+    // the shipped dependencies as a developer installs them (no monorepo overrides, no workspace links): no known
+    // vulnerability of severity moderate or higher
+    const lk = ck.status === 0 ? run("npm", ["install", "--package-lock-only", "--no-audit", "--no-fund", ...tgz], { cwd: pj, env }) : { status: -1 };   // npm audit reads a lockfile
+    const au = lk.status === 0 ? run("npm", ["audit", "--audit-level=moderate"], { cwd: pj, env }) : { status: -1 };
+    step("install path: CLI and starters packed from this repository, core from the npm registry, project created as in step 1, installed, `npm run check` passes, `npm audit` finds nothing from moderate up",
+      cr.status === 0 && inst.status === 0 && ck.status === 0 && au.status === 0,
+      cr.status !== 0 ? "create failed — see .verify/verify.log" : inst.status !== 0 ? "npm install failed — see .verify/verify.log" : ck.status !== 0 ? "npm run check failed — see .verify/verify.log" : au.status !== 0 ? "npm audit found vulnerabilities in the installed project — see .verify/verify.log" : "create + install + check + audit ok");
   } catch (e) { step("install path", false, String(e.message)); }
   finally { for (const d of [ip, iw, cache]) rmSync(d, { recursive: true, force: true }); }
 }
@@ -270,6 +274,13 @@ rmSync(work, { recursive: true, force: true });
   step("dev preview: interface, one component with chosen values, editor view, local origins only", t.status === 0, m ? `${m[1]} passed, ${m[2]} failed` : "see .verify/verify.log");
 }
 
+// A link to the developer site: a parsed URL on its host and below its base path (not a substring anywhere in the text).
+function linksDeveloperSite(text) {
+  for (const m of text.matchAll(/https?:\/\/[^\s)<>"'\]]+/g)) {
+    try { const u = new URL(m[0]); if (u.protocol === "https:" && u.hostname === "trueinnovation-labs.github.io" && u.pathname.startsWith("/heps-cli/")) return true; } catch { /* not a URL */ }
+  }
+  return false;
+}
 // 4 · search queries against the built local search index
 const queries = [
   ["story-teaser", "/components/templates/story-teaser"],
