@@ -57,8 +57,26 @@ For example, `eligibility: =context.category.title == "Gear"` makes the template
 
 Use **Experience Setup** on the category's Experience and assign the template to an audience. Follow [installation and assignment](/develop/check-build-deliver#installing-the-delivery-file-in-the-candidate-hub). Audience assignments override the published standard; assignment does not alter the package's files.
 
-:::caution Development HUB limit
-Assigning the category's standard is available, but full Studio editing of the Prism category template is still under development. The public catalog and the offline tools are released separately from the HUB; use a compatible toolset. Do not infer publication or full editor support from a successful preview.
+### Edit a category template in Studio
+
+An installed category template can be edited in Studio before and after it is assigned:
+
+1. Open **Studio → Design Library**, find the design and choose **Edit**.
+2. The existing Studio editor opens the template on the **first category its `eligibility` accepts** — a template has
+   no category of its own, so this category is only the preview context. Nothing is assigned and nothing goes live.
+3. Change the released fields of its components ([Policies](/develop/policies)) and, where the region releases
+   `reorder`, their order. Publish.
+4. The change appears wherever this template is delivered on that category: as its published standard or for an
+   audience that has it.
+
+Your package and its delivery file never change. The layout of the template is not edited in Studio.
+
+:::caution Known limits
+- The edit is stored for that preview category. If the category order changes or an earlier category becomes eligible,
+  **Edit** opens on that one, and the earlier edits stay with the former category.
+- Experience Setup does not check `eligibility` yet: it offers a category template on every category page.
+- **Make live** of another design releases the published category standards of the replaced design and names them in
+  its confirmation. Making the first design live again does not assign them again — assign them in **Studio → Sites**.
 :::
 
 :::info Preview

@@ -206,7 +206,21 @@ Use the published slot declarations when adding editorial components. Slot conte
 
 After obtaining a matching toolset, run `npm run check` and `npm run build`, install the bundle and activate it in a local developer HUB. A cart with a product shows the line items and summary; an empty cart stays functional. Search uses the same HUB-owned query, filters, sorting and pagination, including empty results. Complete a test checkout and verify that the confirmation uses its own layout, shell/styles and the verified order.
 
-Do not mistake file rendering for an end-to-end pass. Checkout, cart and confirmation Studio publication is still being completed; the confirmation's own components are not yet fully editable in Studio Sites. Test these editing flows once the compatible HUB supports them. Component JavaScript is never used for the protected checkout or confirmation behaviour.
+Do not mistake file rendering for an end-to-end pass: test the pages in the HUB. Component JavaScript is never used
+for the protected checkout or confirmation behaviour.
+
+### 5. Edit cart, checkout and confirmation in Studio
+
+After **Make live**, **Studio → Sites** lists the cart, the checkout and — when the live design has a confirmation
+template — **Order confirmation** (`/checkout/success`). **Edit** opens the existing editor:
+
+- Cart and checkout: change the released fields of your components and, where `reorder` is released, their order;
+  publish. The storefront shows the published change.
+- Order confirmation: everything on that page belongs to the design's **checkout composition** — the slot fills of
+  `checkout.confirmation` and the confirmation template's own components. The editor draws them with the confirmation
+  template's layout. A publish on the checkout page never removes content of the confirmation page, and the other way round.
+- The protected blocks themselves (`cart.items`, `checkout.placeOrder`, `checkout.confirmation`, …) are placed and
+  styled only; Studio does not change them.
 
 ## Landing pages in the HUB
 
