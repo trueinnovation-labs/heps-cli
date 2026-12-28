@@ -44,13 +44,22 @@ Look up IDs, inputs, parts, variants and slots in the [Component Explorer](/comp
 published contract; whether a core component is already available on a HUB page is stated below.
 
 :::info Availability on the HUB
-The HUB renders these core components on Prism pages (placed in a composition): the hero (`exp.home.hero`, also
-inside your own views), Hot Sellers (`exp.hot.sellers`), Category Cards (`exp.category.cards`), CMS Rich Content
-(`exp.category.cms-rich-content`), Promo Banner (`exp.category.promo-banner`) and Campaign Strip
-(`exp.category.campaign-strip`) — the last five need `@trueinnovation/heps-core` 0.10.0-preview.9 or later and are not
-available inside your own views ("released for page placements"). This list describes the published preview catalog; the development HUB adds further approved checkout, cart, search and navigation promo components with the matching catalog. See [Create a template](/develop/create-template). Other components may report that they are not released on Prism pages; the offline preview shows core components as labelled stand-ins. The offline preview of action slots and instance-scoped ids (sections 3 and 5) and the `npm run check`
-diagnostic for a reference without a target need `@trueinnovation/heps-core` 0.10.0-preview.7 or later (`npx heps
---version`); the HUB also checks them at installation.
+With `@trueinnovation/heps-core` 0.10.0-preview.10 the HUB renders these core components on Prism pages, placed in a
+composition (`npx heps --version`):
+
+| Page | Core components |
+| --- | --- |
+| home, category, landing | the hero `exp.home.hero`, Hot Sellers `exp.hot.sellers`, Category Cards `exp.category.cards`, CMS Rich Content `exp.category.cms-rich-content`, Promo Banner `exp.category.promo-banner`, Campaign Strip `exp.category.campaign-strip`, `exp.home.membership-cta`, `exp.home.brand-community` |
+| product page | `exp.pdp.editorial` |
+| cart | `exp.cart.promotion-banner`, `exp.cart.campaign-countdown`, `exp.cart.trust-strip` |
+| search | `exp.search.intro`, `exp.search.no-results-help`, `exp.search.below-results` |
+| checkout and order confirmation | `exp.checkout.hero`, `exp.checkout.trust-banner`, `exp.checkout.review-message`, `exp.checkout.completion-cta` |
+| header (shell) | `exp.navigation.promo` in a header slot ([below](#navigation-promotion-in-the-protected-header)) |
+
+Only the hero is also available **inside your own views**; the others are released for page placements. Every other
+catalog entry (for example `exp.campaign.*`, `exp.featured.product`) is refused on a HUB page with "not released for
+Prism pages"; the offline preview shows core components as labelled stand-ins. The HUB checks required inputs and
+link URLs of core components at sync and installation; `heps check` does not yet check them.
 :::
 
 ## 1. Place a core component
@@ -168,8 +177,10 @@ placements stay independent, and your CSS does not reach other placements.
 
 ## Navigation promotion in the protected header
 
-:::info Development HUB and matching catalog
-The protected header supports named promotional slots from the shop's navigation configuration in the development HUB. Its catalog additions must be released in your toolset before you use this example in a delivery.
+:::info Since heps-core 0.10.0-preview.10
+The header slots `women` and `jackets-women` and the component `exp.navigation.promo` are in the published catalog
+(see [`shell.header`](/components/shell/shell.header)). The slot names come from the navigation of the HUB; a HUB with
+another navigation publishes other names in its catalog — `heps connect` and `heps sync` pin that catalog.
 :::
 
 Use the catalog to find the slot name for the target navigation entry. For example, if the header publishes a slot named `women`, fill that slot in the default shell's composition:
@@ -195,7 +206,54 @@ shell:
 
 This fills a published slot in the default shell, not a region alongside the header. Header promo fills on a template-specific, non-default shell are reported and not used. Only the catalog's accepted navigation promotion component may fill it. Slot names depend on the navigation definition of the target HUB; never invent them from display labels. Use an actual supported route or a valid merchant-provided URL for the action.
 
-After activating the design in the developer HUB, open that navigation flyout. The promotion belongs to the existing HUB navigation, and published Studio or campaign overrides keep their precedence. A shell that replaces the protected header with its own markup cannot display this HUB promo; the HUB reports the limitation. Do not create a second navigation renderer for it.
+After **Make live** of the design in Studio, hover the navigation entry (Women) and open its flyout: the promo shows your texts and link. The promotion belongs to the existing HUB navigation, and published Studio or campaign overrides keep their precedence. A shell that replaces the protected header with its own markup cannot display this HUB promo; the HUB reports the limitation. Do not create a second navigation renderer for it.
+
+## Use a customer component your HUB releases
+
+Besides the core components, a HUB can offer **customer components**: technical components the HUB team builds and
+releases for one HUB (for example a promo tile connected to a customer system). They are not part of your package and
+you never copy their code — you place them by their catalog ID, like a core component.
+
+| Kind | Who owns it | How you use it |
+| --- | --- | --- |
+| your own component | your package | `component: <id>`, or `<package>:<id>` from a package in `requires` ([Multiple packages](/develop/multiple-packages)) |
+| core component | the HUB (every HUB) | `component: exp.…`, `shell.…` — this page |
+| Commerce capability | the HUB and Commerce | `capability: …` ([Protected commerce](/architecture/protected-commerce)) |
+| customer component | one HUB, released by its team | `component: exp.<page>.<vendor>-<name>` — only on a HUB that releases it |
+
+**1. Get the catalog of your HUB.** Customer components are in the catalog that `heps connect` and `heps sync` pin
+as `.heps/catalog.json` ([Developer HUB](/develop/developer-hub)). The published preview catalog has none.
+
+```bash
+npx heps sync
+npx heps inspect                                   # lists every entry of the pinned catalog
+npx heps inspect exp.category.acme-banner --json   # one entry: inputs, surfaces and "origin": { "kind": "trusted-extension", … }
+```
+
+**2. Place it** in a region of a composition, with the inputs its catalog entry lists. The ID has the form
+`exp.<page>.<vendor>-<name>`, for example:
+
+```yaml
+# compositions.yaml — a category page
+category:
+  content:
+    - id: partner-promo
+      component: exp.category.acme-banner      # the catalog ID your HUB publishes
+      inputs:
+        title: Members save 10 %
+        ctaHref: /c/gear
+```
+
+**3. Check and sync.** `npm run check` checks the reference against the pinned catalog: an ID the HUB does not offer is a
+warning (`W_UNKNOWN_REFERENCE`). A stale pin can report a component the HUB would accept — run `heps sync` again. The HUB
+checks required inputs and link URLs at sync and installation and refuses:
+
+- an ID it does not know (`E_REF_UNRESOLVED`);
+- a component its team has not released for packages, or whose release was withdrawn (at the next sync);
+- a customer component inside your own view or as a slot fill — today it is placed on a page only.
+
+Several packages may place the same customer component. A category template that places one is a preview until a
+merchant assigns the template ([Audience and category experiences](/develop/audiences-and-categories)).
 
 ## Troubleshooting
 

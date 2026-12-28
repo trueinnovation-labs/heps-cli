@@ -133,11 +133,11 @@ What the HUB shows of your template:
   product list, with their published parts: `group`, `legend`, `option` (a chosen filter has `data-checked`) and
   `sort`; `root`, `count`, `grid` and `item`; the pagination `root`; and in each item the product card
   `com.plp.product-card` with `image`, `title`, `prices`, `price`, `swatch` and `action`.
-- `styleVariant: bar` places the filters above the products, `sidebar` beside them. `columns.default` sets 2, 3 or 4
+- Where the filters sit: the functional setting `layout` of `listing.controls` (`sidebar`, `top`, `chips`, `drawer`), which you can release to merchants ([Policies](/develop/policies#product-discovery-functional-fields-and-visual-styling)). Without a `layout` setting, `styleVariant: bar` places the filters above the products and any other variant beside them; `layout` wins when set. `columns.default` sets 2, 3 or 4
   products per row; `tablet` and `mobile` 1 to 4.
 - The HUB's defaults for these parts are the weakest layer: your theme, variant and template CSS always win.
 
-:::caution Preview limit
+:::caution HUB limit (preview and storefront)
 The HUB shows filters, products and paging **together, in the region of `listing.items`**. A separate region for
 `listing.controls` (for example `filters`) stays empty, and CSS for that region has no effect; the sync says so with a
 `note`. This is not yet the complete product-list contract. Style the product list through its parts.
@@ -182,7 +182,8 @@ The developer HUB is a preview; `npm run check` checks more than the HUB applies
 
 - **Templates and previews.** Available page types depend on the HUB and the connected catalog. The development HUB now renders Prism product, checkout and campaign landing templates as well as home and category; cart, search and order confirmation need `@trueinnovation/heps-core` 0.10.0-preview.10 (with `@trueinnovation/heps-cli` 0.11.0-preview.8). In Studio the order confirmation is edited as part of the checkout composition. A development preview remains distinct from an installed release's published assignment.
 - **Product list:** not shown yet are `insertion` and `more`, `comparePrice` (the list has one price per product), the
-  card preset `feature`, your own product cards and the wishlist heart. The card has no container for its swatches:
+  card preset `feature` and your own product cards. The wishlist action is the card setting `wishlist`; it has no
+  published part, so you cannot style it. The card has no container for its swatches:
   they follow the card's own layout. The development HUB supplies the category title and plain-text description through its public context; use those fields only in compatible text inputs.
 - **Lists of objects** are supported by the development HUB's existing Studio item-list editor. Color and lists of strings inside list entries do not yet have the full editor support; check the component's placement status. The offline preview may differ.
 - **Links and products** of your sample context (`context.routes`, `context.selectedProducts`) are chosen in Studio.

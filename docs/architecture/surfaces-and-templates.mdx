@@ -34,6 +34,19 @@ Every request has one HUB-owned template decision. For order confirmation, the H
 
 Field details: [Expressions and public context](/reference/expressions-and-context).
 
+## Editorial pages belong to the CMS
+
+A package provides **page designs**, not editorial content. Magazine stories, brand pages, guides and other editorial
+pages are **CMS pages**: they are written in the CMS and imported into the HUB, which serves them at their own address.
+There is no magazine or brand surface, and a package never brings its own content page for them.
+
+- To show CMS content in your home or category templates, place `exp.category.cms-rich-content`
+  ([Component Explorer](/components/experience/exp.category.cms-rich-content)). A package has no template for CMS pages; on them merchants place content in Studio.
+- A link to a CMS page in the shop navigation is added by the merchant in **Studio → Navigation**; your shell never
+  hard-codes it.
+- A link in your content (for example a teaser's `ctaHref`) may point to the address of a CMS page, such as
+  `/magazine/autumn-trends` — the page exists once it is imported in the CMS.
+
 ## How a page gets its URL
 
 A package never defines URLs. The HUB owns routing: category and product URLs come from the commerce system, and the

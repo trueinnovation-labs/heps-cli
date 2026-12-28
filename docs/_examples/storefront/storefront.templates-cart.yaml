@@ -1,0 +1,10 @@
+cart:
+  surface: cart
+  layout: my.layouts:cart
+  composition: cart
+  styles: [styles/cart.css]
+search:
+  surface: search
+  layout: my.layouts:search
+  composition: search
+  styles: [styles/search.css]

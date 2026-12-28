@@ -1,0 +1,2 @@
+# A reduced frame for the checkout: the same shell layout, its own composition without the shop navigation.
+secure: { layout: my.layouts:shell, composition: secure-shell }

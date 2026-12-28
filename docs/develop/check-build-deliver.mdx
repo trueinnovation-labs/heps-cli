@@ -69,16 +69,31 @@ behaviour on a real storefront.
 `npm run build` checks first, resolves `requires`, writes one ZIP per package and one bundle to `dist/`, and `heps.lock`.
 Marketplace installation is performed in the compatible development HUB; it is not part of the offline preview. The CLI delivery commands (`heps auth`, `heps package …`) and the connected preview (`heps dev --target`) come later.
 
-The examples of this documentation are checked today with the preview engine and their preview must show no error.
-The checker checks the V1.2 file forms, CSS roles, isolation and stylesheet references, and every capability you place —
-in a composition or in a component's view, placed on a page or not — against the pinned catalog: an unknown capability,
-a surface the capability does not support (one whose interface is not published yet supports none), a missing required
-input such as the `session`, and an input the capability does not publish ([Diagnostics](/reference/diagnostics)). Input
-types are not checked yet. A green `check` is not full conformance: further authoring errors appear in the preview (see above), and the production validator adds the
-remaining rules; it still knows some earlier names (`listing.controls` and the gallery parts `main`/`thumbs` are
-checked through a name mapping), and it does **not** check `eligibility` conditions against the context type — a field
-that does not exist is not reported. Use only the fields listed in [Expressions and context](/reference/expressions-and-context).
 :::
+
+### What checks what
+
+`npm run check` (the published engine with your pinned catalog) and the HUB (at `heps sync` and at installation) check
+different rules. A green `check` is not full conformance: the HUB is the authority.
+
+| Rule | `npm run check` | HUB at sync and install |
+|---|---|---|
+| file forms, YAML syntax, stylesheet paths, CSS roles and isolation | ✓ | ✓ |
+| a placed capability: known, allowed on the surface, its `session` and other required inputs, no unpublished input | ✓ | ✓ |
+| a component reference that is neither yours nor in the pinned catalog | warning `W_UNKNOWN_REFERENCE` | refused (`E_REF_UNRESOLVED`) |
+| unknown inputs of your own components (in your views) | ✓ | ✓ |
+| fragments, media types and budgets, component scripts | ✓ | ✓ |
+| missing or unknown inputs and link URLs of HUB components (core and customer components) | — | ✓ |
+| the product list's settings and their releases in `policies.yaml`; `reorder` | — | ✓ (a name that is not releasable gets a note) |
+| field releases of your own and core components in `policies.yaml` | — | — (contract; not applied by the HUB yet, [Policies](/develop/policies)) |
+| `package.yaml` `title` (1–80 characters) | — | ✓ |
+| a protected block once and required (`product.purchase`, `checkout.placeOrder`, `cart.items`, `checkout.confirmation`; `listing.items` on search) | — | ✓ — a template without it is not installed; on a category page a missing `listing.items` is a note |
+| a template made only of capabilities (no component at all, also not in a slot) | — | the template is skipped with a note; the package installs without it (the order confirmation is the exception) |
+| `eligibility` fields against the context type | — | — (use only [the listed fields](/reference/expressions-and-context)) |
+
+HUB component inputs still use the HUB field types (`text`, `textarea`, `select`, …), not the V1.2 type names. The
+examples of this documentation are checked with the published engine on every documentation build, and their preview
+must show no error.
 
 ## Development candidate
 

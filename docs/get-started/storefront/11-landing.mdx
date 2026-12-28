@@ -1,0 +1,85 @@
+---
+title: "Step 11 · Campaign landing page"
+sidebar_label: "11 · Campaign landing page"
+sidebar_position: 12
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-11/packages/my.layouts/layouts.yaml';
+import f2 from '!!raw-loader!../../_generated/storefront/step-11/packages/my.storefront/compositions.yaml';
+import f3 from '!!raw-loader!../../_generated/storefront/step-11/packages/my.storefront/templates.yaml';
+import f4 from '!!raw-loader!../../_generated/storefront/step-11/packages/my.storefront/styles/landing.css';
+
+# Step 11 of 14 · Campaign landing page
+
+| | |
+|---|---|
+| **Goal** | A landing page for a summer campaign: a hero on your accent colour and the promo banner with campaign texts. |
+| **Who** | Developer and designer · about 10 min |
+| **You start with** | Steps 1–10 done. |
+| **Tools** | A template with the surface `experience-landing`. The merchant gives a campaign a landing address and assigns your template to an audience; your package never names the campaign or the audience. |
+
+## Why this step
+
+Campaigns need their own pages. In the HUB a merchant gives a campaign a **landing address** (for example `/summer-sale`) and, in Experience Setup, assigns your landing template to an audience. Your package only provides the design: it never names the campaign, the address or the audience.
+
+`experience-landing` has the same context as the home page, so the hero and your promo banner work unchanged — with campaign texts. (The hero's catalog entry lists the HUB page types home, category and CMS page; on a landing page the HUB accepts it with the home context.)
+
+## How
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Change** | `packages/my.layouts/layouts.yaml` | the structure `landing`: hero and content |
+| 2 | **Change** | `packages/my.storefront/compositions.yaml` | `summer-landing`: the HUB hero and your promo banner with campaign texts |
+| 3 | **Change** | `packages/my.storefront/templates.yaml` | the template `summer-landing` on the surface `experience-landing` |
+| 4 | **Create** | `packages/my.storefront/styles/landing.css` | the hero on your accent colour, then a narrow content column |
+
+<CodeBlock language="yaml" metastring="{39-42}" title="1 · packages/my.layouts/layouts.yaml — complete file · highlighted = new in this step">{f1}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{185-205}" title="2 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{38-42}" title="3 · packages/my.storefront/templates.yaml — complete file · highlighted = new in this step">{f3}</CodeBlock>
+
+<CodeBlock language="css" title="4 · packages/my.storefront/styles/landing.css — new file">{f4}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `layouts.yaml` — `landing` | the regions `landing-hero` and `landing-content` |
+| `compositions.yaml` — `summer-landing` | the HUB hero and your promo banner with campaign texts |
+| `templates.yaml` | the template `summer-landing` (surface `experience-landing`) |
+| `styles/landing.css` | the hero on your accent colour |
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
+```
+
+**You should see** in the preview: **summer-landing** in the page list: *Light layers for long days* on orange, then the banner *Campaign price: 20 % off*.
+
+## What you can do now
+
+- provide a campaign landing design without naming the campaign
+- reuse your components with other texts on another page type
+
+Read more (optional): [Landing pages in the HUB](/develop/create-template#landing-pages-in-the-hub) · [Audience and category experiences](/develop/audiences-and-categories)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| the landing page is not in Studio → Sites (later, in the HUB) | a landing template is never a page of its own: it is assigned in Experience Setup for a campaign's landing page |
+| `E_SURFACE_UNSUPPORTED` | the surface is `experience-landing`, not `landing` |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 12 · A promotion in the navigation](/get-started/storefront/navigation-promo)

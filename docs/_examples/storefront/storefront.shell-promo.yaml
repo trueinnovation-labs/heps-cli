@@ -1,0 +1,17 @@
+shell:
+  header:
+    - id: header
+      component: shell.header
+      anatomy:
+        slots:
+          women:
+            component: exp.navigation.promo
+            inputs:
+              eyebrow: New in
+              title: Summer layers
+              description: Light jackets for long days.
+              ctaLabel: Shop now
+              ctaHref: /c/women
+  footer:
+    - id: footer
+      component: shell.footer

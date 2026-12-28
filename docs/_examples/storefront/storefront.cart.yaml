@@ -1,0 +1,49 @@
+cart:
+  cart-intro:
+    - id: cart-note
+      component: exp.cart.promotion-banner
+      inputs:
+        title: Free shipping from 50 €
+  cart-main:
+    - id: items
+      capability: cart.items
+      inputs: { session: =context.cart }
+      anatomy:
+        slots:
+          cross-sell:
+            component: exp.cart.promotion-banner
+            inputs:
+              eyebrow: Goes well with it
+              title: Complete your outfit
+              ctaLabel: Shop jackets
+              ctaHref: /c/women
+  cart-aside:
+    - id: summary
+      capability: cart.summary
+      inputs: { session: =context.cart }
+search:
+  search-results:
+    - id: controls
+      capability: listing.controls
+      styleVariant: sidebar
+      inputs: { session: =context.listing }
+    - id: listing
+      capability: listing.items
+      inputs:
+        session: "=context.listing"
+        card: { component: com.plp.product-card, preset: compact }
+        columns: { default: 3, tablet: 2, mobile: 1 }
+      anatomy:
+        slots:
+          intro:
+            component: exp.search.intro
+            inputs:
+              text: Narrow your results with the filters.
+          no-results-help:
+            component: exp.search.no-results-help
+            inputs:
+              title: Nothing found?
+              text: Try a broader word such as "jacket", or browse the categories.
+    - id: pagination
+      capability: listing.pagination
+      inputs: { session: =context.listing }

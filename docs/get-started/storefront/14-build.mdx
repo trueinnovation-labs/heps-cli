@@ -1,0 +1,76 @@
+---
+title: "Step 14 · Build and deliver"
+sidebar_label: "14 · Build and deliver"
+sidebar_position: 15
+---
+
+# Step 14 of 14 · Build and deliver
+
+| | |
+|---|---|
+| **Goal** | One delivery file that contains your storefront and the packages it needs — for the Marketplace of your HUB. |
+| **Who** | Developer · about 2 min |
+| **You start with** | Steps 1–13 done. |
+| **Tools** | `npm run build` checks first, resolves `requires`, writes one ZIP per package, the delivery file and `heps.lock`. |
+
+## Why this step
+
+The HUB installs **one file**. The build checks everything once more, resolves `requires` to exact versions and packs your storefront with the packages it needs. `heps.lock` records the versions and content hashes.
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+npm run build
+```
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `dist/packages/<package>-0.1.0.zip` (four) | one artifact per package, for inspection |
+| `dist/my.storefront-0.1.0.zip` | the delivery file: the storefront with everything it requires — the one file you upload |
+| `heps.lock` | exact versions and content hashes |
+
+Continue with [Verify your storefront in a developer HUB](/get-started/storefront/verify-in-hub): install the delivery file, make it live and test every page, Studio and Experience Setup in the browser.
+
+## Verify
+
+The output of `npm run build` ends with:
+
+```text
+  my.design                0.1.0    dist/packages/my.design-0.1.0.zip
+  my.layouts               0.1.0    dist/packages/my.layouts-0.1.0.zip
+  my.reviews               0.1.0    dist/packages/my.reviews-0.1.0.zip
+  my.storefront            0.1.0    dist/packages/my.storefront-0.1.0.zip
+  bundle                   dist/my.storefront-0.1.0.zip
+  lock                              heps.lock
+✓ heps build — 0 errors, 0 warnings (… ms)  [preview engine]
+  Deliver: upload the bundle in the HUB Marketplace.
+```
+
+**Terminal 2:** `unzip -l dist/my.storefront-0.1.0.zip` lists the four package ZIPs and `heps.lock` inside the bundle.
+
+**You should see** in the project folder: `dist/my.storefront-0.1.0.zip` — the delivery file you upload in the HUB Marketplace — and `heps.lock` with the exact versions and content hashes.
+
+## What you can do now
+
+- deliver a storefront as one checked file
+- see in `heps.lock` exactly which versions were delivered
+
+Read more (optional): [Check, build and deliver](/develop/check-build-deliver)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_REQUIRES_UNRESOLVED` / `E_REQUIRES_VERSION` | a package in `requires` is missing or has another version |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [What's next](/get-started/storefront/next-steps)

@@ -1,0 +1,3 @@
+/* Order confirmation: a centred, calm page with your brand colour as a top rule. */
+[data-prism-region="confirmation"] { display: grid; gap: var(--my-space, 1.5rem); width: min(48rem, 100% - 2 * var(--my-space, 1.5rem)); margin: var(--my-space, 1.5rem) auto; padding-top: var(--my-space, 1.5rem); border-top: 4px solid var(--my-color-accent, #c2410c); }
+[data-prism-region="confirmation-intro"] { text-align: center; }

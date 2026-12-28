@@ -1,0 +1,9 @@
+/* Checkout geometry: the steps left, the order summary right (sticky); the summary first on phones. */
+[data-prism-region="checkout"] { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); grid-template-areas: "intro intro" "steps aside"; gap: var(--my-space, 1.5rem); padding: var(--my-space, 1.5rem); }
+[data-prism-region="checkout-intro"] { grid-area: intro; }
+[data-prism-region="checkout-steps"] { grid-area: steps; display: grid; gap: var(--my-space, 1.5rem); }
+[data-prism-region="checkout-aside"] { grid-area: aside; align-self: start; position: sticky; top: 1rem; }
+@media (max-width: 700px) {
+  [data-prism-region="checkout"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "aside" "steps"; }
+  [data-prism-region="checkout-aside"] { position: static; }
+}

@@ -105,7 +105,7 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     if (ops.some((o) => o.op === "remove")) throw new Error("a tutorial step deletes a file — the workflow must only add");
     const r = check(SP);
     const br = engine.build(SP, join(SP, "dist")); log(`build ${SP}\n${JSON.stringify(br)}`);
-    step("examples: Build your storefront (9 steps, 4 packages) — every step checks clean and previews without errors, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
+    step("examples: Build your storefront (14 steps, 4 packages) — every step checks clean and previews without errors, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
       `${r.packages} packages, ${r.errors} errors, ${r.warnings} warnings; build ${br?.ok ? "ok" : "failed"}: ${(br?.packages ?? []).length} package artifacts, ${(br?.bundles ?? []).length} bundle, heps.lock`);
   } catch (e) { step("examples: own storefront", false, String(e.message)); }
 }
@@ -243,7 +243,7 @@ step("examples: Luma reference project (4 packages) passes the engine check and 
   rmSync(fp, { recursive: true, force: true }); rmSync(out, { recursive: true, force: true });
 }
 // Expression paths in the examples must stay inside the public context (the engine does not check them).
-const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout)$/;
+const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout|cart)$/;
 const badPaths = [];
 for (const f of walkAll(ex).filter((f) => /\.ya?ml$/.test(f))) for (const m of rd(f).matchAll(/=context\.([A-Za-z_.]+)/g)) if (!ALLOWED.test(m[1].replace(/\.$/, ""))) badPaths.push(`${relative(root, f)}: context.${m[1]}`);
 step("examples: expression paths stay inside the public context", badPaths.length === 0, badPaths.length ? badPaths.join("; ") : "all =context.… paths are fields of the contract context types");
@@ -281,6 +281,9 @@ const queries = [
   ["instance", "/design/css-styling-guide"],
   ["layout", "/develop/create-layout"],
   ["tokens", "/design/design-tokens"],
+  ["cart", ["/components/capabilities/cart.items", "/get-started/storefront/search-cart"]],
+  ["confirmation", ["/components/capabilities/checkout.confirmation", "/get-started/storefront/checkout"]],
+  ["reorder", "/develop/policies"],
 ];
 try {
   const req = createRequire(join(root, "website", "package.json"));

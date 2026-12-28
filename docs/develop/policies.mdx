@@ -7,7 +7,7 @@ import policies from '!!raw-loader!../_examples/level-2/policies.yaml';
 
 # Policies and release options
 
-Only **released** fields are editable in Studio. Absent = locked.
+Only **released** fields are editable in Studio. Absent = locked. The HUB applies this today for the product list and the order of regions — see [What the HUB applies today](#what-the-hub-applies-today).
 
 <CodeBlock language="yaml" title="policies.yaml — home.content (Level 2)">{policies}</CodeBlock>
 
@@ -16,27 +16,95 @@ The key is `<composition>.<region>`; below it, per instance id, the released fie
 | Scope | Where | Releases |
 |---|---|---|
 | package policies | `policies.yaml` | fields of placed instances, per region |
-| core component ceiling | the catalog (`presentationOptions` of the component; not shown in the preview catalog yet) | the maximum a core component allows — your policy can only stay below it |
+| catalog ceiling | the HUB catalog: the published settings of a capability or core component and their values ([Component Explorer](/components)) | the maximum the HUB allows — your policy can only release from it |
 | theme release list | `theme.yaml` `settings` | global design values (tokens) |
 
 **Nested settings** (e.g. `card.preset`, `card.settings.showColors`): a policy only **narrows**, never widens, and
 never releases protected properties or Commerce functions.
 
-:::info Preview
-The files on this page follow the decided contract (`prism/1.2`). The preview `check` covers their presence and YAML syntax; the policy rules (an unknown component or field, a release that widens) are checked by the production validator, not yet by the preview. The local editor prototype at `http://localhost:4321/__heps/editor/` is for inspecting the field UI, not for proving that the HUB enforces these policies or saves or publishes edits.
-:::
+## What the HUB applies today
 
-The shared renderer does not by itself establish policy enforcement in Studio, including validation on save.
-Treat the declared fields and region permissions as the contract; do not assume that the development preview enforces every restriction.
+The HUB applies two kinds of release from `policies.yaml`:
+
+- the **functional fields of the product list** ([below](#product-discovery-functional-fields-and-visual-styling)) —
+  a name that is not releasable gets a note at `heps sync` and is not released;
+- the **order of a region** (`reorder`, [below](#reorder-a-region)) — a publish that reorders a locked region is refused.
+
+Field releases for **your own components and core components** (for example `promo: [title, text]`) are part of the
+contract, but the HUB does not apply them yet: Studio offers a component's fields from its inputs and dialog, released
+or not. `npm run check` checks only that the file is present and valid YAML. The local editor at
+`http://localhost:4321/__heps/editor/` shows the fields your policies release, as the contract intends; it does not
+save or publish.
+
+Write the releases for your components anyway: they document what editors are meant to change and take effect once the HUB applies them.
 
 ## Product Discovery: functional fields and visual styling
 
-:::info Since heps-core 0.10.0-preview.10
-The listing settings and the region-reorder release below are in the contract and catalog of `@trueinnovation/heps-core` 0.10.0-preview.10 and later.
+A product list has **functional choices** — which filters, how they are laid out, whether sorting shows, how many
+columns, which card actions — and an **appearance**. The HUB catalog publishes the functional choices and their values;
+your placement sets the defaults; your `policies.yaml` releases the ones a merchant may change. The appearance (grid
+spacing, image ratio, price layout, button look) is your CSS on the published parts and is never a Studio field.
+
+| Instance | Released name | Values (catalog) |
+| --- | --- | --- |
+| `listing.controls` | `layout` | `sidebar`, `top`, `chips`, `drawer` |
+| | `filters` | the commerce filter codes to show, in order, comma-separated; a leading `-` hides one; empty = all |
+| | `sort` | `shown`, `hidden` |
+| `listing.items` | `columns` | `{ default, tablet, mobile }`, products per row |
+| | `card.settings.quickAdd` | `true`, `false` — the card's buy button |
+| | `card.settings.showColors` | `true`, `false` — colour options on the card |
+| | `card.settings.wishlist` | `true`, `false` — the wishlist action |
+
+The placement (compositions.yaml) sets the defaults:
+
+```yaml
+category:
+  content:
+    - id: controls
+      capability: listing.controls
+      inputs: { session: "=context.listing" }
+      settings: { layout: sidebar, sort: shown }
+    - id: products
+      capability: listing.items
+      inputs:
+        session: "=context.listing"
+        card: { component: com.plp.product-card, settings: { quickAdd: false, showColors: true, wishlist: true } }
+        columns: { default: 3, tablet: 2, mobile: 2 }
+    - id: pagination
+      capability: listing.pagination
+      inputs: { session: "=context.listing" }
+```
+
+The policy (policies.yaml) releases them per instance id:
+
+```yaml
+category.content:
+  reorder: true
+  fields:
+    controls: [layout, filters, sort]
+    products: [columns, card.settings.quickAdd, card.settings.showColors, card.settings.wishlist]
+```
+
+- On a `search` template the HUB applies `columns`, the card settings and the filter position (beside or above the products). It always shows its own search filters and sorting: `filters` curation, hiding `sort`, `chips` and `drawer` apply to category pages only.
+- Release only the names in the table. Any other name — `session`, another input, a visual property — is **not released**, and `heps sync` reports it with the instance. A placement value the catalog does not list is reported too.
+- In Studio the merchant changes only these fields on the placed list and publishes. A change to your placement's
+  default reaches every page where no editor changed that field.
+- Experience Setup can change the same released fields for an audience; the audience value wins over the Studio value,
+  which wins over your default.
+
+## Reorder a region
+
+`reorder: true` on `<composition>.<region>` lets Studio change the order of the instances in that region, including the
+product list. **Absent = locked:** a Studio publish that reorders a locked region is refused before anything is
+written.
+
+:::caution Known limits
+- The contract also describes `add`, `remove`, `allowed`, `min` and `max` for adding and removing instances (the
+  [Luma reference](/architecture/packages) uses them). The HUB does not evaluate them yet.
+- Removing `reorder: true` in a new version does not undo an order a merchant already published.
 :::
 
-The new model separates **functional choices** (such as the filter layout, available filters, sorting, columns and available card actions) from **appearance** (spacing, image ratio, price and action styling). The HUB catalog defines the permitted functional fields and values, the placement provides its defaults, and the package releases individual fields in `policies.yaml`. A merchant cannot release additional fields, change protected session inputs or replace commerce logic. CSS, published parts and style variants own appearance.
-
-The intended Studio workflow edits only released fields on the placed listing, then publishes them through the existing page editor. Region reorder requires the package's explicit region permission. An unreleased field or region remains locked. A change to a package default should still reach the page wherever no editor override exists.
-
-The exact allowed names, values, runnable YAML and negative examples must be published with the updated [Component Explorer](/components) and compatible tools. Until then use the existing preview examples, not guessed fields.
+```yaml
+home.content:
+  reorder: true
+```

@@ -1,0 +1,8 @@
+cart:
+  children:
+    - id: cart-intro
+    - id: cart-main
+    - id: cart-aside
+search:
+  children:
+    - id: search-results

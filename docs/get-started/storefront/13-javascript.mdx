@@ -1,0 +1,110 @@
+---
+title: "Step 13 · Add JavaScript to a component"
+sidebar_label: "13 · Add JavaScript to a component"
+sidebar_position: 14
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-13/packages/my.storefront/package.yaml';
+import f2 from '!!raw-loader!../../_generated/storefront/step-13/packages/my.storefront/components/campaign-countdown/component.yaml';
+import f3 from '!!raw-loader!../../_generated/storefront/step-13/packages/my.storefront/components/campaign-countdown/campaign-countdown.css';
+import f4 from '!!raw-loader!../../_generated/storefront/step-13/packages/my.storefront/scripts/campaign-countdown.js';
+import f5 from '!!raw-loader!../../_generated/storefront/step-13/packages/my.storefront/compositions.yaml';
+
+# Step 13 of 14 · Add JavaScript to a component
+
+| | |
+|---|---|
+| **Goal** | A campaign countdown on the landing page: it shows the end date, and its script turns it into the days left. |
+| **Who** | Developer · about 15 min |
+| **You start with** | Steps 1–12 done. |
+| **Tools** | A component **script**: an ES module next to the component, declared in `component.yaml` (`scripts:`). It enhances the component; the view must work without it. `heps dev --scripts` runs it locally; in the HUB it runs only after approval. |
+
+## Why this step
+
+Most components need no JavaScript: CSS, settings and native HTML cover layout, looks and simple interaction. A script is for behaviour the declarative tools do not offer — here a value computed in the visitor's browser.
+
+The view shows the end date as text, so the component is useful **without** the script: in Studio, before the HUB approves your script, and when a visitor blocks JavaScript. The script finds its element through a published part, changes only its own component and returns a cleanup function. On the HUB the script runs on home, category, product and landing pages — only after **Approve scripts** for this package version.
+
+## How
+
+### Run
+
+**Terminal 2:**
+
+```bash
+npx heps create component campaign-countdown --package my.storefront --no-dialog
+```
+
+Choose **Empty component — start from scratch**.
+
+**Terminal 1:**
+
+```bash
+npm run dev -- --scripts
+```
+
+Stop the running preview first (Ctrl+C). `--scripts` is your explicit opt-in to run component scripts locally.
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | Keep (shown below) | `packages/my.storefront/package.yaml` | as changed by the command — no change |
+| 2 | **Change** | `packages/my.storefront/components/campaign-countdown/component.yaml` | inputs, the view with a `<time>` element, and `scripts:` |
+| 3 | **Change** | `packages/my.storefront/components/campaign-countdown/campaign-countdown.css` | its look |
+| 4 | **Create** | `packages/my.storefront/scripts/campaign-countdown.js` | the script: computes the days left and restores the text when the component is removed |
+| 5 | **Change** | `packages/my.storefront/compositions.yaml` | the countdown on the landing page, below the promo banner |
+
+<CodeBlock language="yaml" title="1 · packages/my.storefront/package.yaml — as it is now">{f1}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{1-2,5-9,12-22}" title="2 · packages/my.storefront/components/campaign-countdown/component.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
+
+<CodeBlock language="css" metastring="{1-4}" title="3 · packages/my.storefront/components/campaign-countdown/campaign-countdown.css — complete file · highlighted = new in this step">{f3}</CodeBlock>
+
+<CodeBlock language="js" title="4 · packages/my.storefront/scripts/campaign-countdown.js — new file">{f4}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{216-221}" title="5 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f5}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `create component campaign-countdown` | the component folder, listed in `package.yaml` |
+| `component.yaml` | inputs `title`, `endsAt`, `endLabel`; a `<time>` element; `scripts: [scripts/campaign-countdown.js]` |
+| `campaign-countdown.css` | a dashed frame in your accent colour |
+| `scripts/campaign-countdown.js` (new) | `export default function init(root, { signal })`: the days left, and the cleanup |
+| `compositions.yaml` — `summer-landing` | the countdown below the promo banner |
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
+```
+
+**You should see** in the preview: **summer-landing**: below the banner *The campaign ends soon* and — with `--scripts` — *… days left*; without `--scripts` the end date *Ends on 31 August*.
+
+## What you can do now
+
+- add an optional browser behaviour to your component
+- keep the component useful without its script
+- run scripts locally with `--scripts`
+
+Read more (optional): [Component JavaScript](/develop/component-scripts)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_ALLOWLIST … the entry needs export default function init(root, { signal })` | the script must export a default function |
+| `E_REF_UNRESOLVED … script … not found` | the path in `scripts:` is relative to the package: `scripts/campaign-countdown.js` |
+| the text does not change | start the preview with `npm run dev -- --scripts`; check the browser console |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 14 · Build and deliver](/get-started/storefront/build)

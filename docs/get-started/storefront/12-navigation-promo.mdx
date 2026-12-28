@@ -1,0 +1,72 @@
+---
+title: "Step 12 · A promotion in the navigation"
+sidebar_label: "12 · A promotion in the navigation"
+sidebar_position: 13
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-12/packages/my.storefront/compositions.yaml';
+
+# Step 12 of 14 · A promotion in the navigation
+
+| | |
+|---|---|
+| **Goal** | A promotion tile in the flyout of the *Women* navigation entry. |
+| **Who** | Designer · about 5 min |
+| **You start with** | Steps 1–11 done. |
+| **Tools** | The protected header `shell.header` publishes **slots** — one per navigation entry with a promo. You fill a slot with the core component `exp.navigation.promo`: composition by reference, not a copy of the header. |
+
+## Why this step
+
+The header with the navigation is a **protected HUB block**: menus, search, account and cart stay correct on every page. To promote something in a menu you do not rebuild the header — you fill one of its **published slots**. The HUB renders the tile inside the flyout of that navigation entry.
+
+Slot names come from the navigation of the HUB (`women`, `jackets-women` in the published catalog). A campaign or a Studio change for that slot takes precedence over your default.
+
+## How
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Change** | `packages/my.storefront/compositions.yaml` | the `shell` header fills its slot `women` with your promotion |
+
+<CodeBlock language="yaml" metastring="{6-15}" title="1 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f1}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `compositions.yaml` — `shell` | the header instance gets `anatomy.slots.women` with `exp.navigation.promo` and its texts |
+
+**No visible change in the preview:** the header is a labelled stand-in. In the HUB, hover *Women* after **Make live**.
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
+```
+
+**You should see** in the preview: no visible change — the header is a stand-in in the preview. In the HUB the tile appears when you hover *Women* (see [Verify in a developer HUB](/get-started/storefront/verify-in-hub)).
+
+## What you can do now
+
+- extend a protected core component through its published slots
+- find slot names in the catalog (`npx heps inspect shell.header`)
+
+Read more (optional): [Navigation promotion](/develop/extend-core-components#navigation-promotion-in-the-protected-header) · [shell.header](/components/shell/shell.header)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `W_UNKNOWN_REFERENCE` for `exp.navigation.promo` | your catalog is older than heps-core 0.10.0-preview.10 — update the tools, or run `npx heps sync` against your HUB |
+| the slot name does not exist in your HUB | slot names come from the HUB's navigation; look them up with `npx heps inspect shell.header` |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 13 · Add JavaScript to a component](/get-started/storefront/javascript)

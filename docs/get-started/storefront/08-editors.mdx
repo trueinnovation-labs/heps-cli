@@ -6,18 +6,20 @@ sidebar_position: 9
 
 import f1 from '!!raw-loader!../../_generated/storefront/step-08/packages/my.storefront/policies.yaml';
 
-# Step 8 of 9 · Release fields to editors
+# Step 8 of 14 · Release fields to editors
 
 | | |
 |---|---|
-| **Goal** | Editors may change the texts and the look of the promo banner and the story teaser in Studio — nothing else. |
-| **Who** | Developer, with the merchant · about 5 min |
+| **Goal** | Editors may change the texts and looks of the promo banner and the story teaser, reorder the home sections, and choose the functional options of the product list — nothing else. |
+| **Who** | Developer, with the merchant · about 10 min |
 | **You start with** | Steps 1–7 done. |
-| **Tools** | `policies.yaml` releases fields per page region and instance. What is not released stays locked. |
+| **Tools** | `policies.yaml` releases fields per page region and instance, and the order of a region (`reorder`). What is not released stays locked. The product list's functional options are named by the HUB catalog. |
 
 ## Why this step
 
 After delivery, **editors** change texts and images in Studio — without a developer. You decide **what** they may change: per page region and component instance. Everything not released stays locked, so layout and brand stay intact.
+
+The product list has **functional options** — filter layout, which filters, sorting, columns, the card's buy button, colour options and wishlist. The HUB catalog names them and their values ([Component Explorer](/components/capabilities/listing.controls)); you release the ones the merchant may change. Its look stays your CSS. `reorder: true` lets Studio change the order of the home sections; without it the order is locked.
 
 ## How
 
@@ -25,7 +27,7 @@ After delivery, **editors** change texts and images in Studio — without a deve
 
 | # | Action | File | Why |
 |---|---|---|---|
-| 1 | **Create** | `packages/my.storefront/policies.yaml` | releases `promo` and `story` in the home region `content` |
+| 1 | **Create** | `packages/my.storefront/policies.yaml` | releases `promo` and `story` and the order of the home region `content`; the filter options and the product list options of the category page |
 
 <CodeBlock language="yaml" title="1 · packages/my.storefront/policies.yaml — new file">{f1}</CodeBlock>
 
@@ -35,9 +37,11 @@ After delivery, **editors** change texts and images in Studio — without a deve
 
 | What | Why |
 |---|---|
-| `policies.yaml` (new) | `promo`: title, text, image, link, show image, look; `story`: the same fields of the story teaser |
+| `policies.yaml` (new) — `home.content` | `promo` and `story`: texts, image, link, look; `reorder: true`: the order of the home sections |
+| `category.filters` | the filters (`controls`): layout, filters, sorting |
+| `category.listing` | the product list (`listing`): columns, buy button, colour options, wishlist |
 
-**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **The preview does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. Check by hand: every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`). `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.
+**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **`npm run check` does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. **What the HUB applies today:** the product list's fields and `reorder` — a name that is not releasable gets a note at `heps sync`. The field releases of `promo` and `story` are part of the contract but not applied by the HUB yet: Studio offers all their fields ([Policies](/develop/policies)). Every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`), or a name the catalog publishes for a HUB block. `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.
 
 ## Verify
 
@@ -52,6 +56,8 @@ After delivery, **editors** change texts and images in Studio — without a deve
 ## What you can do now
 
 - release exactly the fields editors need
+- release the product list's functional options from the catalog
+- allow or lock the order of a region
 - protect everything else
 
 Read more (optional): [Policies](/develop/policies)
@@ -61,8 +67,10 @@ Read more (optional): [Policies](/develop/policies)
 | You see | Do this |
 |---|---|
 | `E_YAML_SYNTAX` | indentation — compare with the file above |
-| a field is not editable in Studio (later, in the HUB) | the instance id (`promo`, `story`) or the field name differs from the composition or the component |
+| a field is not editable in Studio (later, in the HUB) | the instance id (`promo`, `story`, `controls`, `listing`) or the field name differs from the composition, the component or the catalog |
+| `heps sync` reports *… is not a releasable setting* | release only the names listed in [Policies](/develop/policies#product-discovery-functional-fields-and-visual-styling) |
+| in Studio, a field of `promo` is editable although it is not released | expected today: the HUB applies field releases only for the product list and `reorder` |
 
 More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
 
-**Next:** [Step 9 · Build and deliver](/get-started/storefront/build)
+**Next:** [Step 9 · Search and cart](/get-started/storefront/search-cart)

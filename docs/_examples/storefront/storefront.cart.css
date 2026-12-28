@@ -1,0 +1,9 @@
+/* Cart page geometry: a note on top, the line items left, the summary right (sticky); stacked on phones. */
+[data-prism-region="cart"] { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); grid-template-areas: "intro intro" "main aside"; gap: var(--my-space, 1.5rem); padding: var(--my-space, 1.5rem); }
+[data-prism-region="cart-intro"] { grid-area: intro; }
+[data-prism-region="cart-main"] { grid-area: main; }
+[data-prism-region="cart-aside"] { grid-area: aside; align-self: start; position: sticky; top: 1rem; }
+@media (max-width: 700px) {
+  [data-prism-region="cart"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "main" "aside"; }
+  [data-prism-region="cart-aside"] { position: static; }
+}

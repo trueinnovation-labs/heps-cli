@@ -1,101 +1,231 @@
 ---
 title: Verify your storefront in a developer HUB
-sidebar_position: 14
+sidebar_position: 17
 slug: /get-started/storefront/verify-in-hub
 ---
 
 # Verify your storefront in a developer HUB
 
-The offline storefront tutorial proves that you can author, preview, check and build a package. To hand it to a merchant, verify the same design in a real, authorized developer HUB. You do not need access to the HUB source.
+The [storefront tutorial](/get-started/storefront) builds, checks and previews a complete storefront offline. This page
+takes the same project through a real developer HUB: connect and sync, install the delivery file, make it live, edit it
+in Studio, assign it to audiences in Experience Setup — and test every page in the browser with real Commerce data.
+
+It is written as an **acceptance run** in 11 parts. Each part says what to do, what you must see, and what is a known
+limit. You need no access to the HUB source: if a step cannot be done with this documentation, record it as a gap.
 
 ## Before you begin
 
-- Complete the [storefront tutorial](/get-started/storefront). Have its source project and an empty local test shop that contains sample categories, products and a test payment configuration.
-- Record `npx heps --version --json`, the catalog shipped with the project and the HUB release reported by the administrator. Check [Status and versions](/get-started/introduction#status-and-versions).
-- Ask the HUB administrator for your [developer connection file](/develop/developer-hub). Use an exclusive, local development HUB and only test accounts and orders.
-- Some examples below need a newer matching core and HUB than the current npm preview. A missing catalog entry, CLI flag or editor action is a **blocked check**, not a pass. Do not change the contract or use private implementation details to make a check pass.
+| You need | Check |
+|---|---|
+| the project of the tutorial after [step 14](/get-started/storefront/build) | `npm run check` reports `0 errors, 0 warnings` |
+| the tools `@trueinnovation/heps-cli` 0.11.0-preview.8 with `@trueinnovation/heps-core` 0.10.0-preview.10 | `npx heps --version` (the footer of this site names the versions it documents) |
+| an exclusive local developer HUB (`http://localhost:3001`) with a test shop: categories (for example *Women*, *Jackets*), products with prices and stock, a test payment method | ask your HUB administrator |
+| a developer connection file for you | [Developer HUB](/develop/developer-hub#before-you-begin) |
+| a HUB member with the permissions to upload and install packages and to publish in Studio | ask your HUB administrator |
+| component scripts enabled in this HUB (for part 11) | ask your HUB administrator |
+| two browsers or a private window | one signed in to the HUB, one as an anonymous visitor |
 
-## 1. Create and extend the package
+Use test accounts and test orders only. Note the design that is live before you start — you restore it at the end.
 
-Starting from your project, build a distinct design using the documented mechanisms. Make all source changes in your design project, never in the HUB.
+**Record for every check:** the page and address, the viewport (phone ≈ 375 px, tablet ≈ 768 px, desktop ≥ 1280 px),
+the role (visitor, editor), the expected and the observed result. A check is **passed** only when you saw the expected
+result in the browser. A missing menu entry, catalog entry or command is **blocked**, not passed.
 
-| Goal | Follow | Expected result |
-|---|---|---|
-| Create or add a package | [Create a package](/develop/create-package), [Multiple packages](/develop/multiple-packages) | Explicit package dependencies; one built bundle |
-| Create a theme, layout and responsive design | [Themes](/design/themes), [Layout and responsive geometry](/design/layouts-and-grids) | Consistent brand, layout and usable content at narrow and wide viewport sizes |
-| Build a custom component | [Create a component](/develop/create-component), [Component CSS](/develop/component-css) | A new reusable, typed component, with scoped CSS and safe asset references |
-| Extend a core component | [Extend core components](/develop/extend-core-components) | Public part styling, a published slot filled by reference and a nested instance; no copied private markup |
-| Add browser behaviour | [Component JavaScript](/develop/component-scripts) | The component works declaratively before approval; its own interaction works when supported and approved |
-| Release editor controls | [Editor dialogs](/develop/editor-dialogs), [Policies](/develop/policies) | An editor can change released fields, not protected or unreleased fields |
-| Use images, video and fonts | [Images, video and fonts](/develop/media-assets) | Valid asset references, alternative text and a usable layout |
-| Add page types | [Create a template](/develop/create-template) | Every supported template declares its surface, layout, composition and styles |
+## 1. Create the project
 
-Use one logical instance id per placement. Move an instance between regions without renaming it. Use [the public context](/reference/expressions-and-context), not hidden commerce or audience data.
+**Do:** [Install and create a project](/get-started/installation), then tutorial
+[step 1](/get-started/storefront/create-project). Read [Project structure](/architecture/project-structure) and
+[Packages](/architecture/packages).
 
-## 2. Check, build and inspect the preview
+**Expected:**
+- `npx heps --version` names the versions above.
+- The project has `packages/my.storefront` and `packages/my.layouts`; `package.yaml` has `id`, `version`, `contract: prism/1.2`, `defaultShell` and `requires`.
+- `npm run dev` opens the preview with the page *home*.
 
-From the project directory:
+You may give a package an optional `title` (1–80 characters) in `package.yaml`; the HUB shows it as the package name
+([Files](/reference/files)).
+
+## 2. Develop your own design
+
+**Do:** tutorial steps [2](/get-started/storefront/brand), [3](/get-started/storefront/header-footer),
+[4](/get-started/storefront/home) and [6](/get-started/storefront/category). Background:
+[Design tokens](/design/design-tokens), [CSS styling guide](/design/css-styling-guide),
+[Style variants](/design/style-variants), [Responsive](/design/responsive),
+[Images, video and fonts](/develop/media-assets).
+
+**Expected in the preview at phone, tablet and desktop width:**
+- your colours, fonts and spacing on every page; the hero and the product cards styled only through their published parts;
+- no horizontal scrolling on the phone; the category page in one column on the phone;
+- the style variant *sidebar* of the filters and the orange prices.
+
+**Known limit:** the preview shows HUB components as labelled stand-ins — their real look is part 8.
+
+## 3. Develop components
+
+**Do:** tutorial steps [5](/get-started/storefront/own-component) (own component),
+[7](/get-started/storefront/product) (a reusable component package used as `my.reviews:rating`) and
+[13](/get-started/storefront/javascript) (JavaScript). Extending core components:
+[Extend core components](/develop/extend-core-components) — parts, style variants, a published slot filled with your own
+component, a core component inside your own view.
+
+**Expected:**
+- `promo-banner`, `page-intro` and `campaign-countdown` render in the preview; their isolated preview (`/c/my.storefront/<component>/`) shows the `examples`.
+- `my.reviews:rating` appears on the product page; `my.reviews` is in the `requires` of `my.storefront`.
+- With `npm run dev -- --scripts` the countdown shows the days left; without `--scripts` it shows *Ends on 31 August*.
+
+**Known limits:** your own components cannot reach inside a core component (only its parts); the HUB runs your script
+only after approval (part 11).
+
+## 4. Editor dialogs and policies
+
+**Do:** the dialog of [step 5](/get-started/storefront/own-component) and the policies of
+[step 8](/get-started/storefront/editors). Background: [Editor dialogs](/develop/editor-dialogs),
+[Dialog fields](/reference/dialog-fields), [Policies](/develop/policies).
+
+**Expected:**
+- The local editor `http://localhost:4321/__heps/editor/` shows the promo banner's fields in the groups of its dialog.
+- `policies.yaml` releases: `promo` and `story` on the home page, the order of the home region, the filter and product list options of the category page.
+
+**Known limits:** `npm run check` does not check the field names in `policies.yaml`, the values of settings or the
+inputs of HUB components. The HUB applies the product list's fields and `reorder` (part 9); it does **not** apply the
+field releases of your own and core components yet — Studio offers all their fields. The contract's `add`, `remove`,
+`min` and `max` are not evaluated either ([Policies](/develop/policies)).
+
+## 5. Design all eight page types
+
+**Do:** tutorial steps 4, 6, 7, [9](/get-started/storefront/search-cart), [10](/get-started/storefront/checkout) and
+[11](/get-started/storefront/landing). Background: [Surfaces and templates](/architecture/surfaces-and-templates),
+[Create a template](/develop/create-template).
+
+**Expected in the preview page list:** `home`, `category`, `product-detail`, `summer-landing` (surface
+`experience-landing`), `cart`, `search`, `checkout`, `confirmation` (surface `order-confirmation`) — each without a
+visible error. The checkout has no header (the `secure` shell).
+
+## 6. Commerce and navigation
+
+**Do:** read [Protected commerce](/architecture/protected-commerce); tutorial
+[step 12](/get-started/storefront/navigation-promo) (navigation promotion). Look up the blocks in the
+[Component Explorer](/components): `listing.controls` (its settings), `cart.items` (slot `cross-sell`),
+`checkout.confirmation` (slots `review-message`, `completion-cta`), `shell.header` (slots `women`, `jackets-women`).
+
+**Expected:** every protected block is placed once with its `session`; no own markup replaces prices, Add to Cart, the
+cart or the checkout. The package has no magazine or brand page: editorial pages are CMS pages, and a CMS link enters
+the navigation through **Studio → Navigation** ([Editorial pages belong to the CMS](/architecture/surfaces-and-templates#editorial-pages-belong-to-the-cms)).
+The real behaviour is checked in part 8.
+
+**Known limit:** in the HUB the filters, the products and the paging render together in the region of `listing.items`
+([Developer HUB](/develop/developer-hub#preview-a-category-template)); the tutorial's category CSS uses one column then.
+
+## 7. Connect the developer HUB
+
+**Do:** [Developer HUB](/develop/developer-hub) — connect once, then sync.
 
 ```bash
-npx heps --version --json
-npm run check
-npm run dev
-```
-
-Open the URL printed by the CLI and review the design at phone, tablet and desktop widths. In a separate terminal:
-
-```bash
-npm run build
-```
-
-Expected: no validation errors or visible authoring errors, and one delivery bundle in `dist/`. Check keyboard focus, readable text and required Commerce actions. The preview's labelled Commerce stand-ins cannot demonstrate a real purchase. See [Check, build and deliver](/develop/check-build-deliver) for the distinction.
-
-For JavaScript, check `npx heps dev --help` first. Use the explicit script opt-in only if supported and compare with the declarative preview; the component must remain useful without the script.
-
-## 3. Connect and sync
-
-Connect once using the credentials issued to you. Keep the connection file and secrets out of the project.
-
-```bash
-npx heps connect /path/to/your.heps-connection.json
+npx heps connect ~/Downloads/<name>.heps-connection.json
 npx heps sync
 ```
 
-Open the Developer view printed by the CLI. Check real category and product data and review all sync diagnostics. Preview before publication. Make one small component change, run the check and sync again: the new source should appear, and intentionally edited fields should retain their editor values where supported.
+**Expected:**
+- `connect` names the HUB and your user, and writes `.heps/connection.json` (no secret). Your developer key is stored in your user folder only.
+- `sync` prints one line per package (`installed` the first time, `updated` later) and the address of **Studio → Developer**. Notes may name preview limits (for example the filters region).
+- `.heps/catalog.json` is now the catalog of this HUB: `npx heps inspect` lists its entries; `npm run check` checks against it.
+- **Studio → Developer** shows your project card. **Test on home page** shows your home page on the storefront; **Pages** lists the home page and the category template — **Choose category**, then **Preview** opens a real category with real products in your design.
+- Change the promo banner title in Studio (**Edit in Studio**), then change another field in your YAML and sync again: Studio keeps the edited title, the other field shows your new value.
 
-## 4. Install and activate a release
+**A customer component of your HUB** (if your HUB team released one): find it with `npx heps inspect` (an entry with
+`origin` `trusted-extension`), place it by its catalog ID on the home or category page, run `npm run check` and sync —
+[Use a customer component](/develop/extend-core-components#use-a-customer-component-your-hub-releases). Expected: it
+renders on the page with your inputs. An ID the HUB does not know is refused at sync with `E_REF_UNRESOLVED`. If your
+HUB releases none, record this check as *not applicable*.
 
-Use the [Marketplace delivery workflow](/develop/check-build-deliver#installing-the-delivery-file-in-the-candidate-hub) to test release installation separately from sync. Use a package identity not already installed as a development package, or remove the development project using its documented workflow before installing the release. Never overwrite an installed version or make an unrelated design live.
+**Known limits:** the developer view previews the home page and category templates; cart, search, checkout,
+confirmation and landing page are tested with the release in part 8. Development packages are shared by everyone on
+this HUB and have no version history.
 
-1. Upload the delivery bundle and review the plan. Refuse unexpected omissions or validation errors.
-2. Install. Verify that installation alone did not change the live storefront.
-3. Make the design live in Studio. Assign the eligible category default explicitly and set an audience variant through [Experience Setup](/develop/audiences-and-categories).
-4. Confirm the standard visitor and the audience variant see the expected design at the same address.
-5. For a component with JavaScript, check behaviour without approval, then approve only the trusted script hash and check again. Revoke approval and verify the newly loaded page remains declarative.
+**Before part 8:** reset the home page (**Reset**) and **Delete** the project on its card — a release with the same
+package ids is refused while they are synced as development packages.
 
-## 5. Verify the commerce journey and editorial workflow
+## 8. Check, build and deliver
 
-Use the same installed design and actual test shop. Do not place real orders.
+**Do:** tutorial [step 14](/get-started/storefront/build), then
+[Installing the delivery file](/develop/check-build-deliver#installing-the-delivery-file-in-the-candidate-hub).
 
-| Check | Expected result |
-|---|---|
-| Home, navigation and its promotion | Correct shell and published header promo in its flyout; intended links work |
-| Category and search | Relevant results, filter and sort behaviour, paging and empty states; responsive listing |
-| Product page | Product image, selection, real price and Add to Cart through the protected block |
-| Cart | Correct quantity, totals, empty state and path to checkout |
-| Checkout | Contact, delivery, payment and order flow, usable mobile summary and totals |
-| Order confirmation | Verified test order in the confirmation template's own layout and styling; confirmation zones appear only there |
-| Campaign landing | Same campaign address; assigned audience gets the intended template, other visitor gets the existing design |
-| Studio and Experience Setup | Edit a released input, publish, reload and verify the storefront; attempt an unreleased edit and ensure it is not applied. Verify audience precedence. |
-| Draft visibility | Save without publishing; a separate anonymous visitor must not see the draft. Publish on an authorized supported surface and verify the intended change. |
-| Component JavaScript | Approved, trusted component interaction on supported storefront pages; no script on protected pages or in Studio. |
+1. `npm run build` → `dist/my.storefront-0.1.0.zip`.
+2. **Marketplace → My packages → Upload package**, choose that file. Expected: progress, *being checked*, then the plan with four packages marked *install*. A note lists anything the HUB does not take over.
+3. **Install.** Expected: *Installed. Your live storefront is unchanged.* The storefront still shows the previous design.
+4. **Studio → Design Library**, your design → **Make live**. Expected: a confirmation names the design it replaces and the Studio page adjustments that are lost; after confirming, your design is live.
+5. In the visitor browser, check every page:
 
-The listing policy integration, any HUB-hosted technical extensions and Studio publication on all supported surfaces must be checked against the final compatible HUB release before this table can be accepted in full. Package-defined Prism components and trusted HUB-hosted technical extensions have different trust and delivery boundaries; do not assume one can reference the other without a published catalog entry and supported contract. A feature absent from the installed catalog or editor remains blocked. [Protected commerce](/architecture/protected-commerce) describes the ownership boundary.
+| Page | Address | Expected |
+|---|---|---|
+| Home | `/` | your hero, banner and story; your header and footer |
+| Navigation | hover *Women* | the flyout shows your promotion *Summer layers*; *Shop now* opens `/c/women` |
+| Search | search for a product | the results in your design with your text *Narrow your results with the filters.*; filters, sorting, paging; a search without results shows *Nothing found?* |
+| Product | open a product | gallery, details, variants, real price and **Add to Cart** in your purchase box; your reviews below |
+| Cart | `/cart` with a product | line items, quantities, totals, your cross-selling tile; empty cart: the empty state, no tile |
+| Checkout | proceed to checkout | no shop navigation (your `secure` frame); contact, delivery, payment and the order with your summary column |
+| Order confirmation | place a test order | `/checkout/success` in your design: *Thank you for your order*, the verified order, your two texts |
 
-## 6. Record the evidence and restore the test environment
+**Known limits:** an installed version cannot be updated yet — release a new version only after uninstalling the old
+one (part 11); the remote CLI installation (`heps package install`) does not exist yet.
 
-Keep the bundle, its version, the tool versions, the expected result and the observed result for each check. Record the relevant page, viewport and user role. If a guide is unclear or a command fails, record the exact documentation page and diagnostic; do not use private HUB source as a workaround.
+## 9. Use Studio as a designer
 
-Restore the previous live design and assignments when you finish. Verify that a package in use cannot be uninstalled; remove it only after its assignments and uses are gone, through the documented Marketplace or development-project workflow.
+**Do:** with an editor account in the HUB.
 
-The result is a storefront built, installed and verified using its public contract and documentation. A package that builds but cannot complete the actual commerce or editorial journey is not ready to hand over.
+| Check | Do | Expected |
+|---|---|---|
+| Edit and publish | **Studio → Sites**, home → **Edit**; change the promo banner title; publish | the storefront shows the new title after reload |
+| Reorder | move the story teaser above the promo banner; publish | the new order on the storefront. Publishing a reordered region whose policy has no `reorder` is refused, nothing is written |
+| Draft | change a text, do **not** publish | the anonymous visitor still sees the published text |
+| Category standard | **Studio → Sites**, the category *Women* → **Change Composition** → your category template → apply | `/c/women` shows your heading with the category's title, filters, real products with prices and paging — one column on the phone; other categories are unchanged ([Audience and category experiences](/develop/audiences-and-categories#publish-a-categorys-default-in-the-hub)) |
+| Category template | **Studio → Design Library** → your design → **Edit** | the editor opens the category template on its first eligible category; edits published there appear where the template is delivered on that category |
+| Product list options | in the category editor, change the filter layout or the columns; publish | the storefront follows; the look (spacing, prices) stays your CSS |
+| Unreleased fields | in the editor, select the hero | known limit: its fields are editable, because the HUB does not apply component field releases yet — record what you see |
+| Cart, checkout, confirmation | **Studio → Sites** → cart, checkout, **Order confirmation** → **Edit**; change a text of your components; publish | the change appears on that page only; publishing the checkout keeps the confirmation's content and the other way round |
+| Package name | the design card and **Change Composition** | the package is shown by its `title` if you set one, else by its id |
+
+**Known limits:** the layout of a template is not edited in Studio. A category template's Studio edit is stored for its
+preview category. **Make live** of another design releases your category standards; making yours live again does not
+assign them again.
+
+## 10. Experience OS: audiences and campaigns
+
+**Do:** [Audience and category experiences](/develop/audiences-and-categories) and
+[Experience selection](/architecture/experience-selection).
+
+| Check | Do | Expected |
+|---|---|---|
+| Audience variant | **Experience Setup**, the category's Experience → **+ Add audience variant** → an audience (for example a returning-customer audience) → **Use a page from a package** → your category template → **Create variant** → **Publish** | the variant is listed with its priority |
+| Precedence | in **Simulate · What a visitor sees**, check the audience | *Winner:* your variant; with no audience checked: *Guest (fallback)* — the published standard |
+| Real visitor | sign in as a test customer of that audience (your HUB administrator names one) and open the category; open it again as an anonymous guest | the member sees the variant; the guest sees the standard |
+| Campaign landing page | give a campaign a landing address (for example `/summer-sale`); create its Experience for **Campaign landing page**; add an audience variant with **Use a page from a package** → `summer-landing`; publish | visitors of that audience see your landing page at the campaign address; others see the campaign's existing landing |
+| Navigation promo precedence | add a navigation promotion in a campaign | the campaign's promotion wins over your default `women` fill |
+
+**Known limits:** Experience Setup does not check a category template's `eligibility` yet. The landing template is never
+a page of its own and is never made live for the whole shop.
+
+## 11. Stability and security
+
+| Check | Do | Expected |
+|---|---|---|
+| Unpublished content | part 9 *Draft* | never visible to visitors |
+| Invalid delivery file | upload a single ZIP from `dist/packages/` | refused: only the delivery file is accepted |
+| Invalid package | add `:root { color: red; }` to the theme, run `npm run build` | the build stops with `E_CSS_SCOPE_ROOT`; nothing to upload. Remove the line |
+| Same version, other content | change a text, build again without raising `version`, upload | refused: the same version with other content |
+| Protected functions | try to hide or restyle Add to Cart from your CSS | it cannot be reached through its parts; a hidden region simply breaks your own page — test your layout |
+| Script before approval | open the landing page (assign it, part 10) | the countdown shows *Ends on 31 August* — no script runs |
+| Approve scripts | **Marketplace → My packages** → your package → **Approve scripts**; reload | *… days left* |
+| Scripts on protected pages | open cart, checkout, confirmation | no component script runs there, nor in Studio |
+| Revoke scripts | **Revoke scripts**; reload | the countdown shows the end date again |
+| Uninstall while live | **Uninstall** on your package | blocked: *Blocked while live – make another design live in Studio first* |
+| Restore and uninstall | make the previous design live again; **Uninstall** | the package shows *Not installed · 0.1.0* and *Stored in your HUB · hidden from Studio*; the storefront shows the previous design |
+
+## Record and restore
+
+Keep the delivery file, the tool versions (`npx heps --version`), the HUB release your administrator names, and the
+table of results. For each failed or blocked check, record the documentation page, the exact message and what you
+expected. Do not work around a failed check with private HUB source or changed contract files.
+
+At the end: the previous design is live, your assignments in Studio and Experience Setup are removed, your package is
+uninstalled, and no test order is left open.
