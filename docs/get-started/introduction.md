@@ -68,7 +68,7 @@ of the current test phase behave differently, a **Preview** note says so, right 
 | Decided | the package model, file formats, CSS rules, field rules, versioning — what this documentation describes | decided |
 | Preview (0.11.x, core 0.10.x) | `heps create`, `check`, `dev`, `build`, `inspect`, `connect` and `sync`, the starters, this website — published on npm under the dist-tag `preview`; check, preview and build run on the preview engine (Python) | usable now |
 | Prototype (in the preview) | the interactive component preview on the local developer website and the editor view in `npm run dev` — working, labelled *prototype*: shown for trying out, not a production function | usable now |
-| Development HUB | one Prism package installation path, protected Commerce rendering, Studio assignments and Experience Setup; cart, search and order-confirmation templates implemented in the development HUB | requires a compatible HUB; new surface catalog and tool support still need their matching release |
+| Development HUB | one Prism package installation path for all eight page types, protected Commerce rendering, Studio editing and publishing, Experience Setup assignments, developer connect and sync — on an exclusive local developer HUB ([Verify your storefront in a developer HUB](/get-started/storefront/verify-in-hub)) | requires a compatible HUB; not for shared or production use |
 | Production | complete verified catalog and tool parity, remote CLI delivery and production releases | later |
 
 | Version you will see | Example | Meaning |
