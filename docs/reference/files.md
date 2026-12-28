@@ -7,7 +7,7 @@ sidebar_position: 2
 
 | File | Top-level keys | Example |
 |---|---|---|
-| `package.yaml` | `id`, `version`, `contract`, `defaultShell`, `requires`, `components` (every component file, listed explicitly) | [Create a package](/develop/create-package) |
+| `package.yaml` | `id`, `version`, `contract`, optional `title` (the name the HUB shows for the package), `defaultShell`, `requires`, `components` (every component file, listed explicitly) | [Create a package](/develop/create-package) |
 | `theme.yaml` | `styles`, `settings`, `breakpoints`, `styleVariants` | [Themes](/design/themes) |
 | `shells.yaml` | `<shell id>: { layout, composition }` | [Surfaces and templates](/architecture/surfaces-and-templates) |
 | `layouts.yaml` | `<layout id>: { children: [ { id, optional?, children? } ] }` | [Create a layout](/develop/create-layout) |

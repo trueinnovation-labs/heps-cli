@@ -21,8 +21,9 @@ whenever you want to see the current state there. You need no HUB code: only you
 
 - **A project** created with `npx @trueinnovation/heps-cli@preview create project …` ([Install and create a
   project](/get-started/installation)), with `@trueinnovation/heps-cli` **0.11.0-preview.3 or newer** —
-  `heps connect` and `heps sync` are new in that version. Check with `npx heps --version`; in an existing project run
-  `npm update @trueinnovation/heps-cli` first.
+  `heps connect` and `heps sync` are new in that version. From 0.11.0-preview.8 on, both also pin the HUB's component
+  catalog as `.heps/catalog.json`, so `check` knows the components that HUB offers. Check with `npx heps --version`; in an
+  existing project run `npm update @trueinnovation/heps-cli` first.
 - **A connection file** (`<name>.heps-connection.json`). Your HUB administrator creates it for you in the HUB
   (Access → Users → your entry → Developer keys) and hands it over. Keep it private. On newer developer HUBs, one newly issued connection file can connect several projects for up to 365 days, bounded by the membership and organisation expiry. Older connection files can still be single-use and expire after 60 minutes; follow the administrator’s instructions.
 - **A developer HUB:** a HUB in developer mode. In this preview it runs on the same computer as your project
@@ -179,7 +180,7 @@ its packages, or one of its components used on another page.
 
 The developer HUB is a preview; `npm run check` checks more than the HUB applies today:
 
-- **Templates and previews.** Available page types depend on the HUB and the connected catalog. The development HUB now renders Prism product, checkout and campaign landing templates as well as home and category; the new cart, search and confirmation surfaces need matching tools. A development preview remains distinct from an installed release's published assignment.
+- **Templates and previews.** Available page types depend on the HUB and the connected catalog. The development HUB now renders Prism product, checkout and campaign landing templates as well as home and category; cart, search and order confirmation need `@trueinnovation/heps-core` 0.10.0-preview.10 (with `@trueinnovation/heps-cli` 0.11.0-preview.8). In Studio the order confirmation is edited as part of the checkout composition. A development preview remains distinct from an installed release's published assignment.
 - **Product list:** not shown yet are `insertion` and `more`, `comparePrice` (the list has one price per product), the
   card preset `feature`, your own product cards and the wishlist heart. The card has no container for its swatches:
   they follow the card's own layout. The development HUB supplies the category title and plain-text description through its public context; use those fields only in compatible text inputs.
