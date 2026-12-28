@@ -18,11 +18,12 @@ limit. You need no access to the HUB source: if a step cannot be done with this 
 | You need | Check |
 |---|---|
 | the project of the tutorial after [step 14](/get-started/storefront/build) | `npm run check` reports `0 errors, 0 warnings` |
-| the tools `@trueinnovation/heps-cli` 0.11.0-preview.9 with `@trueinnovation/heps-core` 0.10.0-preview.11 | `npx heps --version` (the footer of this site names the versions it documents) |
+| the tools `@trueinnovation/heps-cli` 0.11.0-preview.9 with `@trueinnovation/heps-core` 0.10.0-preview.12 | `npx heps --version` (the footer of this site names the versions it documents) |
 | an exclusive local developer HUB (`http://localhost:3001`) with a test shop: categories (for example *Women*, *Jackets*), products with prices and stock, a test payment method | ask your HUB administrator |
 | a developer connection file for you | [Developer HUB](/develop/developer-hub#before-you-begin) |
 | a HUB member with the permissions to upload and install packages and to publish in Studio | ask your HUB administrator |
 | component scripts enabled in this HUB (for part 11) | ask your HUB administrator |
+| the HUB's addresses: with component scripts the HUB serves the Console, the storefront and the secure pages (cart, checkout, account) on separate hosts | your HUB administrator names the three addresses; links between them work in both directions |
 | two browsers or a private window | one signed in to the HUB, one as an anonymous visitor |
 
 Use test accounts and test orders only. Note the design that is live before you start — you restore it at the end.

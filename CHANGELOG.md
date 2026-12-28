@@ -1,5 +1,13 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.12 · @trueinnovation/heps-cli 0.11.0-preview.9 (unchanged)
+- **Build: both forms of the component list.** `heps build` folds the component files listed in `package.yaml` into
+  `components.yaml`. An inline list (`components: [components.yaml, components/x/component.yaml]`) now leaves the built
+  package exactly like a block list, without the source list. Before, the inline form stayed in the artifact and the HUB
+  refused the delivery file ("component file … not found") although `check` and `build` passed.
+- heps-cli 0.11.0-preview.9 depends on `^0.10.0-preview.11`, so a new or updated project gets this core without a new CLI
+  release (`npm update @trueinnovation/heps-core` in an existing project).
+
 ## @trueinnovation/heps-cli 0.11.0-preview.9 · @trueinnovation/heps-core 0.10.0-preview.11
 - **Developer preview without React warnings.** heps-core 0.10.0-preview.11 passes `autocomplete`, `popovertarget`
   and `popovertargetaction` to the renderer under their DOM property names. The preview of the Starter storefront
