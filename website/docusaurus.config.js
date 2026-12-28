@@ -1,7 +1,16 @@
 // HEPS Prism developer documentation — Docusaurus site.
 // Local build: http://localhost:3000. Public site: GitHub Pages of this repository (`npm run docs:deploy`,
 // which sets HEPS_SITE_URL / HEPS_BASE_URL and pushes the build to the gh-pages branch).
+import { execSync } from "node:child_process";
 import { themes as prismThemes } from "prism-react-renderer";
+
+// Build stamp in the footer: when the site was built (UTC) and from which commit of this repository.
+const builtAt = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+let commit = "";
+try { commit = execSync("git rev-parse HEAD", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* not a git checkout */ }
+const buildStamp = commit
+  ? `Built ${builtAt} from commit <a href="https://github.com/trueinnovation-labs/heps-cli/commit/${commit}">${commit.slice(0, 8)}</a>`
+  : `Built ${builtAt}`;
 
 /** @type {import('@docusaurus/types').Config} */
 export default {
@@ -60,7 +69,7 @@ export default {
     footer: {
       style: "light",
       links: [{ items: [{ label: "GitHub repository", href: "https://github.com/trueinnovation-labs/heps-cli" }] }],
-      copyright: "HEPS Prism · prototype documentation",
+      copyright: `HEPS Prism · prototype documentation · ${buildStamp}`,
     },
     prism: { theme: prismThemes.github, darkTheme: prismThemes.dracula, additionalLanguages: ["bash", "yaml", "json"] },
     mermaid: { theme: { light: "neutral", dark: "dark" } },
