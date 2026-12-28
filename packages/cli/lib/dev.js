@@ -4,7 +4,7 @@
 import { createServer } from "node:http";
 import { existsSync, readFileSync, readdirSync, statSync, watch, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, extname, normalize } from "node:path";
+import { join, extname, isAbsolute, relative, resolve } from "node:path";
 import * as engine from "@trueinnovation/heps-core/engine";
 import { EXIT, emitError, paint } from "./out.js";
 
@@ -92,6 +92,14 @@ let serve = null;                                          // { dir, out } of th
 
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
 
+/** The file a request path names inside `root`, or null when it would leave it (`..`, an absolute path, or a sibling
+ *  folder whose name starts like the root — a prefix comparison would let that through). */
+export function insideRoot(root, urlPath) {
+  const file = resolve(root, "." + "/" + String(urlPath).replace(/^[\\/]+/, ""));
+  const rel = relative(root, file);
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel)) ? file : null;
+}
+
 function interactive(req, res, url) {
   const isOwn = url === "/__heps/interface" || url.startsWith("/__heps/editor") || /\/live$/.test(url);
   if (isOwn && !LOCAL_HOST.test(req.headers.host || "")) { res.writeHead(403); res.end(); return true; }   // no DNS rebinding
@@ -154,7 +162,8 @@ export async function dev(values) {
   rebuild("start");
   const port = Number(values.port || 4321);
   const server = createServer((req, res) => {
-    const url = decodeURIComponent((req.url || "/").split("?")[0]);
+    let url;
+    try { url = decodeURIComponent((req.url || "/").split("?")[0]); } catch { res.writeHead(400); res.end(); return; }   // malformed %-encoding
     if (url === "/__heps/events") {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "keep-alive" });
       res.write(`event: status\ndata: ${JSON.stringify(status)}\n\n`);
@@ -163,8 +172,8 @@ export async function dev(values) {
     if (url === "/__heps/status") { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(status)); return; }
     if (url === "/__heps/live.js") { res.writeHead(200, { "content-type": "text/javascript" }); res.end(LIVE); return; }
     if (interactive(req, res, url)) return;
-    let file = normalize(join(out, url));
-    if (!file.startsWith(out)) { res.writeHead(403); res.end(); return; }
+    let file = insideRoot(out, url);
+    if (!file) { res.writeHead(403); res.end(); return; }
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
     if (!existsSync(file) && !existsSync(join(out, "index.html")) && (url === "/" || url.endsWith("/") || url.endsWith(".html"))) {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });

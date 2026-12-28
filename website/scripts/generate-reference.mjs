@@ -18,8 +18,10 @@ for (const d of ["experience", "shell", "interaction", "commerce", "capabilities
 mkdirSync(gen, { recursive: true });
 
 const fence = (lang, text, title) => "```" + lang + (title ? ` title="${title}"` : "") + "\n" + text.replace(/\n$/, "") + "\n```\n";
-const code = (s) => "`" + String(s).replace(/\|/g, "\\|") + "`";
-const cell = (s) => (s === undefined || s === null || s === "" ? "—" : String(s).replace(/\|/g, "\\|").replace(/\n/g, " "));
+// Table cells: escape the escape character first, then the column separator (a backslash before "|" must not cancel it).
+const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+const code = (s) => "`" + esc(s) + "`";
+const cell = (s) => (s === undefined || s === null || s === "" ? "—" : esc(s).replace(/\n/g, " "));
 const table = (head, rows) => rows.length
   ? `| ${head.join(" | ")} |\n|${head.map(() => "---").join("|")}|\n${rows.map((r) => `| ${r.map(cell).join(" | ")} |`).join("\n")}\n`
   : "_none listed_\n";

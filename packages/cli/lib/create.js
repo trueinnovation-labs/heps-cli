@@ -48,7 +48,7 @@ async function registryUpdates(versions) {
   const tag = /-/.test(versions.cli) ? "preview" : "latest";
   const ask = async (name) => {
     try {
-      const r = await fetch(`https://registry.npmjs.org/-/package/${name.replace("/", "%2f")}/dist-tags`, { signal: AbortSignal.timeout(1500) });
+      const r = await fetch(`https://registry.npmjs.org/-/package/${encodeURIComponent(name)}/dist-tags`, { signal: AbortSignal.timeout(1500) });
       return r.ok ? (await r.json())[tag] : undefined;
     } catch { return undefined; }
   };
