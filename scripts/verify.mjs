@@ -24,13 +24,14 @@ const step = (name, ok, detail = "") => { results.push({ name, ok, detail }); lo
 const run = (cmd, args, opts = {}) => { const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts }); log(`$ ${cmd} ${args.join(" ")}\n${r.stdout ?? ""}${r.stderr ?? ""}`); return r; };
 
 // 1 · prerequisites
-const node = Number(process.versions.node.split(".")[0]);
+const [nodeMajor, nodeMinor] = process.versions.node.split(".").map(Number);
+const node = nodeMajor + (nodeMajor === 22 ? nodeMinor / 100 : 0);   // 22.12: the documentation toolchain loads ES-module dependencies with require()
 const ei = engine.info();
 const probe = engine.check(mkdtempSync(join(tmpdir(), "heps-probe-")));      // an empty folder: answers E_NO_PROJECT when the engine runs
-const pre = node >= 22 && !probe.setup;
+const pre = node >= 22.12 && !probe.setup;
 step("prerequisites", pre, pre
   ? `node ${process.versions.node}, @trueinnovation/heps-core ${ei.version} (${ei.kind} engine, ${ei.contract})`
-  : `need Node ≥ 22 (have ${process.versions.node})${probe.setup ? "; " + probe.setup.message : ""}`);
+  : `need Node ≥ 22.12 (have ${process.versions.node})${probe.setup ? "; " + probe.setup.message : ""}`);
 if (!pre) finish();
 
 // 2 · site build (generates the component reference; broken links and anchors fail the build)
@@ -191,12 +192,12 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     });
     const cr = run("npx", ["--yes", ...tgz.flatMap((t) => ["--package", t]), "heps", "create", "project", "my-storefront", "--template", "storefront-packages", "--yes", "--no-install"], { cwd: iw, env });
     const pj = join(iw, "my-storefront");
-    const inst = cr.status === 0 ? run("npm", ["install", "--no-save", "--no-audit", "--no-fund", ...tgz], { cwd: pj, env }) : { status: -1 };
+    // installed with a lockfile: npm audit below reads exactly the tree the check ran with
+    const inst = cr.status === 0 ? run("npm", ["install", "--no-audit", "--no-fund", ...tgz], { cwd: pj, env }) : { status: -1 };
     const ck = inst.status === 0 ? run("npm", ["run", "check"], { cwd: pj, env }) : { status: -1 };
     // the shipped dependencies as a developer installs them (no monorepo overrides, no workspace links): no known
     // vulnerability of severity moderate or higher
-    const lk = ck.status === 0 ? run("npm", ["install", "--package-lock-only", "--no-audit", "--no-fund", ...tgz], { cwd: pj, env }) : { status: -1 };   // npm audit reads a lockfile
-    const au = lk.status === 0 ? run("npm", ["audit", "--audit-level=moderate"], { cwd: pj, env }) : { status: -1 };
+    const au = ck.status === 0 ? run("npm", ["audit", "--audit-level=moderate"], { cwd: pj, env }) : { status: -1 };
     step("install path: CLI and starters packed from this repository, core from the npm registry, project created as in step 1, installed, `npm run check` passes, `npm audit` finds nothing from moderate up",
       cr.status === 0 && inst.status === 0 && ck.status === 0 && au.status === 0,
       cr.status !== 0 ? "create failed — see .verify/verify.log" : inst.status !== 0 ? "npm install failed — see .verify/verify.log" : ck.status !== 0 ? "npm run check failed — see .verify/verify.log" : au.status !== 0 ? "npm audit found vulnerabilities in the installed project — see .verify/verify.log" : "create + install + check + audit ok");

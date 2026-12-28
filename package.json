@@ -8,7 +8,7 @@
     "website"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "scripts": {
     "docs:dev": "npm run build -w website && npm run serve -w website",

@@ -97,7 +97,8 @@ const LOCAL_HOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
 export function insideRoot(root, urlPath) {
   const file = resolve(root, "." + "/" + String(urlPath).replace(/^[\\/]+/, ""));
   const rel = relative(root, file);
-  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel)) ? file : null;
+  if (rel.startsWith("..") || isAbsolute(rel)) return null;
+  return file;
 }
 
 function interactive(req, res, url) {
