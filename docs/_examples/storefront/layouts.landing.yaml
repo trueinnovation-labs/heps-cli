@@ -1,0 +1,4 @@
+landing:
+  children:
+    - id: landing-hero
+    - id: landing-content

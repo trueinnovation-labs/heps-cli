@@ -1,8 +1,11 @@
-/* Category page geometry: intro on top, filters left, products right; one column on phones. */
-[data-prism-region="category"] { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-areas: "intro intro" "filters listing"; gap: var(--my-space, 1.5rem); padding: var(--my-space, 1.5rem); }
+/* Category page geometry: intro on top, filters left, products right; one column on phones.
+   The filters column exists only when the filters region holds the filters (the offline preview). In the HUB the
+   filters are part of the product list (region listing), the filters region stays empty and the page has one column. */
+[data-prism-region="category"] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "listing"; gap: var(--my-space, 1.5rem); padding: var(--my-space, 1.5rem); }
+[data-prism-region="category"]:has([data-prism-region="filters"] [data-prism-component]) { grid-template-columns: 15rem minmax(0, 1fr); grid-template-areas: "intro intro" "filters listing"; }
 [data-prism-region="intro"] { grid-area: intro; }
 [data-prism-region="filters"] { grid-area: filters; }
 [data-prism-region="listing"] { grid-area: listing; }
 @media (max-width: 700px) {
-  [data-prism-region="category"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "filters" "listing"; }
+  [data-prism-region="category"]:has([data-prism-region="filters"] [data-prism-component]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "filters" "listing"; }
 }

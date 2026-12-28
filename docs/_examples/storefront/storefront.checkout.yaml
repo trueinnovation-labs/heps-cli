@@ -1,0 +1,57 @@
+secure-shell:
+  footer:
+    - id: footer
+      component: shell.footer
+checkout:
+  checkout-intro:
+    - id: hero
+      component: exp.checkout.hero
+      inputs:
+        title: Almost done
+        description: Three short steps to your order.
+  checkout-steps:
+    - id: contact
+      capability: checkout.contact
+      inputs: { session: =context.checkout }
+    - id: delivery
+      capability: checkout.delivery
+      inputs: { session: =context.checkout }
+    - id: payment
+      capability: checkout.payment
+      inputs: { session: =context.checkout }
+    - id: order
+      capability: checkout.placeOrder
+      inputs: { session: =context.checkout }
+    - id: errors
+      capability: checkout.errors
+      inputs: { session: =context.checkout }
+  checkout-aside:
+    - id: summary
+      capability: checkout.summary
+      inputs: { session: =context.checkout }
+    - id: trust
+      component: exp.checkout.trust-banner
+      inputs:
+        item1: Free returns within 30 days.
+confirmation:
+  confirmation-intro:
+    - id: thanks
+      component: page-intro
+      inputs:
+        title: Thank you for your order
+        text: We are packing it now. You will receive an e-mail with the tracking link.
+  confirmation-order:
+    - id: confirmation
+      capability: checkout.confirmation
+      inputs: { session: =context.checkout }
+      anatomy:
+        slots:
+          review-message:
+            component: exp.checkout.review-message
+            inputs:
+              item1: Keep your order number for questions about your order.
+          completion-cta:
+            component: exp.checkout.completion-cta
+            inputs:
+              title: Ready for the next trail?
+              description: New jackets arrive every week.

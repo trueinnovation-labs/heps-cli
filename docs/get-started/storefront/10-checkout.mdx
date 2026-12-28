@@ -1,0 +1,99 @@
+---
+title: "Step 10 · Checkout and order confirmation"
+sidebar_label: "10 · Checkout and order confirmation"
+sidebar_position: 11
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-10/packages/my.layouts/layouts.yaml';
+import f2 from '!!raw-loader!../../_generated/storefront/step-10/packages/my.storefront/shells.yaml';
+import f3 from '!!raw-loader!../../_generated/storefront/step-10/packages/my.storefront/compositions.yaml';
+import f4 from '!!raw-loader!../../_generated/storefront/step-10/packages/my.storefront/templates.yaml';
+import f5 from '!!raw-loader!../../_generated/storefront/step-10/packages/my.storefront/styles/checkout.css';
+import f6 from '!!raw-loader!../../_generated/storefront/step-10/packages/my.storefront/styles/confirmation.css';
+
+# Step 10 of 14 · Checkout and order confirmation
+
+| | |
+|---|---|
+| **Goal** | A checkout in a reduced frame without the shop navigation, and an order confirmation in your own design: a thank-you heading, the HUB's verified order and two editorial zones. |
+| **Who** | Developer and designer · about 20 min |
+| **You start with** | Steps 1–9 done. |
+| **Tools** | A second shell (`secure`) for the checkout. The HUB runs the checkout (`checkout.placeOrder`) and verifies the order (`checkout.confirmation`); you place them, add your own components and fill the confirmation's slots. |
+
+## Why this step
+
+Checkout and confirmation are the most protected pages: the HUB runs contact, delivery, payment and the order, and it verifies the order on the confirmation page. You decide the frame, the arrangement and the design around them.
+
+**A reduced frame:** the `secure` shell uses the same shell layout with a composition without the header — no navigation that leads away from the checkout. **The confirmation** is a page of its own (`/checkout/success`) with its own layout, CSS and components: your `page-intro` says thank you, `checkout.confirmation` shows the verified order, and its two slots carry editorial texts. The HUB takes the confirmation template from the same package as the checkout — that is why it needs the checkout template next to it.
+
+## How
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Change** | `packages/my.layouts/layouts.yaml` | the structures `checkout` (intro, steps, summary) and `confirmation` (intro, order) |
+| 2 | **Change** | `packages/my.storefront/shells.yaml` | the reduced frame `secure`: same layout, a composition without the navigation |
+| 3 | **Change** | `packages/my.storefront/compositions.yaml` | the frame `secure-shell`, the checkout steps with summary and trust note, the confirmation with your heading and the slots `review-message` and `completion-cta` |
+| 4 | **Change** | `packages/my.storefront/templates.yaml` | the templates `checkout` (with `shell: secure`) and `confirmation` |
+| 5 | **Create** | `packages/my.storefront/styles/checkout.css` | steps left, the summary right; the summary first on phones |
+| 6 | **Create** | `packages/my.storefront/styles/confirmation.css` | a centred, calm page with your accent colour |
+
+<CodeBlock language="yaml" metastring="{30-38}" title="1 · packages/my.layouts/layouts.yaml — complete file · highlighted = new in this step">{f1}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{3-4}" title="2 · packages/my.storefront/shells.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{117-173}" title="3 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f3}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{27-37}" title="4 · packages/my.storefront/templates.yaml — complete file · highlighted = new in this step">{f4}</CodeBlock>
+
+<CodeBlock language="css" title="5 · packages/my.storefront/styles/checkout.css — new file">{f5}</CodeBlock>
+
+<CodeBlock language="css" title="6 · packages/my.storefront/styles/confirmation.css — new file">{f6}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `shells.yaml` — `secure` | the reduced frame, composition `secure-shell` (footer only) |
+| `layouts.yaml` — `checkout`, `confirmation` | the regions of both pages |
+| `compositions.yaml` — `checkout` | the HUB hero, the five checkout blocks, the summary and a trust note |
+| `compositions.yaml` — `confirmation` | your thank-you heading, `checkout.confirmation` with `review-message` and `completion-cta` |
+| `templates.yaml` | `checkout` with `shell: secure`, `confirmation` on the surface `order-confirmation` |
+| `styles/checkout.css`, `styles/confirmation.css` | the geometry and the calm confirmation design |
+
+**In the HUB:** a test order ends on `/checkout/success` in your confirmation design with the verified order. The zones `review-message` and `completion-cta` appear only there, never between the checkout steps. Your component scripts never run on these pages. In Studio, **Sites → Order confirmation** edits this page as part of the checkout composition.
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
+```
+
+**You should see** in the preview: **checkout** without the header — only the footer frames the page — and **confirmation** with *Thank you for your order* above the stand-in of the HUB's order confirmation.
+
+## What you can do now
+
+- give a page a reduced frame with a second shell
+- design the order confirmation as a page of its own
+- keep protected Commerce functions untouched while designing around them
+
+Read more (optional): [Create a template](/develop/create-template#product-page-and-checkout-in-the-hub) · [checkout.confirmation](/components/capabilities/checkout.confirmation)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_REF_UNRESOLVED` for `secure` | the template's `shell:` must name a record in `shells.yaml` |
+| the confirmation is refused in the HUB | an `order-confirmation` template needs the `checkout` template in the same package |
+| `E_DUPLICATE_ID` in the HUB | an instance id of the confirmation (for example `thanks`) must not also be used in the checkout composition |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 11 · Campaign landing page](/get-started/storefront/landing)

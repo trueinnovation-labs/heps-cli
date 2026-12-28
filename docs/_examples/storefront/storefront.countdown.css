@@ -1,0 +1,4 @@
+/* Stylesheet of campaign-countdown, scoped to the component. */
+:scope { padding: var(--my-space, 1.5rem); border: 2px dashed var(--my-color-accent, #c2410c); border-radius: var(--my-radius, 10px); text-align: center; }
+[data-prism-part~="title"] { margin: 0; }
+[data-prism-part~="remaining"] { margin: .5rem 0 0; font-size: 1.5rem; font-weight: 700; color: var(--my-color-accent, #c2410c); }

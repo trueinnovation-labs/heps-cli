@@ -1,0 +1,11 @@
+checkout:
+  surface: checkout
+  shell: secure
+  layout: my.layouts:checkout
+  composition: checkout
+  styles: [styles/checkout.css]
+confirmation:
+  surface: order-confirmation
+  layout: my.layouts:confirmation
+  composition: confirmation
+  styles: [styles/confirmation.css]

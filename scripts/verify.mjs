@@ -105,7 +105,7 @@ if (c.status === 0 && existsSync(join(P, "templates.yaml"))) {
     if (ops.some((o) => o.op === "remove")) throw new Error("a tutorial step deletes a file — the workflow must only add");
     const r = check(SP);
     const br = engine.build(SP, join(SP, "dist")); log(`build ${SP}\n${JSON.stringify(br)}`);
-    step("examples: Build your storefront (9 steps, 4 packages) — every step checks clean and previews without errors, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
+    step("examples: Build your storefront (14 steps, 4 packages) — every step checks clean and previews without errors, no step deletes a file, the result builds", r.errors === 0 && r.warnings === 0 && br?.ok === true && (br.bundles ?? []).length === 1,
       `${r.packages} packages, ${r.errors} errors, ${r.warnings} warnings; build ${br?.ok ? "ok" : "failed"}: ${(br?.packages ?? []).length} package artifacts, ${(br?.bundles ?? []).length} bundle, heps.lock`);
   } catch (e) { step("examples: own storefront", false, String(e.message)); }
 }

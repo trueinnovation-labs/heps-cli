@@ -1,0 +1,5 @@
+summer-landing:
+  surface: experience-landing
+  layout: my.layouts:landing
+  composition: summer-landing
+  styles: [styles/landing.css]

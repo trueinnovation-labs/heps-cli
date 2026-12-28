@@ -126,25 +126,92 @@ my-storefront/
   see="**product-detail** (new in the page list): the gallery on the left, the purchase box on the right with an orange *Add to cart*, below the product details the box *Customer reviews* with stars and *128 reviews*.",
   wrong=[("`W_UNKNOWN_REFERENCE … has no component`", "`my.reviews:rating` — package id, colon, component id"), ("`W_REQUIRES_MISSING`", "`my.reviews` is missing in `requires`")],
   more=[("Working with multiple packages", "/develop/multiple-packages"), ("Protected commerce", "/architecture/protected-commerce")]),
- dict(n=8, slug="08-editors", title="Release fields to editors", who="Developer, with the merchant", time="5 min",
-  goal="Editors may change the texts and the look of the promo banner and the story teaser in Studio — nothing else.",
+ dict(n=8, slug="08-editors", title="Release fields to editors", who="Developer, with the merchant", time="10 min",
+  goal="Editors may change the texts and looks of the promo banner and the story teaser, reorder the home sections, and choose the functional options of the product list — nothing else.",
   start="Steps 1–7 done.",
-  tools="`policies.yaml` releases fields per page region and instance. What is not released stays locked.",
+  tools="`policies.yaml` releases fields per page region and instance, and the order of a region (`reorder`). What is not released stays locked. The product list's functional options are named by the HUB catalog.",
   cmds=[],
-  files=[("create", "packages/my.storefront/policies.yaml", "releases `promo` and `story` in the home region `content`")],
+  files=[("create", "packages/my.storefront/policies.yaml", "releases `promo` and `story` and the order of the home region `content`; the filter options and the product list options of the category page")],
   check_term=CHECK, check_cmd="npm run check",
   see="no change — see above.",
-  wrong=[("`E_YAML_SYNTAX`", "indentation — compare with the file above"), ("a field is not editable in Studio (later, in the HUB)", "the instance id (`promo`, `story`) or the field name differs from the composition or the component")],
+  wrong=[("`E_YAML_SYNTAX`", "indentation — compare with the file above"), ("a field is not editable in Studio (later, in the HUB)", "the instance id (`promo`, `story`, `controls`, `listing`) or the field name differs from the composition, the component or the catalog"), ("`heps sync` reports *… is not a releasable setting*", "release only the names listed in [Policies](/develop/policies#product-discovery-functional-fields-and-visual-styling)")],
   more=[("Policies", "/develop/policies")]),
- dict(n=9, slug="09-build", title="Build and deliver", who="Developer", time="2 min",
-  goal="One bundle that contains your storefront and the packages it needs — ready for the HUB Marketplace.",
+ dict(n=9, slug="09-search-cart", title="Search and cart", who="Developer and designer", time="15 min",
+  goal="Two more shop pages: the search results with the same product list as the category page, and the cart with its line items, summary and a cross-selling tile.",
   start="Steps 1–8 done.",
-  tools="`npm run build` checks first, resolves `requires`, writes one ZIP per package, one bundle and `heps.lock`.",
+  tools="A template per surface (`search`, `cart`). The HUB owns the search query and the cart; you place its blocks `listing.*`, `cart.items` and `cart.summary` and fill the published slot `cross-sell`.",
+  cmds=[],
+  files=[("edit", "packages/my.layouts/layouts.yaml", "the structures `cart` (note, items, summary) and `search` (one results region)"),
+         ("edit", "packages/my.storefront/compositions.yaml", "what goes into them: the HUB's cart blocks with a cross-selling tile, the HUB's product list for the search"),
+         ("edit", "packages/my.storefront/templates.yaml", "the templates `cart` and `search`"),
+         ("create", "packages/my.storefront/styles/cart.css", "items left, the summary right and sticky; stacked on phones"),
+         ("create", "packages/my.storefront/styles/search.css", "the results in a centred column")],
+  check_term=CHECK, check_cmd="npm run check",
+  see="**cart** and **search** in the page list. Both show the HUB blocks as labelled stand-ins (dotted outline) in your layout — the real cart and search results appear in the HUB.",
+  wrong=[("`E_SURFACE_UNSUPPORTED` for `cart` or `search`", "your project uses an older core — `npm update @trueinnovation/heps-cli @trueinnovation/heps-core`, then `npx heps --version`"), ("`E_INPUT_MISSING … session`", "every cart block needs `session: =context.cart`, every listing block `session: =context.listing`"), ("`W_REGION_UNKNOWN`", "the region names in `compositions.yaml` must match `layouts.yaml` (`cart-main`, `search-results`, …)")],
+  more=[("Create a template", "/develop/create-template#cart-search-and-order-confirmation-in-the-hub"), ("cart.items", "/components/capabilities/cart.items")]),
+ dict(n=10, slug="10-checkout", title="Checkout and order confirmation", who="Developer and designer", time="20 min",
+  goal="A checkout in a reduced frame without the shop navigation, and an order confirmation in your own design: a thank-you heading, the HUB's verified order and two editorial zones.",
+  start="Steps 1–9 done.",
+  tools="A second shell (`secure`) for the checkout. The HUB runs the checkout (`checkout.placeOrder`) and verifies the order (`checkout.confirmation`); you place them, add your own components and fill the confirmation's slots.",
+  cmds=[],
+  files=[("edit", "packages/my.layouts/layouts.yaml", "the structures `checkout` (intro, steps, summary) and `confirmation` (intro, order)"),
+         ("edit", "packages/my.storefront/shells.yaml", "the reduced frame `secure`: same layout, a composition without the navigation"),
+         ("edit", "packages/my.storefront/compositions.yaml", "the frame `secure-shell`, the checkout steps with summary and trust note, the confirmation with your heading and the slots `review-message` and `completion-cta`"),
+         ("edit", "packages/my.storefront/templates.yaml", "the templates `checkout` (with `shell: secure`) and `confirmation`"),
+         ("create", "packages/my.storefront/styles/checkout.css", "steps left, the summary right; the summary first on phones"),
+         ("create", "packages/my.storefront/styles/confirmation.css", "a centred, calm page with your accent colour")],
+  check_term=CHECK, check_cmd="npm run check",
+  see="**checkout** without the header — only the footer frames the page — and **confirmation** with *Thank you for your order* above the stand-in of the HUB's order confirmation.",
+  wrong=[("`E_REF_UNRESOLVED` for `secure`", "the template's `shell:` must name a record in `shells.yaml`"), ("the confirmation is refused in the HUB", "an `order-confirmation` template needs the `checkout` template in the same package"), ("`E_DUPLICATE_ID` in the HUB", "an instance id of the confirmation (for example `thanks`) must not also be used in the checkout composition")],
+  more=[("Create a template", "/develop/create-template#product-page-and-checkout-in-the-hub"), ("checkout.confirmation", "/components/capabilities/checkout.confirmation")]),
+ dict(n=11, slug="11-landing", title="Campaign landing page", who="Developer and designer", time="10 min",
+  goal="A landing page for a summer campaign: a hero on your accent colour and the promo banner with campaign texts.",
+  start="Steps 1–10 done.",
+  tools="A template with the surface `experience-landing`. The merchant gives a campaign a landing address and assigns your template to an audience; your package never names the campaign or the audience.",
+  cmds=[],
+  files=[("edit", "packages/my.layouts/layouts.yaml", "the structure `landing`: hero and content"),
+         ("edit", "packages/my.storefront/compositions.yaml", "`summer-landing`: the HUB hero and your promo banner with campaign texts"),
+         ("edit", "packages/my.storefront/templates.yaml", "the template `summer-landing` on the surface `experience-landing`"),
+         ("create", "packages/my.storefront/styles/landing.css", "the hero on your accent colour, then a narrow content column")],
+  check_term=CHECK, check_cmd="npm run check",
+  see="**summer-landing** in the page list: *Light layers for long days* on orange, then the banner *Campaign price: 20 % off*.",
+  wrong=[("the landing page is not in Studio → Sites (later, in the HUB)", "a landing template is never a page of its own: it is assigned in Experience Setup for a campaign's landing page"), ("`E_SURFACE_UNSUPPORTED`", "the surface is `experience-landing`, not `landing`")],
+  more=[("Landing pages in the HUB", "/develop/create-template#landing-pages-in-the-hub"), ("Audience and category experiences", "/develop/audiences-and-categories")]),
+ dict(n=12, slug="12-navigation-promo", title="A promotion in the navigation", who="Designer", time="5 min",
+  goal="A promotion tile in the flyout of the *Women* navigation entry.",
+  start="Steps 1–11 done.",
+  tools="The protected header `shell.header` publishes **slots** — one per navigation entry with a promo. You fill a slot with the core component `exp.navigation.promo`: composition by reference, not a copy of the header.",
+  cmds=[],
+  files=[("edit", "packages/my.storefront/compositions.yaml", "the `shell` header fills its slot `women` with your promotion")],
+  check_term=CHECK, check_cmd="npm run check",
+  see="no visible change — the header is a stand-in in the preview. In the HUB the tile appears when you hover *Women* (see [Verify in a developer HUB](/get-started/storefront/verify-in-hub)).",
+  wrong=[("`W_UNKNOWN_REFERENCE` for `exp.navigation.promo`", "your catalog is older than heps-core 0.10.0-preview.10 — update the tools, or run `npx heps sync` against your HUB"), ("the slot name does not exist in your HUB", "slot names come from the HUB's navigation; look them up with `npx heps inspect shell.header`")],
+  more=[("Navigation promotion", "/develop/extend-core-components#navigation-promotion-in-the-protected-header"), ("shell.header", "/components/shell/shell.header")]),
+ dict(n=13, slug="13-javascript", title="Add JavaScript to a component", who="Developer", time="15 min",
+  goal="A campaign countdown on the landing page: it shows the end date, and its script turns it into the days left.",
+  start="Steps 1–12 done.",
+  tools="A component **script**: an ES module next to the component, declared in `component.yaml` (`scripts:`). It enhances the component; the view must work without it. `heps dev --scripts` runs it locally; in the HUB it runs only after approval.",
+  cmds=[("Terminal 2", "npx heps create component campaign-countdown --package my.storefront --no-dialog", "Choose **Empty component — start from scratch**."),
+        ("Terminal 1", "npm run dev -- --scripts", "Stop the running preview first (Ctrl+C). `--scripts` is your explicit opt-in to run component scripts locally.")],
+  files=[("show", "packages/my.storefront/package.yaml", "as changed by the command — no change"),
+         ("edit", "packages/my.storefront/components/campaign-countdown/component.yaml", "inputs, the view with a `<time>` element, and `scripts:`"),
+         ("edit", "packages/my.storefront/components/campaign-countdown/campaign-countdown.css", "its look"),
+         ("create", "packages/my.storefront/scripts/campaign-countdown.js", "the script: computes the days left and restores the text when the component is removed"),
+         ("edit", "packages/my.storefront/compositions.yaml", "the countdown on the landing page, below the promo banner")],
+  check_term=CHECK, check_cmd="npm run check",
+  see="**summer-landing**: below the banner *The campaign ends soon* and — with `--scripts` — *… days left*; without `--scripts` the end date *Ends on 31 August*.",
+  wrong=[("`E_ALLOWLIST … the entry needs export default function init(root, { signal })`", "the script must export a default function"), ("`E_REF_UNRESOLVED … script … not found`", "the path in `scripts:` is relative to the package: `scripts/campaign-countdown.js`"), ("the text does not change", "start the preview with `npm run dev -- --scripts`; check the browser console")],
+  more=[("Component JavaScript", "/develop/component-scripts")]),
+ dict(n=14, slug="14-build", title="Build and deliver", who="Developer", time="2 min",
+  goal="One delivery file that contains your storefront and the packages it needs — for the Marketplace of your HUB.",
+  start="Steps 1–13 done.",
+  tools="`npm run build` checks first, resolves `requires`, writes one ZIP per package, the delivery file and `heps.lock`.",
   cmds=[("Terminal 2", "npm run build", "")],
   files=[],
-  check_cmd2="unzip -l dist/my.storefront-0.1.0.bundle.zip",
-  check_term="  my.design                0.1.0    dist/my.design-0.1.0.zip\n  my.layouts               0.1.0    dist/my.layouts-0.1.0.zip\n  my.reviews               0.1.0    dist/my.reviews-0.1.0.zip\n  my.storefront            0.1.0    dist/my.storefront-0.1.0.zip\n  bundle                   dist/my.storefront-0.1.0.bundle.zip\n  lock                              heps.lock\n✓ heps build — 0 errors, 0 warnings (… ms)  [preview engine]\n  Deliver: upload the bundle in the HUB Marketplace.", check_cmd="npm run build",
-  see_where="in the project folder", see="`dist/my.storefront-0.1.0.bundle.zip` — the file you upload in the HUB Marketplace — and `heps.lock` with the exact versions and content hashes.",
+  check_cmd2="unzip -l dist/my.storefront-0.1.0.zip",
+  check_term="  my.design                0.1.0    dist/packages/my.design-0.1.0.zip\n  my.layouts               0.1.0    dist/packages/my.layouts-0.1.0.zip\n  my.reviews               0.1.0    dist/packages/my.reviews-0.1.0.zip\n  my.storefront            0.1.0    dist/packages/my.storefront-0.1.0.zip\n  bundle                   dist/my.storefront-0.1.0.zip\n  lock                              heps.lock\n✓ heps build — 0 errors, 0 warnings (… ms)  [preview engine]\n  Deliver: upload the bundle in the HUB Marketplace.", check_cmd="npm run build",
+  see_where="in the project folder", see="`dist/my.storefront-0.1.0.zip` — the delivery file you upload in the HUB Marketplace — and `heps.lock` with the exact versions and content hashes.",
   wrong=[("`E_REQUIRES_UNRESOLVED` / `E_REQUIRES_VERSION`", "a package in `requires` is missing or has another version")],
   more=[("Check, build and deliver", "/develop/check-build-deliver")]),
 ]
@@ -232,7 +299,7 @@ You add a second page the same way as the first: its layout to `my.layouts`, its
           ("`page-intro` component", "the page heading *Jackets* with a short text"),
           ("`styles/variants/listing-controls.css` + `theme.yaml`", "the look *sidebar* of the HUB filters, declared in `my.design`"),
           ("`theme.css` — product card", "prices in your accent colour"),
-          ("`styles/category.css`", "heading on top, filters left (15rem), products right; one column on phones"),
+          ("`styles/category.css`", "heading on top, filters left (15rem), products right; one column on phones. In the HUB the filters are part of the product list and the page has one column"),
           ("`compositions.yaml`, `templates.yaml`", "the new page: heading, filters with `styleVariant: sidebar`, product list with 3 / 2 / 1 columns")],
  visual=("single", f"{IMG}/step-06-category.png", "The new category page: your heading, the filters as a sidebar, three columns, orange prices"),
  can=["add a page: layout, composition, stylesheet, template", "give a HUB component a look of your own (style variant) and reuse it", "set columns per breakpoint and build a responsive grid"]),
@@ -253,21 +320,76 @@ In the preview, gallery, variants and purchase box are **stand-ins with sample d
  visual=("single", f"{IMG}/step-07-product-detail.png", "The new product page: the purchase box on the right, the customer reviews below the product details"),
  can=["arrange protected Commerce functions without rebuilding them", "build a component package and use it from another package (`package:id`)", "show parts of a view only under a condition (`if`)"]),
 8: dict(
- why="""After delivery, **editors** change texts and images in Studio — without a developer. You decide **what** they may change: per page region and component instance. Everything not released stays locked, so layout and brand stay intact.""",
- changed=[("`policies.yaml` (new)", "`promo`: title, text, image, link, show image, look; `story`: the same fields of the story teaser")],
- visual=None, nochange="**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **The preview does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. Check by hand: every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`). `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.",
- can=["release exactly the fields editors need", "protect everything else"]),
+ why="""After delivery, **editors** change texts and images in Studio — without a developer. You decide **what** they may change: per page region and component instance. Everything not released stays locked, so layout and brand stay intact.
+
+The product list has **functional options** — filter layout, which filters, sorting, columns, the card's buy button, colour options and wishlist. The HUB catalog names them and their values ([Component Explorer](/components/capabilities/listing.controls)); you release the ones the merchant may change. Its look stays your CSS. `reorder: true` lets Studio change the order of the home sections; without it the order is locked.""",
+ changed=[("`policies.yaml` (new) — `home.content`", "`promo` and `story`: texts, image, link, look; `reorder: true`: the order of the home sections"),
+          ("`category.filters`", "the filters (`controls`): layout, filters, sorting"),
+          ("`category.listing`", "the product list (`listing`): columns, buy button, colour options, wishlist")],
+ visual=None, nochange="**Nothing changes in the preview** — Studio is part of the HUB, not of the offline preview. **`npm run check` does not check `policies.yaml` yet:** a misspelt field name (`titel` instead of `title`) still reports 0 errors. The HUB checks it at `heps sync` and installation and names the instance and field. Every field name must be an input or setting in the component's `component.yaml` (plus `styleVariant`), or a name the catalog publishes for a HUB block. `dialog.yaml` and `policies.yaml` answer two different questions — how fields are grouped, and which may be changed — and use the same names.",
+ can=["release exactly the fields editors need", "release the product list's functional options from the catalog", "allow or lock the order of a region", "protect everything else"]),
 9: dict(
- why="""The HUB installs **one file**. The build checks everything once more, resolves `requires` to exact versions and packs your storefront with the packages it needs. `heps.lock` records the versions and content hashes — the same input always gives the same bundle.""",
- changed=[("`dist/<package>-0.1.0.zip` (four)", "one artifact per package"),
-          ("`dist/my.storefront-0.1.0.bundle.zip`", "the storefront with everything it requires — the file you upload"),
-          ("`heps.lock`", "exact versions and content hashes")],
+ why="""Search results and the cart are **HUB functions**: the HUB runs the query, the filters, the cart and its prices. Your templates decide **where** they sit and **how** the page around them looks — the same way as on the category page.
+
+The search page uses the same three listing blocks as the category page; the HUB always shows its filters, sorting and paging there. The cart places the protected `cart.items` (quantities, remove, empty state) and `cart.summary`. `cross-sell` is a **published slot** of `cart.items`: the block renders your tile after the line items, only for a filled cart. `exp.cart.promotion-banner` is a core component released for cart pages.""",
+ changed=[("`layouts.yaml` — `cart`, `search`", "the regions `cart-intro`, `cart-main`, `cart-aside` and `search-results`"),
+          ("`compositions.yaml` — `cart`", "a note on top, `cart.items` with the cross-selling tile, `cart.summary`"),
+          ("`compositions.yaml` — `search`", "`listing.controls`, `listing.items` (3 / 2 / 1 columns, compact cards), `listing.pagination`"),
+          ("`templates.yaml`", "the templates `cart` and `search` with their stylesheets"),
+          ("`styles/cart.css`, `styles/search.css`", "the geometry of the two pages")],
+ visual=None, nochange="", tech="""**In the HUB:** after **Make live** the cart at `/cart` and the search results use your templates. The cart shows the real line items and totals; an empty cart shows the HUB's empty state and no cross-selling tile. Search keeps the HUB's query, filters, sorting and paging, including *no results*.""",
+ can=["design the search results and the cart around the HUB's blocks", "fill a published slot of a protected block"]),
+10: dict(
+ why="""Checkout and confirmation are the most protected pages: the HUB runs contact, delivery, payment and the order, and it verifies the order on the confirmation page. You decide the frame, the arrangement and the design around them.
+
+**A reduced frame:** the `secure` shell uses the same shell layout with a composition without the header — no navigation that leads away from the checkout. **The confirmation** is a page of its own (`/checkout/success`) with its own layout, CSS and components: your `page-intro` says thank you, `checkout.confirmation` shows the verified order, and its two slots carry editorial texts. The HUB takes the confirmation template from the same package as the checkout — that is why it needs the checkout template next to it.""",
+ changed=[("`shells.yaml` — `secure`", "the reduced frame, composition `secure-shell` (footer only)"),
+          ("`layouts.yaml` — `checkout`, `confirmation`", "the regions of both pages"),
+          ("`compositions.yaml` — `checkout`", "the HUB hero, the five checkout blocks, the summary and a trust note"),
+          ("`compositions.yaml` — `confirmation`", "your thank-you heading, `checkout.confirmation` with `review-message` and `completion-cta`"),
+          ("`templates.yaml`", "`checkout` with `shell: secure`, `confirmation` on the surface `order-confirmation`"),
+          ("`styles/checkout.css`, `styles/confirmation.css`", "the geometry and the calm confirmation design")],
+ visual=None, nochange="", tech="""**In the HUB:** a test order ends on `/checkout/success` in your confirmation design with the verified order. The zones `review-message` and `completion-cta` appear only there, never between the checkout steps. Your component scripts never run on these pages. In Studio, **Sites → Order confirmation** edits this page as part of the checkout composition.""",
+ can=["give a page a reduced frame with a second shell", "design the order confirmation as a page of its own", "keep protected Commerce functions untouched while designing around them"]),
+11: dict(
+ why="""Campaigns need their own pages. In the HUB a merchant gives a campaign a **landing address** (for example `/summer-sale`) and, in Experience Setup, assigns your landing template to an audience. Your package only provides the design: it never names the campaign, the address or the audience.
+
+`experience-landing` has the same context as the home page, so the hero and your promo banner work unchanged — with campaign texts.""",
+ changed=[("`layouts.yaml` — `landing`", "the regions `landing-hero` and `landing-content`"),
+          ("`compositions.yaml` — `summer-landing`", "the HUB hero and your promo banner with campaign texts"),
+          ("`templates.yaml`", "the template `summer-landing` (surface `experience-landing`)"),
+          ("`styles/landing.css`", "the hero on your accent colour")],
  visual=None, nochange="",
- can=["deliver a storefront as one checked bundle", "see in `heps.lock` exactly which versions were delivered"]),
+ can=["provide a campaign landing design without naming the campaign", "reuse your components with other texts on another page type"]),
+12: dict(
+ why="""The header with the navigation is a **protected HUB block**: menus, search, account and cart stay correct on every page. To promote something in a menu you do not rebuild the header — you fill one of its **published slots**. The HUB renders the tile inside the flyout of that navigation entry.
+
+Slot names come from the navigation of the HUB (`women`, `jackets-women` in the published catalog). A campaign or a Studio change for that slot takes precedence over your default.""",
+ changed=[("`compositions.yaml` — `shell`", "the header instance gets `anatomy.slots.women` with `exp.navigation.promo` and its texts")],
+ visual=None, nochange="**No visible change in the preview:** the header is a labelled stand-in. In the HUB, hover *Women* after **Make live**.",
+ can=["extend a protected core component through its published slots", "find slot names in the catalog (`npx heps inspect shell.header`)"]),
+13: dict(
+ why="""Most components need no JavaScript: CSS, settings and native HTML cover layout, looks and simple interaction. A script is for behaviour the declarative tools do not offer — here a value computed in the visitor's browser.
+
+The view shows the end date as text, so the component is useful **without** the script: in Studio, before the HUB approves your script, and when a visitor blocks JavaScript. The script finds its element through a published part, changes only its own component and returns a cleanup function. On the HUB the script runs on home, category, product and landing pages — only after **Approve scripts** for this package version.""",
+ changed=[("`create component campaign-countdown`", "the component folder, listed in `package.yaml`"),
+          ("`component.yaml`", "inputs `title`, `endsAt`, `endLabel`; a `<time>` element; `scripts: [scripts/campaign-countdown.js]`"),
+          ("`campaign-countdown.css`", "a dashed frame in your accent colour"),
+          ("`scripts/campaign-countdown.js` (new)", "`export default function init(root, { signal })`: the days left, and the cleanup"),
+          ("`compositions.yaml` — `summer-landing`", "the countdown below the promo banner")],
+ visual=None, nochange="",
+ can=["add an optional browser behaviour to your component", "keep the component useful without its script", "run scripts locally with `--scripts`"]),
+14: dict(
+ why="""The HUB installs **one file**. The build checks everything once more, resolves `requires` to exact versions and packs your storefront with the packages it needs. `heps.lock` records the versions and content hashes.""",
+ changed=[("`dist/packages/<package>-0.1.0.zip` (four)", "one artifact per package, for inspection"),
+          ("`dist/my.storefront-0.1.0.zip`", "the delivery file: the storefront with everything it requires — the one file you upload"),
+          ("`heps.lock`", "exact versions and content hashes")],
+ visual=None, nochange="", tech="""Continue with [Verify your storefront in a developer HUB](/get-started/storefront/verify-in-hub): install the delivery file, make it live and test every page, Studio and Experience Setup in the browser.""",
+ can=["deliver a storefront as one checked file", "see in `heps.lock` exactly which versions were delivered"]),
 }
 
 
-LANG = {".yaml": "yaml", ".css": "css", ".svg": "xml"}
+LANG = {".yaml": "yaml", ".css": "css", ".svg": "xml", ".js": "js"}
 def esc(x): return x.replace("|", "\\|")
 for s in STEPS:
     e = EXTRA[s["n"]]
@@ -368,11 +490,13 @@ sidebar_position: 1
 
 # Build your storefront
 
-**In 9 steps from an empty folder to a delivered bundle** — the way an agency builds a customer storefront. You start from a skeleton and only **add**: nothing you create is deleted or renamed later. The shop grows visibly with every step: brand, header and footer, home page, your own component, category page, product page; then editor settings and delivery. Each step
+**In 14 steps from an empty folder to a delivered storefront** — the way an agency builds a customer storefront. You start from a skeleton and only **add**: nothing you create is deleted or renamed later. The shop grows visibly with every step: brand, header and footer, home page, your own component, category page, product page; editor settings; search and cart, checkout and order confirmation, a campaign landing page, a navigation promotion and JavaScript; then delivery — all eight page types of a shop. Each step
 is one page with the same parts: **Why** this step · **How** (commands and complete files) · **Result** (what changed and why, before/after in the browser) · **Verify** · **What you can do now**. Every file is
 shown complete; after every step `npm run check` reports `0 errors`.
 
 <Illustration src="/img/illustrations/storefront/tutorial/step-05-home.png" alt="The home page you will build" caption="Where you are going: the home page after step 5 (preview, sample data)" source="tutorial" />
+
+**After step 14:** [Verify your storefront in a developer HUB](/get-started/storefront/verify-in-hub) — install it, make it live and test it with Studio, Experience Setup and real Commerce data.
 
 **What you will have:** a storefront in four packages, like the [Luma reference](/architecture/packages):
 
@@ -391,10 +515,9 @@ my-storefront/packages/
 
 :::info Preview
 Everything here runs with the preview tools. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
-Experience Setup and the Marketplace installation are not part of it. Two details of the component folders are preview
-assumptions ([Project structure](/architecture/project-structure)). The preview does not yet check every contract rule
-(not the fields in dialogs and policies; `heps check` does not report elements outside the allowlist — the preview blocks
-them and shows the error) — the rules still apply.
+Experience Setup and the Marketplace installation happen in the HUB ([Verify your storefront in a developer HUB](/get-started/storefront/verify-in-hub)).
+`npm run check` does not check every rule — not the fields in dialogs and policies, and not the inputs of HUB components; the HUB
+checks them at sync and installation ([What checks what](/develop/check-build-deliver#what-checks-what)).
 :::
 
 **Downloads:** [the project after step 1](pathname:///downloads/my-storefront-start.zip) ·
@@ -404,7 +527,7 @@ them and shows the error) — the rules still apply.
 """)
 (OUT / "troubleshooting.mdx").write_text("""---
 title: Troubleshooting
-sidebar_position: 14
+sidebar_position: 18
 ---
 
 # Troubleshooting
@@ -433,12 +556,12 @@ The preview stopped? Run `npm run dev` again in terminal 1. All codes: [Diagnost
 """)
 (OUT / "next-steps.mdx").write_text("""---
 title: What's next
-sidebar_position: 13
+sidebar_position: 16
 ---
 
 # What's next
 
-You built a storefront in four packages and a bundle. From here:
+You built a storefront in four packages with all eight page types, and its delivery file. From here:
 
 | You want to | Read |
 |---|---|
@@ -447,5 +570,6 @@ You built a storefront in four packages and a bundle. From here:
 | learn step by step on a single package (smaller tutorials) | [Level 1](/get-started/more/level-1) · [Level 2](/get-started/more/level-2) · [Level 3](/get-started/more/level-3) |
 | find HUB components and their parts | [Component Explorer](/components) |
 | look up every command and file | [CLI](/reference/cli), [Files](/reference/files) |
+| verify the complete shop with real Commerce data and editor flows | [Verify your storefront in a developer HUB](/get-started/storefront/verify-in-hub) |
 """)
 print("ok", len(STEPS))

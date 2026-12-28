@@ -1,5 +1,13 @@
-# What editors may change in Studio (only released fields are editable).
+# What editors may change in Studio (only released fields are editable; absent = locked).
 home.content:
+  reorder: true
   fields:
     promo: [title, text, image, imageAlt, link, linkLabel, showImage, styleVariant]
     story: [image, imageAlt, title, text, link, linkLabel, showLink, styleVariant]
+# The product list: its functional fields (the HUB catalog lists the names and values); its look stays your CSS.
+category.filters:
+  fields:
+    controls: [layout, filters, sort]
+category.listing:
+  fields:
+    listing: [columns, card.settings.quickAdd, card.settings.showColors, card.settings.wishlist]

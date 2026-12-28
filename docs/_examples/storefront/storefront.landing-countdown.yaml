@@ -1,0 +1,6 @@
+- id: countdown
+  component: campaign-countdown
+  inputs:
+    title: The campaign ends soon
+    endsAt: "2027-08-31"
+    endLabel: Ends on 31 August

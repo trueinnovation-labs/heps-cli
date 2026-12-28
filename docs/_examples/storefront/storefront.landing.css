@@ -1,0 +1,4 @@
+/* Campaign landing page: the hero on your accent colour, then a narrow content column. */
+[data-prism-region="landing"] { display: grid; gap: var(--my-space, 1.5rem); }
+[data-prism-region="landing-hero"] { background: var(--my-color-accent, #c2410c); color: #fff; }
+[data-prism-region="landing-content"] { display: grid; gap: var(--my-space, 1.5rem); width: min(60rem, 100% - 2 * var(--my-space, 1.5rem)); margin-inline: auto; }

@@ -1,0 +1,3 @@
+/* Search page geometry: the results in a centred column. The HUB shows its search filters, sorting and paging. */
+[data-prism-region="search"] { padding: var(--my-space, 1.5rem); }
+[data-prism-region="search-results"] { display: grid; gap: var(--my-space, 1.5rem); width: min(72rem, 100%); margin-inline: auto; }

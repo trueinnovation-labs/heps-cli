@@ -1,0 +1,21 @@
+summer-landing:
+  landing-hero:
+    - id: hero
+      component: exp.home.hero
+      inputs:
+        eyebrow: Summer campaign
+        title: Light layers for long days
+        description: Breathable jackets and shirts — only during the campaign.
+        actions:
+          - { label: Shop the campaign, href: /category, emphasis: primary }
+  landing-content:
+    - id: promo
+      component: promo-banner
+      styleVariant: accent
+      inputs:
+        title: "Campaign price: 20 % off"
+        text: On every summer jacket until the end of the campaign.
+        image: promo
+        imageAlt: Hiker on a summer trail
+        link: /category
+        linkLabel: See the jackets

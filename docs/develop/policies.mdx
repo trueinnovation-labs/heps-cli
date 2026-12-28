@@ -25,7 +25,7 @@ never releases protected properties or Commerce functions.
 :::info What checks the policies
 `npm run check` checks that the files are present and valid YAML. The policy rules — an unknown instance or field, a
 value outside the catalog, a release that widens, a session input — are checked by the HUB at `heps sync` and at
-installation, which refuse the package and name the field. The local editor at `http://localhost:4321/__heps/editor/`
+installation, which name the instance and the field. The local editor at `http://localhost:4321/__heps/editor/`
 shows the fields your policies release; it does not save or publish.
 :::
 
@@ -79,7 +79,7 @@ category.content:
 ```
 
 - The same names work on a `search` template.
-- Never release `session` or another input; never a visual property. Both are refused, so is a value the catalog does not list.
+- Release only the names in the table. Any other name — `session`, another input, a visual property — is **not released**, and `heps sync` reports it with the instance. A placement value the catalog does not list is reported too.
 - In Studio the merchant changes only these fields on the placed list and publishes. A change to your placement's
   default reaches every page where no editor changed that field.
 - Experience Setup can change the same released fields for an audience; the audience value wins over the Studio value,

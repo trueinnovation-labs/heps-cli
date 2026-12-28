@@ -1,0 +1,9 @@
+checkout:
+  children:
+    - id: checkout-intro
+    - id: checkout-steps
+    - id: checkout-aside
+confirmation:
+  children:
+    - id: confirmation-intro
+    - id: confirmation-order

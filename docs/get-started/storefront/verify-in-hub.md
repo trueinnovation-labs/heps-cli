@@ -1,6 +1,6 @@
 ---
 title: Verify your storefront in a developer HUB
-sidebar_position: 14
+sidebar_position: 17
 slug: /get-started/storefront/verify-in-hub
 ---
 

@@ -1,0 +1,93 @@
+---
+title: "Step 9 · Search and cart"
+sidebar_label: "9 · Search and cart"
+sidebar_position: 10
+---
+
+import f1 from '!!raw-loader!../../_generated/storefront/step-09/packages/my.layouts/layouts.yaml';
+import f2 from '!!raw-loader!../../_generated/storefront/step-09/packages/my.storefront/compositions.yaml';
+import f3 from '!!raw-loader!../../_generated/storefront/step-09/packages/my.storefront/templates.yaml';
+import f4 from '!!raw-loader!../../_generated/storefront/step-09/packages/my.storefront/styles/cart.css';
+import f5 from '!!raw-loader!../../_generated/storefront/step-09/packages/my.storefront/styles/search.css';
+
+# Step 9 of 14 · Search and cart
+
+| | |
+|---|---|
+| **Goal** | Two more shop pages: the search results with the same product list as the category page, and the cart with its line items, summary and a cross-selling tile. |
+| **Who** | Developer and designer · about 15 min |
+| **You start with** | Steps 1–8 done. |
+| **Tools** | A template per surface (`search`, `cart`). The HUB owns the search query and the cart; you place its blocks `listing.*`, `cart.items` and `cart.summary` and fill the published slot `cross-sell`. |
+
+## Why this step
+
+Search results and the cart are **HUB functions**: the HUB runs the query, the filters, the cart and its prices. Your templates decide **where** they sit and **how** the page around them looks — the same way as on the category page.
+
+The search page uses the same three listing blocks as the category page; the HUB always shows its filters, sorting and paging there. The cart places the protected `cart.items` (quantities, remove, empty state) and `cart.summary`. `cross-sell` is a **published slot** of `cart.items`: the block renders your tile after the line items, only for a filled cart. `exp.cart.promotion-banner` is a core component released for cart pages.
+
+## How
+
+### Change the files
+
+Every file is shown **complete**. In files that already exist, the **highlighted lines** are what this step adds or changes — type them in, or replace the file content with the block.
+
+| # | Action | File | Why |
+|---|---|---|---|
+| 1 | **Change** | `packages/my.layouts/layouts.yaml` | the structures `cart` (note, items, summary) and `search` (one results region) |
+| 2 | **Change** | `packages/my.storefront/compositions.yaml` | what goes into them: the HUB's cart blocks with a cross-selling tile, the HUB's product list for the search |
+| 3 | **Change** | `packages/my.storefront/templates.yaml` | the templates `cart` and `search` |
+| 4 | **Create** | `packages/my.storefront/styles/cart.css` | items left, the summary right and sticky; stacked on phones |
+| 5 | **Create** | `packages/my.storefront/styles/search.css` | the results in a centred column |
+
+<CodeBlock language="yaml" metastring="{22-29}" title="1 · packages/my.layouts/layouts.yaml — complete file · highlighted = new in this step">{f1}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{79-116}" title="2 · packages/my.storefront/compositions.yaml — complete file · highlighted = new in this step">{f2}</CodeBlock>
+
+<CodeBlock language="yaml" metastring="{17-26}" title="3 · packages/my.storefront/templates.yaml — complete file · highlighted = new in this step">{f3}</CodeBlock>
+
+<CodeBlock language="css" title="4 · packages/my.storefront/styles/cart.css — new file">{f4}</CodeBlock>
+
+<CodeBlock language="css" title="5 · packages/my.storefront/styles/search.css — new file">{f5}</CodeBlock>
+
+## Result
+
+**What you changed and why:**
+
+| What | Why |
+|---|---|
+| `layouts.yaml` — `cart`, `search` | the regions `cart-intro`, `cart-main`, `cart-aside` and `search-results` |
+| `compositions.yaml` — `cart` | a note on top, `cart.items` with the cross-selling tile, `cart.summary` |
+| `compositions.yaml` — `search` | `listing.controls`, `listing.items` (3 / 2 / 1 columns, compact cards), `listing.pagination` |
+| `templates.yaml` | the templates `cart` and `search` with their stylesheets |
+| `styles/cart.css`, `styles/search.css` | the geometry of the two pages |
+
+**In the HUB:** after **Make live** the cart at `/cart` and the search results use your templates. The cart shows the real line items and totals; an empty cart shows the HUB's empty state and no cross-selling tile. Search keeps the HUB's query, filters, sorting and paging, including *no results*.
+
+## Verify
+
+**Terminal 2:** `npm run check`
+
+```text
+✓ heps check — 0 errors, 0 warnings (… ms)  [preview engine]
+```
+
+**You should see** in the preview: **cart** and **search** in the page list. Both show the HUB blocks as labelled stand-ins (dotted outline) in your layout — the real cart and search results appear in the HUB.
+
+## What you can do now
+
+- design the search results and the cart around the HUB's blocks
+- fill a published slot of a protected block
+
+Read more (optional): [Create a template](/develop/create-template#cart-search-and-order-confirmation-in-the-hub) · [cart.items](/components/capabilities/cart.items)
+
+## If something is wrong
+
+| You see | Do this |
+|---|---|
+| `E_SURFACE_UNSUPPORTED` for `cart` or `search` | your project uses an older core — `npm update @trueinnovation/heps-cli @trueinnovation/heps-core`, then `npx heps --version` |
+| `E_INPUT_MISSING … session` | every cart block needs `session: =context.cart`, every listing block `session: =context.listing` |
+| `W_REGION_UNKNOWN` | the region names in `compositions.yaml` must match `layouts.yaml` (`cart-main`, `search-results`, …) |
+
+More messages: [Troubleshooting](/get-started/storefront/troubleshooting).
+
+**Next:** [Step 10 · Checkout and order confirmation](/get-started/storefront/checkout)

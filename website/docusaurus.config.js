@@ -4,11 +4,11 @@
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { themes as prismThemes } from "prism-react-renderer";
+import { version as coreVersion } from "@trueinnovation/heps-core";   // as the Component Explorer generator reads it
 
 // Build stamp in the footer, all read from the actual build: the tool versions it documents (the CLI of this repository,
 // the heps-core the build resolved), when it was built (UTC) and from which commit of this repository.
 const cliVersion = JSON.parse(readFileSync(new URL("../packages/cli/package.json", import.meta.url), "utf8")).version;
-const { version: coreVersion } = await import("@trueinnovation/heps-core");   // as the Component Explorer generator reads it
 const builtAt = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
 let commit = "";
 try { commit = execSync("git rev-parse HEAD", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* not a git checkout */ }

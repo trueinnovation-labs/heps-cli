@@ -1,0 +1,22 @@
+# campaign-countdown — shows when a campaign ends. Without JavaScript it shows the end date as text; its script
+# (scripts/campaign-countdown.js) replaces it with the days left. Essential content never depends on the script.
+campaign-countdown:
+  styles: [components/campaign-countdown/campaign-countdown.css]
+  scripts: [scripts/campaign-countdown.js]
+  inputs:
+    title: { type: String, maxLength: 60, label: Title, examples: ["The campaign ends soon"] }
+    endsAt: { type: String, label: End date (YYYY-MM-DD), examples: ["2027-08-31"] }
+    endLabel: { type: String, maxLength: 60, label: End date as text, examples: ["Ends on 31 August"] }
+  view:
+    element: section
+    attrs: { data-prism-part: root }
+    children:
+      - element: h2
+        attrs: { data-prism-part: title }
+        children: [ { text: =input.title } ]
+      - element: p
+        attrs: { data-prism-part: remaining }
+        children:
+          - element: time
+            attrs: { datetime: =input.endsAt }
+            children: [ { text: =input.endLabel } ]
