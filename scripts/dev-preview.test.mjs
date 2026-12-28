@@ -61,3 +61,25 @@ test("a request with a foreign Host header is refused (no DNS rebinding)", async
   });
   assert.equal(status, 403);
 });
+
+// Code scanning (path injection): the static preview serves only files inside its own output folder.
+const raw = (path) => new Promise((ok, fail) => {
+  const r = request({ host: "127.0.0.1", port: PORT, path }, (res) => { res.resume(); ok(res.statusCode); });
+  r.on("error", fail); r.end();
+});
+test("the preview refuses paths outside its folder and malformed encodings, and still serves its pages", async () => {
+  assert.equal(await raw("/"), 200);
+  assert.equal(await raw("/../../../../etc/passwd"), 403);
+  assert.equal(await raw("/%2e%2e/%2e%2e/%2e%2e/etc/passwd"), 403);
+  assert.equal(await raw("/%E0%A4%A"), 400);                        // malformed %-encoding: refused, the server keeps running
+  assert.equal(await raw("/"), 200);
+});
+test("insideRoot keeps a path inside the root — also against a sibling folder with the same name prefix", async () => {
+  const { insideRoot } = await import(join(root, "packages/cli/lib/dev.js"));
+  const r = join(tmpdir(), "heps-dev-AbC");
+  assert.equal(insideRoot(r, "/p/home/index.html"), join(r, "p", "home", "index.html"));
+  assert.equal(insideRoot(r, "/a/../b.html"), join(r, "b.html"));
+  assert.equal(insideRoot(r, "/../heps-dev-AbCx/secret"), null);
+  assert.equal(insideRoot(r, "/a/../../heps-dev-AbC2/x"), null);
+  assert.equal(insideRoot(r, "/../../etc/passwd"), null);
+});

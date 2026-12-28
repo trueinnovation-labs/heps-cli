@@ -31,6 +31,17 @@ jobs:
         if: failure()
         run: tail -n 200 .verify/verify.log
 
+  # Pull requests must not add dependencies with known vulnerabilities (moderate and higher) — the alerts of the
+  # existing dependency graph are handled by Dependabot; this job judges only what a pull request changes.
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+
   install:
     name: install (${{ matrix.os }}, Python ${{ matrix.python }})
     strategy:
