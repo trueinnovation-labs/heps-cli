@@ -18,7 +18,7 @@ limit. You need no access to the HUB source: if a step cannot be done with this 
 | You need | Check |
 |---|---|
 | the project of the tutorial after [step 14](/get-started/storefront/build) | `npm run check` reports `0 errors, 0 warnings` |
-| the tools `@trueinnovation/heps-cli` 0.11.0-preview.8 with `@trueinnovation/heps-core` 0.10.0-preview.10 | `npx heps --version` (the footer of this site names the versions it documents) |
+| the tools `@trueinnovation/heps-cli` 0.11.0-preview.9 with `@trueinnovation/heps-core` 0.10.0-preview.11 | `npx heps --version` (the footer of this site names the versions it documents) |
 | an exclusive local developer HUB (`http://localhost:3001`) with a test shop: categories (for example *Women*, *Jackets*), products with prices and stock, a test payment method | ask your HUB administrator |
 | a developer connection file for you | [Developer HUB](/develop/developer-hub#before-you-begin) |
 | a HUB member with the permissions to upload and install packages and to publish in Studio | ask your HUB administrator |
