@@ -1,5 +1,24 @@
 # Changelog
 
+## @trueinnovation/heps-cli 0.11.0-preview.9 · @trueinnovation/heps-core 0.10.0-preview.11
+- **Developer preview without React warnings.** heps-core 0.10.0-preview.11 passes `autocomplete`, `popovertarget`
+  and `popovertargetaction` to the renderer under their DOM property names. The preview of the Starter storefront
+  and of components with a popover now starts without "Invalid DOM property" warnings. The HTML is unchanged.
+- **Security: the local preview server.** `heps dev` serves only files inside its own output folder. A sibling
+  folder whose name starts like it is refused too. A malformed `%`-encoding in a request is answered with 400 and no
+  longer stops the preview.
+- **Security: the update notice** encodes the package name completely when it asks the npm registry.
+- **Security: dependencies.** The documentation website's toolchain gets `css-what` 8.1.0 and `parse5` 8.1.1
+  (narrow overrides; the site is unchanged). The `websocket-driver` override requires 0.8.3 or later. The published
+  packages and the projects they create have no known vulnerabilities, and CI now checks that on every change.
+- **Known residual risk (accepted, temporary):** six `domutils` advisories (two high, four moderate) remain in the
+  documentation website's build toolchain. They affect only the docs build of this repository, not the published
+  packages, the projects they create or the static website. The fix (`domutils` 4.1) is not yet compatible with
+  the libraries that use it. It follows through the regular dependency updates as soon as they support it. The
+  alerts stay open and visible.
+- Contributing to the documentation website needs Node.js 22.12 or later.
+- `@trueinnovation/heps-starters` stays 0.11.0-preview.2.
+
 ## @trueinnovation/heps-cli 0.11.0-preview.8 · @trueinnovation/heps-core 0.10.0-preview.10
 - **New page types: cart, search and order confirmation.** The contract `prism/1.2` adds the surfaces `cart`
   (`CartContext`: `cart: CartSession`), `search` (`SearchContext`: `listing: ListingSession`) and `order-confirmation`
