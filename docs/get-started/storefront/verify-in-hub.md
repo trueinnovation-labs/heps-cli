@@ -176,7 +176,7 @@ one (part 11); the remote CLI installation (`heps package install`) does not exi
 | Check | Do | Expected |
 |---|---|---|
 | Edit and publish | **Studio → Sites**, home → **Edit**; change the promo banner title; publish | the storefront shows the new title after reload |
-| Reorder | move the story teaser above the promo banner; publish | the new order on the storefront. Publishing a reordered region without `reorder` (for example the product page's `buybox`) is refused, nothing is written |
+| Reorder | move the story teaser above the promo banner; publish | the new order on the storefront. Publishing a reordered region whose policy has no `reorder` is refused, nothing is written |
 | Draft | change a text, do **not** publish | the anonymous visitor still sees the published text |
 | Category standard | **Studio → Sites**, the category *Women* → **Change Composition** → your category template → apply | `/c/women` shows your heading with the category's title, filters, real products with prices and paging — one column on the phone; other categories are unchanged ([Audience and category experiences](/develop/audiences-and-categories#publish-a-categorys-default-in-the-hub)) |
 | Category template | **Studio → Design Library** → your design → **Edit** | the editor opens the category template on its first eligible category; edits published there appear where the template is delivered on that category |
