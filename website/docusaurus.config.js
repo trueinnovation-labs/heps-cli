@@ -2,15 +2,18 @@
 // Local build: http://localhost:3000. Public site: GitHub Pages of this repository (`npm run docs:deploy`,
 // which sets HEPS_SITE_URL / HEPS_BASE_URL and pushes the build to the gh-pages branch).
 import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { themes as prismThemes } from "prism-react-renderer";
 
-// Build stamp in the footer: when the site was built (UTC) and from which commit of this repository.
+// Build stamp in the footer, all read from the actual build: the tool versions it documents (the CLI of this repository,
+// the heps-core the build resolved), when it was built (UTC) and from which commit of this repository.
+const cliVersion = JSON.parse(readFileSync(new URL("../packages/cli/package.json", import.meta.url), "utf8")).version;
+const { version: coreVersion } = await import("@trueinnovation/heps-core");   // as the Component Explorer generator reads it
 const builtAt = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
 let commit = "";
 try { commit = execSync("git rev-parse HEAD", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* not a git checkout */ }
-const buildStamp = commit
-  ? `Built ${builtAt} from commit <a href="https://github.com/trueinnovation-labs/heps-cli/commit/${commit}">${commit.slice(0, 8)}</a>`
-  : `Built ${builtAt}`;
+const buildStamp = `heps-cli ${cliVersion} · heps-core ${coreVersion} · built ${builtAt}`
+  + (commit ? ` from commit <a href="https://github.com/trueinnovation-labs/heps-cli/commit/${commit}">${commit.slice(0, 8)}</a>` : "");
 
 /** @type {import('@docusaurus/types').Config} */
 export default {
