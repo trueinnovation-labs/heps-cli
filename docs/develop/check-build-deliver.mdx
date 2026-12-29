@@ -175,6 +175,12 @@ Individual ZIPs from `dist/packages/` and folders are not accepted. Images, vide
    plan was shown, the install is refused and you upload again. A checked upload that is not installed is removed
    after 24 hours ("The checked upload is no longer available").
 4. **Installed, not active.** The live storefront is unchanged. Activate the design in Studio when you are ready.
+   **My packages** shows the delivery as **one card** — its root package. The packages it brought along are listed in
+   that card's **⋯ → Details** under *Included packages* (id, version, state); packages it needs but that another
+   delivery or a separate install brought are listed under *Uses*. The card says whether scripts are involved:
+   *No scripts*, *Scripts not approved* (at least one package's scripts are not, or no longer, approved), *Scripts
+   approved* (every script of the delivery and of the packages it uses is approved) or *Scripts disabled* (this HUB does
+   not run component scripts).
 5. **Publish a specific category.** An installed, eligible category template can become a category's published standard through **Studio → Sites → Change Composition**. For an audience variant, use the category's Experience in **Experience Setup**: **+ Add audience variant** → pick the audience → **Use a page from a package** → choose the template → **Create variant** → **Publish**. That audience receives the variant before the standard; unaffected categories keep their own pages. See [Audience and category experiences](/develop/audiences-and-categories).
 6. **Activate a storefront design.** Use **Make live** in Studio. The design's storefront templates apply to their supported surfaces; category templates are assigned explicitly, not made live across every category. A package that contains only components is not a storefront design. It cannot replace the live design. Test all affected surfaces before and after activation. While a package is in use, uninstall is refused.
 

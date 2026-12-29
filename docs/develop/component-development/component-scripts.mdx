@@ -247,7 +247,10 @@ On a HUB with component scripts enabled:
 3. **Approve.** A person with the right to install packages opens **Marketplace → the package → ⋯ → Details**. At the
    bottom, *Component scripts* shows the scripts hash, every file (including the library's licence and provenance) and,
    for a release, the content hash. **Approve scripts** approves exactly this version and hash. Approval is per
-   package: a design that uses components of two packages with scripts needs both approved.
+   package: a design that uses components of two packages with scripts needs both approved. A package that came with a
+   delivery file is listed in the details of the delivery's card (*Included packages*), each with its own *Component
+   scripts* section. The delivery's card shows *Scripts approved* only when every script is approved; until then it
+   shows *Scripts not approved*.
 4. **Check the storefront.** On a newly loaded storefront page the scripts run. Without approval the component stays
    declarative.
 5. **Change and approve again.** The approval names the declared version and the scripts hash; after any script or
