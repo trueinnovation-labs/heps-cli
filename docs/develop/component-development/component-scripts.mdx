@@ -264,7 +264,9 @@ On a HUB with component scripts enabled:
 
 **Revoke scripts** in the same place stops the delivery at once: a newly loaded page runs without them. A page a visitor
 already has open keeps the code it loaded until it is reloaded — code that already ran cannot be taken back.
-Uninstalling the package removes the approval; a reinstall is not approved automatically.
+Uninstalling the package removes the approval; a reinstall is not approved automatically. Uninstalling a delivery
+removes the approvals of every package it uninstalls; a package that stays because another installed package needs it
+keeps its approval.
 
 ## 6. What is allowed?
 
