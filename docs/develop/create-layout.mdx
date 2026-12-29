@@ -44,8 +44,17 @@ home:
    renders as your layout declares. `heps check` and `heps build` accept the field; `heps dev` renders your layout as
    declared (the preview has no Studio structure).
 
-   *Creating such sections in the Studio canvas for Prism pages is being completed (GD-3); until then the layout's
-   opt-in is what you prepare.*
+   **Which regions take sections:** a leaf region whose policy releases `reorder`
+   ([Policies — Reorder a region](/develop/policies#reorder-a-region)). In the Studio canvas the merchant drags a
+   section (up to 4 columns, widths such as `1 : 2`) into such a region, moves your components into its columns, nests
+   another section in a column, and publishes; the storefront then renders exactly that. A region without the release
+   is locked: the canvas does not take a section there, and a publish that would add one, move a component into
+   another region or change your regions is refused.
+
+```yaml title="policies.yaml"
+home.content:
+  reorder: true        # Studio may order and arrange (sections) the content region; hero stays as declared
+```
 
 ## Rules
 
