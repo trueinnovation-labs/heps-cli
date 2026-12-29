@@ -25,6 +25,28 @@ A layout is a tree of named **regions** — nothing spatial. Geometry is CSS.
 
 <CodeBlock language="css" title="styles/my-landing.css">{css}</CodeBlock>
 
+4. **Optional — let Studio arrange inside your regions.** Add `studioStructure: true` to the layout (next to its
+   `children`). It is the layout's opt-in for Studio structure (spec 03):
+
+```yaml title="layouts.yaml"
+home:
+  studioStructure: true      # Studio may add its own sections inside this layout's regions
+  children:
+    - { id: hero }
+    - { id: content }
+```
+
+   What it does in the HUB: a Studio structure published for a page of this layout is rendered **inside your leaf
+   regions** — for example a section with one-third and two-thirds columns in `content`, or a 50/50 grid nested in one
+   of its columns. Your regions never move or change, and your CSS keeps styling them; the Studio sections inside them
+   are Studio's (their columns sit side by side from 768 px and stack below). A component the structure does not place
+   stays in its region. Without `studioStructure` (the default `false`) a published structure is ignored and the page
+   renders as your layout declares. `heps check` and `heps build` accept the field; `heps dev` renders your layout as
+   declared (the preview has no Studio structure).
+
+   *Creating such sections in the Studio canvas for Prism pages is being completed (GD-3); until then the layout's
+   opt-in is what you prepare.*
+
 ## Rules
 
 - No widths, no columns, no `mode` in the layout — CSS decides.
