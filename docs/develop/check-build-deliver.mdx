@@ -188,7 +188,10 @@ Individual ZIPs from `dist/packages/` and folders are not accepted. Images, vide
    needs it (for example a design another delivery also uses). If anything still uses one of the packages — the live
    design, a published page, a campaign or an Experience — nothing is uninstalled and the reason is shown; the HUB never
    releases these by itself. Afterwards the delivery stays in **My packages** as one stored card; **Delete** removes it
-   from the HUB. A stored delivery that still has installed packages offers **Uninstall remaining packages**.
+   from the HUB together with the stored packages it brought. A stored delivery that still has installed packages offers
+   **Uninstall remaining packages** (Delete becomes available once nothing of it is installed). A package belongs to the
+   delivery that first installed it: if you install a package separately that a delivery already brought, it stays part
+   of that delivery.
    Uploading the same delivery file again installs it again — each package once — and script approvals are not
    restored (approve again in the details).
 
