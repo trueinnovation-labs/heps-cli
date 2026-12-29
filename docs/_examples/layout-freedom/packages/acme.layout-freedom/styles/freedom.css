@@ -1,0 +1,46 @@
+/* Developer layout freedom: every pattern below is plain CSS on the layout's regions and on instances. */
+[data-prism-region="freedom"] { display: grid; gap: 2rem; padding: 1rem 0; }
+.tile { padding: .75rem; border: 1px solid currentColor; border-radius: .5rem; }
+
+/* a 12-column grid: instances span 3, 4 and 5 columns */
+[data-prism-region="twelve"] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+[data-prism-instance="span-3"] { grid-column: span 3; }
+[data-prism-instance="span-4"] { grid-column: span 4; }
+[data-prism-instance="span-5"] { grid-column: span 5; }
+
+/* an asymmetric ratio 2 : 7 : 3 */
+[data-prism-region="ratio"] { display: grid; grid-template-columns: 2fr 7fr 3fr; gap: 1rem; }
+
+/* six equal columns (three on small screens) */
+[data-prism-region="six"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (min-width: 900px) { [data-prism-region="six"] { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* a grid inside a grid: outer 3 : 1, the main column itself a 50/50 grid */
+[data-prism-region="nest"] { display: grid; grid-template-columns: 3fr 1fr; gap: 1rem; }
+[data-prism-region="nest-main"] { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* subgrid: each card spans two rows of the region's grid, so titles and texts line up across cards */
+[data-prism-region="cards"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: .5rem 1rem; }
+[data-prism-region="cards"] > * { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+
+/* own breakpoints: one column, two from 520 px, four from 1100 px */
+[data-prism-region="steps"] { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 520px) { [data-prism-region="steps"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { [data-prism-region="steps"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* named grid lines: instances are placed between named lines, not by column numbers */
+[data-prism-region="lines"] { display: grid; grid-template-columns: [start] 1fr 1fr [middle] 1fr 1fr [end]; gap: 1rem; }
+[data-prism-instance="line-left"] { grid-column: start / middle; }
+[data-prism-instance="line-right"] { grid-column: middle / end; }
+[data-prism-instance="line-all"] { grid-column: start / end; }
+
+/* full, wide and content width with named lines (the breakout pattern) */
+[data-prism-region="widths"] {
+  display: grid;
+  /* the content track never gets narrower than the screen allows (1 rem gutters); the wide tracks give way first */
+  grid-template-columns: [full-start] minmax(1rem, 1fr) [wide-start] minmax(0, 8rem) [content-start] min(40rem, 100% - 2rem) [content-end] minmax(0, 8rem) [wide-end] minmax(1rem, 1fr) [full-end];
+  row-gap: 1rem;
+}
+[data-prism-region="widths"] > * { grid-column: content; }
+[data-prism-instance="width-full"] { grid-column: full; }
+[data-prism-instance="width-wide"] { grid-column: wide; }

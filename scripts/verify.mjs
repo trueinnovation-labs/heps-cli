@@ -267,6 +267,21 @@ step("examples: Luma reference project (4 packages) passes the engine check and 
     `${lx.errors} errors, ${lx.warnings} warnings; preview: ${lpages.join(", ") || "no page"}, ${lerrors.length} visible errors; build ${lbuild.ok ? "ok" : "failed"}; negative: ${lneg.errors} errors`);
   for (const d of [lout, lb, ln]) rmSync(d, { recursive: true, force: true });
 }
+// The layout freedom example (Layouts and grids — ten patterns): a 12-column grid, 2 : 7 : 3, six columns, a nested
+// grid, subgrid, own breakpoints, named lines, full/wide/content width and an own product page with the protected
+// purchase block; it passes the engine check, previews both pages without errors and builds.
+{
+  const fx2 = check(join(ex, "layout-freedom"));
+  const fout = mkdtempSync(join(tmpdir(), "heps-freedom-preview-")); const fr = engine.render(join(ex, "layout-freedom"), fout);
+  const fpages = existsSync(join(fout, "p")) ? readdirSync(join(fout, "p")).sort() : [];
+  const ferrors = fpages.flatMap((pg) => existsSync(join(fout, "p", pg, "index.html")) ? [...rd(join(fout, "p", pg, "index.html")).matchAll(/data-heps-error="([A-Z_]+)"/g)].map((m) => `${pg}: ${m[1]}`) : []);
+  const fbd = mkdtempSync(join(tmpdir(), "heps-freedom-")); cpSync(join(ex, "layout-freedom"), fbd, { recursive: true });
+  const fbuild = engine.build(fbd, join(fbd, "dist")); log(`build ${fbd}\n${JSON.stringify(fbuild)}`);
+  step("examples: layout freedom example (ten patterns, home and product page) passes the engine check, previews both pages without errors and builds",
+    fx2.errors === 0 && fx2.warnings === 0 && fr.ok && fpages.join(",") === "freedom,product" && ferrors.length === 0 && fbuild.ok,
+    `${fx2.errors} errors, ${fx2.warnings} warnings; preview: ${fpages.join(", ") || "no page"}, ${ferrors.length} visible errors; build ${fbuild.ok ? "ok" : "failed"}`);
+  for (const d of [fout, fbd]) rmSync(d, { recursive: true, force: true });
+}
 // Expression paths in the examples must stay inside the public context (the engine does not check them).
 const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout|cart)$/;
 const badPaths = [];
