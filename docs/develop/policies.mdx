@@ -28,7 +28,8 @@ The HUB applies two kinds of release from `policies.yaml`:
 
 - the **functional fields of the product list** ([below](#product-discovery-functional-fields-and-visual-styling)) —
   a name that is not releasable gets a note at `heps sync` and is not released;
-- the **order of a region** (`reorder`, [below](#reorder-a-region)) — a publish that reorders a locked region is refused.
+- the **order of a region** (`reorder`, [below](#reorder-a-region)) — a publish that reorders a locked region is refused;
+  on a layout with `studioStructure` it also releases Studio sections in that region.
 
 Field releases for **your own components and core components** (for example `promo: [title, text]`) are part of the
 contract, but the HUB does not apply them yet: Studio offers a component's fields from its inputs and dialog, released
@@ -98,10 +99,15 @@ category.content:
 product list. **Absent = locked:** a Studio publish that reorders a locked region is refused before anything is
 written.
 
+On a layout with `studioStructure: true` ([Create a layout](/develop/create-layout), step 4) the same release also lets
+Studio arrange the region's instances in **sections** (columns, nested grids). A locked region takes no section, and
+an instance never leaves its region.
+
 :::caution Known limits
 - The contract also describes `add`, `remove`, `allowed`, `min` and `max` for adding and removing instances (the
   [Luma reference](/architecture/packages) uses them). The HUB does not evaluate them yet.
-- Removing `reorder: true` in a new version does not undo an order a merchant already published.
+- Removing `reorder: true` in a new version does not undo an order a merchant already published. Studio sections
+  already published in that region are no longer rendered: the region shows its instances without sections.
 :::
 
 ```yaml
