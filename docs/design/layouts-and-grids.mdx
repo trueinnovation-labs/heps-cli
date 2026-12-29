@@ -27,6 +27,29 @@ The product layout has the regions `gallery`, `info` and `buybox` as siblings, s
 
 <Illustration src="/img/illustrations/luma-pdp-desktop.png" alt="Gallery left, info middle, purchase box right" caption="The Luma product page uses three columns (gallery, info, purchase box); the example above uses two — same sibling regions, different CSS" />
 
+## Where your page sits in the DOM
+
+On every page type — home, category, product detail, cart, checkout, order confirmation, search and the campaign
+landing — the HUB and `heps dev` give the page the same two guarantees:
+
+```html
+<… data-prism-template="pdp" class="prism-t-pdp">   <!-- the template root: an ancestor of the page -->
+  …
+  <… data-prism-region="main">                       <!-- the one main region the page brings -->
+    <div data-prism-region="pdp">                    <!-- your layout's root region, a direct child -->
+      <div data-prism-region="gallery">…</div>
+      <div data-prism-region="buybox">…</div>
+```
+
+So a theme rule such as `:where([data-prism-region="main"] > [data-prism-region])` reaches the root region of every
+page type, and a template rule on `[data-prism-region="pdp"]` reaches the product layout. Make the region you place
+children in the grid (`display: grid`) — in the theme for all pages, or in the template for one. (Where the shell sits
+between the template root and `main` differs between the HUB and the preview, so do not rely on it.)
+
+- **Naming a region `main`:** the contract reserves `main` only for the shell's leaf. A template may name its own region
+  `main` (the Luma Sample cart column does), but a theme rule written for the page's main region then matches it too.
+  Prefer another name for your own regions.
+
 ## Rules
 
 - Regions that move between breakpoints must be **siblings** in the layout.
