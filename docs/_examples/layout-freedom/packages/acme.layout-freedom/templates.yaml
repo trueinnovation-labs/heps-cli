@@ -1,0 +1,10 @@
+freedom:
+  surface: home
+  layout: freedom
+  composition: freedom
+  styles: [styles/freedom.css]
+product:
+  surface: product-detail
+  layout: product
+  composition: product
+  styles: [styles/product.css]

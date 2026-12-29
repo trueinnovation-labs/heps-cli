@@ -1,0 +1,52 @@
+shell:
+  header:
+    - { id: header, component: shell.header }
+  footer:
+    - { id: footer, component: shell.footer }
+freedom:
+  twelve:
+    - { id: span-3, component: tile, inputs: { title: "Span 3", text: "3 of 12 columns" } }
+    - { id: span-4, component: tile, inputs: { title: "Span 4", text: "4 of 12 columns" } }
+    - { id: span-5, component: tile, inputs: { title: "Span 5", text: "5 of 12 columns" } }
+  ratio:
+    - { id: ratio-2, component: tile, inputs: { title: "Ratio 2", text: "2 parts" } }
+    - { id: ratio-7, component: tile, inputs: { title: "Ratio 7", text: "7 parts" } }
+    - { id: ratio-3, component: tile, inputs: { title: "Ratio 3", text: "3 parts" } }
+  six:
+    - { id: six-1, component: tile, inputs: { title: "Six 1", text: "one sixth" } }
+    - { id: six-2, component: tile, inputs: { title: "Six 2", text: "one sixth" } }
+    - { id: six-3, component: tile, inputs: { title: "Six 3", text: "one sixth" } }
+    - { id: six-4, component: tile, inputs: { title: "Six 4", text: "one sixth" } }
+    - { id: six-5, component: tile, inputs: { title: "Six 5", text: "one sixth" } }
+    - { id: six-6, component: tile, inputs: { title: "Six 6", text: "one sixth" } }
+  nest-main:
+    - { id: nest-a, component: tile, inputs: { title: "Nested A", text: "inner grid, left" } }
+    - { id: nest-b, component: tile, inputs: { title: "Nested B", text: "inner grid, right" } }
+  nest-side:
+    - { id: nest-side, component: tile, inputs: { title: "Nested side", text: "outer grid, right" } }
+  cards:
+    - { id: card-1, component: tile, inputs: { title: "Card one", text: "A short text." } }
+    - { id: card-2, component: tile, inputs: { title: "Card two has a much longer title — long enough to wrap onto three or more lines in its column on every screen size", text: "Its text still starts on the same line as the others." } }
+    - { id: card-3, component: tile, inputs: { title: "Card three", text: "Short." } }
+  steps:
+    - { id: step-1, component: tile, inputs: { title: "Step 1", text: "1, 2 or 4 per row" } }
+    - { id: step-2, component: tile, inputs: { title: "Step 2", text: "1, 2 or 4 per row" } }
+    - { id: step-3, component: tile, inputs: { title: "Step 3", text: "1, 2 or 4 per row" } }
+    - { id: step-4, component: tile, inputs: { title: "Step 4", text: "1, 2 or 4 per row" } }
+  lines:
+    - { id: line-left, component: tile, inputs: { title: "Line left", text: "from start to middle" } }
+    - { id: line-right, component: tile, inputs: { title: "Line right", text: "from middle to end" } }
+    - { id: line-all, component: tile, inputs: { title: "Line all", text: "from start to end" } }
+  widths:
+    - { id: width-full, component: tile, inputs: { title: "Full width", text: "edge to edge" } }
+    - { id: width-wide, component: tile, inputs: { title: "Wide width", text: "wider than the text" } }
+    - { id: width-content, component: tile, inputs: { title: "Content width", text: "the reading width" } }
+product:
+  gallery:
+    - { id: gallery, capability: product.gallery, inputs: { session: =context.productSession } }
+  info:
+    - { id: info, component: tile, inputs: { title: "Product info", text: "Title, price and story" } }
+  buybox:
+    - { id: buybox, capability: product.purchase }
+  details:
+    - { id: details, capability: product.details }

@@ -1,0 +1,26 @@
+shell:
+  children:
+    - id: header
+    - id: main
+    - id: footer
+# One region per pattern — the layout only names them; every column, ratio, line and breakpoint is CSS.
+freedom:
+  children:
+    - id: twelve        # a 12-column grid
+    - id: ratio         # 2 : 7 : 3
+    - id: six           # six equal columns
+    - id: nest          # a grid inside a grid
+      children:
+        - id: nest-main
+        - id: nest-side
+    - id: cards         # subgrid: card rows aligned across columns
+    - id: steps         # own breakpoints: 1 → 2 → 4 columns
+    - id: lines         # named grid lines
+    - id: widths        # full, wide and content width
+# a product page: gallery, info, purchase box and details as siblings, placed by CSS
+product:
+  children:
+    - id: gallery
+    - id: info
+    - id: buybox
+    - id: details

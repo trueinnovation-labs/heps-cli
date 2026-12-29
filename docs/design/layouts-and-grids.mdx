@@ -5,6 +5,11 @@ sidebar_position: 7
 
 import landing from '!!raw-loader!../_examples/level-3/my-landing.css';
 import pdp from '!!raw-loader!../_examples/level-3/product-detail.css';
+import freeLayouts from '!!raw-loader!../_examples/layout-freedom/packages/acme.layout-freedom/layouts.yaml';
+import freeCss from '!!raw-loader!../_examples/layout-freedom/packages/acme.layout-freedom/styles/freedom.css';
+import freeProductCss from '!!raw-loader!../_examples/layout-freedom/packages/acme.layout-freedom/styles/product.css';
+import freeTemplates from '!!raw-loader!../_examples/layout-freedom/packages/acme.layout-freedom/templates.yaml';
+import freeCompositions from '!!raw-loader!../_examples/layout-freedom/packages/acme.layout-freedom/compositions.yaml';
 
 # Layouts and grids
 
@@ -26,6 +31,47 @@ The product layout has the regions `gallery`, `info` and `buybox` as siblings, s
 <CodeBlock language="css" title="styles/product-detail.css (template)">{pdp}</CodeBlock>
 
 <Illustration src="/img/illustrations/luma-pdp-desktop.png" alt="Gallery left, info middle, purchase box right" caption="The Luma product page uses three columns (gallery, info, purchase box); the example above uses two — same sibling regions, different CSS" />
+
+## Ten layout patterns in one package
+
+Your layouts are not limited to what Studio offers: Studio sections have up to four columns, your CSS has none of
+those limits. The example package `acme.layout-freedom` shows ten patterns — every one is YAML regions plus native CSS,
+nothing is built in Studio:
+
+| Pattern | Where in the example |
+|---|---|
+| a 12-column grid (instances span 3, 4 and 5 columns) | region `twelve` |
+| an asymmetric ratio 2 : 7 : 3 | region `ratio` |
+| six equal columns (three on small screens) | region `six` |
+| a grid inside a grid | regions `nest`, `nest-main` |
+| subgrid — card titles and texts line up across cards | region `cards` |
+| your own breakpoints (1 → 2 → 4 columns at 520 and 1100 px) | region `steps` |
+| named grid lines (`start`, `middle`, `end`) | region `lines` |
+| full, wide and content width (breakout) | region `widths` |
+| your own product page with the protected purchase block | template `product` |
+| a regular build and install | `npm run check`, `npm run build`, then sync or upload |
+
+<CodeBlock language="yaml" title="packages/acme.layout-freedom/layouts.yaml">{freeLayouts}</CodeBlock>
+
+<CodeBlock language="css" title="packages/acme.layout-freedom/styles/freedom.css">{freeCss}</CodeBlock>
+
+<CodeBlock language="css" title="packages/acme.layout-freedom/styles/product.css">{freeProductCss}</CodeBlock>
+
+<CodeBlock language="yaml" title="packages/acme.layout-freedom/templates.yaml">{freeTemplates}</CodeBlock>
+
+<CodeBlock language="yaml" title="packages/acme.layout-freedom/compositions.yaml">{freeCompositions}</CodeBlock>
+
+The package also has a `package.yaml`, a `shells.yaml` and the `tile` component — the same as in
+[Layout examples](/develop/layout-examples) (with `id: acme.layout-freedom`). Create it the same way, run
+`npm run check`, `npm run dev` (two pages: `freedom` and `product`) and `npm run build`, then sync it into your
+developer HUB or upload the ZIP. **Make live** shows the patterns on the homepage and your product page for every
+product: the purchase box keeps colour, size and Add to Cart, you decide where it sits.
+
+- The product page keeps its regions in reading order on small screens; from 1024 px CSS places them side by side.
+  The DOM is never reordered, so the keyboard order matches what visitors see.
+- `subgrid` needs a grid parent: the region is the grid, each card spans its rows with `grid-template-rows: subgrid`.
+- The breakout grid keeps a reading width on small screens: the content track is `min(40rem, 100% - 2rem)`, so the
+  wide tracks give way before the content gets narrow.
 
 ## Where your page sits in the DOM
 

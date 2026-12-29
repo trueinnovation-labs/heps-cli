@@ -1,0 +1,12 @@
+/* a product page of your own: on small screens the regions stack in their reading order (gallery, info,
+   purchase box, details); from 1024 px the gallery sits left across two rows, info and purchase box right, details
+   below. The purchase box is the HUB's protected block — you place it and size its region, the HUB owns what happens
+   inside. No DOM is moved: the regions are siblings and CSS places them, so the keyboard order matches what you see. */
+[data-prism-region="product"] { display: grid; gap: 1.5rem; grid-template-areas: "gallery" "info" "buybox" "details"; }
+[data-prism-region="gallery"] { grid-area: gallery; }
+[data-prism-region="info"] { grid-area: info; }
+[data-prism-region="buybox"] { grid-area: buybox; }
+[data-prism-region="details"] { grid-area: details; }
+@media (min-width: 1024px) {
+  [data-prism-region="product"] { grid-template-columns: 3fr 2fr; grid-template-areas: "gallery info" "gallery buybox" "details details"; }
+}
