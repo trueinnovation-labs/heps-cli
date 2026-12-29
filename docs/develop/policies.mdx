@@ -106,7 +106,8 @@ an instance never leaves its region.
 :::caution Known limits
 - The contract also describes `add`, `remove`, `allowed`, `min` and `max` for adding and removing instances (the
   [Luma reference](/architecture/packages) uses them). The HUB does not evaluate them yet.
-- Removing `reorder: true` in a new version does not undo an order a merchant already published.
+- Removing `reorder: true` in a new version does not undo an order a merchant already published. Studio sections
+  already published in that region are no longer rendered: the region shows its instances without sections.
 :::
 
 ```yaml
