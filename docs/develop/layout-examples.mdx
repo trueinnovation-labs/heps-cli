@@ -1,0 +1,105 @@
+---
+title: Layout examples
+sidebar_position: 7.5
+---
+
+import pkg from '!!raw-loader!../_examples/layouts/packages/acme.layouts/package.yaml';
+import layouts from '!!raw-loader!../_examples/layouts/packages/acme.layouts/layouts.yaml';
+import templates from '!!raw-loader!../_examples/layouts/packages/acme.layouts/templates.yaml';
+import compositions from '!!raw-loader!../_examples/layouts/packages/acme.layouts/compositions.yaml';
+import components from '!!raw-loader!../_examples/layouts/packages/acme.layouts/components.yaml';
+import policies from '!!raw-loader!../_examples/layouts/packages/acme.layouts/policies.yaml';
+import shells from '!!raw-loader!../_examples/layouts/packages/acme.layouts/shells.yaml';
+import css from '!!raw-loader!../_examples/layouts/packages/acme.layouts/styles/layouts.css';
+
+# Layout examples
+
+One complete package with two home templates:
+
+- **Home A** — a full-width hero, a row of **one third + two thirds** whose wide column holds a **nested 50/50** pair,
+  and a content region where merchants may add their own Studio sections.
+- **Home B** — an **alternative home template** with two equal halves.
+
+Everything is YAML and native CSS in your project; no Studio is needed to build it. Every file below is checked,
+previewed and built by the documentation's own test run.
+
+## 1. Create the package
+
+Create a project whose packages live below `packages/` ([Working with multiple packages](/develop/multiple-packages)),
+replace its start packages with one folder `packages/acme.layouts/`, and add the files below:
+
+```bash
+npx @trueinnovation/heps-cli@preview create project layout-examples --template storefront-packages
+cd layout-examples
+rm -rf packages/*            # this example is one self-contained package
+mkdir -p packages/acme.layouts/styles
+```
+
+<CodeBlock language="yaml" title="packages/acme.layouts/package.yaml">{pkg}</CodeBlock>
+
+The layouts name the regions and nest them — nothing spatial:
+
+<CodeBlock language="yaml" title="packages/acme.layouts/layouts.yaml">{layouts}</CodeBlock>
+
+The geometry is your CSS on the regions (`[data-prism-region="…"]`): one column on small screens, side by side from
+768 px. Choose your own breakpoints, grid templates, gaps and widths:
+
+<CodeBlock language="css" title="packages/acme.layouts/styles/layouts.css">{css}</CodeBlock>
+
+Two templates of the same surface, each with its own layout and composition:
+
+<CodeBlock language="yaml" title="packages/acme.layouts/templates.yaml">{templates}</CodeBlock>
+
+<CodeBlock language="yaml" title="packages/acme.layouts/compositions.yaml">{compositions}</CodeBlock>
+
+<CodeBlock language="yaml" title="packages/acme.layouts/components.yaml">{components}</CodeBlock>
+
+<CodeBlock language="yaml" title="packages/acme.layouts/shells.yaml">{shells}</CodeBlock>
+
+The policy releases one region for Studio (see step 4):
+
+<CodeBlock language="yaml" title="packages/acme.layouts/policies.yaml">{policies}</CodeBlock>
+
+## 2. Check, preview and build
+
+```bash
+npm run check    # 0 errors, 0 warnings
+npm run dev      # the preview lists both pages: home and home-halves
+npm run build    # dist/acme.layouts-1.0.0.zip (the bundle) and dist/packages/acme.layouts-1.0.0.zip
+```
+
+In the preview, make the window narrower than 768 px: the columns stack; wider, they sit side by side.
+
+## 3. Use both templates in the HUB
+
+Sync the package into your developer HUB (`heps connect` once, then `heps sync` —
+[Develop with a developer HUB](/develop/developer-hub)), or upload the ZIP in the Marketplace
+([Check, build and deliver](/develop/check-build-deliver)). Then, in the HUB:
+
+1. **Make live** the design: the homepage shows **Home A** — the **first** home template of the package is its
+   homepage. Home B does not go live by itself.
+2. **Studio → Sites**, the homepage row (`/`) → **More actions → Change Composition**: the list offers
+   `acme.layouts — home — home-halves`. Choose it — the homepage now shows the two halves.
+3. Choose `acme.layouts — home` again to switch back. Each template keeps its own Studio changes, so switching
+   back and forth loses nothing.
+
+The alternative templates of the **live** design are offered for the homepage. A product page and a checkout still
+have one template per package.
+
+## 4. Let merchants arrange one region
+
+`studioStructure: true` on the layout and `reorder: true` for `home.content` let a merchant open the homepage in
+Studio and, **inside the content region only**, add Studio sections (up to four columns, widths such as `1 : 2`,
+nested), move your components into them and publish. Your other regions — the hero and the one-third + two-thirds
+row — stay exactly as your layout and CSS declare: Studio offers no section there, and a publish that would place one,
+reorder them or move a component into another region is refused. Studio's section columns are Studio's own
+(side by side from 768 px); your CSS layouts are not limited by them.
+
+## Common mistakes
+
+| Mistake | Result |
+|---|---|
+| a width, column count or size in `layouts.yaml` (for example `{ id: aside, width: 33% }`) | `E_UNKNOWN_FIELD` — geometry belongs in CSS |
+| expecting the second home template to go live with **Make live** | the first home template is the homepage; publish the other one in **Studio → Sites** |
+| a second `product-detail` or `checkout` template in one package | skipped with a note — one per package |
+| expecting Studio sections in a region without `reorder: true` | Studio offers none there; the region stays as declared |

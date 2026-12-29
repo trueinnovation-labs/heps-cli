@@ -1,0 +1,12 @@
+# Two templates of the same surface. The first home template is the package's homepage when the design goes live;
+# the second is an alternative the merchant can publish as the homepage in Studio Sites.
+home:
+  surface: home
+  layout: home
+  composition: home
+  styles: [styles/layouts.css]
+home-halves:
+  surface: home
+  layout: halves
+  composition: home-halves
+  styles: [styles/layouts.css]

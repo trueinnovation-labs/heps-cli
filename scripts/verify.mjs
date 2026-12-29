@@ -247,6 +247,26 @@ step("examples: Luma reference project (4 packages) passes the engine check and 
     `${fx.errors} errors, ${fx.warnings} warnings; preview: ${placed.length}/${ids.length} components, ${fv.shown.length} visible errors; build ${fb.ok ? "ok" : "failed"}`);
   rmSync(fp, { recursive: true, force: true }); rmSync(out, { recursive: true, force: true });
 }
+// The layout example (Layout examples): two home templates of one package — one third + two thirds with a nested
+// 50/50 pair and a Studio-arrangeable region (studioStructure + reorder policy), and an alternative 50/50 home
+// template; geometry is native CSS. It passes the engine check, previews both pages without errors and builds; the
+// same layout with a width in the layout is rejected (E_UNKNOWN_FIELD: geometry belongs in CSS).
+{
+  const lx = check(join(ex, "layouts"));
+  const lout = mkdtempSync(join(tmpdir(), "heps-layouts-preview-")); const lr = engine.render(join(ex, "layouts"), lout);
+  const lpages = existsSync(join(lout, "p")) ? readdirSync(join(lout, "p")).sort() : [];
+  const lerrors = lpages.flatMap((pg) => existsSync(join(lout, "p", pg, "index.html")) ? [...rd(join(lout, "p", pg, "index.html")).matchAll(/data-heps-error="([A-Z_]+)"/g)].map((m) => `${pg}: ${m[1]}`) : []);
+  const lb = mkdtempSync(join(tmpdir(), "heps-layouts-")); cpSync(join(ex, "layouts"), lb, { recursive: true });
+  const lbuild = engine.build(lb, join(lb, "dist")); log(`build ${lb}\n${JSON.stringify(lbuild)}`);
+  const ln = mkdtempSync(join(tmpdir(), "heps-layouts-neg-")); cpSync(join(ex, "layouts"), ln, { recursive: true });
+  const lyaml = join(ln, "packages", "acme.layouts", "layouts.yaml");
+  writeFileSync(lyaml, rd(lyaml).replace("        - id: aside\n", "        - { id: aside, width: 33% }\n"));
+  const lneg = check(ln);
+  step("examples: layout example (two home templates: one third + two thirds with a nested 50/50, an alternative 50/50 template) passes the engine check, previews both pages without errors and builds; a width in the layout is rejected with E_UNKNOWN_FIELD",
+    lx.errors === 0 && lx.warnings === 0 && lr.ok && lpages.join(",") === "home,home-halves" && lerrors.length === 0 && lbuild.ok && lneg.errors > 0 && /E_UNKNOWN_FIELD\b/.test(lneg.out),
+    `${lx.errors} errors, ${lx.warnings} warnings; preview: ${lpages.join(", ") || "no page"}, ${lerrors.length} visible errors; build ${lbuild.ok ? "ok" : "failed"}; negative: ${lneg.errors} errors`);
+  for (const d of [lout, lb, ln]) rmSync(d, { recursive: true, force: true });
+}
 // Expression paths in the examples must stay inside the public context (the engine does not check them).
 const ALLOWED = /^(routes(\.(home|category|product))?|selectedProducts|category(\.(title|description))?|listing|product(\.(id|title|url|media|price(\.(amount|currency))?|comparePrice|colors|description))?|productSession|relatedProducts|checkout|cart)$/;
 const badPaths = [];

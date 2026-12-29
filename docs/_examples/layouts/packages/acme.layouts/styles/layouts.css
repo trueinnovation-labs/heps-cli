@@ -1,0 +1,10 @@
+/* All geometry is native CSS on the layout's regions. Mobile first: one column, side by side from 768 px. */
+[data-prism-region="home"], [data-prism-region="halves"] { display: grid; gap: 1.5rem; padding: 1.5rem; }
+[data-prism-region="row"], [data-prism-region="pair"], [data-prism-region="split"] { display: grid; gap: 1rem; }
+[data-prism-region="wide"] { display: grid; gap: 1rem; align-content: start; }
+@media (min-width: 768px) {
+  [data-prism-region="row"] { grid-template-columns: 1fr 2fr; }     /* one third + two thirds */
+  [data-prism-region="pair"] { grid-template-columns: 1fr 1fr; }    /* nested 50/50 inside the wide column */
+  [data-prism-region="split"] { grid-template-columns: 1fr 1fr; }   /* the alternative template's halves */
+}
+.tile { padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
