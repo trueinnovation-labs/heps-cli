@@ -1,5 +1,15 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.13 · @trueinnovation/heps-cli 0.11.0-preview.9 (unchanged)
+- **Stylesheet resources are checked as the browser reads them.** `url()`, `image-set()` and the headers of at-rules
+  (for example `@import`) are checked on their raw value: a comment no longer hides a reference,
+  Unicode and escaped names are read like the browser reads them, a NUL character is refused, and `image-set()`
+  accepts only image functions. A stylesheet that `check` passes is the same one the HUB accepts.
+- **Template surfaces come from the contract.** A template whose `surface` is not one of the contract's surfaces is
+  refused with `E_SURFACE_UNSUPPORTED` by `check`, `build` and the HUB alike (before, a HUB install could skip it).
+- heps-cli 0.11.0-preview.9 depends on `^0.10.0-preview.11`, so a new or updated project gets this core without a new CLI
+  release (`npm update @trueinnovation/heps-core` in an existing project).
+
 ## @trueinnovation/heps-core 0.10.0-preview.12 · @trueinnovation/heps-cli 0.11.0-preview.9 (unchanged)
 - **Build: both forms of the component list.** `heps build` folds the component files listed in `package.yaml` into
   `components.yaml`. An inline list (`components: [components.yaml, components/x/component.yaml]`) now leaves the built
