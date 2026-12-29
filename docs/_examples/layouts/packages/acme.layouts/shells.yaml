@@ -1,0 +1,2 @@
+# The page frame shared by all pages: header, main, footer.
+shell: { layout: shell, composition: shell }

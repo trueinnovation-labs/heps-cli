@@ -1,0 +1,3 @@
+# Studio may order the content region and add its own sections there; every other region stays as declared.
+home.content:
+  reorder: true

@@ -1,0 +1,26 @@
+shell:
+  header:
+    - { id: brand, component: tile, inputs: { title: Acme, text: "Layout examples" } }
+  footer:
+    - { id: legal, component: tile, inputs: { title: Footer, text: "© Acme" } }
+home:
+  hero:
+    - { id: hero, component: tile, inputs: { title: Hero, text: "Full width" } }
+  aside:
+    - { id: aside, component: tile, inputs: { title: One third, text: "The narrow column" } }
+  lead:
+    - { id: lead, component: tile, inputs: { title: Two thirds, text: "The wide column" } }
+  pair-left:
+    - { id: pair-left, component: tile, inputs: { title: Nested left, text: "50 %" } }
+  pair-right:
+    - { id: pair-right, component: tile, inputs: { title: Nested right, text: "50 %" } }
+  content:
+    - { id: story, component: tile, inputs: { title: Story, text: "Studio may arrange this region" } }
+    - { id: offer, component: tile, inputs: { title: Offer, text: "Studio may arrange this region" } }
+home-halves:
+  top:
+    - { id: intro, component: tile, inputs: { title: Halves, text: "The alternative home template" } }
+  left:
+    - { id: left, component: tile, inputs: { title: Left half, text: "50 %" } }
+  right:
+    - { id: right, component: tile, inputs: { title: Right half, text: "50 %" } }

@@ -1,0 +1,30 @@
+shell:
+  children:
+    - id: header
+    - id: main
+    - id: footer
+# Home A: a hero, a one-third + two-thirds row whose wide column holds a nested 50/50 pair,
+# and a content region where Studio may add its own sections (studioStructure + the reorder policy).
+home:
+  studioStructure: true
+  children:
+    - id: hero
+    - id: row
+      children:
+        - id: aside
+        - id: wide
+          children:
+            - id: lead
+            - id: pair
+              children:
+                - id: pair-left
+                - id: pair-right
+    - id: content
+# Home B: the alternative home template — two equal halves below a top region.
+halves:
+  children:
+    - id: top
+    - id: split
+      children:
+        - id: left
+        - id: right

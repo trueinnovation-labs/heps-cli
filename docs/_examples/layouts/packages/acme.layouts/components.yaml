@@ -1,0 +1,10 @@
+tile:
+  inputs:
+    title: { type: String, label: Title }
+    text: { type: String, label: Text }
+  view:
+    element: div
+    attrs: { class: tile, data-prism-part: root }
+    children:
+      - { element: h2, attrs: { data-prism-part: title }, children: [ { text: =input.title } ] }
+      - { element: p, attrs: { data-prism-part: text }, children: [ { text: =input.text } ] }
