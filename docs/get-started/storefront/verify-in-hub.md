@@ -179,12 +179,12 @@ one (part 11); the remote CLI installation (`heps package install`) does not exi
 | Edit and publish | **Studio → Sites**, home → **Edit**; change the promo banner title; publish | the storefront shows the new title after reload |
 | Reorder | move the story teaser above the promo banner; publish | the new order on the storefront. Publishing a reordered region whose policy has no `reorder` is refused, nothing is written |
 | Draft | change a text, do **not** publish | the anonymous visitor still sees the published text |
-| Category standard | **Studio → Sites**, the category *Women* → **Change Composition** → your category template → apply | `/c/women` shows your heading with the category's title, filters, real products with prices and paging — one column on the phone; other categories are unchanged ([Audience and category experiences](/develop/audiences-and-categories#publish-a-categorys-default-in-the-hub)) |
+| Category standard | **Studio → Sites**, the category *Women* → **Change template** → your category template → apply | `/c/women` shows your heading with the category's title, filters, real products with prices and paging — one column on the phone; other categories are unchanged ([Audience and category experiences](/develop/audiences-and-categories#publish-a-categorys-default-in-the-hub)) |
 | Category template | **Studio → Design Library** → your design → **Edit** | the editor opens the category template on its first eligible category; edits published there appear where the template is delivered on that category |
 | Product list options | in the category editor, change the filter layout or the columns; publish | the storefront follows; the look (spacing, prices) stays your CSS |
 | Unreleased fields | in the editor, select the hero | known limit: its fields are editable, because the HUB does not apply component field releases yet — record what you see |
 | Cart, checkout, confirmation | **Studio → Sites** → cart, checkout, **Order confirmation** → **Edit**; change a text of your components; publish | the change appears on that page only; publishing the checkout keeps the confirmation's content and the other way round |
-| Package name | the design card and **Change Composition** | the package is shown by its `title` if you set one, else by its id |
+| Package name | the design card and **Change template** | the package is shown by its `title` if you set one, else by its id |
 
 **Known limits:** the layout of a template is not edited in Studio. A category template's Studio edit is stored for its
 preview category. **Make live** of another design releases your category standards; making yours live again does not
@@ -203,8 +203,9 @@ assign them again.
 | Campaign landing page | give a campaign a landing address (for example `/summer-sale`); create its Experience for **Campaign landing page**; add an audience variant with **Use a page from a package** → `summer-landing`; publish | visitors of that audience see your landing page at the campaign address; others see the campaign's existing landing |
 | Navigation promo precedence | add a navigation promotion in a campaign | the campaign's promotion wins over your default `women` fill |
 
-**Known limits:** Experience Setup does not check a category template's `eligibility` yet. The landing template is never
-a page of its own and is never made live for the whole shop.
+**Known limits:** a category template is offered only on categories its `eligibility` accepts (Studio and Experience
+Setup); a passing `npx heps check` does not test this. The landing template is never a page of its own and is never made
+live for the whole shop.
 
 ## 11. Stability and security
 
