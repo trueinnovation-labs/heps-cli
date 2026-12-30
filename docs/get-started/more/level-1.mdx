@@ -76,14 +76,13 @@ The hero is a **core component** of the HUB: you place it and style it, the HUB 
 
 **Explanation**
 - `id: hero` is the **instance id**. Keep it stable — saved editor values are keyed by composition and instance.
-- `inputs` are the content. `=context.routes.category` is an **expression**: the URL of the category page, provided by
-  the HUB.
+- `inputs` are the content. `href: "/women"` links to a category by its address; merchants can change it in Studio.
+  An `=` value such as `=context.routes.home` is an **expression** that the HUB fills in.
 
-:::note `routes.category` on a HUB home page
-The home page has no category context yet, so on the HUB `=context.routes.category` has no target there: the HUB
-leaves such a button out and reports "no category context on the home surface". The offline preview links it to your
-project's category page; on a category page the route is that page's category. The target on the home page is not yet
-defined by the contract — this example keeps the route until it is.
+:::note Links to a category from the home page
+The home page has no category, so `=context.routes.category` has no target there: `npx heps check` reports
+`E_BINDING_TYPE`. Link to a category with its address, for example `href: "/women"`. Merchants can change the link in
+Studio. On a category page, `=context.routes.category` is that page's category.
 :::
 - The order of the list is the reading order on the page. Move the `story` item above the hero and the story comes
   first — that is all a re-order takes.
