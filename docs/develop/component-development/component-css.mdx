@@ -153,6 +153,31 @@ The theme styles the hero's published eyebrow, title and primary action. It does
 or the behaviour of its actions. The same rule applies to another package's component: use its published parts
 and tokens, not private classes or nested markup. Own-component CSS belongs in that component's owning package.
 
+### Style a component you place inside your own component
+
+When your component's view places another component directly (for example a header that places the cart entry),
+style that child next to your own rules. Write one top-level block whose selector is exactly the child's component
+ID:
+
+```css title="components/site-header/site-header.css"
+[data-prism-part~="actions"] { display: flex; gap: 1rem; }
+
+[data-prism-component="cart.entry"] {
+  [data-prism-part~="label"] { font-weight: 600; }
+  [data-prism-part~="icon"] { display: none; }
+  @media (max-width: 40em) { [data-prism-part~="label"] { display: none; } }
+}
+```
+
+- The block reaches only the child's **published parts** (see its [Component reference](/components)), never its
+  private markup.
+- It applies only to a child your component places **directly**. The same component deeper inside another component,
+  or anywhere else on the page, is not affected.
+- Inside the block your rules beat the child's own stylesheet, so you do not need higher specificity.
+- The selector must be exactly `[data-prism-component="<id>"]`, with nothing before or after it. Any other form is treated as a normal rule of your own
+  component.
+- The child may come from the HUB or from another package. Use its full ID, for example `other.vendor:badge`.
+
 ## 3. Use a variant instead of copying a component
 
 A component can expose several looks without duplicating markup, inputs or dialogs.
