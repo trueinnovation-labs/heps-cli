@@ -51,7 +51,22 @@ Use an installed release and an authorized Studio user on the development HUB.
 4. Open that category in the storefront as a visitor. The assigned template is its published standard; other categories keep their assignments.
 5. If an active Experience has an audience-specific assignment, verify that this audience sees that variant instead of the standard.
 
-For example, `eligibility: =context.category.title == "Gear"` makes the template eligible for a category titled Gear. The HUB checks the default when it is offered, saved and delivered. No eligibility declaration means there is no restriction from eligibility. Do not use eligibility as a routing rule or a way of selecting between templates in a package.
+For example, `eligibility: =context.category.title == "Gear"` makes the template eligible for a category titled Gear. The HUB checks it in Studio and in Experience Setup, when a template is offered, saved and delivered. No eligibility declaration means there is no restriction from eligibility. Do not use eligibility as a routing rule or a way of selecting between templates in a package.
+
+| You want | `eligibility` | Then in the HUB |
+|---|---|---|
+| A VIP design for every category | leave it out | assign it to the VIP audience in Experience Setup, on any category |
+| A design only for Women | `'=context.category.title == "Women"'` | Studio → Sites → Women → **Change Composition** |
+| A VIP design only for Women | `'=context.category.title == "Women"'` | assign it to the VIP audience in Experience Setup, on the Women category |
+
+A template whose condition does not hold for a category is not offered on that category, neither in Studio nor in
+Experience Setup.
+
+:::caution A passing check is not a successful assignment
+`npx heps check` and the local preview test your files. They do not know the shop's categories, so they cannot
+evaluate `eligibility` against a real category. Whether a template is offered on a category is decided in the HUB.
+If it is missing there, check its `eligibility` first.
+:::
 
 ### Assign a variant to an audience
 
@@ -74,11 +89,10 @@ Your package and its delivery file never change. The layout of the template is n
 :::caution Known limits
 - The edit is stored for that preview category. If the category order changes or an earlier category becomes eligible,
   **Edit** opens on that one, and the earlier edits stay with the former category.
-- Experience Setup does not check `eligibility` yet: it offers a category template on every category page.
 - **Make live** of another design releases the published category standards of the replaced design and names them in
   its confirmation. Making the first design live again does not assign them again — assign them in **Studio → Sites**.
 :::
 
 :::info Preview
-The files on this page follow the decided contract (`prism/1.2`). The preview checks their file forms and references, not the `eligibility` conditions against the context type; the assignment in Experience Setup happens in the HUB and is not part of the offline prototype.
+The files on this page follow the decided contract (`prism/1.2`). The preview checks their file forms and references, not the `eligibility` conditions against the context type or a real category; assignments in Studio and Experience Setup happen in the HUB.
 :::

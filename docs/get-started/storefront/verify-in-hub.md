@@ -203,8 +203,9 @@ assign them again.
 | Campaign landing page | give a campaign a landing address (for example `/summer-sale`); create its Experience for **Campaign landing page**; add an audience variant with **Use a page from a package** → `summer-landing`; publish | visitors of that audience see your landing page at the campaign address; others see the campaign's existing landing |
 | Navigation promo precedence | add a navigation promotion in a campaign | the campaign's promotion wins over your default `women` fill |
 
-**Known limits:** Experience Setup does not check a category template's `eligibility` yet. The landing template is never
-a page of its own and is never made live for the whole shop.
+**Known limits:** a category template is offered only on categories its `eligibility` accepts (Studio and Experience
+Setup); a passing `npx heps check` does not test this. The landing template is never a page of its own and is never made
+live for the whole shop.
 
 ## 11. Stability and security
 
