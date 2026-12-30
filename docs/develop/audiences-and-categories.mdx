@@ -46,7 +46,7 @@ Known fields: `product.comparePrice` (product page), `category.title` and `categ
 Use an installed release and an authorized Studio user on the development HUB.
 
 1. Open **Studio → Sites** and expand the category tree.
-2. Select a category and choose **Change Composition**.
+2. Select a category and choose **Change template**.
 3. Choose an eligible template from the installed package and apply the assignment.
 4. Open that category in the storefront as a visitor. The assigned template is its published standard; other categories keep their assignments.
 5. If an active Experience has an audience-specific assignment, verify that this audience sees that variant instead of the standard.
@@ -56,7 +56,7 @@ For example, `eligibility: =context.category.title == "Gear"` makes the template
 | You want | `eligibility` | Then in the HUB |
 |---|---|---|
 | A VIP design for every category | leave it out | assign it to the VIP audience in Experience Setup, on any category |
-| A design only for Women | `'=context.category.title == "Women"'` | Studio → Sites → Women → **Change Composition** |
+| A design only for Women | `'=context.category.title == "Women"'` | Studio → Sites → Women → **Change template** |
 | A VIP design only for Women | `'=context.category.title == "Women"'` | assign it to the VIP audience in Experience Setup, on the Women category |
 
 A template whose condition does not hold for a category is not offered on that category, neither in Studio nor in
