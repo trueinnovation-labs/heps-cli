@@ -26,6 +26,12 @@ view chooses one with `styleVariant`; an undeclared variant is an error and is n
 
 <CodeBlock language="css" title="components/story-teaser/story-teaser.css (as created for my-shop)">{storyCss.replaceAll('__PACKAGE__', 'my-shop')}</CodeBlock>
 
+**Variants the HUB declares** → nothing to declare. The Promo Banner `exp.category.promo-banner` ships `overlay`
+(text over the image) and `split` (image and text side by side); choose one with `styleVariant`. They replace its former
+input `presentation` (a stored value keeps rendering). Other presentation inputs of core components — for example the
+Hot Sellers `badge.variant` and `badge.tone` — are not variants yet: they keep rendering, and the catalog notes to style
+the published part with CSS instead. The [Component Explorer](/components) lists every component's declared variants.
+
 ## 2. Choose it on the placement
 
 <CodeBlock language="yaml" title="compositions.yaml">{secondHero}</CodeBlock>

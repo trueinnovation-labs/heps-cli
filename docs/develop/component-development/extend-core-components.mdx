@@ -56,6 +56,9 @@ composition (`npx heps --version`):
 | checkout and order confirmation | `exp.checkout.hero`, `exp.checkout.trust-banner`, `exp.checkout.review-message`, `exp.checkout.completion-cta` |
 | header (shell) | `exp.navigation.promo` in a header slot ([below](#navigation-promotion-in-the-protected-header)) |
 
+Since 0.10.0-preview.14 the HUB also renders the product card's slots and anatomy, `columns` per breakpoint, theme
+variants of HUB components (for example Hot Sellers) and the Promo Banner variants `overlay` and `split`.
+
 Only the hero is also available **inside your own views**; the others are released for page placements. Every other
 catalog entry (for example `exp.campaign.*`, `exp.featured.product`) is refused on a HUB page with "not released for
 Prism pages"; the offline preview shows core components as labelled stand-ins. The HUB checks required inputs and
@@ -101,6 +104,55 @@ Images are package asset ids from `assets.yaml` (or a path on your shop). Links 
 paths on the shop; the HUB refuses anything else with `E_URL_NOT_ALLOWED` and leaves the value out. An editor assigns
 the category page per audience in Experience Setup ([going live per audience](/develop/check-build-deliver#installing-the-delivery-file-in-the-candidate-hub)).
 
+### Columns per breakpoint
+
+Hot Sellers, Category Cards and the listing take one `columns` shape — `{ default, tablet, mobile }`:
+
+```yaml
+columns: { default: 4, tablet: 2, mobile: 1 }
+```
+
+`default` is the desktop count and follows the component's own rule; `tablet` and `mobile` take 1 to 4 each. A single
+value (`columns: 3`) applies to every breakpoint. Another value is refused at sync and installation.
+
+### Extend the product card
+
+The product card `com.plp.product-card` is the HUB's own card in the listing and in Hot Sellers: image, title, price and
+the cart action stay Commerce. You extend it by reference in the listing's `card` input — slots for your own components,
+and an anatomy you can reorder, replace or hide:
+
+```yaml
+# compositions.yaml — a category page
+listing:
+  - id: listing
+    capability: listing.items
+    inputs:
+      session: =context.listing
+      card:
+        component: com.plp.product-card
+        slots:
+          badge: { component: my-card-badge, inputs: { text: "Our pick" } }
+          afterPrice: { component: my-card-note, inputs: { text: "Free shipping" } }
+          afterActions: { component: my-card-note, inputs: { text: "Ships in 24 h" } }
+        anatomy:
+          order: [heading, media, pricing, actions]   # title above the image
+          replace: { heading: { component: my-card-title } }
+          hide: []                                     # e.g. [actions]
+      columns: { default: 3, tablet: 2, mobile: 1 }
+```
+
+| Field | Values | Effect |
+| --- | --- | --- |
+| `slots` | `badge`, `afterPrice`, `afterActions` | one of your components each; `badge` renders first in the card (position it with CSS), the others after the price and after the actions |
+| `anatomy.order` | `media`, `heading`, `pricing`, `actions` | the order of the four building blocks |
+| `anatomy.replace` | one of the four | your component instead of that block |
+| `anatomy.hide` | list of the four | leaves those blocks out |
+
+Each component you put into the card receives the card's product: declare `product: { type: Product }` in its inputs
+next to your own inputs (`text` above). Prices, stock and the cart action are never yours to render — replace
+`heading` or `media` if you need a different look, and style the card's published parts (`image`, `title`, `price`,
+`action` …) with CSS.
+
 ## 2. Change its appearance
 
 Style the published parts from your theme stylesheet. `~=` matches one name of a part's token list, so
@@ -111,6 +163,35 @@ Style the published parts from your theme stylesheet. `~=` matches one name of a
 For a second look, declare a variant in your theme and choose it with `styleVariant`:
 
 <CodeBlock language="yaml" title="theme.yaml">{heroVariants}</CodeBlock>
+
+The same works for every HUB component that publishes parts. **Hot Sellers Premium** is the core Hot Sellers with a
+variant of your theme — not a copy:
+
+```yaml
+# theme.yaml
+styleVariants:
+  exp.hot.sellers:
+    styles: [styles/variants/hot-sellers-premium.css]
+    variants:
+      - { id: premium, label: "Premium" }
+```
+
+```css
+/* styles/variants/hot-sellers-premium.css — only published parts */
+:scope[data-prism-style~="premium"] { padding: 2rem; border-radius: 1rem; background: #0b1f1c; color: #f5f5f0; }
+:scope[data-prism-style~="premium"] [data-prism-part~="title"] { color: #d4af37; text-transform: uppercase; }
+:scope[data-prism-style~="premium"] [data-prism-part~="badge"] { background: #d4af37; color: #0b1f1c; }
+```
+
+```yaml
+# compositions.yaml — the placement chooses the variant; policies.yaml releases only the title to editors
+- id: premium-sellers
+  component: exp.hot.sellers
+  styleVariant: premium
+  inputs: { title: "Hot Sellers Premium", "source.kind": static, "source.skus": "24-MB01, 24-MB04", columns: { default: 4, tablet: 2, mobile: 1 } }
+```
+
+Products, prices and links stay the HUB's; a second placement without `styleVariant` keeps the default look.
 
 The HUB's own hero styles are the lowest Prism layer, so your theme, variant and template CSS always win. Never target
 private classes, generated ids or the internal DOM.
