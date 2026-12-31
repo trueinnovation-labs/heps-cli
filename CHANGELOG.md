@@ -1,5 +1,9 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.17 · heps-cli 0.11.0-preview.9 · heps-starters 0.11.0-preview.3 (unchanged)
+- **`requiredIf` is checked.** A field whose condition holds needs a value — at `check`, installation and when an editor
+  saves (object members and a component's own inputs).
+
 ## @trueinnovation/heps-core 0.10.0-preview.16 · heps-cli 0.11.0-preview.9 · heps-starters 0.11.0-preview.3 (unchanged)
 - **One value check for `check`, installation and Studio.** A placement's values are checked against the component's
   declaration — type, `enum`, lengths, `pattern`, number ranges, `multipleOf`, `format: date` / `date-time`, links,
