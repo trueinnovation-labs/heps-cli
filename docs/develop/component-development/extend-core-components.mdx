@@ -260,7 +260,7 @@ merchant assigns the template ([Audience and category experiences](/develop/audi
 | Symptom | Check |
 | --- | --- |
 | "not released for Prism pages yet" | That core component is in the catalog but not yet available on HUB pages; use the hero or an own component. |
-| A button is missing on the home page | `=context.routes.category` has no target there; use a route that exists on the page. |
+| A button is missing on the home page | `=context.routes.category` has no target there (`heps check`: `E_BINDING_TYPE`); link to the category with its address, e.g. `"/women"`. |
 | `E_UNKNOWN_FIELD` on a slot fill | Remove the fill's `inputs`; it receives `label` and `href` from each button. |
 | `E_INPUT_MISSING` for `actions` | Give the hero at least one action `{label, href, emphasis}`. |
 | `E_REF_UNRESOLVED` on `for` / `popovertarget` | Add the element with that `id` to the same component view. |

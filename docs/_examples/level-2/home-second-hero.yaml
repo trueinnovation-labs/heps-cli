@@ -5,4 +5,4 @@
     eyebrow: "Winter"
     title: "Built for cold mornings"
     actions:
-      - { label: "Shop jackets", href: =context.routes.category, emphasis: primary }
+      - { label: "Shop jackets", href: "/women/tops-women/jackets-women", emphasis: primary }

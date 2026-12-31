@@ -51,8 +51,9 @@ There is no magazine or brand surface, and a package never brings its own conten
 
 A package never defines URLs. The HUB owns routing: category and product URLs come from the commerce system, and the
 HUB maps each request to a surface (a product URL is a `product-detail` page) and — through its experience decision —
-to a template. Inside a package, links are expressions such as `=context.routes.category`; there are no hard-coded
-links. How campaign and landing pages receive their URLs is configured in the HUB and is not part of the package
+to a template. Inside a package, page links are expressions such as `=context.routes.category` (on a category page); a link to
+a specific category, for example from the home page, is its address (`"/women"`), which merchants can change in
+Studio. How campaign and landing pages receive their URLs is configured in the HUB and is not part of the package
 contract.
 
 ## Templates — the page blueprint

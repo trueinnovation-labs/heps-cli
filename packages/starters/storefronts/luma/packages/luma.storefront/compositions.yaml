@@ -55,29 +55,29 @@ home:
         imageAlt: "Woman meditating on the beach in an orange yoga shirt"
         eyebrow: "New Luma Yoga Collection"
         title: "Get fit and look fab in new seasonal styles"
-        link: =context.routes.category
+        link: "/what-is-new"
         linkLabel: "Shop New Yoga"
   teasers:
     - id: tile-pants
       component: luma-block
       styleVariant: text-top
-      inputs: { image: home-pants, imageAlt: "Man in a navy hoodie and khaki pants on the beach", title: "20% OFF", text: "Luma pants when you shop today*", link: =context.routes.category, linkLabel: "Shop Pants" }
+      inputs: { image: home-pants, imageAlt: "Man in a navy hoodie and khaki pants on the beach", title: "20% OFF", text: "Luma pants when you shop today*", link: "/men/bottoms-men/pants-men", linkLabel: "Shop Pants" }
     - id: tile-tees
       component: luma-block
       styleVariant: color
-      inputs: { image: home-t-shirts, imageAlt: "Four Luma tees and tanks", title: "Even more ways to mix and match", text: "Buy 3 Luma tees get a 4th free", link: =context.routes.category, linkLabel: "Shop Tees" }
+      inputs: { image: home-t-shirts, imageAlt: "Four Luma tees and tanks", title: "Even more ways to mix and match", text: "Buy 3 Luma tees get a 4th free", link: "/men/tops-men/tees-men", linkLabel: "Shop Tees" }
     - id: tile-erin
       component: luma-block
       styleVariant: color
-      inputs: { image: home-erin, imageAlt: "Erin Renny with a yoga mat", title: "Take it from Erin", text: "Luma founder Erin Renny shares her favorites!", link: =context.routes.category, linkLabel: "Shop Erin Recommends" }
+      inputs: { image: home-erin, imageAlt: "Erin Renny with a yoga mat", title: "Take it from Erin", text: "Luma founder Erin Renny shares her favorites!", link: "/women", linkLabel: "Shop Erin Recommends" }
     - id: tile-performance
       component: luma-block
       styleVariant: boxed
-      inputs: { image: home-performance, imageAlt: "Athlete in a turquoise sports bra", title: "Science meets performance", text: "Wicking to raingear, Luma covers you", link: =context.routes.category, linkLabel: "Shop Performance" }
+      inputs: { image: home-performance, imageAlt: "Athlete in a turquoise sports bra", title: "Science meets performance", text: "Wicking to raingear, Luma covers you", link: "/training", linkLabel: "Shop Performance" }
     - id: tile-eco
       component: luma-block
       styleVariant: boxed
-      inputs: { image: home-eco, imageAlt: "Hikers in a forest", title: "Twice around, twice as nice", text: "Find conscientious, comfy clothing in our eco-friendly collection", link: =context.routes.category, linkLabel: "Shop Eco-Friendly" }
+      inputs: { image: home-eco, imageAlt: "Hikers in a forest", title: "Twice around, twice as nice", text: "Find conscientious, comfy clothing in our eco-friendly collection", link: "/gear", linkLabel: "Shop Eco-Friendly" }
   content:
     - id: hot-sellers-heading
       component: luma-section-heading

@@ -75,8 +75,8 @@ home:
         title: "Your commerce experience starts here"
         description: "Discover curated collections, seasonal essentials and personalized recommendations."
         actions:
-          - { label: "Shop women", href: =context.routes.category, emphasis: primary }
-          - { label: "Explore gear", href: =context.routes.category, emphasis: secondary }
+          - { label: "Shop women", href: "/women", emphasis: primary }
+          - { label: "Explore gear", href: "/gear", emphasis: secondary }
         imageUrl: hero-running
     - id: hero-secondary
       component: exp.home.hero
@@ -86,8 +86,8 @@ home:
         title: "Gear up for the trail"
         description: "Bags, bottles and fitness equipment for every route."
         actions:
-          - { label: "Shop gear", href: =context.routes.category, emphasis: primary }
-          - { label: "New arrivals", href: =context.routes.category, emphasis: secondary }
+          - { label: "Shop gear", href: "/gear", emphasis: primary }
+          - { label: "New arrivals", href: "/what-is-new", emphasis: secondary }
         imageUrl: hero-running
       anatomy:
         slots:
