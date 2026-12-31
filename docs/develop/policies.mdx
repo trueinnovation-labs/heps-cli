@@ -35,8 +35,14 @@ The HUB applies every release from `policies.yaml`:
 - the **order of a region** (`reorder`, [below](#reorder-a-region)) — a publish that reorders a locked region is refused;
   on a layout with `studioStructure` it also releases Studio sections in that region.
 
-A name that is not a field of the instance is reported at `heps sync` and installation and is not released; so is a
-`preset` the component does not declare. `npm run check` checks only that the file is present and valid YAML. The local
+A name that is not a field of the instance is reported at `heps sync` and installation and is not released; a
+`preset` the component does not declare is reported and not applied. A **required** input that the placement leaves
+without a value and does not release is refused at installation — nobody could ever fill it.
+
+**When a release changes.** A value an editor saved before a field was locked keeps working (nothing stored is lost);
+it can no longer be changed, and the HUB reports it in its delivery log. A saved value that no longer satisfies the
+field's rules (for example after you tightened `maxLength`) is not shown — the package value applies — and is reported
+too. Release the field again, or correct the value, and the saved value applies again. `npm run check` checks only that the file is present and valid YAML. The local
 editor at `http://localhost:4321/__heps/editor/` shows the fields your policies release; it does not save or publish.
 
 To keep every field of an instance editable, release it with `{ all: true }`:
