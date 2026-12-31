@@ -94,6 +94,9 @@ source files used by the documentation's executable examples.
 What happens:
 
 - `:scope` is this component's root, not the document. Its grid, padding and background belong to this component.
+- Style the root **only** with `:scope`. A selector for the root's own part (`[data-prism-part~="root"] { … }`) does
+  not reach the root: inside the generated scope every selector without `:scope` matches only elements *below* it.
+  Use `:scope[data-prism-part~="root"]` if you need the part name.
 - `[data-prism-part~="title"]` selects the named part. Use the token-list operator `~=` for parts and variants:
   an element can publish more than one name.
 - `var(--my-space, 1.5rem)` reads a shared design value with a fallback. The component still works without the theme token.
@@ -325,6 +328,7 @@ Use [Check, build and deliver](/develop/check-build-deliver) for the delivery wo
 |---|---|
 | No style at all | Is the exact, case-sensitive package-relative path listed in the correct `styles` field? |
 | `E_REF_UNRESOLVED` | Check the stylesheet path, component, variant or other referenced name. |
+| Inner parts are styled, the root (background, border, padding) is not | Write the root rule with `:scope`, not with the root's part selector. |
 | `E_CSS_SCOPE` or a more specific preview CSS diagnostic | Check document-root selectors, namespace, forbidden constructs, role and foreign markup. |
 | A declaration is overridden | Inspect DevTools cascade layers, selector specificity, inherited values and the actual scope. |
 | Both copies look the same | Check the declared variant, selected placement and token-list selector. |
