@@ -1,5 +1,13 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.15 · heps-cli 0.11.0-preview.9 · heps-starters 0.11.0-preview.3 (unchanged)
+- **Looks as style variants, not inputs.** Hot Sellers ships the badge variants `badge-ribbon`, `badge-campaign`,
+  `badge-vip`, `badge-clearance` and `badge-new`; Featured Product (now available on HUB pages) ships `portrait`,
+  `square` and `landscape`. Choose one with `styleVariant`; the former inputs keep rendering.
+- **Brand Community publishes its buttons** as the parts `action-primary` and `action-secondary`: style them with CSS.
+- heps-cli 0.11.0-preview.9 depends on `^0.10.0-preview.11`, so a new or updated project gets this core without a new CLI
+  release (`npm update @trueinnovation/heps-core` in an existing project).
+
 ## @trueinnovation/heps-core 0.10.0-preview.14 · @trueinnovation/heps-starters 0.11.0-preview.3 · @trueinnovation/heps-cli 0.11.0-preview.9 (unchanged)
 - **Product card by reference.** Fill the product card's slots `badge`, `afterPrice` and `afterActions` with your own
   components, and reorder, replace or hide its building blocks `media`, `heading`, `pricing`, `actions`.
