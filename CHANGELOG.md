@@ -1,5 +1,17 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.16 · heps-cli 0.11.0-preview.9 · heps-starters 0.11.0-preview.3 (unchanged)
+- **One value check for `check`, installation and Studio.** A placement's values are checked against the component's
+  declaration — type, `enum`, lengths, `pattern`, number ranges, `multipleOf`, `format: date` / `date-time`, links,
+  lists and object members — and reported with their path (`E_SCHEMA_INVALID`). An unsafe `pattern` (nested
+  quantifiers) is a declaration error.
+- **Rich text.** `RichText` values are restricted HTML, checked the same way everywhere (`E_ALLOWLIST` with the node
+  path); only a `RichText` input renders as HTML.
+- **Field releases apply.** The HUB applies `policies.yaml` field releases for every placed component; unreleased fields
+  are read-only in Studio.
+- heps-cli 0.11.0-preview.9 depends on `^0.10.0-preview.11`, so a new or updated project gets this core without a new CLI
+  release.
+
 ## @trueinnovation/heps-core 0.10.0-preview.15 · heps-cli 0.11.0-preview.9 · heps-starters 0.11.0-preview.3 (unchanged)
 - **Looks as style variants, not inputs.** Hot Sellers ships the badge variants `badge-ribbon`, `badge-campaign`,
   `badge-vip`, `badge-clearance` and `badge-new`; Featured Product (now available on HUB pages) ships `portrait`,

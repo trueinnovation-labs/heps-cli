@@ -42,18 +42,18 @@ written in the object form (with `label` and `default`); a short form like `tone
 |---|---|---|
 | `String` | one line of text | text field |
 | `Text` | several lines of text (line breaks are kept) | multi-line text field |
-| `RichText` | [restricted HTML](#rich-text) | not offered yet |
+| `RichText` | [restricted HTML](#rich-text) | rich-text field |
 | `Integer` | whole number | number field |
 | `Number` | decimal number | number field |
 | `Boolean` | true / false | Yes / No |
-| `Color` | colour value | not offered yet |
+| `Color` | colour value (CSS colour, e.g. `#0f766e`) | text field |
 | `URL` | link within the [URL policy](#url-policy) | link field |
 | `Asset` | an image or file from the asset library | asset picker (images) |
 | `Asset<image>` | an image | asset picker, images only |
 | `Asset<video>` | a video | asset picker, videos only |
-| `ProductRef` | a product reference | not offered yet |
-| `CategoryRef` | a category reference | not offered yet |
-| `ContentRef` | a CMS content reference | not offered yet |
+| `ProductRef` | a product reference | product picker |
+| `CategoryRef` | a category reference | category picker |
+| `ContentRef` | a CMS content reference | CMS content picker |
 | `ComponentRef` | another component `{ component, preset?, settings? }` with its own fields | not offered yet |
 | `Product` | a product, resolved by the HUB | product picker (one product field per component) |
 | `Category` | a category, resolved by the HUB | not offered yet |
@@ -94,8 +94,11 @@ disallowed elements or attributes yet; `heps dev` blocks them and shows a red er
 
 `RichText` is restricted HTML: the elements `p strong em a ul ol li br` and `href` on `a`. Everything else (`div`,
 headings, `style`/`class`/`id`/`data-*`, `target`/`rel`, scripts, SVG, comments, empty or nested links) is rejected with
-a position, never silently cleaned. This is the contract rule; the HUB editor does not offer `RichText` fields yet,
-and the published preview `heps check` does not check rich text yet. Long editorial content belongs in a `ContentRef`.
+a position (`E_ALLOWLIST` with the node path), never silently cleaned; the value must be written canonically (for
+example `<br>`, not `<br/>`), otherwise the first differing position is reported. Limits: 20,000 bytes, depth 12,
+2,000 nodes, 100 links. The same check runs at `heps check`, installation and when an editor saves. Only a `RichText`
+input renders as HTML, and only as the sole child of a `div` in your view (`- element: div` with `children: [ { text: =input.body } ]`);
+every other binding stays text. Long editorial content belongs in a `ContentRef`.
 
 ## Parameters
 
@@ -250,13 +253,15 @@ cta:
 | Use | members of an object (directly or from a fragment); not on top-level fields and not on a one-field fragment |
 | Behaviour | the member is shown only while the condition holds; visibility never changes validity |
 
-## What Studio enforces today
+## What is checked
 
-Studio enforces on save and publish: `maxLength` on `String` (inputs and settings), `maxItems` on product lists,
-`required` for asset, number, Yes/No, selection and product fields, and `enum` through the selection. It does **not**
-enforce yet: `minLength`, `maxLength` on `Text`, `pattern`, `format`, `minimum`, `maximum`, `multipleOf`, `minItems`,
-`uniqueItems` and a top-level `requiredIf`. These rules are part of the contract and describe the allowed values; do not
-rely on Studio to reject an editor's value for them yet.
+One value check runs at `heps check`, at installation and when an editor saves in Studio or Experience Setup:
+the type, `enum`, `minLength` / `maxLength`, `pattern`, `minimum` / `maximum`, `multipleOf` (decimal-safe),
+`format: date` / `date-time` (`date-time` needs an explicit offset, e.g. `+01:00` or `Z`), `URL` (the
+[URL policy](#url-policy)), lists (`minItems`, `maxItems`, `uniqueItems`, each item), object members and
+[rich text](#rich-text). A value that fails is reported with its path (`E_SCHEMA_INVALID`, rich text `E_ALLOWLIST`) and
+the save is refused — the stored value stays. A `String` with `format: date-time` uses the date-and-time field; a list of
+`enum` values has no Studio control yet.
 
 ## Conditions
 

@@ -68,7 +68,7 @@ multi-line description, a call to action, a video and playback settings.
 
 ## 4. Release the fields
 
-An editor can only change what [`policies.yaml`](/develop/policies) releases at a placement (the contract; [what the HUB applies today](/develop/policies#what-the-hub-applies-today)). A release names a field
+An editor can only change what [`policies.yaml`](/develop/policies) releases at a placement ([what the HUB applies](/develop/policies#what-the-hub-applies)). A release names a field
 (`title`), a whole object (`cta`) or one member (`cta.label`); the short form `{ all: true, except: [cta.label] }`
 releases everything else.
 
@@ -80,9 +80,9 @@ releases everything else.
 - **Limits are shown while typing.** When *Link text* exceeds its 40 characters, the canvas shows
   *Call to action · Link text must be at most 40 characters (46/40)*. Nothing is cut off.
 - **Invalid values are never saved or published.** A component that this change adds or edits must pass its own field
-  rules: a value over its `maxLength`, an empty required asset, number, Yes/No or selection field (text and link
-  fields may stay empty), a value outside its `enum`. Which rules Studio enforces today is listed in the
-  [reference](/reference/dialog-fields#what-studio-enforces-today). Studio refuses such a publish with the reason, and Experience Setup refuses such a save the same way. The live
+  rules — the same value check `heps check` and installation run (lengths, `enum`, number ranges, `multipleOf`, dates,
+  links, rich text), plus an empty required asset, number, Yes/No or selection field (text and link fields may stay
+  empty); see the [reference](/reference/dialog-fields#what-is-checked). Studio refuses such a publish with the reason, and Experience Setup refuses such a save the same way. The live
   page keeps its last valid state, and components you did not change are not checked again.
 - **Incomplete components are refused, not hidden.** Earlier, a component with an empty required field could be
   published; Studio marked it "Configuration incomplete" and the storefront left it out. Now that publish is refused
