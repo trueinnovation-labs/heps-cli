@@ -12,7 +12,8 @@ The complete reference for the fields of a component (`components.yaml` `inputs`
 Two questions are kept apart on this page:
 
 - **Contract:** what the field schema allows. Field definitions outside the schema are rejected by `heps check` and
-  the HUB install; the published preview core does not yet report every value rule (see [URL policy](#url-policy)).
+  the HUB install; the values a placement gives a field are checked the same way at `heps check`, installation and
+  when an editor saves ([What is checked](#what-is-checked)).
 - **Studio:** which editor control the HUB offers today, and which rules it enforces on save.
 
 ## Field notation
@@ -87,8 +88,9 @@ One policy for every `URL` value and every URL attribute: accepted are `https:`,
 relative links (`/sale`, `#top`); rejected are `javascript:` in any spelling, `data:`, `http:`, protocol-relative
 `//host` and `/\host`, and links to other sites without `https:`.
 
-The HUB install enforces this policy. The published preview `heps check` does **not** report URL-policy violations,
-disallowed elements or attributes yet; `heps dev` blocks them and shows a red error in the preview.
+A `URL` value (a placement's input, an editor's save) is checked against this policy at `heps check`, installation and
+save. A link written directly in a view attribute (`href: "…"`), and disallowed elements or attributes in a view,
+are refused by the HUB install and blocked by `heps dev` with a red error; `heps check` does not report those yet.
 
 ### Rich text
 
@@ -141,7 +143,7 @@ title: { type: String, label: Title }
 |---|---|
 | Data type | a [condition](#conditions) |
 | Use | inputs, together with `required: true`; inside an object it names a sibling member |
-| Studio | not enforced in the editor yet (checked by the contract for package-authored values) |
+| Studio | enforced on save: while the condition holds, an empty field refuses the publish or the Experience Setup save; `heps check` and installation report a placement that leaves it empty |
 | Behaviour | the field is required only while the condition holds |
 
 ### default
@@ -185,7 +187,7 @@ autoplay: { type: String, enum: [off, muted], default: off, label: Autoplay }
 | Invalid | `-1`, `null`, `.inf`, decimals |
 | Default | none: **without `maxLength` there is no declared length limit** |
 | Use | `String`, `Text` (contract) |
-| Studio | `maxLength` on a `String` is shown while typing (*… must be at most 40 characters (46/40)*) and enforced on publish; nothing is cut off. `minLength`, and `maxLength` on `Text`, are not enforced in the editor yet |
+| Studio | `maxLength` on a `String` is shown while typing (*… must be at most 40 characters (46/40)*); `minLength` and `maxLength` on `String` and `Text` are enforced on save; nothing is cut off |
 
 ```yaml
 buttonLabel: { type: String, maxLength: 40, label: Button text }
@@ -197,7 +199,7 @@ buttonLabel: { type: String, maxLength: 40, label: Button text }
 |---|---|
 | Data type | an ECMAScript regular expression, at most 200 characters |
 | Use | `String` |
-| Behaviour | evaluated by a linear-time engine |
+| Behaviour | the whole value must match; at most 256 characters; a pattern with a nested quantifier (for example `(a+)+`) is refused at `heps check` and installation; values over 1,000 characters are refused for a pattern |
 
 ### format
 
@@ -221,7 +223,7 @@ buttonLabel: { type: String, maxLength: 40, label: Button text }
 |---|---|
 | Use | `list` only (`items` is required for a list and not allowed elsewhere) |
 | `items` | the definition of one entry (any field definition, also a fragment use) |
-| `minItems` / `maxItems` | number of entries; Studio enforces `maxItems` on product lists |
+| `minItems` / `maxItems` | number of entries; checked at `heps check`, installation and save |
 | `uniqueItems` | `true`: no entry twice |
 
 ```yaml
@@ -338,5 +340,6 @@ releases every field except the listed ones; a member in `except` keeps the obje
 
 ## Availability
 
-From `@trueinnovation/heps-core` 0.10.0-preview.7 on, the core checks all files on this page and expands fragments.
+From `@trueinnovation/heps-core` 0.10.0-preview.7 on, the core checks all files on this page and expands fragments;
+from 0.10.0-preview.16 it checks a placement's values (and `requiredIf` from 0.10.0-preview.17).
 Object settings, member conditions and the Studio behaviour described here need a HUB of the matching version.

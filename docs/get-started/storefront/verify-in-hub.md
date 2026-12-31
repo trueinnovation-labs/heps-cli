@@ -87,10 +87,10 @@ only after approval (part 11).
 - The local editor `http://localhost:4321/__heps/editor/` shows the promo banner's fields in the groups of its dialog.
 - `policies.yaml` releases: `promo` and `story` on the home page, the order of the home region, the filter and product list options of the category page.
 
-**Known limits:** `npm run check` does not check the field names in `policies.yaml`, the values of settings or the
-inputs of HUB components. The HUB applies the product list's fields and `reorder` (part 9); it does **not** apply the
-field releases of your own and core components yet — Studio offers all their fields. The contract's `add`, `remove`,
-`min` and `max` are not evaluated either ([Policies](/develop/policies)).
+**Known limits:** `npm run check` checks the values your placements give your own components, but not the field
+names in `policies.yaml` or the inputs of HUB components (the HUB reports those at sync and installation). The HUB
+applies every field release, the product list's fields and `reorder` (part 9): unreleased fields are read-only in
+Studio. The contract's `add`, `remove`, `min` and `max` are not evaluated yet ([Policies](/develop/policies)).
 
 ## 5. Design all eight page types
 
