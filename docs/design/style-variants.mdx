@@ -26,11 +26,31 @@ view chooses one with `styleVariant`; an undeclared variant is an error and is n
 
 <CodeBlock language="css" title="components/story-teaser/story-teaser.css (as created for my-shop)">{storyCss.replaceAll('__PACKAGE__', 'my-shop')}</CodeBlock>
 
-**Variants the HUB declares** → nothing to declare. The Promo Banner `exp.category.promo-banner` ships `overlay`
-(text over the image) and `split` (image and text side by side); choose one with `styleVariant`. They replace its former
-input `presentation` (a stored value keeps rendering). Other presentation inputs of core components — for example the
-Hot Sellers `badge.variant` and `badge.tone` — are not variants yet: they keep rendering, and the catalog notes to style
-the published part with CSS instead. The [Component Explorer](/components) lists every component's declared variants.
+**Variants the HUB declares** → nothing to declare; choose one with `styleVariant` on the placement. They replace
+inputs that only changed the look (a stored value keeps rendering; an explicit input still wins):
+
+| Component | Variants | Replaces the input |
+| --- | --- | --- |
+| Promo Banner `exp.category.promo-banner` | `overlay` (text over the image), `split` (side by side) | `presentation` |
+| Hot Sellers `exp.hot.sellers` | `badge-ribbon`, `badge-campaign`, `badge-vip`, `badge-clearance`, `badge-new` | `badge.variant`, `badge.tone` (the label stays content) |
+| Featured Product `exp.featured.product` | `portrait`, `square`, `landscape` | `imageRatio` |
+
+```yaml
+- id: sellers
+  component: exp.hot.sellers
+  styleVariant: badge-vip
+  inputs: { title: "Hot Sellers", "source.kind": static, "source.skus": "24-MB01, 24-MB04", badge: { label: "Members" } }
+- id: pick
+  component: exp.featured.product
+  styleVariant: square
+  inputs: { title: "Our pick", product: "24-MB01" }
+```
+
+The product badge of Hot Sellers is the HUB's product badge: style it through Hot Sellers' variants or its `badge` part.
+The buttons of Brand Community `exp.home.brand-community` are the parts `action-primary` and `action-secondary`: style
+them with CSS or a theme variant; `primaryCtaVariant` / `secondaryCtaVariant` keep rendering as the HUB default. A
+placement chooses one variant; a theme variant (for example a premium look of Hot Sellers) is chosen the same way. The
+[Component Explorer](/components) lists every component's declared variants.
 
 ## 2. Choose it on the placement
 
