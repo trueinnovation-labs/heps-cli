@@ -49,7 +49,7 @@ composition (`npx heps --version`):
 
 | Page | Core components |
 | --- | --- |
-| home, category, landing | the hero `exp.home.hero`, Hot Sellers `exp.hot.sellers`, Category Cards `exp.category.cards`, CMS Rich Content `exp.category.cms-rich-content`, Promo Banner `exp.category.promo-banner`, Campaign Strip `exp.category.campaign-strip`, `exp.home.membership-cta`, `exp.home.brand-community` |
+| home, category, landing | the hero `exp.home.hero`, Hot Sellers `exp.hot.sellers`, Category Cards `exp.category.cards`, CMS Rich Content `exp.category.cms-rich-content`, Promo Banner `exp.category.promo-banner`, Campaign Strip `exp.category.campaign-strip`, `exp.home.membership-cta`, `exp.home.brand-community`, Featured Product `exp.featured.product` |
 | product page | `exp.pdp.editorial` |
 | cart | `exp.cart.promotion-banner`, `exp.cart.campaign-countdown`, `exp.cart.trust-strip` |
 | search | `exp.search.intro`, `exp.search.no-results-help`, `exp.search.below-results` |
@@ -57,10 +57,12 @@ composition (`npx heps --version`):
 | header (shell) | `exp.navigation.promo` in a header slot ([below](#navigation-promotion-in-the-protected-header)) |
 
 Since 0.10.0-preview.14 the HUB also renders the product card's slots and anatomy, `columns` per breakpoint, theme
-variants of HUB components (for example Hot Sellers) and the Promo Banner variants `overlay` and `split`.
+variants of HUB components (for example Hot Sellers) and the Promo Banner variants `overlay` and `split`. Since
+0.10.0-preview.15: the Hot Sellers badge variants, Featured Product with its image variants and the Brand Community's
+button parts ([Style variants](/design/style-variants)).
 
 Only the hero is also available **inside your own views**; the others are released for page placements. Every other
-catalog entry (for example `exp.campaign.*`, `exp.featured.product`) is refused on a HUB page with "not released for
+catalog entry (for example `exp.campaign.*`) is refused on a HUB page with "not released for
 Prism pages"; the offline preview shows core components as labelled stand-ins. The HUB checks required inputs and
 link URLs of core components at sync and installation; `heps check` does not yet check them.
 :::
