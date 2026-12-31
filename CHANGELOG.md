@@ -1,5 +1,20 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.14 · @trueinnovation/heps-starters 0.11.0-preview.3 · @trueinnovation/heps-cli 0.11.0-preview.9 (unchanged)
+- **Product card by reference.** Fill the product card's slots `badge`, `afterPrice` and `afterActions` with your own
+  components, and reorder, replace or hide its building blocks `media`, `heading`, `pricing`, `actions`.
+- **Columns per breakpoint.** Hot Sellers, Category Cards and the listing take `columns: { default, tablet, mobile }`;
+  tablet and phone 1 to 4.
+- **Theme variants of HUB components,** for example a premium look of Hot Sellers; the Promo Banner ships the variants
+  `overlay` and `split`.
+- **Style a component you place.** A top-level `[data-prism-component="<id>"] { … }` block styles the published parts of
+  a component placed directly inside yours.
+- **Home links.** `=context.routes.category` has no target on a home page; `check` reports it (`E_BINDING_TYPE`). Link
+  to a category with its address (`/women`). The starters 0.11.0-preview.3 do so — a project created with
+  preview.2 changes its home links the same way.
+- heps-cli 0.11.0-preview.9 depends on `^0.10.0-preview.11` and `^0.11.0-preview.2`, so a new project gets both without a
+  new CLI release.
+
 ## @trueinnovation/heps-core 0.10.0-preview.13 · @trueinnovation/heps-cli 0.11.0-preview.9 (unchanged)
 - **Stylesheet resources are checked as the browser reads them.** `url()`, `image-set()` and the headers of at-rules
   (for example `@import`) are checked on their raw value: a comment no longer hides a reference,
