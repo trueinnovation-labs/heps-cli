@@ -7,7 +7,7 @@ import policies from '!!raw-loader!../_examples/level-2/policies.yaml';
 
 # Policies and release options
 
-Only **released** fields are editable in Studio. Absent = locked. The HUB applies this today for the product list and the order of regions — see [What the HUB applies today](#what-the-hub-applies-today).
+Only **released** fields are editable in Studio. Absent = locked — for every field of every placed component, the product list and the order of regions ([What the HUB applies](#what-the-hub-applies)).
 
 <CodeBlock language="yaml" title="policies.yaml — home.content (Level 2)">{policies}</CodeBlock>
 
@@ -22,22 +22,32 @@ The key is `<composition>.<region>`; below it, per instance id, the released fie
 **Nested settings** (e.g. `card.preset`, `card.settings.showColors`): a policy only **narrows**, never widens, and
 never releases protected properties or Commerce functions.
 
-## What the HUB applies today
+## What the HUB applies
 
-The HUB applies two kinds of release from `policies.yaml`:
+The HUB applies every release from `policies.yaml`:
 
-- the **functional fields of the product list** ([below](#product-discovery-functional-fields-and-visual-styling)) —
-  a name that is not releasable gets a note at `heps sync` and is not released;
+- **fields of your own components and of core components** — per instance id a list (`promo: [title, text]`) or
+  `{ all: true, except: [tone] }`. A name releases its members (`cta` releases `cta.label` and `cta.href`); a setting is
+  `settings.<name>`; `styleVariant` and `preset` are released like fields. In Studio every other field of the instance is
+  read-only, and a publish that changes a locked field is refused ("set by the package"). An instance without an entry
+  is locked completely;
+- the **functional fields of the product list** ([below](#product-discovery-functional-fields-and-visual-styling));
 - the **order of a region** (`reorder`, [below](#reorder-a-region)) — a publish that reorders a locked region is refused;
   on a layout with `studioStructure` it also releases Studio sections in that region.
 
-Field releases for **your own components and core components** (for example `promo: [title, text]`) are part of the
-contract, but the HUB does not apply them yet: Studio offers a component's fields from its inputs and dialog, released
-or not. `npm run check` checks only that the file is present and valid YAML. The local editor at
-`http://localhost:4321/__heps/editor/` shows the fields your policies release, as the contract intends; it does not
-save or publish.
+A name that is not a field of the instance is reported at `heps sync` and installation and is not released; so is a
+`preset` the component does not declare. `npm run check` checks only that the file is present and valid YAML. The local
+editor at `http://localhost:4321/__heps/editor/` shows the fields your policies release; it does not save or publish.
 
-Write the releases for your components anyway: they document what editors are meant to change and take effect once the HUB applies them.
+To keep every field of an instance editable, release it with `{ all: true }`:
+
+```yaml
+home.content:
+  reorder: true
+  fields:
+    hero: { all: true }
+    promo: [title, text]
+```
 
 ## Product Discovery: functional fields and visual styling
 

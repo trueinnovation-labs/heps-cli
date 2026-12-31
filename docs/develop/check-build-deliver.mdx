@@ -85,7 +85,7 @@ different rules. A green `check` is not full conformance: the HUB is the authori
 | fragments, media types and budgets, component scripts | ✓ | ✓ |
 | missing or unknown inputs and link URLs of HUB components (core and customer components) | — | ✓ |
 | the product list's settings and their releases in `policies.yaml`; `reorder` | — | ✓ (a name that is not releasable gets a note) |
-| field releases of your own and core components in `policies.yaml` | — | — (contract; not applied by the HUB yet, [Policies](/develop/policies)) |
+| field releases of your own and core components in `policies.yaml` | — | ✓ (an unknown name or preset is reported; unreleased fields are read-only in Studio, [Policies](/develop/policies)) |
 | `package.yaml` `title` (1–80 characters) | — | ✓ |
 | a protected block once and required (`product.purchase`, `checkout.placeOrder`, `cart.items`, `checkout.confirmation`; `listing.items` on search) | — | ✓ — a template without it is not installed; on a category page a missing `listing.items` is a note |
 | a template made only of capabilities (no component at all, also not in a slot) | — | the template is skipped with a note; the package installs without it (the order confirmation is the exception) |
