@@ -1,5 +1,10 @@
 # Changelog
 
+## @trueinnovation/heps-starters 0.11.0-preview.4 · heps-core 0.10.0-preview.17 · heps-cli 0.11.0-preview.9 (unchanged)
+- **Adding and removing instances follows your policies.** The HUB applies `add`, `remove`, `allowed`, `min` and
+  `max` on `<composition>.<region>`: a Studio publish that adds or removes an instance in a locked region is refused.
+  What a merchant already added or removed stays. The Luma starter releases `add` and `remove` for `home.content`.
+
 ## @trueinnovation/heps-core 0.10.0-preview.17 · heps-cli 0.11.0-preview.9 · heps-starters 0.11.0-preview.3 (unchanged)
 - **`requiredIf` is checked.** A field whose condition holds needs a value — at `check`, installation and when an editor
   saves (object members and a component's own inputs).

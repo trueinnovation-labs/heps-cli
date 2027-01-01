@@ -34,6 +34,8 @@ The HUB applies every release from `policies.yaml`:
 - the **functional fields of the product list** ([below](#product-discovery-functional-fields-and-visual-styling));
 - the **order of a region** (`reorder`, [below](#reorder-a-region)) — a publish that reorders a locked region is refused;
   on a layout with `studioStructure` it also releases Studio sections in that region.
+- **adding and removing instances in a region** (`add`, `remove`, `allowed`, `min`, `max`,
+  [below](#add-and-remove-instances)) — a publish that adds or removes an instance in a locked region is refused.
 
 A name that is not a field of the instance is reported at `heps sync` and installation and is not released; a
 `preset` the component does not declare is reported and not applied. A **required** input that the placement leaves
@@ -120,8 +122,6 @@ Studio arrange the region's instances in **sections** (columns, nested grids). A
 an instance never leaves its region.
 
 :::caution Known limits
-- The contract also describes `add`, `remove`, `allowed`, `min` and `max` for adding and removing instances (the
-  [Luma reference](/architecture/packages) uses them). The HUB does not evaluate them yet.
 - Removing `reorder: true` in a new version does not undo an order a merchant already published. Studio sections
   already published in that region are no longer rendered: the region shows its instances without sections.
 :::
@@ -129,4 +129,31 @@ an instance never leaves its region.
 ```yaml
 home.content:
   reorder: true
+```
+
+
+## Add and remove instances
+
+On `<composition>.<region>`:
+
+| Key | Lets Studio |
+|---|---|
+| `add: true` | add an instance to the region |
+| `remove: true` | remove an instance from the region |
+| `allowed: [<component id>, …]` | add only these components (your own by name, another package's as `package:name`, a core component by its catalog id) |
+| `min`, `max` | keep the number of instances in the region between these limits |
+
+**Absent = locked:** a Studio publish that adds or removes an instance in a region without the release is refused
+before anything is written. Putting one of your own instances back (after it was removed) is always allowed: it
+restores your default.
+
+**When a release changes.** The check applies to new changes only. An instance a merchant already added or removed
+stays as it is after you withdraw `add` or `remove` in a new version; only the next change in that region is refused.
+
+```yaml
+home.content:
+  add: true
+  remove: true
+  allowed: [luma-section-heading, luma-product-rail]
+  max: 6
 ```
