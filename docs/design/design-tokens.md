@@ -39,7 +39,21 @@ settings:
   --my-shop-color-accent: { type: Color, label: Accent color }
 ```
 
-Studio shows "Accent color"; **reset** returns to the CSS value. Only listed tokens are editable.
+Studio shows "Accent color" in the page settings (⚙ → **Design**), with the value the page currently renders. A saved
+value applies **site-wide**: every page that uses your theme shows it at once. **Reset** removes the saved value, so your
+CSS value applies again. Only listed tokens are editable.
+
+| `type` | Control in Studio | Accepted value |
+|---|---|---|
+| `Color` | colour picker and text | `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa` |
+| `Length` | number and unit | a number with `px`, `rem`, `em`, `%`, `vw`, `vh` or `ch` (or `0`); `minimum`, `maximum`, `multipleOf` apply to the number |
+| `Integer`, `Number` | number | a number; `minimum`, `maximum`, `multipleOf` apply |
+| `String` with `enum` | selection (e.g. a font stack) | one of the `enum` values |
+| `String` without `enum`, `Boolean` | — | not editable in Studio |
+
+Every value is checked against its type before it is saved and again before it reaches the page, so a value can never
+change anything but this one property. Saved values survive an update of your package; a value whose setting you
+removed (or whose rules you tightened) is no longer applied, and applies again once you release it again.
 
 ## Fonts
 
