@@ -9,7 +9,7 @@ npm registry, not part of this repository.
 
 ## Use it
 
-Prerequisites: Node.js 22 or later (nothing else: the preview engine runs on Node.js since heps-core 0.10.0-preview.19).
+Prerequisites: Node.js 22 or later (nothing else: the preview engine runs on Node.js since heps-core 0.10.0-preview.20).
 
 ```bash
 npx @trueinnovation/heps-cli@preview create project my-shop
