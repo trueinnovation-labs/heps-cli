@@ -1,6 +1,12 @@
 # Changelog
 
-## @trueinnovation/heps-starters 0.11.0-preview.5 · heps-core 0.10.0-preview.20 · heps-cli 0.11.0-preview.10 (unchanged)
+## @trueinnovation/heps-core 0.10.0-preview.21 · heps-starters 0.11.0-preview.5 · heps-cli 0.11.0-preview.10 (unchanged)
+- **`policies.yaml` is checked.** `npm run check` reports a key that names no region of your compositions, an instance
+  that is not placed there, and a released or excepted field your component does not have (`E_REF_UNRESOLVED`). A
+  member of an object field (`cta.label`) may be released. The HUB keeps installing packages with such a name (it is not
+  released and gets a note).
+- **Did you mean …?** Unknown inputs, components, view and dialog fields and policy names name the nearest declared
+  name.
 - **Experience Starter with a theme.** It writes a neutral `theme.yaml` and `styles/theme.css`, as the contract asks of
   every package with templates.
 - **Labels for every field of `story-teaser`.** `image`, `imageAlt`, `title`, `text` and `link` carry a label, so Studio
