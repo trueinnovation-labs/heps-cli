@@ -1,6 +1,10 @@
 # Changelog
 
-## @trueinnovation/heps-core 0.10.0-preview.18 · heps-cli 0.11.0-preview.10 · heps-starters 0.11.0-preview.4 (unchanged)
+## @trueinnovation/heps-core 0.10.0-preview.19 · heps-cli 0.11.0-preview.10 · heps-starters 0.11.0-preview.4 (unchanged)
+- **Use 0.10.0-preview.19, not preview.18.** preview.18 did not yet report a missing component or theme stylesheet,
+  an unknown layout or composition of a template or shell, and unknown ids, inputs, presets and settings of HUB
+  components inside a view; preview.19 reports them as before (`E_REF_UNRESOLVED`, `E_UNKNOWN_FIELD`,
+  `E_PRESET_UNKNOWN`). The same component id in two component files is `E_DUPLICATE_ID`.
 - **No Python any more.** `check`, `dev` and `build` run on Node.js 22 or later alone: the preview engine is the
   TypeScript core the HUB uses. `E_ENGINE_SETUP` now means the core package cannot load (run `npm install`).
 - **One validator.** `heps check` and the HUB installation report the same findings with the 18 contract codes. The
