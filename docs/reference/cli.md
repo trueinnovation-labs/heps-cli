@@ -23,9 +23,9 @@ The documentation writes `heps <command>` for short; type `npx heps <command>` i
 | `heps create project [<name>]` | a new project from a starter | local | `--starter`, `--template`, `--pages`, `--yes`, `--json` | ✓ |
 | `heps create package <id>` | a new package in `packages/<id>/` (projects in the packages form) | local | `--content empty\|design\|layouts\|components`, `--yes`, `--json` | ✓ |
 | `heps create component <name>` | a new component in the project | local | `--from <template>` (default `empty`), `--yes`, `--no-dialog`, `--json` | ✓ |
-| `heps dev` | preview with live reload and continuous check; the editor view of released fields at `/__heps/editor/` and the interactive component preview for the local developer website (prototype) | local; later `--target <env>` = connected draft preview, read-only, never production by default | `--port`; `--scripts` runs your component scripts in the local preview (explicit opt-in, since 0.11.0-preview.8; [component scripts](/develop/component-scripts)) | ✓ (Python 3.9+), preview `http://localhost:4321` |
-| `heps check` | validation, offline and deterministic | local | `--json` | ✓ (Python 3.9+) |
-| `heps build` | the package artifacts, the bundle and `heps.lock` (runs `check` first) | local | `--out` (default `dist`), `--json` | ✓ (Python 3.9+) |
+| `heps dev` | preview with live reload and continuous check; the editor view of released fields at `/__heps/editor/` and the interactive component preview for the local developer website (prototype) | local; later `--target <env>` = connected draft preview, read-only, never production by default | `--port`; `--scripts` runs your component scripts in the local preview (explicit opt-in, since 0.11.0-preview.8; [component scripts](/develop/component-scripts)) | ✓, preview `http://localhost:4321` |
+| `heps check` | validation, offline and deterministic | local | `--json` | ✓ |
+| `heps build` | the package artifacts, the bundle and `heps.lock` (runs `check` first) | local | `--out` (default `dist`), `--json` | ✓ |
 | `heps inspect [<id>]` | components, parts, variants, tokens, settings from `.heps/catalog.json` | local; later `--refresh --target <env>` | `--json` | ✓ |
 | `heps connect <file>` | connect the project to a developer HUB with the connection file from your HUB administrator (once); pins that HUB's component catalog as `.heps/catalog.json` | connected | `--json` | ✓ |
 | `heps sync` | upload `packages/` to the connected developer HUB; the HUB validates and installs the development packages. Then it pins the HUB's component catalog as `.heps/catalog.json`: core components plus the trusted custom components of that HUB. `heps check` and `heps inspect` use it offline. | connected | `--json` | ✓ |
@@ -50,7 +50,7 @@ never a default target. No secrets in output.
 | 130 | cancelled |
 
 :::info Preview
-Built: `create`, `check`, `dev`, `build`, `inspect`, `connect` and `sync` (`check`, `dev` and `build` need Python 3.9 or later). The connected commands (`auth`,
+Built: `create`, `check`, `dev`, `build`, `inspect`, `connect` and `sync`. The connected commands (`auth`,
 `package …`, `dev --target`) answer `E_NOT_AVAILABLE` (exit 2); Marketplace upload of Prism release bundles is a separate feature of the compatible development HUB, not a command of the published CLI preview. While you develop, `heps connect` and `heps sync`
 bring the project into a developer HUB ([Develop with a developer HUB](/develop/developer-hub)).
 :::

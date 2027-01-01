@@ -213,7 +213,7 @@ live for the whole shop.
 |---|---|---|
 | Unpublished content | part 9 *Draft* | never visible to visitors |
 | Invalid delivery file | upload a single ZIP from `dist/packages/` | refused: only the delivery file is accepted |
-| Invalid package | add `:root { color: red; }` to the theme, run `npm run build` | the build stops with `E_CSS_SCOPE_ROOT`; nothing to upload. Remove the line |
+| Invalid package | add `:root { color: red; }` to the theme, run `npm run build` | the build stops with `E_CSS_SCOPE`; nothing to upload. Remove the line |
 | Same version, other content | change a text, build again without raising `version`, upload | refused: the same version with other content |
 | Protected functions | try to hide or restyle Add to Cart from your CSS | it cannot be reached through its parts; a hidden region simply breaks your own page — test your layout |
 | Script before approval | open the landing page (assign it, part 10) | the countdown shows *Ends on 31 August* — no script runs |

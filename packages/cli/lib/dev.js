@@ -1,6 +1,6 @@
 // `heps check`, `heps build` and `heps dev` — operate the engine of @trueinnovation/heps-core.
 // The CLI calls only the engine interface (info, check, render, build); what runs behind it is the core's business
-// (preview versions: a Python engine inside the core package; later: the production implementation).
+// (preview versions: a Node.js engine inside the core package; later: the production implementation).
 import { createServer } from "node:http";
 import { existsSync, readFileSync, readdirSync, statSync, watch, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";

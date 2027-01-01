@@ -16,9 +16,9 @@ a project and records their exact versions in the project's `package-lock.json`.
 
 | Package | What it does | Version |
 |---|---|---|
-| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect`, `connect` and `sync` (developer HUB) | `0.11.0-preview.9` |
+| [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect`, `connect` and `sync` (developer HUB) | `0.11.0-preview.10` |
 | [`@trueinnovation/heps-starters`](https://www.npmjs.com/package/@trueinnovation/heps-starters) | the starters a new project begins with, and the component templates | `0.11.0-preview.4` |
-| [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.17` |
+| [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.19` |
 
 All three are **previews** under the npm dist-tag `preview`; that is why every command names `@preview`.
 
@@ -31,11 +31,9 @@ Each requirement has a command that shows whether it is met.
 | You need | Check it | You should see |
 |---|---|---|
 | **Node.js 22 or later** (LTS) | `node --version` | `v22.…` or higher |
-| **Python 3.9 or later** — the preview engine behind `check`, `dev` and `build` runs on it | `python3 --version` (Windows: `py -3 --version`) | `Python 3.9.…` or higher |
 | **Visual Studio Code** (recommended) | `code --version` | a version number (in VS Code: *Shell Command: Install 'code' command in PATH* if `code` is not found) |
 
-If Python is missing, `check`, `dev` and `build` stop with `E_ENGINE_SETUP` and say how to install it (Windows: tick
-*Add python.exe to PATH* in the installer). HTML and CSS are enough to work with HEPS Prism; YAML is learned on the way
+Nothing else is needed: since heps-core 0.10.0-preview.19, `check`, `dev` and `build` run on Node.js alone. HTML and CSS are enough to work with HEPS Prism; YAML is learned on the way
 (indentation and `key: value`).
 
 ## Create a project
@@ -169,7 +167,7 @@ npm install --save-dev @trueinnovation/heps-cli@preview
 
 | Message | Fix |
 |---|---|
-| `E_ENGINE_SETUP` | install Python 3.9 or later (see *Before you begin*) and run the command again |
+| `E_ENGINE_SETUP` | the core package cannot load — run `npm install` in the project and run the command again |
 | `E_TARGET_EXISTS` | the folder exists and is not empty — choose another name |
 | `E_INSTALL_FAILED` | the project is complete; run `npm install` inside it when you are online |
 | `port 4321 is in use` | stop the other preview, or run `npm run dev -- --port 4322` |
@@ -199,7 +197,7 @@ A shared rendering implementation for own Prism component views has been tested 
 Studio Canvas and an offline `heps dev` with a locally built core package. This is not yet the published npm
 preview. Core Commerce components in the offline preview remain labelled stand-ins; identical own-component
 markup (except host-dependent asset URLs) is not evidence that the full pages, data or purchase actions behave
-identically. The candidate still uses Python for `check`, `build` and interface extraction.
+identically.
 
 The [build guide](/develop/check-build-deliver#development-candidate) distinguishes the candidate
 artifact format from the published preview format.

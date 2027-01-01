@@ -198,6 +198,6 @@ ${starter.id === "experience" ? "\n## Header and footer\nAn experience uses the 
 The default storefront language is **${lang}**${lang === "en" ? " (no `locales.yaml` needed)" : " (`locales.yaml`)"}. To change it later, ${lang === "en" ? "add a `locales.yaml` with `default: de` (or another language)" : "edit `default:` in `locales.yaml`"}. Labels stay English plain text.
 
 ## Preview note
-Created with the **HEPS Prism preview** (\`@trueinnovation/heps-cli ${versions.cli}\`, \`@trueinnovation/heps-core ${versions.core}\`, \`@trueinnovation/heps-starters ${versions.starters}\`) from the npm registry. \`check\`, \`dev\` and \`build\` use the preview engine of \`@trueinnovation/heps-core\`, which needs Python 3.9 or later.
+Created with the **HEPS Prism preview** (\`@trueinnovation/heps-cli ${versions.cli}\`, \`@trueinnovation/heps-core ${versions.core}\`, \`@trueinnovation/heps-starters ${versions.starters}\`) from the npm registry. \`check\`, \`dev\` and \`build\` use the preview engine of \`@trueinnovation/heps-core\`, which runs on Node.js.
 `;
 }

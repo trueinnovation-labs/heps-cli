@@ -1,5 +1,23 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.19 · heps-cli 0.11.0-preview.10 · heps-starters 0.11.0-preview.4 (unchanged)
+- **Use 0.10.0-preview.19, not preview.18.** preview.18 did not yet report a missing component or theme stylesheet,
+  an unknown layout or composition of a template or shell, and unknown ids, inputs, presets and settings of HUB
+  components inside a view; preview.19 reports them as before (`E_REF_UNRESOLVED`, `E_UNKNOWN_FIELD`,
+  `E_PRESET_UNKNOWN`). The same component id in two component files is `E_DUPLICATE_ID`.
+- **No Python any more.** `check`, `dev` and `build` run on Node.js 22 or later alone: the preview engine is the
+  TypeScript core the HUB uses. `E_ENGINE_SETUP` now means the core package cannot load (run `npm install`).
+- **One validator.** `heps check` and the HUB installation report the same findings with the 18 contract codes. The
+  earlier preview codes are replaced ([Diagnostics](/reference/diagnostics)); the former warnings `W_UNKNOWN_REFERENCE`,
+  `W_REQUIRES_MISSING`, `W_REGION_UNKNOWN` and `W_BINDING_UNKNOWN` are errors now, as the HUB always refused them.
+- **New checks at `check`:** required and unknown inputs of capabilities and HUB components, binding types against the
+  surface's context (also `eligibility`), presets and style variants, breakpoints in `hide`, package assets, instance
+  and insertion ids, the leaf a shell's `main` names, instance CSS, CSS on private markup of HUB components.
+- **Catalog:** `product.details` publishes `productId` and `presentation` (accordion | tabs), `product.gallery`
+  `presentation` (mosaic | carousel); `cart.entry` is available on every surface.
+- **Build:** fragments are expanded in `check`, `build` and the manifest; the build output is byte-identical on every
+  machine (`heps.lock` with a fixed format).
+
 ## @trueinnovation/heps-starters 0.11.0-preview.4 · heps-core 0.10.0-preview.17 · heps-cli 0.11.0-preview.9 (unchanged)
 - **Adding and removing instances follows your policies.** The HUB applies `add`, `remove`, `allowed`, `min` and
   `max` on `<composition>.<region>`: a Studio publish that adds or removes an instance in a locked region is refused.

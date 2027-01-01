@@ -20,7 +20,7 @@ Design tokens are **CSS custom properties** in your package namespace, set on `:
 | Rule | Why |
 |---|---|
 | set them on `:scope`, never `:root`, `html` or `body` | `:scope` is the root of your stylesheet's reach; `:root` never matches inside the generated scope |
-| prefix them with your **namespace** — the part of the package id before the first dot, or the whole id if it has no dot (`my-shop` → `--my-shop-…`, `my.storefront` → `--my-…`) | two packages never overwrite each other's values; `heps check` reports `E_CSS_NAMESPACE` otherwise |
+| prefix them with your **namespace** — the part of the package id before the first dot, or the whole id if it has no dot (`my-shop` → `--my-shop-…`, `my.storefront` → `--my-…`) | two packages never overwrite each other's values; `heps check` reports `E_CSS_SCOPE` otherwise |
 | read them with a fallback: `var(--my-shop-color-accent, #c2410c)` | the component still works where the token is not set |
 | `--hub-*` and `--prism-*` are read-only | they belong to the host (e.g. `--hub-inset-bottom`, `--prism-cols`) |
 

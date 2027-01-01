@@ -65,7 +65,7 @@ behaviour on a real storefront.
 :::
 
 :::info Preview
-`check`, `dev` and `build` work in the preview (Python 3.9 or later, [Install and create a project](/get-started/installation)):
+`check`, `dev` and `build` work in the preview (Node.js 22 or later, [Install and create a project](/get-started/installation)):
 `npm run build` checks first, resolves `requires`, writes one ZIP per package and one bundle to `dist/`, and `heps.lock`.
 Marketplace installation is performed in the compatible development HUB; it is not part of the offline preview. The CLI delivery commands (`heps auth`, `heps package …`) and the connected preview (`heps dev --target`) come later.
 
@@ -80,16 +80,16 @@ different rules. A green `check` is not full conformance: the HUB is the authori
 |---|---|---|
 | file forms, YAML syntax, stylesheet paths, CSS roles and isolation | ✓ | ✓ |
 | a placed capability: known, allowed on the surface, its `session` and other required inputs, no unpublished input | ✓ | ✓ |
-| a component reference that is neither yours nor in the pinned catalog | warning `W_UNKNOWN_REFERENCE` | refused (`E_REF_UNRESOLVED`) |
+| a component reference that is neither yours nor in the pinned catalog | `E_REF_UNRESOLVED` | `E_REF_UNRESOLVED` |
 | unknown inputs of your own components (in your views) | ✓ | ✓ |
 | fragments, media types and budgets, component scripts | ✓ | ✓ |
-| missing or unknown inputs and link URLs of HUB components (core and customer components) | — | ✓ |
+| unknown inputs and link URLs of HUB components (core and customer components) | ✓ (with the pinned catalog) | ✓ |
 | the product list's settings and their releases in `policies.yaml`; `reorder` | — | ✓ (a name that is not releasable gets a note) |
 | field releases of your own and core components in `policies.yaml` | — | ✓ (an unknown name or preset is reported; unreleased fields are read-only in Studio, [Policies](/develop/policies)) |
-| `package.yaml` `title` (1–80 characters) | — | ✓ |
+| `package.yaml` `title` (1–80 characters) | ✓ | ✓ |
 | a protected block once and required (`product.purchase`, `checkout.placeOrder`, `cart.items`, `checkout.confirmation`; `listing.items` on search) | — | ✓ — a template without it is not installed; on a category page a missing `listing.items` is a note |
 | a template made only of capabilities (no component at all, also not in a slot) | — | the template is skipped with a note; the package installs without it (the order confirmation is the exception) |
-| `eligibility` fields against the context type | — | — (use only [the listed fields](/reference/expressions-and-context)) |
+| `eligibility` fields against the context type | ✓ | ✓ |
 
 HUB component inputs still use the HUB field types (`text`, `textarea`, `select`, …), not the V1.2 type names. The
 examples of this documentation are checked with the published engine on every documentation build, and their preview
@@ -140,18 +140,17 @@ content hash is derived from canonical JSON for the file entries, with sorted ke
 Do not edit the manifest or lockfile by hand.
 
 Vendor ZIPs must have the candidate manifest form and consistent file entries and hashes; unlisted files or
-invalid hashes stop the build. The build verifies integrity, not the complete installation contract. The HUB
-installation validator remains authoritative for full contract validation. This is not a second schema validator
-in the CLI.
+invalid hashes stop the build. Since heps-core 0.10.0-preview.19, `check` and `build` run the same validator as the HUB installation
+(one TypeScript core, no Python): a project that passes `check` passes the HUB's contract check with the same catalog.
 
 For interface comparison the candidate checks a valid individual ZIP in `dist/packages/` first and then an
 older per-package ZIP in `dist/`. If neither is valid it emits `W_BASELINE_MISSING`. A historical ZIP is only a
 comparison input, not a new release-installation artifact. The fallback is temporary.
 
-**Fragments:** the candidate expands every fragment use (also nested in lists and objects) when it checks and builds;
+**Fragments:** the core expands every fragment use (also nested in lists and objects) when it checks and builds;
 the manifest carries the expanded fields, and the candidate HUB expands the delivered sources again at install and
 refuses the package if they do not match ([Editor dialogs](/develop/editor-dialogs#2-reuse-fields-with-fragments)).
-The published preview core does not expand fragments yet.
+heps-core 0.10.0-preview.17 and older do not expand fragments.
 **Known limitations:** compatibility of variants that extend foreign components also remains incomplete. The local development candidate
 is limited to trusted, self-authored packages on an exclusive localhost development environment; shared and
 production use are not released.

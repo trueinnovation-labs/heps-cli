@@ -84,7 +84,7 @@ Text contrast and a visible focus ring, in every variant ([Accessibility](/desig
 | a different **structure** | a slot or your own component |
 
 - Whoever declares a variant writes its CSS. Two packages declaring the same variant name for one component fail.
-- Theme or template CSS must not contain a component's variant selectors (`E_CSS_VARIANT_LOCATION`*).
+- Theme or template CSS must not contain a component's variant selectors (`E_CSS_SCOPE`).
 - Prefer tokens inside variants; share a look between components through shared custom properties.
 - `product.purchase` `compact` is a **HUB** variant — place it with `styleVariant: compact`, never redeclare it.
 

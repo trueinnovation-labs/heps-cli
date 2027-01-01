@@ -19,9 +19,6 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
       - run: npm ci
       - name: npm run verify
         run: npm run verify
@@ -43,14 +40,11 @@ jobs:
           fail-on-severity: moderate
 
   install:
-    name: install (${{ matrix.os }}, Python ${{ matrix.python }})
+    name: install (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: ubuntu-24.04, python: "3.9" }        # Python 3.9 builds exist for Ubuntu 22.04/24.04, not for 26.04 (ubuntu-latest)
-          - { os: macos-latest, python: "3.13" }
-          - { os: windows-latest, python: "3.12" }
+        os: [ubuntu-24.04, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -60,9 +54,6 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python }}
       - name: Pack the CLI and the starters of this branch
         run: |
           mkdir -p "$RUNNER_TEMP/pack"
@@ -84,11 +75,33 @@ jobs:
       - name: npm run build
         working-directory: ${{ runner.temp }}/ridgeline
         run: npm run build
-      - name: Without Python, check stops with E_ENGINE_SETUP
-        if: runner.os == 'Linux'
+      - name: Node.js alone — check, build and dev with only node on the PATH
+        if: runner.os != 'Windows'
         working-directory: ${{ runner.temp }}/ridgeline
         run: |
-          set -uo pipefail
-          out=$(env -i HOME="$HOME" PATH="$(dirname "$(command -v node)")" node node_modules/@trueinnovation/heps-cli/bin/heps.js check --json || true)
-          echo "$out"
-          echo "$out" | grep -q '"E_ENGINE_SETUP"'
+          set -euo pipefail
+          NODE_ONLY="$(dirname "$(command -v node)")"
+          heps() { env -i HOME="$HOME" PATH="$NODE_ONLY" node node_modules/@trueinnovation/heps-cli/bin/heps.js "$@"; }
+          if env -i PATH="$NODE_ONLY" /usr/bin/env python3 --version >/dev/null 2>&1; then echo "python3 is reachable"; exit 1; fi
+          out=$(heps check --json); echo "$out"; echo "$out" | grep -q '"ok": true'
+          heps build --json | grep -q '"ok": true'
+          heps dev --port 4399 > dev.log 2>&1 & pid=$!
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:4399/ && break; sleep 0.5; done
+          curl -fs http://localhost:4399/ -o index.html; kill $pid; cat dev.log
+          grep -q 'href="p/' index.html
+      - name: Node.js alone — check, build and dev with only node on the PATH (Windows)
+        if: runner.os == 'Windows'
+        working-directory: ${{ runner.temp }}/ridgeline
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PATH = Split-Path (Get-Command node).Source
+          if (Get-Command python, python3, py -ErrorAction SilentlyContinue) { throw 'python is reachable' }
+          $cli = 'node_modules/@trueinnovation/heps-cli/bin/heps.js'
+          if (-not ((node $cli check --json) -join "`n" | Select-String '"ok": true')) { throw 'check failed' }
+          if (-not ((node $cli build --json) -join "`n" | Select-String '"ok": true')) { throw 'build failed' }
+          $dev = Start-Process node -ArgumentList $cli, 'dev', '--port', '4399' -PassThru -NoNewWindow
+          $page = $null
+          for ($i = 0; $i -lt 60 -and -not $page; $i++) { try { $page = (Invoke-WebRequest -UseBasicParsing http://localhost:4399/).Content } catch { Start-Sleep -Milliseconds 500 } }
+          Stop-Process -Id $dev.Id
+          if (-not ($page -match 'href="p/')) { throw 'dev preview did not answer' }

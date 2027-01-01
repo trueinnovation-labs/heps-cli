@@ -69,9 +69,9 @@ home.content:
 
 | Mistake | Result |
 |---|---|
-| the root `id` differs from the layout key | `E_LAYOUT_ID`* |
+| the root `id` differs from the layout key | `E_SCHEMA_INVALID` |
 | widths or columns in `layouts.yaml` | unknown field — put them in CSS |
-| a shell `main` that names a region the layout does not have | `E_SHELL_MAIN`* |
+| a shell `main` that names a region the layout does not have | `E_REF_UNRESOLVED` |
 | regions that should swap places are not siblings | CSS grid cannot place them — restructure the tree |
 
 \* preview code.
