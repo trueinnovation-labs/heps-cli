@@ -17,8 +17,8 @@ a project and records their exact versions in the project's `package-lock.json`.
 | Package | What it does | Version |
 |---|---|---|
 | [`@trueinnovation/heps-cli`](https://www.npmjs.com/package/@trueinnovation/heps-cli) | the `heps` command: `create`, `dev` (live preview), `check`, `build`, `inspect`, `connect` and `sync` (developer HUB) | `0.11.0-preview.10` |
-| [`@trueinnovation/heps-starters`](https://www.npmjs.com/package/@trueinnovation/heps-starters) | the starters a new project begins with, and the component templates | `0.11.0-preview.4` |
-| [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.20` |
+| [`@trueinnovation/heps-starters`](https://www.npmjs.com/package/@trueinnovation/heps-starters) | the starters a new project begins with, and the component templates | `0.11.0-preview.5` |
+| [`@trueinnovation/heps-core`](https://www.npmjs.com/package/@trueinnovation/heps-core) | the contract `prism/1.2`, the component catalog and the engine behind `check`, `dev` and `build` | `0.10.0-preview.21` |
 
 All three are **previews** under the npm dist-tag `preview`; that is why every command names `@preview`.
 
@@ -33,7 +33,7 @@ Each requirement has a command that shows whether it is met.
 | **Node.js 22 or later** (LTS) | `node --version` | `v22.…` or higher |
 | **Visual Studio Code** (recommended) | `code --version` | a version number (in VS Code: *Shell Command: Install 'code' command in PATH* if `code` is not found) |
 
-Nothing else is needed: since heps-core 0.10.0-preview.20, `check`, `dev` and `build` run on Node.js alone. HTML and CSS are enough to work with HEPS Prism; YAML is learned on the way
+Nothing else is needed: since heps-core 0.10.0-preview.21, `check`, `dev` and `build` run on Node.js alone. HTML and CSS are enough to work with HEPS Prism; YAML is learned on the way
 (indentation and `key: value`).
 
 ## Create a project

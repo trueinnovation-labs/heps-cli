@@ -62,10 +62,8 @@ stand-ins:
   Apache 2.0. `THIRD_PARTY_NOTICES.md` and `ASSET-LICENSES.json` in the project list every file. Replace the images
   with your own before you go live.
 
-:::info Preview
-The Experience Starter does not write a `theme.yaml` yet. Add one when your templates need shared styles
-([Themes](/design/themes)).
-:::
+The Experience Starter writes a neutral `theme.yaml` with `styles/theme.css` (since heps-starters 0.11.0-preview.5):
+replace its values with the design of the storefront the experience belongs to ([Themes](/design/themes)).
 
 ## Without questions (CI and AI agents)
 

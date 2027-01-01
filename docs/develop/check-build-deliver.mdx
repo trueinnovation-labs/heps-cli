@@ -85,7 +85,7 @@ different rules. A green `check` is not full conformance: the HUB is the authori
 | fragments, media types and budgets, component scripts | ✓ | ✓ |
 | unknown inputs and link URLs of HUB components (core and customer components) | ✓ (with the pinned catalog) | ✓ |
 | the product list's settings and their releases in `policies.yaml`; `reorder` | — | ✓ (a name that is not releasable gets a note) |
-| field releases of your own and core components in `policies.yaml` | — | ✓ (an unknown name or preset is reported; unreleased fields are read-only in Studio, [Policies](/develop/policies)) |
+| field releases of your own and core components in `policies.yaml` | ✓ region, instance and the field names of your own components (`E_REF_UNRESOLVED`, with a *did you mean* hint) | ✓ (an unknown name or preset is reported; unreleased fields are read-only in Studio, [Policies](/develop/policies)) |
 | `package.yaml` `title` (1–80 characters) | ✓ | ✓ |
 | a protected block once and required (`product.purchase`, `checkout.placeOrder`, `cart.items`, `checkout.confirmation`; `listing.items` on search) | — | ✓ — a template without it is not installed; on a category page a missing `listing.items` is a note |
 | a template made only of capabilities (no component at all, also not in a slot) | — | the template is skipped with a note; the package installs without it (the order confirmation is the exception) |
@@ -140,7 +140,7 @@ content hash is derived from canonical JSON for the file entries, with sorted ke
 Do not edit the manifest or lockfile by hand.
 
 Vendor ZIPs must have the candidate manifest form and consistent file entries and hashes; unlisted files or
-invalid hashes stop the build. Since heps-core 0.10.0-preview.20, `check` and `build` run the same validator as the HUB installation
+invalid hashes stop the build. Since heps-core 0.10.0-preview.21, `check` and `build` run the same validator as the HUB installation
 (one TypeScript core, no Python): a project that passes `check` passes the HUB's contract check with the same catalog.
 
 For interface comparison the candidate checks a valid individual ZIP in `dist/packages/` first and then an

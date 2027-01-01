@@ -6,7 +6,7 @@ sidebar_position: 6
 # Diagnostics
 
 Every diagnostic names its **code and location** (file and JSON path, or file and CSS rule). Since heps-core
-0.10.0-preview.20, `heps check`, `heps dev`, `heps build` and the HUB installation run **one validator**: the same
+0.10.0-preview.21, `heps check`, `heps dev`, `heps build` and the HUB installation run **one validator**: the same
 project gets the same codes in the terminal, in `--json` and in the HUB. The contract has 18 codes; there are no
 other error codes for your files.
 
@@ -14,7 +14,7 @@ other error codes for your files.
 |---|---|---|
 | `E_UNKNOWN_FIELD` | a field the contract does not have (e.g. a leftover `styles:` map in `package.yaml`); an input a component or capability does not declare | compare with the example; check spelling |
 | `E_SCHEMA_INVALID` | wrong type or form; YAML syntax (indentation, a duplicate key); a template without `composition:` or with an inline one; a layout root `id` differing from its key; the theme stylesheet repeated in a template; one stylesheet in two roles; a field declared as input and setting; a published part inside an unpublished wrapper; `min` greater than `max` | compare with the example; give the wrapper a part name or remove it |
-| `E_REF_UNRESOLVED` | missing file, layout, shell, composition, fragment, variant, asset or dialog field; a shell `main` that is not a leaf of the shell layout; an instance selector naming no instance; a component of another package that is missing in `requires`; a capability that is not in the catalog; a reference cycle; wrong letter case; a path leaving the package; on the HUB also an IDREF (`for`, `popovertarget`, `aria-*` …) or `href="#…"` without an element with that `id` in the same view | fix the path or name; add the package to `requires` |
+| `E_REF_UNRESOLVED` | missing file, layout, shell, composition, fragment, variant, asset or dialog field; a policy key, instance or field name in `policies.yaml`; a shell `main` that is not a leaf of the shell layout; an instance selector naming no instance; a component of another package that is missing in `requires`; a capability that is not in the catalog; a reference cycle; wrong letter case; a path leaving the package; on the HUB also an IDREF (`for`, `popovertarget`, `aria-*` …) or `href="#…"` without an element with that `id` in the same view | fix the path or name; add the package to `requires` |
 | `E_SURFACE_UNSUPPORTED` | a capability placed on a surface its catalog entry does not support (also inside your component's view) | [Pages and surfaces](/reference/expressions-and-context) |
 | `E_DUPLICATE_ID` | an id twice (components, instances, insertions); a page region with the id of a shell region; the same style-variant name twice for one component (your own, another package's theme, or a HUB variant) | rename one |
 | `E_INPUT_MISSING` | a required input has no value | set it |
@@ -51,7 +51,7 @@ Besides the 18 codes, the tools report a few situations of their own:
 | `E_ENGINE_SETUP` | the core package cannot load — run `npm install` in the project ([Install and create a project](/get-started/installation)) |
 | `E_ENGINE_FAILED` | the engine could not finish (for example the output folder cannot be written) — the message names the cause |
 
-**Changed in heps-core 0.10.0-preview.20:** the earlier preview codes are replaced by the contract codes above —
+**Changed in heps-core 0.10.0-preview.21:** the earlier preview codes are replaced by the contract codes above —
 `E_YAML_SYNTAX`, `E_TEMPLATE_COMPOSITION`, `E_LAYOUT_ID`, `E_PART_PRIVATE_WRAPPER` → `E_SCHEMA_INVALID`;
 `E_SHELL_MAIN`, `W_UNKNOWN_REFERENCE`, `W_REQUIRES_MISSING` → `E_REF_UNRESOLVED`; `W_REGION_UNKNOWN` →
 `E_REGION_MISSING`; `W_BINDING_UNKNOWN` → `E_BINDING_TYPE`; `E_VARIANT_DUPLICATE` → `E_DUPLICATE_ID`;
@@ -87,10 +87,10 @@ root reads private structure — avoid it.
 
 ## Build diagnostics
 
-Since heps-core 0.10.0-preview.20 ([build output](/develop/check-build-deliver#development-candidate)):
+Since heps-core 0.10.0-preview.21 ([build output](/develop/check-build-deliver#development-candidate)):
 
 | Code | Meaning |
 |---|---|
 | `E_SCHEMA_INVALID` | build cannot identify exactly one root package, or a required vendor artifact integrity check fails |
 | `W_BASELINE_MISSING` | neither the current nor the historical comparison artifact is valid; compatibility could not be evaluated against a previous build |
-| `W_INTERFACE_NOT_EXPANDED` | heps-core 0.10.0-preview.17 and older only: a field uses a fragment that core cannot expand; the HUB refuses such a package. Since preview.20 every fragment is expanded and the code is gone |
+| `W_INTERFACE_NOT_EXPANDED` | heps-core 0.10.0-preview.17 and older only: a field uses a fragment that core cannot expand; the HUB refuses such a package. Since preview.21 every fragment is expanded and the code is gone |

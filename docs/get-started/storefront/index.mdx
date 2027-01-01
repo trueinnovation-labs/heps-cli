@@ -46,8 +46,9 @@ my-storefront/packages/
 :::info Preview
 Everything here runs with the preview tools. HUB components and Commerce data are labelled stand-ins in the preview; Studio,
 Experience Setup and the Marketplace installation happen in the HUB ([Verify your storefront in a developer HUB](/get-started/storefront/verify-in-hub)).
-`npm run check` does not check every rule — not the field names in dialogs and policies, and not the inputs of HUB components; the HUB
-checks them at sync and installation ([What checks what](/develop/check-build-deliver#what-checks-what)).
+`npm run check` checks the contract rules the HUB checks, including the field names in dialogs and policies and the inputs
+of HUB components; a few HUB rules (protected blocks, the product list's releases) are applied at sync and installation
+([What checks what](/develop/check-build-deliver#what-checks-what)).
 :::
 
 **Downloads:** [the project after step 1](pathname:///downloads/my-storefront-start.zip) ·

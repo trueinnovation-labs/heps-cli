@@ -11,11 +11,11 @@ story-teaser:
     - { id: emphasized, label: Emphasized }
     - { id: compact, label: Compact }
   inputs:
-    image: { type: Asset, examples: [story] }
-    imageAlt: { type: String, examples: ["Trail runner at sunrise"] }
-    title: { type: String, examples: ["Trail stories"] }
-    text: { type: String, examples: ["Three routes, one jacket."] }
-    link: { type: URL, examples: ["/stories/trail"] }
+    image: { type: Asset, label: Image, examples: [story] }
+    imageAlt: { type: String, label: Image description, examples: ["Trail runner at sunrise"] }
+    title: { type: String, label: Title, examples: ["Trail stories"] }
+    text: { type: String, label: Text, examples: ["Three routes, one jacket."] }
+    link: { type: URL, label: Link, examples: ["/stories/trail"] }
     linkLabel: { type: String, maxLength: 30, label: Link label, examples: ["Read the story"] }
   settings:
     showLink: { type: Boolean, default: true, label: Show link }
