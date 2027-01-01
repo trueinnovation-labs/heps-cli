@@ -33,7 +33,7 @@ Each requirement has a command that shows whether it is met.
 | **Node.js 22 or later** (LTS) | `node --version` | `v22.…` or higher |
 | **Visual Studio Code** (recommended) | `code --version` | a version number (in VS Code: *Shell Command: Install 'code' command in PATH* if `code` is not found) |
 
-Nothing else is needed: since heps-core 0.10.0-preview.18, `check`, `dev` and `build` run on Node.js alone. HTML and CSS are enough to work with HEPS Prism; YAML is learned on the way
+Nothing else is needed: since heps-core 0.10.0-preview.19, `check`, `dev` and `build` run on Node.js alone. HTML and CSS are enough to work with HEPS Prism; YAML is learned on the way
 (indentation and `key: value`).
 
 ## Create a project
