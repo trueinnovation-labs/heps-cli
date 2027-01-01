@@ -20,8 +20,8 @@ import policies from '!!raw-loader!../../_examples/level-2/policies.yaml';
 
 :::tip What you can run today
 Creating the project works now. The file changes of this level are **checked** (the downloadable result passes the
-preview engine). `npm run check` and `npm run dev` (live preview) run inside your project (Python 3.9 or later,
-[Install and create a project](/get-started/installation)); the preview shows HUB components and Commerce data as
+preview engine). `npm run check` and `npm run dev` (live preview) run inside your project
+([Install and create a project](/get-started/installation)); the preview shows HUB components and Commerce data as
 labelled stand-ins. Compare your files with the download if something differs.
 :::
 
@@ -134,7 +134,7 @@ npm run check
 ```
 
 :::info Preview
-`npm run check` needs Python 3.9 or later ([Install and create a project](/get-started/installation)); the result below is checked (0 errors).
+`npm run check` runs on Node.js ([Install and create a project](/get-started/installation)); the result below is checked (0 errors).
 Run `npm run dev` and open `http://localhost:4321/__heps/editor/` to try the local editor prototype. This is a preview of the field UI, not proof of HUB Studio policy enforcement or publishing.
 :::
 
@@ -142,9 +142,9 @@ Run `npm run dev` and open `http://localhost:4321/__heps/editor/` to try the loc
 
 | Mistake | What happens | Fix |
 |---|---|---|
-| the variant rule written into `theme.css` | `E_CSS_VARIANT_LOCATION` | put it in `styles/variants/exp-home-hero.css` |
+| the variant rule written into `theme.css` | `E_CSS_SCOPE` | put it in `styles/variants/exp-home-hero.css` |
 | `styleVariant: dark` without declaring `dark` | `E_REF_UNRESOLVED` | declare it in `theme.yaml` first |
-| a part placed inside an unpublished wrapper in your own view | `E_PART_PRIVATE_WRAPPER` | make the wrapper a part |
+| a part placed inside an unpublished wrapper in your own view | `E_SCHEMA_INVALID` | make the wrapper a part |
 | a field listed in `policies.yaml` that the component does not have | not reported yet (the HUB does not apply component field releases yet) | use the field names of the component's `component.yaml` |
 | renaming instance ids while reordering | saved editor values are lost | keep ids, move the items |
 

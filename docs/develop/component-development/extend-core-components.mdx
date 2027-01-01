@@ -327,8 +327,8 @@ category:
         ctaHref: /c/gear
 ```
 
-**3. Check and sync.** `npm run check` checks the reference against the pinned catalog: an ID the HUB does not offer is a
-warning (`W_UNKNOWN_REFERENCE`). A stale pin can report a component the HUB would accept — run `heps sync` again. The HUB
+**3. Check and sync.** `npm run check` checks the reference against the pinned catalog: an ID the HUB does not offer is
+`E_REF_UNRESOLVED`. A stale pin can refuse a component the HUB would accept — run `heps sync` again. The HUB
 checks required inputs and link URLs at sync and installation and refuses:
 
 - an ID it does not know (`E_REF_UNRESOLVED`);

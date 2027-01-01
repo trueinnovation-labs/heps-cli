@@ -22,7 +22,7 @@ flowchart TD
 - Styles on a component's root reach its parts (layout, colour). Hero buttons are an `actions` list; to replace one,
   fill the slot by **role** (`action-primary`, `action-secondary`), never by position.
 - Tags, classes and wrappers of a foreign component are not part of its contract — they may change in any update.
-- **When you build a component:** never put a part inside an unpublished wrapper (`E_PART_PRIVATE_WRAPPER`*); make the
+- **When you build a component:** never put a part inside an unpublished wrapper (`E_SCHEMA_INVALID`); make the
   wrapper a part.
 
 Every component's parts are listed in the [Component Explorer](/components), with copyable selectors.

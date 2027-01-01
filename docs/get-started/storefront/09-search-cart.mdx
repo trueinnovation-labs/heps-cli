@@ -86,7 +86,7 @@ Read more (optional): [Create a template](/develop/create-template#cart-search-a
 |---|---|
 | `E_SURFACE_UNSUPPORTED` for `cart` or `search` | your project uses an older core — `npm update @trueinnovation/heps-cli @trueinnovation/heps-core`, then `npx heps --version` |
 | `E_INPUT_MISSING … session` | every cart block needs `session: =context.cart`, every listing block `session: =context.listing` |
-| `W_REGION_UNKNOWN` | the region names in `compositions.yaml` must match `layouts.yaml` (`cart-main`, `search-results`, …) |
+| `E_REGION_MISSING` | the region names in `compositions.yaml` must match `layouts.yaml` (`cart-main`, `search-results`, …) |
 | `heps sync` or the install note says *a template made only of capabilities … skipped* | the HUB needs at least one component in a template — here the slot fills of `listing.items` on the search page |
 
 More messages: [Troubleshooting](/get-started/storefront/troubleshooting).

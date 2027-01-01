@@ -92,14 +92,14 @@ reserved class). The preview engine reports a more specific code for each rule (
 
 | Rule | Instead of | Write | Diagnostic |
 |---|---|---|---|
-| R1 `:scope`, not the document root | `:root { --my-shop-gap: 1rem; }` | `:scope { --my-shop-gap: 1rem; }` | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_SCOPE_ROOT`*) |
-| R2 namespace what you define | `--accent`, `@keyframes fade`, `@font-face { font-family: Brand }`, `@property --x` | `--my-shop-accent`, `@keyframes my-shop-fade`, `font-family: my-shop-brand`, `@property --my-shop-x` | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_NAMESPACE`*) |
-| R3 no `!important` | `color: red !important;` | a more specific selector or a token | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_IMPORTANT`*) |
-| R4 no `@import`, `@charset`, `@namespace` | `@import "base.css";` | list the file in `styles:` | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_AT_RULE`*) |
-| no `@layer` / `@scope` | writing the boundary yourself | nothing — the build adds it | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_WRAP`*) |
-| no reserved classes | `.prism-c-hero { … }` | `[data-prism-component="exp.home.hero"]` | [`E_CSS_SCOPE`](/reference/diagnostics) (`E_CSS_RESERVED`*) |
+| R1 `:scope`, not the document root | `:root { --my-shop-gap: 1rem; }` | `:scope { --my-shop-gap: 1rem; }` | [`E_CSS_SCOPE`](/reference/diagnostics) |
+| R2 namespace what you define | `--accent`, `@keyframes fade`, `@font-face { font-family: Brand }`, `@property --x` | `--my-shop-accent`, `@keyframes my-shop-fade`, `font-family: my-shop-brand`, `@property --my-shop-x` | [`E_CSS_SCOPE`](/reference/diagnostics) |
+| R3 no `!important` | `color: red !important;` | a more specific selector or a token | [`E_CSS_SCOPE`](/reference/diagnostics) |
+| R4 no `@import`, `@charset`, `@namespace` | `@import "base.css";` | list the file in `styles:` | [`E_CSS_SCOPE`](/reference/diagnostics) |
+| no `@layer` / `@scope` | writing the boundary yourself | nothing — the build adds it | [`E_CSS_SCOPE`](/reference/diagnostics) |
+| no reserved classes | `.prism-c-hero { … }` | `[data-prism-component="exp.home.hero"]` | [`E_CSS_SCOPE`](/reference/diagnostics) |
 | no foreign private markup | `[data-prism-component="com.plp.product-card"] .price-wrapper` | `[data-prism-component="com.plp.product-card"] [data-prism-part~="price"]` | [`E_CSS_SCOPE`](/reference/diagnostics) |
-| variant selectors only in the variant's file | `[data-prism-component="exp.home.hero"][data-prism-style~="dark"]` in theme.css | the rule in `styles/variants/exp-home-hero.css` | [`E_CSS_VARIANT_LOCATION`](/reference/diagnostics)* |
+| variant selectors only in the variant's file | `[data-prism-component="exp.home.hero"][data-prism-style~="dark"]` in theme.css | the rule in `styles/variants/exp-home-hero.css` | [`E_CSS_SCOPE`](/reference/diagnostics) |
 
 \* preview code — the final list comes with the production validator.
 

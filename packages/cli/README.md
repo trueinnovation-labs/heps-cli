@@ -26,7 +26,7 @@ their own starters. Without questions: `--yes`, `--starter`, `--template`, `--js
 
 ## Requirements
 
-Node.js 22 or later; Python 3.9 or later for `check`, `dev` and `build` (the preview engine of
+Node.js 22 or later (nothing else: `check`, `dev` and `build` run on the preview engine of
 `@trueinnovation/heps-core`).
 
 ## Packages
