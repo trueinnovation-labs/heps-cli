@@ -1,5 +1,12 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.20 · heps-cli 0.11.0-preview.10 · heps-starters 0.11.0-preview.4 (unchanged)
+- **Style variants of HUB blocks are checked.** A `styleVariant` on a placed capability (e.g. `listing.controls`) must be
+  declared by the catalog or a theme of the project (`E_REF_UNRESOLVED`, fail closed). A theme that removes a variant it
+  declared for a HUB or foreign component without a new major version is `E_INTERFACE_BREAKING` at `build` and `check`.
+- `E_INTERFACE_BREAKING` names the component's own file (`components/<name>/component.yaml`).
+- heps-cli 0.11.0-preview.10 uses it without an update (`^0.10.0-preview.19`); preview.19 is deprecated.
+
 ## @trueinnovation/heps-core 0.10.0-preview.19 · heps-cli 0.11.0-preview.10 · heps-starters 0.11.0-preview.4 (unchanged)
 - **Use 0.10.0-preview.19, not preview.18.** preview.18 did not yet report a missing component or theme stylesheet,
   an unknown layout or composition of a template or shell, and unknown ids, inputs, presets and settings of HUB
