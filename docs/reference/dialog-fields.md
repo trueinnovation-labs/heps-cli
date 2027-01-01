@@ -121,7 +121,7 @@ Every parameter below is a key of a field definition. Nothing else is allowed (`
 |---|---|
 | Data type | English plain text, at least one character |
 | Required | settings: yes; inputs: no (Studio derives one from the name) |
-| Behaviour | the field's name in the dialog; translations come from `locales.yaml`, keyed by this text |
+| Behaviour | the field's name in the dialog; translations come from `locales.yaml`, keyed by this text. Studio and Experience Setup show the translation for the editor's language (e.g. `de`) for labels, help and option labels, and the English text when there is none |
 
 ```yaml
 title: { type: String, label: Title }

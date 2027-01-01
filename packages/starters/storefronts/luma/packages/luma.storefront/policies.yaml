@@ -14,3 +14,6 @@ category-women.listing:
     listing: [columns]
 pdp.recommendations:
   visibility: true
+home.content:
+  add: true
+  remove: true
