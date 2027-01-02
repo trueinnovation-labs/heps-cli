@@ -121,6 +121,16 @@ A font is declared in `assets.yaml` like the other assets (see `font-open-sans-4
 
 <CodeBlock language="css" title="packages/acme.media/styles/media-story.css">{componentCss}</CodeBlock>
 
+**Media URLs.** An input that takes a media URL instead of an asset id (for example `imageUrl` of a core
+component) accepts a path on the shop or an address on the HUB's media origins. These are one list: the HUB's image
+hosts plus the public address of the DAM connected in **Systems → DAM**. The HUB refuses any other address with
+`E_URL_NOT_ALLOWED` and leaves the value out, at install and when the page renders. `heps check` does not know a
+HUB's media origins; the install decides.
+
+On the storefront the HUB also sends this list as a report-only content-security policy for images and video. The
+browser console reports an image or video from another address, but the HUB does not block it. Product images
+from the commerce system, CMS content and images an editor pasted keep loading.
+
 More on stylesheets: [Component CSS](/develop/component-css). More on inputs and views:
 [Create a component](/develop/create-component#images).
 
