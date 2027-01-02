@@ -67,7 +67,9 @@ behaviour on a real storefront.
 :::info Preview
 `check`, `dev` and `build` work in the preview (Node.js 22 or later, [Install and create a project](/get-started/installation)):
 `npm run build` checks first, resolves `requires`, writes one ZIP per package and one bundle to `dist/`, and `heps.lock`.
-Marketplace installation is performed in the compatible development HUB; it is not part of the offline preview. The CLI delivery commands (`heps auth`, `heps package …`) and the connected preview (`heps dev --target`) come later.
+Installation happens in the HUB, never in the offline preview: upload the bundle in the Marketplace, or install it from the command line with
+`heps package install` on a developer HUB on your computer ([Install and make live from the command line](/develop/developer-hub#install-and-make-live-from-the-command-line)).
+The connected preview (`heps dev --target`) comes later.
 
 :::
 
