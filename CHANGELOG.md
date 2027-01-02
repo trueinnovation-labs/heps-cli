@@ -1,5 +1,16 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.22 · heps-cli 0.11.0-preview.11 · heps-starters 0.11.0-preview.5 (unchanged)
+- **HUB components: required inputs and style variants are checked.** `npm run check` reports a required input of a
+  HUB component that has no value (`E_INPUT_MISSING`), a list below its minimum (the hero needs at least one action),
+  an action item without `label`, `href` or `emphasis` and an `emphasis` outside `primary` | `secondary`
+  (`E_SCHEMA_INVALID`), and a style variant neither the catalog nor your theme declares (`E_REF_UNRESOLVED`). An input
+  a decided catalog change replaced names its replacement. The HUB checks exactly the same when it installs.
+- **Component-local dialogs build cleanly.** The `dialog:` key of `components/<id>/component.yaml` no longer counts as
+  an unknown field, and `npm run build` leaves it out of the package (the dialog file goes into `dialogs.yaml`).
+- **`heps connect` texts.** An expired connection file says that its end date has passed; after connecting, the CLI
+  reminds you that the same file connects your other projects until that date.
+
 ## @trueinnovation/heps-core 0.10.0-preview.21 · heps-starters 0.11.0-preview.5 · heps-cli 0.11.0-preview.10 (unchanged)
 - **`policies.yaml` is checked.** `npm run check` reports a key that names no region of your compositions, an instance
   that is not placed there, and a released or excepted field your component does not have (`E_REF_UNRESOLVED`). A

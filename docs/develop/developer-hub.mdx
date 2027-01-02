@@ -25,7 +25,7 @@ whenever you want to see the current state there. You need no HUB code: only you
   catalog as `.heps/catalog.json`, so `check` knows the components that HUB offers. Check with `npx heps --version`; in an
   existing project run `npm update @trueinnovation/heps-cli` first.
 - **A connection file** (`<name>.heps-connection.json`). Your HUB administrator creates it for you in the HUB
-  (Access → Users → your entry → Developer keys) and hands it over. Keep it private. On newer developer HUBs, one newly issued connection file can connect several projects for up to 365 days, bounded by the membership and organisation expiry. Older connection files can still be single-use and expire after 60 minutes; follow the administrator’s instructions.
+  (Access → Users → your entry → Developer keys) and hands it over. Keep it private. One connection file can connect several projects for up to 365 days, bounded by the membership and organisation expiry.
 - **A developer HUB:** a HUB in developer mode. In this preview it runs on the same computer as your project
   (`http://localhost:3001`); `heps` accepts plain `http://` only for such a local HUB, every other HUB needs `https://`.
   `heps` never follows a redirect to another address.
@@ -44,12 +44,12 @@ Target HUB: http://localhost:3001 (development)
   Developer access valid until 1/9/2027, 10:04 AM.
   Connection saved in .heps/connection.json (no secret — safe to commit).
   Your developer key is stored for you only in ~/Library/Application Support/heps/credentials.json.
-  [Older CLIs may print: The connection file … is used up; you can delete it.]
+  Keep ~/Downloads/luma-development.heps-connection.json private: it connects your other projects until the same date.
 
 Next:  heps sync
 ```
 
-- `heps connect` exchanges the connection credential for your **developer key**. In newer developer HUBs the same newly issued connection file can be used in multiple projects; its validity and the resulting key are capped by the administrator’s access grant and membership/organisation expiry. The older 30-day key lifetime and single-use behaviour apply to legacy connections. Access is never renewed automatically. Revoking the shared developer key ends all connections using it. The published CLI can still display the older single-use message: do not infer the actual expiry or reuse policy from that message alone.
+- `heps connect` exchanges the connection credential for your **developer key**. The same connection file can be used in several projects; its validity and the resulting key are capped by the administrator’s access grant and the membership and organisation expiry. Access is never renewed automatically. Revoking the shared developer key ends all connections using it.
 - The developer key is stored **for you only** in your user configuration (`~/Library/Application Support/heps/` on
   macOS, `%APPDATA%\heps\` on Windows, `~/.config/heps/` on Linux), readable only by your user. It is never written
   into the project, never printed and never logged.

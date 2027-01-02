@@ -1,7 +1,8 @@
 // `heps connect` and `heps sync` — the developer connection to a HUB (PREVIEW).
 //
-// A HUB administrator creates a developer key and hands over a connection file (`*.heps-connection.json`). It holds a
-// single-use activation key. `heps connect <file>` redeems it once for the developer key and stores
+// A HUB administrator creates a developer key and hands over a connection file (`*.heps-connection.json`). It holds an
+// activation key that connects any number of projects until the connection's end date. `heps connect <file>` redeems
+// it for the developer key and stores
 //   - the developer key in YOUR user configuration (readable by you only, never in the project), and
 //   - the connection — identifiers only, no secret — in the project: `.heps/connection.json`.
 // `heps sync` uploads the project's packages/ folder to that HUB, which validates and installs them as development
@@ -139,7 +140,7 @@ export async function connect(values, positionals) {
   const hub = { url: checked.url, environment: String(conn.hub.environment ?? "unknown") };
   if (!json) console.error(`Target HUB: ${target(hub)}`);
   if (typeof auth.expiresAt === "string" && Date.parse(auth.expiresAt) <= Date.now()) {
-    return emitError(json, "E_ACCESS_EXPIRED", "This connection file has expired (activation is valid for 60 minutes). Ask your HUB administrator for a new one.", EXIT.auth, { hub });
+    return emitError(json, "E_ACCESS_EXPIRED", "This connection file has expired (its end date has passed). Ask your HUB administrator for a new one.", EXIT.auth, { hub });
   }
 
   const { res, body } = await request(`${hub.url}${ACTIVATE_PATH}`, {
@@ -155,7 +156,7 @@ export async function connect(values, positionals) {
   const hubInfo = { url: hub.url, environment: String(body.hub?.environment ?? hub.environment) };
   const existing = readCredentials();
   if (existing === "unreadable") {
-    return emitError(json, "E_CREDENTIALS", `${credentialsFile()} is not readable as a heps credentials file; nothing was changed. Move it away and run heps connect again (the activation key is used — ask for a new connection file).`, EXIT.usage, { hub });
+    return emitError(json, "E_CREDENTIALS", `${credentialsFile()} is not readable as a heps credentials file; nothing was changed. Move it away and run heps connect again with your connection file.`, EXIT.usage, { hub });
   }
   const creds = existing ?? { version: 1, connections: {} };
   creds.version = 1;
@@ -179,7 +180,7 @@ export async function connect(values, positionals) {
       `  Developer access valid until ${new Date(result.expiresAt).toLocaleString()}.`,
       `  Connection saved in ${result.projectFile} (no secret — safe to commit).`,
       `  Your developer key is stored for you only in ${result.credentials}.`,
-      `  The connection file ${file} is used up; you can delete it.`,
+      `  Keep ${file} private: it connects your other projects until the same date.`,
       catalog.pinned
         ? `  .heps/catalog.json pinned from the HUB (${catalog.components} components) — heps check uses it offline.`
         : `  .heps/catalog.json not refreshed (${catalog.reason}) — heps sync tries again.`,
