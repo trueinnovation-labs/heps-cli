@@ -143,6 +143,32 @@ The HUB shows filters, products and paging **together, in the region of `listing
 `note`. This is not yet the complete product-list contract. Style the product list through its parts.
 :::
 
+## Install and make live from the command line
+
+Besides the development sync, the same connection runs the package commands against your developer HUB. Your login is
+the developer key of `heps connect`; what you may do is your role in the HUB — the same rights as in the Marketplace
+and Studio. The HUB records every command, also a refused one, in its access log.
+
+```bash
+npx heps package status                              # the packages installed in the HUB, and which is live
+npx heps package install --dry-run                   # build, upload and show the plan — nothing is installed
+npx heps package install --yes                       # install the plan (installed is not live)
+npx heps package activate my.storefront --allow-live # make it live: the HUB first shows what changes
+npx heps package deactivate my.storefront --allow-live
+npx heps package uninstall my.storefront             # the plan, then the uninstall
+npx heps disconnect                                  # remove this project's connection and key
+```
+
+- **Rights:** `status`, `install` and `uninstall` need the right to install packages (Experience Manager); the
+  upload of `install` also needs the right to upload packages (Tenant Admin). `activate` and `deactivate` need
+  the right to publish (Experience Manager).
+- **`--allow-live`** is required for every command that changes what every visitor sees; without it the HUB refuses.
+- **Plans first:** `activate`, `deactivate`, `uninstall` and `install` show what will change and carry out exactly
+  that plan — in a terminal after your yes, in CI or with `--json` only with `--yes`.
+- **CI and agents** use the connection of a member with the fitting role (ask your HUB administrator); the key is
+  never printed.
+- In this preview these commands, like the sync, run against a developer HUB on your computer.
+
 ## Remove a project from the HUB
 
 **Delete** on the project card removes all packages of the project from the HUB — all or nothing. Your project folder
@@ -181,7 +207,7 @@ its packages, or one of its components used on another page.
 The developer HUB is a preview; `npm run check` checks more than the HUB applies today:
 
 - **Templates and previews.** Available page types depend on the HUB and the connected catalog. The development HUB now renders Prism product, checkout and campaign landing templates as well as home and category; cart, search and order confirmation need `@trueinnovation/heps-core` 0.10.0-preview.10 (with `@trueinnovation/heps-cli` 0.11.0-preview.8). In Studio the order confirmation is edited as part of the checkout composition. A development preview remains distinct from an installed release's published assignment.
-- **Product list:** not shown yet are `insertion` and `more`, `comparePrice` (the list has one price per product), the
+- **Product list:** not shown yet are `more`, `comparePrice` (the list has one price per product), the
   card preset `feature` and your own product cards. The wishlist action is the card setting `wishlist`; it has no
   published part, so you cannot style it. The card has no container for its swatches:
   they follow the card's own layout. The development HUB supplies the category title and plain-text description through its public context; use those fields only in compatible text inputs.

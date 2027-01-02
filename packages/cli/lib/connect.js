@@ -7,7 +7,7 @@
 //   - the connection — identifiers only, no secret — in the project: `.heps/connection.json`.
 // `heps sync` uploads the project's packages/ folder to that HUB, which validates and installs them as development
 // packages. No HUB repository is needed.
-import { chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { EXIT, emitError, paint } from "./out.js";
@@ -217,10 +217,12 @@ export function collectProjectFiles(dir) {
   return { files, total, within: true };
 }
 
-export async function sync(values) {
-  const json = !!values.json;
+/**
+ * The project's connection: the HUB address (`.heps/connection.json`) and the developer key stored for you — the one
+ * login of every command that talks to the HUB (`sync`, `package …`). An exit code when there is none.
+ */
+export function connectedHub(json) {
   const dir = projectDir(json); if (!dir) return EXIT.usage;
-
   let conn;
   try { conn = JSON.parse(readFileSync(join(dir, PROJECT_FILE), "utf8")); } catch {
     return emitError(json, "E_NOT_CONNECTED", MESSAGES.notConnected, EXIT.auth);
@@ -234,6 +236,34 @@ export async function sync(values) {
   if (!cred?.key || cred.hub !== hub.url) return emitError(json, "E_NOT_CONNECTED", MESSAGES.notConnected, EXIT.auth, { hub });
   if (!json) console.error(`Target HUB: ${target(hub)}`);
   if (Date.parse(cred.expiresAt) <= Date.now()) return emitError(json, "E_ACCESS_EXPIRED", MESSAGES.expired, EXIT.auth, { hub });
+  return { dir, hub, key: cred.key, connectionId: conn.connectionId };
+}
+
+/** `heps disconnect`: removes the developer key stored for this project's connection and the project's connection file. */
+export const DISCONNECT_OPTIONS = {};
+export async function disconnect(values) {
+  const json = !!values.json;
+  const dir = projectDir(json); if (!dir) return EXIT.usage;
+  let conn = null;
+  try { conn = JSON.parse(readFileSync(join(dir, PROJECT_FILE), "utf8")); } catch { /* not connected */ }
+  const stored = readCredentials();
+  if (stored === "unreadable") return emitError(json, "E_CREDENTIALS", `${credentialsFile()} is not readable as a heps credentials file; nothing was changed.`, EXIT.usage);
+  const had = !!(conn && stored?.connections?.[conn.connectionId]);
+  if (had) { const { [conn.connectionId]: _removed, ...rest } = stored.connections; writeCredentials({ ...stored, connections: rest }); }
+  if (conn) rmSync(join(dir, PROJECT_FILE), { force: true });
+  if (json) console.log(JSON.stringify({ ok: true, disconnected: !!conn, keyRemoved: had }, null, 2));
+  else console.log(conn ? `${paint("32", "✓")} Disconnected: the developer key for this project is removed from ${credentialsFile()}.` : "This project was not connected.");
+  return EXIT.ok;
+}
+
+export { request, refusal };
+
+export async function sync(values) {
+  const json = !!values.json;
+  const connected = connectedHub(json);
+  if (typeof connected === "number") return connected;
+  const { dir, hub } = connected;
+  const cred = { key: connected.key };
 
   const { files, total, within } = collectProjectFiles(dir);
   if (!within) {

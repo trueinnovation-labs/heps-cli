@@ -1,11 +1,12 @@
-// PREVIEW. Command table. The commands that need a connected HUB (`auth`, `package …`, `dev --target`) are not built
-// in this preview and answer honestly that they are not built yet.
+// PREVIEW. Command table. `heps connect` is the login; `sync` and `package …` use its developer key (your HUB role
+// decides what you may do). `dev --target` and `inspect --refresh` are not built in this preview and say so.
 import { parseArgs } from "node:util";
 import { createProject, CREATE_OPTIONS, STARTER_INFO } from "./create.js";
 import { EXIT, emitError } from "./out.js";
 import { check, dev, build } from "./dev.js";
 import { createComponent, createPackage, inspect, COMPONENT_OPTIONS, PACKAGE_OPTIONS } from "./component.js";
-import { connect, sync, CONNECT_OPTIONS, SYNC_OPTIONS } from "./connect.js";
+import { connect, disconnect, sync, CONNECT_OPTIONS, DISCONNECT_OPTIONS, SYNC_OPTIONS } from "./connect.js";
+import { activate, deactivate, install, status, uninstall, INSTALL_OPTIONS, LIVE_OPTIONS, STATUS_OPTIONS, UNINSTALL_OPTIONS } from "./package.js";
 
 import { readFileSync } from "node:fs";
 const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;   // preview version (x.y.z-preview.N)
@@ -19,12 +20,24 @@ const COMMANDS = {
   "inspect": { summary: "Look up core components and capabilities", run: inspect, options: {} },
   "connect": { summary: "Connect the project to a HUB (connection file from your HUB administrator)", run: connect, options: CONNECT_OPTIONS },
   "sync": { summary: "Upload the project's packages to the connected HUB as development packages", run: sync, options: SYNC_OPTIONS },
+  "disconnect": { summary: "Remove this project's connection and its developer key from your user configuration", run: disconnect, options: DISCONNECT_OPTIONS },
+  "package status": { summary: "List the packages installed in the connected HUB", run: status, options: STATUS_OPTIONS },
+  "package install": { summary: "Build and install the project's packages in the connected HUB (not live)", run: install, options: INSTALL_OPTIONS },
+  "package activate": { summary: "Make an installed package live (--allow-live)", run: activate, options: LIVE_OPTIONS },
+  "package deactivate": { summary: "Take a live package offline (--allow-live)", run: deactivate, options: LIVE_OPTIONS },
+  "package uninstall": { summary: "Uninstall a package and what only it needs", run: uninstall, options: UNINSTALL_OPTIONS },
 };
-const DEFERRED = ["auth login", "auth logout", "package install", "package activate", "package deactivate", "package uninstall", "package status", "inspect --refresh", "dev --target"];
+const DEFERRED = ["inspect --refresh", "dev --target"];
 const ERRORS = {
   "create project": ["E_INPUT_MISSING", "E_INPUT_INVALID", "E_TARGET_EXISTS", "E_CONTRACT_UNSUPPORTED", "E_INSTALL_FAILED", "E_CANCELLED"],
   "connect": ["E_INPUT_MISSING", "E_INPUT_INVALID", "E_NO_PROJECT", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED", "E_TOO_LARGE", "E_CONFLICT", "E_RATE_LIMITED", "E_HUB_ERROR", "E_CREDENTIALS"],
   "sync": ["E_NO_PROJECT", "E_NOT_CONNECTED", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED", "E_TOO_LARGE", "E_INVALID", "E_CONFLICT", "E_RATE_LIMITED", "E_HUB_ERROR", "E_CREDENTIALS"],
+  "disconnect": ["E_NO_PROJECT", "E_CREDENTIALS"],
+  "package status": ["E_NO_PROJECT", "E_NOT_CONNECTED", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED", "E_INPUT_MISSING", "E_INVALID", "E_CONFLICT", "E_CONFIRMATION", "E_RATE_LIMITED", "E_HUB_ERROR", "E_CREDENTIALS"],
+  "package install": ["E_NO_PROJECT", "E_NOT_CONNECTED", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED", "E_INPUT_MISSING", "E_INVALID", "E_CONFLICT", "E_CONFIRMATION", "E_RATE_LIMITED", "E_HUB_ERROR", "E_CREDENTIALS"],
+  "package activate": ["E_NO_PROJECT", "E_NOT_CONNECTED", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED", "E_INPUT_MISSING", "E_INVALID", "E_CONFLICT", "E_CONFIRMATION", "E_RATE_LIMITED", "E_HUB_ERROR", "E_CREDENTIALS"],
+  "package deactivate": ["E_NO_PROJECT", "E_NOT_CONNECTED", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED", "E_INPUT_MISSING", "E_INVALID", "E_CONFLICT", "E_CONFIRMATION", "E_RATE_LIMITED", "E_HUB_ERROR", "E_CREDENTIALS"],
+  "package uninstall": ["E_NO_PROJECT", "E_NOT_CONNECTED", "E_INSECURE_TARGET", "E_UNREACHABLE", "E_AUTH", "E_ACCESS_EXPIRED", "E_ACCESS_REVOKED", "E_SYNC_DISABLED", "E_INPUT_MISSING", "E_INVALID", "E_CONFLICT", "E_CONFIRMATION", "E_RATE_LIMITED", "E_HUB_ERROR", "E_CREDENTIALS"],
 };
 
 function helpJson(prefix) {
@@ -52,7 +65,7 @@ function helpText(prefix) {
     lines.push(`  heps ${(n === "create project" ? n + " [<name>]" : n === "connect" ? n + " <file>" : n).padEnd(26)} ${c.summary}${c.run ? "" : "   (not built in this preview yet)"}`);
     if (c.options && prefix) for (const [k, o] of Object.entries(c.options)) lines.push(`      --${k.padEnd(12)} ${o.description}${o.default !== undefined ? ` (default: ${o.default})` : ""}`);
   }
-  if (!prefix) lines.push("", `  Later: heps auth …, heps package …`);
+  if (!prefix) lines.push("", `  Later: heps dev --target, heps inspect --refresh`);
   lines.push("", "  --help --json   machine-readable help", "");
   return lines.join("\n");
 }
@@ -81,7 +94,8 @@ export async function main(argv) {
   }
   if (!key) {
     const deferred = DEFERRED.find((d) => d === words.slice(0, 2).join(" ") || d.startsWith(words[0] + " "));
-    const later = { auth: "CLI login by browser device flow", package: "Until then: install the built package through the Marketplace upload in the HUB" };
+    const later = { auth: "The login is heps connect <file> (a connection file from your HUB administrator); heps disconnect removes it" };
+    if (words[0] === "auth") return emitError(json, "E_INPUT_INVALID", `heps auth is not a command. ${later.auth}.`, EXIT.usage);
     return emitError(json, deferred ? "E_NOT_AVAILABLE" : "E_INPUT_INVALID",
       deferred ? `heps ${words[0]} comes in a later release. ${later[words[0]] ?? ""}.`
                : `unknown command "${words.join(" ")}". Run heps --help.`, EXIT.usage);
