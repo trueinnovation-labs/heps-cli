@@ -1,5 +1,14 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.24 · heps-cli 0.11.0-preview.11 · heps-starters 0.11.0-preview.5 (unchanged)
+- **Streamed video for core components.** The video input of the hero and the promo banner (`videoAssetRef`) also takes
+  `youtube:<video id>` from the HUB's media library; the HUB plays it through its video embed. `npm run check` refuses a
+  streamed video in an image input and an asset id that `assets.yaml` does not declare.
+- **Custom components in your views and slots.** The HUB's released custom components (in the pinned catalog after
+  `heps sync`) work like the hero: inside your own views and as the fill of a slot of your own component, checked like
+  a page placement. A slot fill whose component does not exist is reported.
+- **Inside a view** an asset input of a core component takes `=asset(input.<name>)` or a media URL.
+
 ## @trueinnovation/heps-core 0.10.0-preview.23 · heps-cli 0.11.0-preview.11 · heps-starters 0.11.0-preview.5 (unchanged)
 - **Listing insertions, checked like every placement.** `insertions` of `listing.items` are `{ id, afterProduct, whenShort: end | hide, instance }`:
   `afterProduct` from 1, `whenShort` defaults to `hide`, and `instance` is one own or HUB component placed like a

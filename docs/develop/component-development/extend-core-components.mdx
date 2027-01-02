@@ -61,10 +61,12 @@ variants of HUB components (for example Hot Sellers) and the Promo Banner varian
 0.10.0-preview.15: the Hot Sellers badge variants, Featured Product with its image variants and the Brand Community's
 button parts ([Style variants](/design/style-variants)).
 
-Only the hero is also available **inside your own views**; the others are released for page placements. Every other
-catalog entry (for example `exp.campaign.*`) is refused on a HUB page with "not released for
-Prism pages"; the offline preview shows core components as labelled stand-ins. The HUB checks required inputs and
-link URLs of core components at sync and installation; `heps check` does not yet check them.
+The hero and the HUB's released custom components (in the pinned catalog after `heps sync`) are also available
+**inside your own views** and as the fill of a slot of your own component; the others are released for page placements.
+Every other catalog entry (for example `exp.campaign.*`) is refused on a HUB page with "not released for Prism pages";
+the offline preview shows core components as labelled stand-ins. `heps check` checks the inputs, required inputs, style
+variants and assets of core components with the same rules as the HUB at sync and installation; the HUB also checks
+their link URLs.
 :::
 
 ## 1. Place a core component
