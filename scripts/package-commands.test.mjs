@@ -14,6 +14,7 @@ const root = new URL("..", import.meta.url).pathname;
 const CLI = join(root, "packages/cli/bin/heps.js");
 const KEY = "heps_dc_" + "c".repeat(43);
 const seen = [];
+let uploadRefusal = null;   // [status, body] the upload answers with
 const json = (res, status, body) => { res.writeHead(status, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
 const server = createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
@@ -23,6 +24,7 @@ const server = createServer(async (req, res) => {
   seen.push(`${req.method} ${req.url.split("?")[0]}`);
   if (req.url === "/api/hub/developer-connection/packages") return json(res, 200, { ok: true, packages: [{ packageId: "acme.layouts", version: "1.0.0", name: "Layouts", live: false }] });
   if (req.url === "/api/hub/marketplace/prism-bundle/plan" && req.method === "POST") {
+    if (uploadRefusal) return json(res, ...uploadRefusal);
     assert.match(req.headers["content-type"], /application\/zip/);
     assert.equal(raw.subarray(0, 2).toString(), "PK");
     return json(res, 200, { status: "ready", members: [{ packageId: "acme.layouts", version: "1.0.0", action: "install" }], problems: [], sha256: "s1", stagingId: "st1" });
@@ -112,12 +114,23 @@ test("package deactivate --allow-live and package uninstall --yes (plan, then th
   assert.equal((await heps("package", "uninstall")).code, 2);
 });
 
+test("upload refusals: the HUB's message is shown; a HUB without developer mode is E_SYNC_DISABLED", async () => {
+  uploadRefusal = [403, { error: "forbidden", message: "Your HUB role does not allow installing packages." }];
+  const denied = await heps("package", "install", "--json", "--yes");
+  assert.equal(denied.code, 3, denied.out);
+  assert.match(denied.out, /"E_AUTH"[\s\S]*does not allow installing packages/);
+  uploadRefusal = [404, { error: "upload-not-available" }];
+  const off = await heps("package", "install", "--json", "--yes");
+  assert.match(off.out, /"E_SYNC_DISABLED"/);
+  uploadRefusal = null;
+});
 test("heps auth points to heps connect; disconnect removes the project's key and connection", async () => {
   const a = await heps("auth", "login");
   assert.equal(a.code, 2);
   assert.match(a.out, /The login is heps connect <file>/);
   const d = await heps("disconnect");
   assert.equal(d.code, 0, d.out);
+  assert.match(d.out, /revoke it in the HUB: Access → Users → Developer keys/);
   assert.equal(existsSync(join(project, ".heps", "connection.json")), false);
   assert.deepEqual(JSON.parse(readFileSync(join(config, "credentials.json"), "utf8")).connections, {});
   const after = await heps("package", "status");

@@ -251,8 +251,8 @@ export async function disconnect(values) {
   const had = !!(conn && stored?.connections?.[conn.connectionId]);
   if (had) { const { [conn.connectionId]: _removed, ...rest } = stored.connections; writeCredentials({ ...stored, connections: rest }); }
   if (conn) rmSync(join(dir, PROJECT_FILE), { force: true });
-  if (json) console.log(JSON.stringify({ ok: true, disconnected: !!conn, keyRemoved: had }, null, 2));
-  else console.log(conn ? `${paint("32", "✓")} Disconnected: the developer key for this project is removed from ${credentialsFile()}.` : "This project was not connected.");
+  if (json) console.log(JSON.stringify({ ok: true, disconnected: !!conn, keyRemoved: had, ...(conn ? { revoke: "Access → Users → Developer keys" } : {}) }, null, 2));
+  else console.log(conn ? `${paint("32", "✓")} Disconnected: the developer key for this project is removed from ${credentialsFile()}.\n  The key itself stays valid until you revoke it in the HUB: Access → Users → Developer keys.` : "This project was not connected.");
   return EXIT.ok;
 }
 

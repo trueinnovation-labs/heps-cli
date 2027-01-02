@@ -12,8 +12,10 @@ import { connectedHub, request, refusal } from "./connect.js";
 const BASE = "/api/hub/developer-connection/packages";
 const BUNDLE = "/api/hub/marketplace/prism-bundle";
 
-/** The HUB's answers carry the error as `{ code, message }` (package commands) or as a code string (the upload). */
-const refused = (json, res, body, hub) => refusal(json, res, typeof body?.error === "string" ? { error: { code: body.error, message: MESSAGES[body.error] ?? `The HUB refused the request (${body.error}).` } } : body, hub);
+/** The HUB's answers carry the error as `{ code, message }` (package commands) or as a code string plus an optional message (the upload). */
+const refused = (json, res, body, hub) => refusal(json, res, typeof body?.error === "string"
+  ? { error: { code: body.error === "upload-not-available" ? "sync-disabled" : body.error, message: body.message ?? MESSAGES[body.error] ?? `The HUB refused the request (${body.error}).` } }
+  : body, hub);
 const MESSAGES = {
   "forbidden": "Your HUB role does not allow this command.",
   "upload-not-available": "Package installs are available on a Developer HUB only.",
