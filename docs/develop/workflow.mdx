@@ -46,6 +46,8 @@ The same commands, files and diagnostics for both. Agents read `heps --help --js
 stop when the contract is silent. [Automation and non-interactive usage](/reference/automation).
 
 :::info Preview
-`create`, `check`, `dev`, `build` and `inspect` work;
-the connected commands (`auth`, `package …`, `dev --target`) answer `E_NOT_AVAILABLE`. The supported local developer workflow is `heps connect` and `heps sync` from your project. Release delivery is a separate Marketplace upload in a compatible development HUB, not a CLI install command. See [Check, build and deliver](/develop/check-build-deliver).
+`create`, `check`, `dev`, `build` and `inspect` work offline. Connected to a developer HUB on your computer, `heps connect`, `heps sync`
+and `heps package …` (install, make live, take offline, uninstall — with your HUB role's rights and `--allow-live`) work too
+([Develop with a developer HUB](/develop/developer-hub)). Not built yet: `inspect --refresh` and `dev --target`
+(`E_NOT_AVAILABLE`). A release bundle can also be uploaded in the HUB Marketplace. See [Check, build and deliver](/develop/check-build-deliver).
 :::
