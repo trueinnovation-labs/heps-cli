@@ -22,7 +22,7 @@ Design tokens are **CSS custom properties** in your package namespace, set on `:
 | set them on `:scope`, never `:root`, `html` or `body` | `:scope` is the root of your stylesheet's reach; `:root` never matches inside the generated scope |
 | prefix them with your **namespace** — the part of the package id before the first dot, or the whole id if it has no dot (`my-shop` → `--my-shop-…`, `my.storefront` → `--my-…`) | two packages never overwrite each other's values; `heps check` reports `E_CSS_SCOPE` otherwise |
 | read them with a fallback: `var(--my-shop-color-accent, #c2410c)` | the component still works where the token is not set |
-| `--hub-*` and `--prism-*` are read-only | they belong to the host (e.g. `--hub-inset-bottom`, `--prism-cols`) |
+| `--hub-*` and `--prism-*` are read-only — except the two insets | they belong to the host (e.g. `--prism-cols`). A package that fixes a bar sets its height on `:scope`: `--hub-inset-bottom: 5rem` (or `--hub-inset-top`; a length or a `calc()` of lengths, no `var()`); anything else is `E_CSS_SCOPE` |
 
 - A theme may also set **published tokens** of HUB components and of packages it requires — the catalog lists them.
   That is how you change the inner look of a component part you cannot select (e.g. a link colour inside a rich-text

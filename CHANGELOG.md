@@ -1,5 +1,17 @@
 # Changelog
 
+## @trueinnovation/heps-core 0.10.0-preview.23 · heps-cli 0.11.0-preview.11 · heps-starters 0.11.0-preview.5 (unchanged)
+- **Listing insertions, checked like every placement.** `insertions` of `listing.items` are `{ id, afterProduct, whenShort: end | hide, instance }`:
+  `afterProduct` from 1, `whenShort` defaults to `hide`, and `instance` is one own or HUB component placed like a
+  composition entry — `npm run check` reports its inputs, required inputs, preset, style variant and bindings. A
+  capability is no insertion. The HUB shows insertions in the category and search listing after their product.
+- **`product.details` takes `product`** (`=context.product` on the product page, or `=input.product` in a view) and
+  `presentation: accordion | tabs`; `productId` is no input any more.
+- **A fixed bar keeps focus visible.** A theme, shell or template that fixes a bar sets its height on `:scope`:
+  `--hub-inset-bottom: 7.5rem` (or `--hub-inset-top`) — a length or a `calc()` of lengths, no `var()`. The HUB keeps every
+  focused control clear of the bar. These two are the only custom properties outside your namespace.
+- **`product.purchase` `styleVariant: compact`** shows price and Add to Cart in one row — the purchase bar on phones.
+
 ## @trueinnovation/heps-core 0.10.0-preview.22 · heps-cli 0.11.0-preview.11 · heps-starters 0.11.0-preview.5 (unchanged)
 - **HUB components: required inputs and style variants are checked.** `npm run check` reports a required input of a
   HUB component that has no value (`E_INPUT_MISSING`), a list below its minimum (the hero needs at least one action),
