@@ -18,7 +18,7 @@
   "dependencies": {
     "@trueinnovation/heps-core": "^0.10.0-preview.19",
     "@trueinnovation/heps-starters": "^0.11.0-preview.2",
-    "@clack/prompts": "^0.9.1"
+    "@clack/prompts": "^1.9.0"
   },
   "license": "Apache-2.0",
   "author": "trueinnovation GmbH & Co. KG",
