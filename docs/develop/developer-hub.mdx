@@ -231,7 +231,9 @@ Release delivery is the [Marketplace upload](/develop/check-build-deliver#delive
 The common component interpreter and the package validator are shared: since heps-core 0.10.0-preview.21 the
 local check and the HUB installation run the same validator. Limit the
 candidate to trusted, self-authored packages on an exclusive local development HUB bound to localhost. Do not
-run development mode behind a proxy or in a production server. The remaining URL, content-security policy,
-media-origin and reserved-attribute checks must be verified before shared or production use. Developer sync is
-not release-bundle installation, and installation is not activation.
+run development mode behind a proxy or in a production server. Media URLs are checked against the HUB's one list of
+media origins (its image hosts plus the DAM address in Systems). The storefront's media policy for images and video is
+report-only: the browser console reports other addresses, nothing is blocked, so it is no protection. The remaining
+URL, content-security policy and reserved-attribute checks must be verified before shared or production use.
+Developer sync is not release-bundle installation, and installation is not activation.
 :::
