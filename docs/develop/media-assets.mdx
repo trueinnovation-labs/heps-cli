@@ -100,6 +100,18 @@ A missing required parameter is refused by the HUB install (`E_SCHEMA_INVALID â€
 
 ## 5. Use them in a component
 
+**Streamed video for core components.** The video input of the hero and the promo banner (`videoAssetRef`) also
+takes a streamed video of the HUB's media library: `youtube:<video id>`, together with a `posterAssetRef` image. The
+HUB plays it through its own video embed; the offline preview shows the poster. `heps check` refuses a streamed video
+in an image input and an asset id that `assets.yaml` does not declare.
+
+```yaml title="compositions.yaml"
+    - id: film
+      component: exp.category.promo-banner
+      inputs: { title: Designed to Move, description: Function in every detail., mediaType: video,
+                videoAssetRef: "youtube:jNQXAC9IVRw", posterAssetRef: movement-film }
+```
+
 An input of type `Asset<image>` or `Asset<video>` takes an asset id; `=asset(â€¦)` turns it into the URL of the file:
 
 <CodeBlock language="yaml" title="packages/acme.media/components.yaml">{componentsYaml}</CodeBlock>
