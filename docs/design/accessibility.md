@@ -16,6 +16,7 @@ sidebar_position: 9
 | a labelled region with announced status | the mobile purchase bar |
 
 - `order: -1` on a part changes only the visual order; a screen reader still reads the DOM order.
-- Use `:focus-visible` for focus styles; some browsers ignore `scroll-padding` when focusing, so the purchase bar needs
-  its own `:focus-visible` rule.
+- Use `:focus-visible` for focus styles. A bar fixed to the page sets its height as the host inset on `:scope`
+  (`--hub-inset-bottom: 7.5rem`, or `--hub-inset-top`): the HUB keeps every focused control clear of it.
+  `scroll-padding` on `:scope` does not reach the page's scroll position.
 - Media controls belong to the HUB — never hide or block them.
