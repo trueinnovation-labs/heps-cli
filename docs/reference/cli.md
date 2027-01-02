@@ -29,13 +29,16 @@ The documentation writes `heps <command>` for short; type `npx heps <command>` i
 | `heps inspect [<id>]` | components, parts, variants, tokens, settings from `.heps/catalog.json` | local; later `--refresh --target <env>` | `--json` | ✓ |
 | `heps connect <file>` | connect the project to a developer HUB with the connection file from your HUB administrator (once); pins that HUB's component catalog as `.heps/catalog.json` | connected | `--json` | ✓ |
 | `heps sync` | upload `packages/` to the connected developer HUB; the HUB validates and installs the development packages. Then it pins the HUB's component catalog as `.heps/catalog.json`: core components plus the trusted custom components of that HUB. `heps check` and `heps inspect` use it offline. | connected | `--json` | ✓ |
-| `heps auth login\|logout` | connect to an authorized HUB environment | connected (later) | `--target` | later |
-| `heps package install\|activate\|deactivate\|uninstall\|status` | lifecycle through the one HUB installer | connected (later) | `--target`, `--dry-run`, `--allow-live`, `--yes`, `--json` | later |
+| `heps disconnect` | remove this project's connection and its developer key from your user configuration (revoke the key in the HUB: Access → Users → Developer keys) | local | `--json` | ✓ |
+| `heps package status` | the packages installed in the connected HUB, and which is live | connected | `--json` | ✓ |
+| `heps package install` | build, upload and install the project's packages through the HUB's one installer (installed is not live) | connected | `--dry-run`, `--yes`, `--json` | ✓ |
+| `heps package activate <id>` · `deactivate <id>` | make a package live · take it offline, after the HUB's plan | connected | `--allow-live` (required), `--yes`, `--json` | ✓ |
+| `heps package uninstall <id>` | uninstall a package and what only it needs, after the HUB's plan | connected | `--yes`, `--json` | ✓ |
 
 Templates and layouts have no generator — copy them from `examples/`.
 
 **Shared behaviour:** every command offers `--help`, `--help --json` and `--json`, and runs without questions with
-`--yes` or in CI. `HEPS_TARGET` and `HEPS_TOKEN` configure CI and agents (connected commands, later). Production is
+`--yes` or in CI. The login of every connected command is the developer key of `heps connect`; your HUB role decides what you may do (CI and agents use the connection of a member with the fitting role). Production is
 never a default target. No secrets in output.
 
 | Exit code | Meaning |
@@ -50,7 +53,8 @@ never a default target. No secrets in output.
 | 130 | cancelled |
 
 :::info Preview
-Built: `create`, `check`, `dev`, `build`, `inspect`, `connect` and `sync`. The connected commands (`auth`,
-`package …`, `dev --target`) answer `E_NOT_AVAILABLE` (exit 2); Marketplace upload of Prism release bundles is a separate feature of the compatible development HUB, not a command of the published CLI preview. While you develop, `heps connect` and `heps sync`
-bring the project into a developer HUB ([Develop with a developer HUB](/develop/developer-hub)).
+Built: `create`, `check`, `dev`, `build`, `inspect`, `connect`, `sync`, `disconnect` and `package …`. The login is
+`heps connect` with the developer key from the HUB — `heps auth` only points there (exit 2). Not built yet:
+`inspect --refresh` and `dev --target` (`E_NOT_AVAILABLE`, exit 2). In this preview `heps sync` and the package
+commands run against a developer HUB on your computer ([Develop with a developer HUB](/develop/developer-hub)).
 :::

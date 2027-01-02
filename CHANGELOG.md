@@ -1,5 +1,13 @@
 # Changelog
 
+## @trueinnovation/heps-cli 0.11.0-preview.12 · heps-core 0.10.0-preview.24 · heps-starters 0.11.0-preview.5 (unchanged)
+- **Package commands.** `heps package status`, `install` (with `--dry-run`), `activate` and `deactivate` (with
+  `--allow-live`) and `uninstall` against the connected developer HUB. The login is the developer key of
+  `heps connect`; your HUB role decides what you may do, and the HUB records every command, refused ones too. Every
+  command shows the HUB's plan first and carries out exactly that plan (`--yes` without a terminal).
+- **`heps disconnect`** removes this project's connection and its developer key from your user configuration.
+- `heps auth` is not a command: the login is `heps connect <file>`.
+
 ## @trueinnovation/heps-core 0.10.0-preview.24 · heps-cli 0.11.0-preview.11 · heps-starters 0.11.0-preview.5 (unchanged)
 - **Streamed video for core components.** The video input of the hero and the promo banner (`videoAssetRef`) also takes
   `youtube:<video id>` from the HUB's media library; the HUB plays it through its video embed. `npm run check` refuses a
